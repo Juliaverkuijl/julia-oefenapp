@@ -1,2 +1,2 @@
-// Cloudflare-opslag voor het gedeelde gezinsportfolio van Super Zusjes.
-const familySyncEndpoint = 'https://super-zusjes-gezinsportfolio.keukenkast22.workers.dev';
+// Set this to the deployed Super Zusjes Cloudflare Worker HTTPS origin.
+const familySyncEndpoint = '';
