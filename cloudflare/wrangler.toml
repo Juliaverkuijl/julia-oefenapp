@@ -1,0 +1,14 @@
+name = "super-zusjes-gezinsportfolio"
+main = "worker.mjs"
+compatibility_date = "2026-12-15"
+
+[vars]
+APP_ORIGIN = "https://juliaverkuijl.github.io"
+
+[[durable_objects.bindings]]
+name = "FAMILIES"
+class_name = "FamilyPortfolio"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FamilyPortfolio"]
