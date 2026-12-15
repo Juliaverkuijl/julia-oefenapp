@@ -1,2 +1,1 @@
-// Set this to the deployed Super Zusjes Cloudflare Worker HTTPS origin.
-const familySyncEndpoint = '';
+const familySyncEndpoint = 'https://super-zusjes-gezinsportfolio.keukenkast22.workers.dev';
