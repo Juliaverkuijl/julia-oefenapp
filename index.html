@@ -76,20 +76,76 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress h2{margin:0;color:#3945a0}
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
+.prize-figures{margin-top:14px}.prize-figure{min-width:0;padding:14px 8px;overflow-wrap:anywhere}.prize-figure:not(.won){background:#f0f2f8}.prize-figure-art{position:relative;font-size:clamp(34px,8vw,56px);line-height:1.28}.prize-figure-art span{position:absolute;right:-.55em;bottom:-.05em;font-size:.52em}.prize-shelf progress{width:100%}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.1</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.2</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 function rewardAnswer(ok){rewards.tries++;rewards.stars+=ok?2:1;if(ok)rewards.right++;saveRewards();return ok?['Goed gedaan, Julia!','Goed gedaan!','Knap gedaan!'][rewards.right%3]:'Bijna!'}
 function rewardRound(label,correct,total){rewards.rounds++;rewards.stars+=5;let old=rewards.topics[label]||{best:0,count:0};rewards.topics[label]={best:Math.max(old.best,correct/total),count:old.count+1};saveRewards();return `<div class="rewardhero"><h2>🎉 Een ronde afgerond!</h2><p>+5 sterren voor je inzet. ${correct===total?'Alles goed!':correct/total>old.best&&old.count?'Je hebt je eigen resultaat verbeterd!':'Elke vraag helpt je verder.'}</p>${rewardSummary()}</div>${juliaStickersAvailable()>0?juliaStickerShelf():''}`}
 function rewardSummary(){let n=familyTotal('julia','stars',rewards.stars),level=Math.floor(n/50)+1;return `<strong>⭐ ${n} sterren · Niveau ${level}</strong><progress value="${n%50}" max="50"></progress><small>Nog ${50-n%50} sterren tot je volgende niveau.</small>`}
+const prizeFigures=[
+ ['🐭','🌻','Pip de Tuinmuis',5],
+ ['🐸','🪷','Plons de Vijverkikker',15],
+ ['🐝','🍯','Bibi de Honingbij',30],
+ ['🐢','🪁','Tiko de Vliegerschildpad',50],
+ ['🦔','🍎','Noor de Appelegel',75],
+ ['🦊','🧣','Ravi de Herfstvos',105],
+ ['🐧','⛸️','Puck de IJspinguïn',140],
+ ['🦦','🫧','Olli de Bellenotter',180],
+ ['🦉','🔭','Luna de Sterrenuil',225],
+ ['🐙','🥁','Octo de Trommeloctopus',275],
+ ['🐨','🎨','Kiki de Schilderskoala',330],
+ ['🐿️','🧭','Bo de Speureekhoorn',390],
+ ['🦜','🎵','Rio de Zangpapegaai',455],
+ ['🐼','🎋','Bao de Bamboepanda',525],
+ ['🦭','⚓','Sam de Havenzeehond',600],
+ ['🦥','📚','Mo de Boekenluiaard',680],
+ ['🐇','🚲','Hazel de Fietshaas',765],
+ ['🦋','🌈','Iris de Regenboogvlinder',855],
+ ['🦝','🏮','Rocco de Lantaarnwasbeer',950],
+ ['🐲','☄️','Nova de Komeetdraak',1050]
+];
+function prizeFigureShelf(stars){
+ const earned=prizeFigures.filter(([, , ,goal])=>stars>=goal).length;
+ const next=prizeFigures[earned];
+ const status=next?`Nog ${next[3]-stars} sterren tot ${esc(next[2])}.`:'Je hebt alle figuurtjes verzameld!';
+ return `<section class="prize-shelf">
+  <h2>Mijn figuurtjes</h2>
+  <p>${earned} van ${prizeFigures.length} verzameld. ${status}</p>
+  <progress aria-label="Verzamelde figuurtjes" value="${earned}" max="${prizeFigures.length}"></progress>
+  <div class="grid prize-figures">${prizeFigures.map(([figure,accessory,name,goal],index)=>{
+   const won=stars>=goal;
+   return `<article class="medal ${won?'won':''} prize-figure tile${index%4}">
+    <div class="prize-figure-art" aria-hidden="true">${won?`${figure}<span>${accessory}</span>`:'🔒'}</div>
+    <strong>${esc(name)}</strong><small>${won?'Verdiend!':`⭐ ${goal} sterren`}</small>
+   </article>`;
+  }).join('')}</div>
+ </section>`;
+}
 function prizes(refresh=false){
+ if(activeProfile==='sara'){
+  const stars=familyTotal('sara','stars',saraData.stars);
+  const rounds=familyTotal('sara','rounds',saraData.rounds);
+  const badges=[['🌱','Eerste ronde',1],['🦁','Doorzetter',3],['🏆','Kampioen',10],['👑','Superkampioen',25]];
+  const body=`<div id="shared-prizes">
+   <section class="rewardhero"><strong>⭐ ${stars} sterren · ${rounds} afgeronde rondes</strong></section>
+   ${prizeFigureShelf(stars)}
+   <section class="grid">${badges.map(([icon,name,goal])=>`<div class="medal ${rounds>=goal?'won':''}">
+    <span class="tileicon" aria-hidden="true">${rounds>=goal?icon:'🔒'}</span><strong>${name}</strong>
+    <small>${rounds>=goal?'Verdiend!':`Rond ${goal} ${goal===1?'ronde':'rondes'} af`}</small>
+   </div>`).join('')}</section>
+  </div>`;
+  if(refresh)document.querySelector('#shared-prizes').outerHTML=body;
+  else page('Mijn prijzen 🏆',body);
+  return;
+ }
  const rounds=familyTotal('julia','rounds',rewards.rounds);
  const stars=familyTotal('julia','stars',rewards.stars);
  const remote=familyRemotes().map(device=>device.julia);
  const topics=Object.keys(rewards.topics).concat(remote.flatMap(record=>record.badges?.topics||[]));
  const badges=juliaBadgeData();
- const medals=[['🌱','Eerste stap',badges.started||remote.some(record=>record.badges?.started||record.stars>0),'Beantwoord je eerste vraag'],['💎','Superster',rounds>=1,'Maak een ronde af'],['🦁','Doorzetter',rounds>=3,'Maak drie rondes af'],['🧩','Splitsheld',topics.some(k=>k.includes('Splitsen')),'Rond een splitsronde af'],['🔟','Tienheld',topics.some(k=>k.includes('Aanvullen')),'Rond aanvullen tot 10 af'],['📚','Taalheld',topics.some(k=>!k.startsWith('Rekenen')),'Rond een taalronde af'],['🏅','Rekenheld',topics.some(k=>k.startsWith('Rekenen')),'Rond een rekenronde af'],['🚀','Groeier',stars>=50,'Verzamel 50 sterren'],['👑','Superheld',stars>=150,'Verzamel 150 sterren'],['🧠','Hoofdrekenheld',(badges.head||remote.some(record=>record.badges?.head)),'Tien sommen zelfstandig goed'],['🌟','Zelfstandig rekenen',(badges.independent||remote.some(record=>record.badges?.independent)),'Bereik rekenen zonder rekenrek'],['🏆','Kampioen',rounds>=10,'Maak tien rondes af']];const body=`<div id="shared-prizes"><section class="rewardhero">${rewardSummary()}</section>${juliaStickerShelf()}<section class="grid">${medals.map(([e,n,won,d])=>`<div class="medal ${won?'won':''}"><span class="tileicon">${won?e:'🔒'}</span><strong>${n}</strong><small>${won?'Verdiend!':d}</small></div>`).join('')}</section></div>`;
+ const medals=[['🌱','Eerste stap',badges.started||remote.some(record=>record.badges?.started||record.stars>0),'Beantwoord je eerste vraag'],['💎','Superster',rounds>=1,'Maak een ronde af'],['🦁','Doorzetter',rounds>=3,'Maak drie rondes af'],['🧩','Splitsheld',topics.some(k=>k.includes('Splitsen')),'Rond een splitsronde af'],['🔟','Tienheld',topics.some(k=>k.includes('Aanvullen')),'Rond aanvullen tot 10 af'],['📚','Taalheld',topics.some(k=>!k.startsWith('Rekenen')),'Rond een taalronde af'],['🏅','Rekenheld',topics.some(k=>k.startsWith('Rekenen')),'Rond een rekenronde af'],['🚀','Groeier',stars>=50,'Verzamel 50 sterren'],['👑','Superheld',stars>=150,'Verzamel 150 sterren'],['🧠','Hoofdrekenheld',(badges.head||remote.some(record=>record.badges?.head)),'Tien sommen zelfstandig goed'],['🌟','Zelfstandig rekenen',(badges.independent||remote.some(record=>record.badges?.independent)),'Bereik rekenen zonder rekenrek'],['🏆','Kampioen',rounds>=10,'Maak tien rondes af']];const body=`<div id="shared-prizes"><section class="rewardhero">${rewardSummary()}</section>${prizeFigureShelf(stars)}${juliaStickerShelf()}<section class="grid">${medals.map(([e,n,won,d])=>`<div class="medal ${won?'won':''}"><span class="tileicon">${won?e:'🔒'}</span><strong>${n}</strong><small>${won?'Verdiend!':d}</small></div>`).join('')}</section></div>`;
  if(refresh)document.querySelector('#shared-prizes').outerHTML=body;
  else page('Mijn prijzen 🏆',body);
 }
@@ -450,7 +506,7 @@ function saraNext(){if(!slocked)return;spos++;if(spos<sitems.length){saraQuestio
 function home(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
-  ? Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index])
+  ? [...Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
   : [['🔢','Rekenen','mathHome()',1],['📚','Staal Taal','languageHome()',0],
      ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const tiles=subjects.map(([icon,name,action,tone])=>
@@ -469,7 +525,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.1'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.2'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -1743,5 +1799,5 @@ function juliaSpellingNext(){
  page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2></section>`,'juliaSpellingHome()');
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.1',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.2',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
