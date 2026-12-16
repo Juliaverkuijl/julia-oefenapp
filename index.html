@@ -35,6 +35,24 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .math-category .math-choice-arrow{color:inherit}
 .math-daily-entry{width:100%;text-align:center;padding:14px;min-height:48px}
 @media(max-width:520px){.math-category-list{gap:10px;padding:12px}.math-category{min-height:84px;padding:12px 10px;gap:10px}.math-category-copy strong{font-size:20px}.math-category-icon{flex-basis:42px;height:42px;font-size:27px}}
+.sound-child{border:1px solid #dcdff0;border-radius:12px;padding:12px;margin:8px 0;background:#f8f7ff}
+.sound-child summary{cursor:pointer}
+.sound-child summary small{display:block;color:#56617b;margin:4px 0 0 16px}
+.sound-option{border-top:1px solid #dcdff0;margin-top:12px;padding-top:12px}
+.sound-option h3{margin:0;font-size:16px}
+.sound-option p{margin:4px 0}
+.sound-option label{display:block;font-size:14px;margin:8px 0 4px}
+.sound-option input{display:block;max-width:100%;margin-bottom:8px}
+.portfolio-subject{border:1px solid #dcdff0;border-radius:12px;margin:8px 0;background:#f8f7ff}
+.portfolio-subject>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none}
+.portfolio-subject>summary::-webkit-details-marker{display:none}
+.portfolio-subject>summary::before{content:'›';font-size:22px;color:#5146b9}
+.portfolio-subject[open]>summary::before{transform:rotate(90deg)}
+.portfolio-subject>summary small{display:block;font-size:12px;margin-top:3px;color:#56617b}
+.portfolio-subject-topics{padding:0 10px 6px}
+.portfolio-subject-topics .portfolio-group{background:white}
+.portfolio-group:not([open])>summary::before{transform:none}
+.portfolio-group[open]>summary::before{transform:rotate(90deg)}
 .portfolio h2{margin:0 0 8px;color:#3945a0}.portfolio h3{font-size:18px;margin:20px 0 9px}.portfolio-muted{font-size:13px;color:#56617b;line-height:1.5}.portfolio-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.portfolio-filters label{font-size:13px;font-weight:600;min-width:0}.portfolio-filters select{display:block;width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:white;color:#24304a;margin-top:4px;font-size:16px}.portfolio-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.portfolio-kpis>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:13px 3px;border-radius:12px;background:#f0edff}.portfolio-kpis b{font-size:23px;color:#5146b9}.portfolio-kpis small{font-size:12px}.portfolio-group{border:1px solid #e2e5f0;border-radius:12px;margin:8px 0;padding:12px}.portfolio-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}.portfolio-group summary::-webkit-details-marker{display:none}.portfolio-group summary:before{content:'›';font-size:22px;color:#5146b9}.portfolio-group[open] summary:before{transform:rotate(90deg)}.portfolio-group summary>span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}.portfolio-group summary b,.portfolio-row strong{font-size:15px}.portfolio-group summary small,.portfolio-row small{display:block;font-size:12px;margin-top:4px;line-height:1.4}.portfolio-score{text-align:right;flex:none}.portfolio-score b{color:#5146b9;font-size:19px!important}.portfolio-score small{white-space:nowrap;color:#56617b}.portfolio-chart{width:100%;height:auto;margin-top:12px;background:#fafbff;border-radius:8px}.portfolio-chart-dates{display:flex;justify-content:space-between;gap:8px}.portfolio-history{padding:12px;border:1px solid #e2e5f0;border-radius:12px;margin:16px 0}.portfolio-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e2e5f0;overflow-wrap:anywhere}.portfolio-row:last-child{border-bottom:0}@media(max-width:480px){.portfolio-filters{grid-template-columns:1fr 1fr}.portfolio-filters label:last-child{grid-column:1/-1}.portfolio-kpis small{font-size:11px}}
 .answer-row{display:flex;gap:6px;min-width:0}.answer-row>button:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.answer-strike{flex:0 0 44px;min-height:44px;padding:4px;text-align:center;background:#f0edff;font-size:20px}.answer-strike[hidden]{display:none}.answer-struck{text-decoration:line-through;opacity:.65}.answer-strike[aria-pressed="true"]{background:#e2dafa}.home-screen{display:grid;gap:12px}
 .home-profiles button{min-height:44px;padding:8px;font-size:16px;text-align:center}
@@ -53,7 +71,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V68.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V69.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 function rewardAnswer(ok){rewards.tries++;rewards.stars+=ok?2:1;if(ok)rewards.right++;saveRewards();return ok?['Goed gedaan, Julia!','Goed gedaan!','Knap gedaan!'][rewards.right%3]:'Bijna!'}
@@ -400,7 +418,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V68.0'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V69.0'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');page('🔒 Ouderoverzicht – Sara',`<section><h2>Sara · groep 7</h2><p>${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</section>`)}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -605,12 +623,25 @@ function portfolioMarkup(){
  let cutoff=f.days==='all'?0:Date.now()-Number(f.days)*86400000;
  const rows=valid.filter(r=>(f.days==='all'||portfolioDate(r)>=cutoff)&&(f.subject==='all'||portfolioSubject(r)===f.subject)&&(f.mode==='all'||r.mode===f.mode));
  const opts=(arr,val)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${val===k?'selected':''}>${esc(n)}</option>`).join('');
+ rows.sort((a,b)=>portfolioDate(a)-portfolioDate(b));
  const grouped=new Map();
  rows.forEach(r=>{let level=portfolioLevel(r),key=JSON.stringify([r.label,r.mode,level]);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
  let comparableGroups=[...grouped.values()].sort((a,b)=>portfolioDate(b[b.length-1])-portfolioDate(a[a.length-1]));
- return `<section class="portfolio"><h2>📈 Portfolio – ${parentProfile==='sara'?'Sara':'Julia'}</h2><p class="portfolio-muted">Alle afgeronde oefenrondes en oefentoetsen. Bekijk de scores en ontwikkeling per onderwerp.</p><div class="portfolio-filters"><label>Periode<select onchange="portfolioSet('days',this.value)">${opts([['all','Alles'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['90','Laatste 90 dagen']],f.days)}</select></label><label>Vak<select onchange="portfolioSet('subject',this.value)">${opts([['all','Alle vakken'],...subjects.map(s=>[s,s])],f.subject)}</select></label><label>Soort<select onchange="portfolioSet('mode',this.value)">${opts([['all','Alles'],['oefenen','Oefenen'],['toets','Oefentoets']],f.mode)}</select></label></div>
+ const subjectCards=subjects.map(subject=>{
+   const groups=comparableGroups.filter(group=>portfolioSubject(group[0])===subject);
+   if(!groups.length)return '';
+   const latestGroup=groups[0], latest=latestGroup[latestGroup.length-1];
+   const count=groups.reduce((total,group)=>total+group.length,0);
+   const tests=groups.reduce((total,group)=>total+(group[0].mode==='toets'?group.length:0),0);
+   const topics=groups.map(group=>{let last=group[group.length-1],first=group[0],delta=portfolioPct(last)-portfolioPct(first),label=delta>0?'+'+delta:delta<0?'−'+Math.abs(delta):'0',level=portfolioLevel(last);return `<details class="portfolio-group"><summary><span><b>${esc((last.label||'Oefening').replace(subject+' – ',''))}</b><small>${esc(portfolioMode(last))}${level?' · '+esc(level):''} · ${group.length} ronde${group.length===1?'':'s'}</small></span><span class="portfolio-score"><b>${portfolioPct(last)}%</b><small>${group.length>1?label+' pp':'Laatste score'}</small></span></summary>${portfolioChart(group)}<p class="portfolio-muted">${group.length>1?'Eerste '+portfolioPct(first)+'% → laatste '+portfolioPct(last)+'% · '+label+' procentpunt':'Laatste score: '+last.correct+' van '+last.total+' goed'}${level==='Niveau niet vastgelegd'?'. Historische resultaten kunnen verschillende niveaus bevatten.':''}</p></details>`}).join('');
+   return `<details class="portfolio-subject" ${f.subject===subject?'open':''}>
+     <summary><span><b>${esc(subject)}</b><small>${count} ronde${count===1?'':'s'} · ${tests} oefentoets${tests===1?'':'en'}</small></span><span class="portfolio-score"><b>${portfolioPct(latest)}%</b><small>Laatste score</small></span></summary>
+     <div class="portfolio-subject-topics">${topics}</div>
+   </details>`;
+ }).join('');
+ return `<section class="portfolio"><h2>📈 Portfolio – ${parentProfile==='sara'?'Sara':'Julia'}</h2><p class="portfolio-muted">Klap een vak open voor scores per onderwerp.</p><div class="portfolio-filters"><label>Periode<select onchange="portfolioSet('days',this.value)">${opts([['all','Alles'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['90','Laatste 90 dagen']],f.days)}</select></label><label>Vak<select onchange="portfolioSet('subject',this.value)">${opts([['all','Alle vakken'],...subjects.map(s=>[s,s])],f.subject)}</select></label><label>Soort<select onchange="portfolioSet('mode',this.value)">${opts([['all','Alles'],['oefenen','Oefenen'],['toets','Oefentoets']],f.mode)}</select></label></div>
  <div class="portfolio-kpis"><div><b>${rows.length}</b><small>Rondes</small></div><div><b>${rows.filter(r=>r.mode==='toets').length}</b><small>Oefentoetsen</small></div><div><b>${rows.reduce((n,r)=>n+r.total,0)}</b><small>Vragen</small></div></div>
- <h3>Ontwikkeling per onderwerp</h3>${comparableGroups.length?comparableGroups.map((group,i)=>{let last=group[group.length-1],first=group[0],delta=portfolioPct(last)-portfolioPct(first),label=delta>0?'+'+delta:delta<0?'−'+Math.abs(delta):'0',level=portfolioLevel(last);return `<details class="portfolio-group" ${i===0?'open':''}><summary><span><b>${esc(last.label||'Oefening')}</b><small>${esc(portfolioMode(last))}${level?' · '+esc(level):''} · ${group.length} ronde${group.length===1?'':'s'}</small></span><span class="portfolio-score"><b>${portfolioPct(last)}%</b><small>${group.length>1?label+' pp':'Laatste score'}</small></span></summary>${portfolioChart(group)}<p class="portfolio-muted">${group.length>1?'Eerste '+portfolioPct(first)+'% → laatste '+portfolioPct(last)+'% · '+label+' procentpunt':'Laatste score: '+last.correct+' van '+last.total+' goed'}${level==='Niveau niet vastgelegd'?'. Historische resultaten kunnen verschillende niveaus bevatten.':''}</p></details>`}).join(''):'<p>Geen afgeronde rondes in deze selectie.</p>'}
+ <h3>Voortgang per vak</h3>${subjectCards||'<p>Geen afgeronde rondes in deze selectie.</p>'}
  <details class="portfolio-history"><summary><b>Alle resultaten (${rows.length})</b></summary>${rows.length?rows.slice().reverse().map(portfolioRow).join(''):'<p>Nog geen resultaten.</p>'}</details>
  <p class="portfolio-muted">Oefenen en oefentoetsen worden apart vergeleken. ${familySettings()?'Gekoppelde toestellen delen dit portfolio. Nieuwe resultaten worden online opgehaald.':'Resultaten worden op dit toestel bewaard. Koppel een tweede toestel via Gezinsportfolio delen.'}</p></section>`;
 }
@@ -630,8 +661,8 @@ function praiseSoundOverride(profile){
 function praiseSoundSlot(profile, activity){
   return profile==='julia'&&activity==='clock'?'julia:clock':profile;
 }
-function praiseSoundPlay(preview=false,activity='general'){
-  const profile=praiseSoundSlot(preview?parentProfile:activeProfile,activity);
+function praiseSoundPlay(preview=false,activity='general',child=parentProfile){
+  const profile=praiseSoundSlot(preview?child:activeProfile,activity);
   const source=praiseSoundOverride(profile)||praiseSoundDefaults[profile];
   if(!source)return;
   try{
@@ -643,41 +674,52 @@ function praiseSoundPlay(preview=false,activity='general'){
     praiseAudio.play().catch(()=>{if(preview)alert('Deze opname kan niet worden afgespeeld.')});
   }catch(e){if(preview)alert('Deze opname kan niet worden afgespeeld.')}
 }
-function praiseSoundImport(file,activity){
+function praiseSoundImport(file,activity,child){
   if(!file)return;
   if(file.size>500000){alert('Kies een korte opname van maximaal 500 kB.');return}
-  const profile=praiseSoundSlot(parentProfile,activity);
+  const profile=praiseSoundSlot(child,activity);
   const reader=new FileReader();
   reader.onerror=()=>alert('De opname kon niet worden gelezen.');
   reader.onload=()=>{
     if(!/^data:audio\//i.test(reader.result)&&!/\.(m4a|mp3|wav|aac|ogg|webm)$/i.test(file.name)){alert('Kies een audiobestand, bijvoorbeeld een m4a-opname.');return}
     const source=/\.m4a$/i.test(file.name)?reader.result.replace(/^data:[^;]*;base64,/,'data:audio/mp4;base64,'):reader.result;
     try{localStorage.setItem(praiseSoundKey(profile),source)}catch(e){alert('De opname kon niet worden opgeslagen.');return}
-    parentView();
+    refreshPraiseSoundSettings(child);
   };
   reader.readAsDataURL(file);
 }
-function praiseSoundRemove(activity){
+function praiseSoundRemove(activity,child){
   if(!confirm('Wil je voor dit profiel de standaardopname terugzetten?'))return;
-  try{localStorage.removeItem(praiseSoundKey(praiseSoundSlot(parentProfile,activity)))}catch(e){alert('De opname kon niet worden verwijderd.');return}
+  try{localStorage.removeItem(praiseSoundKey(praiseSoundSlot(child,activity)))}catch(e){alert('De opname kon niet worden verwijderd.');return}
   if(praiseAudio)praiseAudio.pause();
   praiseAudio=undefined;
-  parentView();
+  refreshPraiseSoundSettings(child);
 }
-function praiseSoundControl(activity,title,description){
-  const saved=!!praiseSoundOverride(praiseSoundSlot(parentProfile,activity));
-  const id='praise-sound-'+activity;
-  return `<section><h2>${title}</h2><p>${description}</p>
-  <label for="${id}">Andere opname kiezen</label><input id="${id}" type="file" accept="audio/*,.m4a" style="display:block;max-width:100%;margin:8px 0" onchange="praiseSoundImport(this.files[0],'${activity}')">
-  ${button('Beluister opname',`praiseSoundPlay(true,'${activity}')`,'primary')}${saved?button('Standaardgeluid terugzetten',`praiseSoundRemove('${activity}')`):''}</section>`;
+function refreshPraiseSoundSettings(child){
+  const panel=document.querySelector('#praise-sound-settings');
+  if(panel)panel.outerHTML=praiseSoundSettings(child);
 }
-function praiseSoundSettings(){
-  const name=parentProfile==='sara'?'Sara':'Julia';
-  const general=praiseSoundControl('general','Goed antwoord · '+name,
-    name+' hoort dit tijdens het oefenen'+(parentProfile==='julia'?', behalve bij klokkijken.':'.'));
-  return general+(parentProfile==='julia'
-    ?praiseSoundControl('clock','Klokkijken · Julia','Julia hoort dit bij een goed antwoord tijdens het klokkijken.')
-    :'');
+function praiseSoundControl(child,activity,title){
+  const saved=!!praiseSoundOverride(praiseSoundSlot(child,activity));
+  const id='praise-sound-'+child+'-'+activity;
+  return `<div class="sound-option"><h3>${title}</h3>
+    <p class="portfolio-muted">${saved?'Eigen opname op dit toestel':'Standaardgeluid'}</p>
+    ${button('Beluister',`praiseSoundPlay(true,'${activity}','${child}')`)}
+    <label for="${id}">Andere opname kiezen</label>
+    <input id="${id}" type="file" accept="audio/*,.m4a" onchange="praiseSoundImport(this.files[0],'${activity}','${child}')">
+    ${saved?button('Standaardgeluid terugzetten',`praiseSoundRemove('${activity}','${child}')`):''}
+  </div>`;
+}
+function praiseSoundSettings(openChild){
+  return `<section id="praise-sound-settings"><h2>Geluiden</h2>
+    ${[['julia','Julia'],['sara','Sara']].map(([child,name])=>`
+      <details class="sound-child" ${child===openChild?'open':''}>
+        <summary><b>${name}</b><small>${child==='julia'?'Goed antwoord en klokkijken':'Goed antwoord'}</small></summary>
+        ${praiseSoundControl(child,'general',child==='julia'?'Goed antwoord bij andere oefeningen':'Goed antwoord')}
+        ${child==='julia'?praiseSoundControl(child,'clock','Goed antwoord bij klokkijken')+`
+          <div class="sound-option"><h3>Tikje bij het verzetten van een wijzer</h3>${button('Beluister tikje','clockTick()')}</div>`:''}
+      </details>`).join('')}
+  </section>`;
 }
 
 const juliaStickers = [
@@ -920,5 +962,5 @@ if(typeof window.addEventListener==='function'){
   setInterval(()=>{if(!document.hidden)familyQueue()},30000);
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=68',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=69',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
