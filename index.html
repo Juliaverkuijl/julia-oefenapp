@@ -82,7 +82,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .julia-prize-room{background:#fbf8ff}.julia-prize-world{border:1px solid #d6cde8;border-radius:14px;padding:12px;background:#fff}.julia-prize-world summary{font-weight:700}.julia-prize-world summary small{display:inline-block;margin-left:8px}.julia-prize-world.forest{background:#e2f5df}.julia-prize-world.sea{background:#dff4fb}.julia-prize-world.sky{background:#fff1c9}.julia-prize-world.ice{background:#e6eeff}.julia-prize-world.moon{background:#ece2ff}.julia-prize-world.dragon{background:#ffe5d9}.julia-prize-reveal{background:linear-gradient(145deg,#fff1bf,#f6deff);border:2px solid #b58127}.julia-prize-reveal li{margin:8px 0}.julia-prize-room progress{height:12px}
 .subject-school-links .menu-item{margin:0 6px 6px 0}.subject-school-links p{margin:4px 0 0}#parent-school input[type="file"]{max-width:100%}.school-upload-list{padding-left:22px}.school-upload-list li{margin-bottom:12px}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.9</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.10</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -565,9 +565,9 @@ function readingStart(kind){
  practiceReading=practicePlan(readingPracticeScope(),pool,pool.length,practiceReadKey);
  readingQuestion();
 }
-function readingQuestion(){let r=readingTexts[readText],q=practiceReading[readPos].item;readChoice=-1;readLocked=false;readOptions=shuffle(q.slice(1,4));page(readMode==='toets'?'Leestoets 📖':'Lezen oefenen 📖',`<section><small>Vraag ${readPos+1} van ${practiceReading.length}</small><progress value="${readPos}" max="${practiceReading.length}"></progress><details open><summary>📖 Lees de tekst</summary>${readingPassage(r)}</details></section><section>${practiceLabel(practiceReading[readPos])}<h2>${esc(q[0])}</h2><p>Lees de vraag en zoek het antwoord in de tekst.</p><div id="readopts" class="stack">${readOptions.map((a,i)=>button(esc(a),`readingChoose(${i})`)).join('')}</div><p id="readfeedback" aria-live="polite"></p><button id="readconfirm" disabled class="primary" onclick="readingConfirm()">Bevestig mijn antwoord</button></section>`,'readingMenu(readText)')}
+function readingQuestion(){let r=readingTexts[readText],q=practiceReading[readPos].item;readChoice=-1;readLocked=false;readingRetried=false;readOptions=shuffle(q.slice(1,4));page(readMode==='toets'?'Leestoets 📖':'Lezen oefenen 📖',`<section><small>Vraag ${readPos+1} van ${practiceReading.length}</small><progress value="${readPos}" max="${practiceReading.length}"></progress><details open><summary>📖 Lees de tekst</summary>${readingPassage(r)}</details></section><section>${practiceLabel(practiceReading[readPos])}<h2>${esc(q[0])}</h2><p>Lees de vraag en zoek het antwoord in de tekst.</p><div id="readopts" class="stack">${readOptions.map((a,i)=>button(esc(a),`readingChoose(${i})`)).join('')}</div><p id="readfeedback" aria-live="polite"></p><button id="readconfirm" disabled class="primary" onclick="readingConfirm()">Bevestig mijn antwoord</button></section>`,'readingMenu(readText)')}
 function readingChoose(i){if(readLocked)return;readChoice=i;document.querySelectorAll('#readopts button').forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});document.querySelector('#readconfirm').disabled=false}
-function readingConfirm(){if(readLocked||readChoice<0)return;readLocked=true;let r=readingTexts[readText],q=practiceReading[readPos].item,a=readOptions[readChoice],ok=a===q[1];readAnswers.push(ok);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,ok);if(!ok)parentLog('Begrijpend lezen – '+(r.group||readingTheme),r.title+' · '+q[0],a,q[1],readMode);let praise=rewardAnswer(ok);if(ok&&readMode==='oefenen')praiseSoundPlay();document.querySelectorAll('#readopts button').forEach((b,j)=>{b.disabled=true;if(readMode==='oefenen'){if(readOptions[j]===q[1])b.classList.add('good');else if(j===readChoice)b.classList.add('bad')}});let f=document.querySelector('#readfeedback');f.textContent=readMode==='toets'?'Je antwoord is bewaard.':praise+' '+q[4];let c=document.querySelector('#readconfirm');c.disabled=false;c.textContent=readPos+1===practiceReading.length?'Rond af':'Volgende vraag';c.onclick=readingNext}
+let readingRetried=false;function readingConfirm(){if(readLocked||readChoice<0)return;readLocked=true;let r=readingTexts[readText],q=practiceReading[readPos].item,a=readOptions[readChoice],ok=a===q[1];if(!ok&&readMode==='oefenen'&&!readingRetried){readingRetried=true;readLocked=false;parentLog('Begrijpend lezen',r.title+' · '+q[0],a,q[1],readMode);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,false);document.querySelector('#readfeedback').className='feedback-bad';document.querySelector('#readfeedback').textContent='✗ Nog niet goed. Zoek het antwoord nog eens in de tekst.';readChoice=-1;document.querySelectorAll('#readopts button').forEach(b=>b.classList.remove('chosen'));document.querySelector('#readconfirm').disabled=true;return;}readAnswers.push(ok&&!readingRetried);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,ok);if(!ok)parentLog('Begrijpend lezen – '+(r.group||readingTheme),r.title+' · '+q[0],a,q[1],readMode);let praise=rewardAnswer(ok);if(ok&&readMode==='oefenen')praiseSoundPlay();document.querySelectorAll('#readopts button').forEach((b,j)=>{b.disabled=true;if(readMode==='oefenen'){if(readOptions[j]===q[1])b.classList.add('good');else if(j===readChoice)b.classList.add('bad')}});let f=document.querySelector('#readfeedback');f.className=readMode==='toets'?'':ok?'feedback-good':'feedback-bad';f.textContent=readMode==='toets'?'Je antwoord is bewaard.':(ok?'✓ ':'✗ ')+praise+' '+q[4];let c=document.querySelector('#readconfirm');c.disabled=false;c.textContent=readPos+1===practiceReading.length?'Rond af':'Volgende vraag';c.onclick=readingNext}
 function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReading.length){readingQuestion();return}let n=readAnswers.filter(Boolean).length,total=readAnswers.length,label='Begrijpend lezen – '+readingTexts[readText].title;historyData.push({label,mode:readMode,correct:n,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed gelezen! 🌟',rewardRound(label,n,total)+`<section><h2>${n} van ${total} goed</h2><p>Elke keer dat je leest, word je een betere lezer.</p>${button('Kies een ander verhaal','readingHome()','primary')}${button('Nog eens oefenen',"readingStart('oefenen')")}</section>`,'readingHome()')}
 
 // Separate profile: Julia's original storage keys remain unchanged.
@@ -727,7 +727,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.9'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.10'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -1913,19 +1913,25 @@ function schoolCheck(event){
  const normalize=s=>s.trim().toLocaleLowerCase('nl-NL').replace(/\s+/g,' ').replace(/^(?:0(?=\d:))/,'').replace(/[.!?]$/,'');
  const numeric=round.set.subject==='math'&&/^-?\d+(?:[.,]\d+)?$/.test(q.answer);
  const ok=q.choices?answer===q.answer:numeric?Number(answer.replace(',','.'))===Number(q.answer.replace(',','.')):normalize(answer)===normalize(q.answer);
- round.locked=true;
- practiceMark(round.scope,q,practicePromptKey,ok);
- if(round.set.child==='julia')rewardAnswer(ok);
- if(ok){round.correct++;praiseSoundPlay()}
  const feedback=document.querySelector('#school-feedback');
- feedback.textContent=(ok?'✓ Goed gedaan!':'Het antwoord is: '+q.answer)+(q.explanation?' '+q.explanation:'');
+ if(round.set.child==='julia'&&!ok){
+  parentLog('School – '+round.set.title,q.prompt,answer,q.answer,'oefenen');
+  practiceMark(round.scope,q,practicePromptKey,false);
+  if(!round.retry){round.retry=true;feedback.className='feedback-bad';feedback.textContent='✗ Nog niet goed. Lees de vraag rustig en probeer opnieuw.';if(input){input.classList.add('bad');input.select()}if(selectedChoice)selectedChoice.checked=false;return;}
+ }
+ round.locked=true;
+ practiceMark(round.scope,q,practicePromptKey,ok&&!round.retry);
+ if(round.set.child==='julia')rewardAnswer(ok);
+ if(ok){if(!round.retry)round.correct++;praiseSoundPlay()}
+ feedback.className=ok?'feedback-good':'feedback-bad';if(input)input.classList.toggle('bad',!ok);
+ feedback.textContent=(ok?'✓ Goed gedaan!':'✗ Niet goed. Het juiste antwoord is: '+q.answer)+(q.explanation?' '+q.explanation:'');
  event.currentTarget.querySelectorAll('input').forEach(field=>{field.disabled=true});
  document.querySelector('#school-check').outerHTML=button(round.pos+1===round.set.questions.length?'Bekijk resultaat':'Volgende vraag','schoolNext()','primary').replace('<button','<button type="button"');
 }
 function schoolNext(){
  const round=schoolRound;
  if(!round.locked)return;
- round.locked=false;
+ round.locked=false;round.retry=false;
  if(++round.pos<round.set.questions.length){schoolQuestion();return}
  const {set,correct}=round;
  const label=schoolSubjects[set.child][set.subject]+' – '+set.title;
@@ -2017,14 +2023,16 @@ function juliaSpellingCheck(event){
  if(!answer)return;
  const {item,category}=round.items[round.pos];
  const ok=answer.toLocaleLowerCase('nl-NL')===item[0];
- practiceMark(round.scope,round.items[round.pos],practiceReadKey,ok);
+ if(!ok&&!round.retry){round.retry=true;parentLog('Spelling – '+category.name,item[1],answer,item[0],'oefenen');practiceMark(round.scope,round.items[round.pos],practiceReadKey,false);const f=document.querySelector('#julia-spelling-feedback');f.className='feedback-bad';f.textContent='✗ Nog niet goed. Luister nog eens en probeer opnieuw.';input.select();return;}
+ practiceMark(round.scope,round.items[round.pos],practiceReadKey,ok&&!round.retry);
  round.locked=true;
- if(ok)round.correct++;
+ if(ok){if(!round.retry)round.correct++;}
  else parentLog('Spelling – '+category.name,item[1],answer,item[0],'oefenen');
  const praise=rewardAnswer(ok);
  if(ok)praiseSoundPlay();
  input.disabled=true;
- document.querySelector('#julia-spelling-feedback').textContent=ok?praise:'Het juiste woord is '+item[0]+'. '+category.rule;
+ document.querySelector('#julia-spelling-feedback').className=ok?'feedback-good':'feedback-bad';
+ document.querySelector('#julia-spelling-feedback').textContent=ok?'✓ '+praise:'Het juiste woord is '+item[0]+'. '+category.rule;
  const next=document.querySelector('#julia-spelling-check');
  next.type='button';
  next.textContent=round.pos+1===round.items.length?'Bekijk resultaat':'Volgende woord';
@@ -2033,7 +2041,7 @@ function juliaSpellingCheck(event){
 function juliaSpellingNext(){
  const round=juliaSpellingRound;
  if(!round.locked)return;
- round.locked=false;
+ round.locked=false;round.retry=false;
  if(++round.pos<round.items.length){juliaSpellingQuestion();return}
  const label='Spelling – '+(round.topic<0?'Gemengd blok 3':juliaSpelling[round.topic].name);
  const {correct,items}=round;
@@ -2043,5 +2051,14 @@ function juliaSpellingNext(){
  page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2>${button('Nieuwe ronde',`juliaSpellingStart(${round.topic})`,'primary')}</section>`,'juliaSpellingHome()');
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.9',{updateViaCache:'none'}).catch(()=>{});
+
+let carefulStart=0,carefulDelay=0,carefulKind='';
+function carefulWrapRender(fn,kind,delay){return function(...args){const result=fn.apply(this,args);carefulKind=kind;carefulStart=Date.now();carefulDelay=delay;return result;}}
+function carefulWrapCheck(fn,kind,selector){return function(...args){if(activeProfile==='julia'&&carefulKind===kind&&Date.now()-carefulStart<carefulDelay){args[0]?.preventDefault?.();const f=document.querySelector(selector);if(f){f.className='';f.textContent='👀 Neem even de tijd. Lees de vraag rustig en controleer je antwoord.';}return;}const result=fn.apply(this,args);carefulStart=Date.now();return result;}}
+mathQuestion=carefulWrapRender(mathQuestion,'math',3500);mathCheck=carefulWrapCheck(mathCheck,'math','#mathfeedback');
+readingQuestion=carefulWrapRender(readingQuestion,'reading',8000);readingConfirm=carefulWrapCheck(readingConfirm,'reading','#readfeedback');
+schoolQuestion=carefulWrapRender(schoolQuestion,'school',4500);schoolCheck=carefulWrapCheck(schoolCheck,'school','#school-feedback');
+juliaSpellingQuestion=carefulWrapRender(juliaSpellingQuestion,'spelling',3500);juliaSpellingCheck=carefulWrapCheck(juliaSpellingCheck,'spelling','#julia-spelling-feedback');
+
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.10',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
