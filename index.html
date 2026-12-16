@@ -80,7 +80,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V78.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 function rewardAnswer(ok){rewards.tries++;rewards.stars+=ok?2:1;if(ok)rewards.right++;saveRewards();return ok?['Goed gedaan, Julia!','Goed gedaan!','Knap gedaan!'][rewards.right%3]:'Bijna!'}
@@ -417,7 +417,14 @@ let ss='math',si=0,smode='oefenen',sitems=[],spos=0,sanswer=null,slocked=false,s
 
 function saraMenu(k){ss=k;let v=saraSubjects[k];page(v.icon+' '+v.name,`${schoolButton(k)}<section><p>Kies een onderdeel.</p>${v.topics.map((n,i)=>button('<strong>'+esc(n)+'</strong>',`saraTopic(${i})`,'menu-item')).join('')}</section>`)}
 function saraTopic(i){si=i;page(saraSubjects[ss].topics[i],`${ss==='nature'?'<section><h2>Leren</h2><p>Ontdek hoe je vijf bekende zintuigen, zenuwen en hersenen werken.</p>'+button('📖 Bekijk de uitleg','sensesLesson()','primary')+'</section>':''}<section><h2>Oefenen</h2><p>Je krijgt na elk antwoord uitleg.</p>${button('Start oefenen',"saraStart('oefenen')",'primary')}</section><section><h2>Oefentoets</h2><p>Werk zelfstandig. Je ziet aan het eind je resultaat.</p>${button('Start oefentoets',"saraStart('toets')",'primary')}</section>`,'saraMenu(ss)')}
-function saraStart(mode){smode=mode;spassage=ss==='reading'?saraPassages[si].text:'';if(ss==='math'){sitems=Array.from({length:10},()=>saraMath(si))}else{let raw=ss==='reading'?saraPassages[si].qs:ss==='language'?saraLanguage[si]:ss==='nature'?shuffle(saraNature).slice(0,mode==='toets'?12:10):saraSpelling[si];sitems=raw.map(x=>sq(...x));if(ss!=='reading')sitems=shuffle(sitems)}spos=0;sright=0;saraQuestion()}
+let previousNatureRound=[];
+function saraNatureRound(count){
+ const previous=new Set(previousNatureRound);
+ const fresh=shuffle(saraNature.filter(question=>!previous.has(question)));
+ previousNatureRound=fresh.slice(0,count);
+ return previousNatureRound;
+}
+function saraStart(mode){smode=mode;spassage=ss==='reading'?saraPassages[si].text:'';if(ss==='math'){sitems=Array.from({length:10},()=>saraMath(si))}else{let raw=ss==='reading'?saraPassages[si].qs:ss==='language'?saraLanguage[si]:ss==='nature'?saraNatureRound(mode==='toets'?12:10):saraSpelling[si];sitems=raw.map(x=>sq(...x));if(ss!=='reading')sitems=shuffle(sitems)}spos=0;sright=0;saraQuestion()}
 function saraQuestion(){let q=sitems[spos];slocked=false;sanswer=null;let options=shuffle([q.c,...q.options]);q.shown=options;page(smode==='toets'?'Oefentoets':'Oefenen',`<section><small>${esc(saraSubjects[ss].topics[si])} · Vraag ${spos+1} / ${sitems.length}</small><progress value="${spos}" max="${sitems.length}"></progress>${spassage?`<details open><summary>📖 Lees de tekst</summary><p style="line-height:1.75">${esc(spassage)}</p></details>`:''}<h2>${esc(q.q)}</h2>${q.numeric?'<input id="sarainput" inputmode="decimal" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':`<div id="saraopts" class="stack">${options.map((o,i)=>answerRow(button(esc(o),`saraChoose(${i})`),options.length)).join('')}</div>`}<p id="sarafeedback" aria-live="polite"></p><div id="saranext">${button('Bevestig mijn antwoord','saraCheck()','primary')}</div></section>`,'saraTopic(si)')}
 function saraChoose(i){if(slocked||answerIsStruck("saraopts",i))return;sanswer=sitems[spos].shown[i];document.querySelectorAll('#saraopts button:not(.answer-strike)').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function saraCheck(){if(slocked)return;let q=sitems[spos],f=document.querySelector('#sarafeedback');if(q.numeric)sanswer=document.querySelector('#sarainput').value.trim();if(sanswer===null||sanswer===''){f.textContent='Vul eerst een antwoord in.';return}let ok=q.numeric?Number(sanswer.replace(',','.'))===Number(q.c.replace(',','.')):sanswer===q.c;slocked=true;finishAnswerStrikes("saraopts");if(ok){
@@ -463,7 +470,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V78.0'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.0'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -564,7 +571,19 @@ const saraNature=[
 ["Wat is een voorbeeld van een prikkel die uit je eigen lichaam komt?", "Een volle blaas", ["Een fietsbel buiten", "Het licht van een lamp", "De geur van bloemen"], "Receptoren kunnen ook veranderingen binnen je lichaam waarnemen."],
 ["Je stapt van een warme kamer de koude buitenlucht in. Welk zintuig merkt dit op?", "Temperatuurzin in de huid", ["Reuk", "Smaak", "Gehoor"], "Temperatuurreceptoren in de huid reageren op de verandering."],
 ["Waarom knipperen we regelmatig, ook als er geen gevaar is?", "Het helpt het oogoppervlak vochtig te houden.", ["Het helpt om beter te horen.", "Het geeft de iris een nieuwe kleur.", "Het maakt de oogzenuw langer."], "Knipperen verdeelt traanvocht over het oogoppervlak."],
-["Welke onderdelen werken samen als je een geur herkent?", "Reukzintuigcellen, zenuwen en hersenen", ["Tong, iris en trommelvlies", "Huid, ooglens en tanden", "Gehoorbeentjes, pupil en smaakknopjes"], "Reukcellen reageren op geurstoffen en geven signalen door die de hersenen verwerken."]
+["Welke onderdelen werken samen als je een geur herkent?", "Reukzintuigcellen, zenuwen en hersenen", ["Tong, iris en trommelvlies", "Huid, ooglens en tanden", "Gehoorbeentjes, pupil en smaakknopjes"], "Reukcellen reageren op geurstoffen en geven signalen door die de hersenen verwerken."],
+["Welke koppeling van zintuig, orgaan en prikkel klopt?", "Gehoor – oor – geluidstrillingen", ["Reuk – tong – geurstoffen", "Tast – oog – druk", "Gezicht – neus – licht"], "Je oren nemen geluidstrillingen waar."],
+["Je houdt je handen om een mok thee. Welke twee prikkels kunnen je handen daarbij opmerken?", "Warmte en druk", ["Licht en druk", "Warmte en geluid", "Geur en licht"], "Je huid merkt zowel de warmte van de mok als het contact met de mok op."],
+["Sara gaat vanuit het donker een felverlichte kamer in. Wat gebeurt er met haar pupillen?", "Ze worden kleiner.", ["Ze worden groter.", "Ze sluiten helemaal.", "Ze veranderen van kleur."], "Kleinere pupillen laten minder licht binnen."],
+["Welk onderdeel stuurt signalen van het netvlies naar de hersenen?", "De oogzenuw", ["De pupil", "De ooglens", "De iris"], "Via de oogzenuw bereikt informatie uit het netvlies de hersenen."],
+["Welke volgorde klopt bij het horen van een klap?", "Geluid → trommelvlies → slakkenhuis → hersenen", ["Geluid → slakkenhuis → hersenen → trommelvlies", "Geluid → hersenen → trommelvlies → slakkenhuis", "Geluid → slakkenhuis → trommelvlies → hersenen"], "Het trommelvlies trilt mee. Via de gehoorbeentjes komen de trillingen bij het slakkenhuis. Daarna gaan signalen naar de hersenen."],
+["Je proeft met je neus dicht een stukje fruit. Wat merk je waarschijnlijk nog wel?", "Of het fruit zoet of zuur is", ["De geur van het fruit heel goed", "Precies welke fruitsoort het is aan de geur", "Welke kleur het fruit heeft met je ogen dicht"], "Je tong kan zoet en zuur proeven. Met je neus dicht merk je minder van het aroma."],
+["Welke waarneming past bij reuk?", "Je merkt dat er brood in de oven zit aan de geur.", ["Je hoort de oven piepen.", "Je ziet het lampje van de oven.", "Je voelt de warmte bij de oven."], "Je reukzintuig reageert op geurstoffen in de lucht."],
+["Hoe kun je eerlijk testen of ruiken helpt bij het herkennen van aardbei en appel?", "Proef met je ogen dicht eerst met je neus open en daarna met je neus dicht.", ["Proef met je neus open en kijk naar het fruit.", "Proef alleen aardbei met je neus dicht.", "Ruik aan appel en luister daarna naar het kauwen."], "Houd het fruit en de manier van proeven gelijk. Verander alleen of je neus open of dicht is."],
+["Waarom hoor je een bel minder hard met oordoppen in?", "Er bereikt minder geluid je trommelvlies.", ["Het trommelvlies maakt meer geluid.", "Het slakkenhuis neemt meer trillingen waar.", "De bel trilt minder hard."], "Oordoppen dempen het geluid dat je oor binnenkomt."],
+["Wat heeft je oog nodig om de kleur van een boek te kunnen zien?", "Licht dat van het boek in je oog komt", ["Een trilling van het boek", "Warmte van het boek", "Een geurstof van het boek"], "Het boek weerkaatst licht. Dat licht komt in je oog terecht."],
+["Na een tijdje merk je de geur van parfum in een kamer minder. Wat is een goede verklaring?", "Je raakt gewend aan de geur.", ["Je smaakzintuig stopt met werken.", "Je neus geeft meer licht door.", "Het parfum is altijd meteen verdwenen."], "Een geur die een tijdje aanwezig blijft, valt vaak minder op."],
+["Waarom werken de hersenen mee als je een munt voelt in je jaszak?", "Ze verwerken signalen uit je huid zodat je de vorm kunt herkennen.", ["Ze sturen licht naar de munt.", "Ze maken de munt ronder.", "Ze meten de smaak van de munt."], "Receptoren in je vingers merken druk en aanraking op. Je hersenen verwerken de signalen."]
 ];
 function sensesLesson(){page('Zintuigen leren 👁️',`<section><p>Je zintuigen helpen je informatie uit je omgeving waar te nemen. Ontdek hoe ze werken.</p>${sensesLearn.map(([icon,title,body])=>`<div style="border-bottom:1px solid #e3e6f0;padding:12px 0"><h2 style="font-size:19px">${icon} ${esc(title)}</h2><p>${esc(body)}</p></div>`).join('')}<h2>Van prikkel naar waarneming</h2><div style="display:grid;gap:6px;text-align:center"><div class="completed-step">1. Prikkel · bijvoorbeeld licht</div><span>↓</span><div class="completed-step">2. Zintuigcellen reageren</div><span>↓</span><div class="completed-step">3. Zenuwsignalen</div><span>↓</span><div class="completed-step">4. Hersenen verwerken de informatie</div></div>${button('Start oefenen',"saraStart('oefenen')",'primary')}</section>`,'saraTopic(0)')}
 
@@ -1098,7 +1117,7 @@ function schoolRecords(){
   for(const set of group){
    if(!set||!/^[a-f0-9]{24}$/.test(set.id)||!schoolSubjects[set.child]?.[set.subject]||
      !Number.isFinite(set.at)||typeof set.title!=='string'||!Array.isArray(set.questions)||
-     !set.questions.length||set.questions.length>12||
+     !set.questions.length||set.questions.length>120||
      !set.questions.every(q=>q&&typeof q.prompt==='string'&&typeof q.answer==='string'))continue;
    if(!merged.has(set.id))merged.set(set.id,set);
   }
@@ -1108,24 +1127,26 @@ function schoolRecords(){
 function schoolParentMarkup(){
  const options=Object.entries(schoolSubjects[parentProfile]).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
  const sets=schoolRecords().filter(set=>set.child===parentProfile);
- return `<details class="parent-panel" id="parent-school"><summary>Schoolbladen <small>(${sets.length})</small></summary>
+ return `<details class="parent-panel" id="parent-school" ontoggle="schoolRestorePhotos(this)"><summary>Schoolbladen <small>(${sets.length})</small></summary>
  <p>Kies een vak en voeg foto’s of tekst toe voor één oefenonderdeel.</p>
  <form onsubmit="schoolPreview(event)" class="sound-option" id="school-source">
  <label for="school-subject">Vak</label><select id="school-subject" onchange="schoolInvalidatePreview()">${options}</select>
  <label for="school-title">Titel</label><input id="school-title" maxlength="70" placeholder="Bijvoorbeeld Schoolboek" oninput="schoolInvalidatePreview()">
+ <fieldset style="border:0;padding:0;margin:0">
  <label for="school-camera">Maak een foto</label><input id="school-camera" type="file" accept="image/*" capture="environment" onchange="schoolReadPhoto(this)">
  <label for="school-photo">Of kies één of meer foto’s</label><input id="school-photo" type="file" accept="image/*" multiple onchange="schoolReadPhoto(this)">
- <p id="school-status" class="portfolio-muted" role="status">Foto’s die je samen kiest, komen onder dezelfde titel.</p>
+ <p id="school-status" class="portfolio-muted" role="status">Maak of kies foto’s voor dit onderdeel.</p>
+ <button type="button" id="school-import" class="primary" disabled onclick="schoolSaveAndRead(this)">Opslaan en inlezen</button>
  <div id="school-compare" class="school-compare">
  <details id="school-original" hidden open><summary>Originele foto’s</summary><div id="school-images"></div></details>
- <div><label for="school-text">Tekst van het blad of eigen vragen</label><textarea id="school-text" rows="5" maxlength="12000" required oninput="schoolInvalidatePreview(true)" placeholder="Plak de tekst. Voor een eigen vraag gebruik je: vraag | antwoord"></textarea></div>
+ <div><label for="school-text">Eigen vragen of tekst zonder foto</label><textarea id="school-text" rows="5" maxlength="12000" required oninput="schoolInvalidatePreview(true)" placeholder="Plak de tekst. Voor een eigen vraag gebruik je: vraag | antwoord"></textarea></div>
  </div>
  <div id="school-verification" class="school-verification" hidden>
  <p id="school-review-status" role="status">Nog te controleren</p>
  <p>Vergelijk alle foto’s met de tekst. Controleer alle opgaven, nummers, rekentekens en informatie uit tekeningen.</p>
- <button type="button" class="primary" onclick="schoolVerify(true)">Alles gecontroleerd</button>
+ <button type="button" class="primary" onclick="schoolVerify(true)">Bevestig 100% controle</button>
  <button type="button" onclick="schoolVerify(false)">Foto of tekst onvolledig</button>
- </div>
+ </div></fieldset>
  <button class="primary" id="school-generate">Maak oefenvragen</button>
  </form><div id="school-preview"></div>
  ${sets.length?`<p><b>Toegevoegd</b></p><ul>${sets.map(set=>`<li>${esc(schoolSubjects[set.child][set.subject])} · ${esc(set.title)} (${set.questions.length})${set.photoChecked?' · Foto gecontroleerd':''}</li>`).join('')}</ul>`:''}
@@ -1147,80 +1168,155 @@ function schoolVerify(complete){
  if(!form||form.dataset.photo!=='yes')return;
  schoolInvalidatePreview();
  const status=document.querySelector('#school-review-status');
- const ready=complete&&form.dataset.image==='ready'&&form.dataset.scan!=='pending'&&document.querySelector('#school-text').value.trim();
+ const checks=[...form.querySelectorAll('.school-page-checked')];
+ const ready=complete&&form.dataset.scan==='done'&&checks.length===form.schoolPhotos.length&&
+  checks.every(check=>check.checked)&&form.schoolPhotos.every(page=>page.text.trim())&&
+  [...form.querySelectorAll('#school-images img')].every(img=>img.complete&&img.naturalWidth>0);
  form.dataset.review=ready?'complete':complete?'pending':'incomplete';
  document.querySelector('#school-generate').disabled=!ready;
  status.textContent=ready?'Volledig gecontroleerd door jou.':complete
-  ?'Zorg dat alle foto’s zichtbaar zijn en vul eerst de tekst in.'
+  ?'Zorg dat elke foto zichtbaar is, vul de tekst in en vink de controle per foto aan.'
   :'Niet volledig gecontroleerd. Maak een scherpere foto of vul de ontbrekende tekst aan.';
 }
 function schoolSourceApproved(form){
  return form&&(!form.dataset.photo||form.dataset.review==='complete');
 }
-async function schoolReadPhoto(input){
+function schoolPhotoStore(child, draft){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('sz-school-photo-drafts',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('drafts');
+  request.onerror=()=>reject(request.error);
+  request.onsuccess=()=>{
+   const db=request.result;
+   const transaction=db.transaction('drafts',draft===undefined?'readonly':'readwrite');
+   const store=transaction.objectStore('drafts');
+   const operation=draft===undefined?store.get(child):draft===null?store.delete(child):store.put(draft,child);
+   transaction.oncomplete=()=>{db.close();resolve(operation.result)};
+   transaction.onabort=()=>{db.close();reject(transaction.error)};
+  };
+ });
+}
+async function schoolRestorePhotos(panel){
+ const form=panel.querySelector('form');
+ if(!panel.open||form.schoolPhotos)return;
+ const child=parentProfile;
+ form.schoolPhotos=[];
+ form.dataset.child=child;
+ try{
+  const draft=await schoolPhotoStore(child);
+  if(!form.isConnected||form.schoolPhotos.length||!draft?.pages?.length)return;
+  form.querySelector('#school-subject').value=draft.subject;
+  form.querySelector('#school-title').value=draft.title;
+  form.schoolPhotos=draft.pages;
+  schoolRenderPhotos(form,Boolean(draft.inlined));
+  form.querySelector('#school-status').textContent=draft.inlined
+   ?'Concept hersteld. Controleer iedere foto.'
+   :'Concept hersteld. Tik op Opslaan en inlezen.';
+ }catch(e){if(form.isConnected)form.querySelector('#school-status').textContent='Foto’s lokaal opslaan is op dit toestel niet beschikbaar.'}
+}
+function schoolReadPhoto(input){
  const files=Array.from(input.files);
  if(!files.length)return;
  const form=input.form;
- const status=document.querySelector('#school-status');
- const text=document.querySelector('#school-text');
- const images=document.querySelector('#school-images');
- const other=document.querySelector(input.id==='school-camera'?'#school-photo':'#school-camera');
- other.value='';
- form.dataset.photo='yes';
- form.dataset.image='loading';
- form.dataset.scan='pending';
- text.value='';
- schoolInvalidatePreview(true);
- document.querySelector('#school-original').hidden=false;
- document.querySelector('#school-verification').hidden=false;
- images.replaceChildren();
- const current=()=>input.isConnected&&input.files.length===files.length&&files.every((file,i)=>input.files[i]===file);
- const previews=files.map((file,i)=>{
-  const photo=document.createElement('img');
-  photo.alt='Originele foto '+(i+1);
-  images.append(photo);
-  return new Promise(resolve=>{
-   const reader=new FileReader();
-   reader.onerror=()=>resolve(false);
-   photo.onerror=()=>resolve(false);
-   photo.onload=()=>resolve(true);
-   reader.onload=()=>{if(current())photo.src=reader.result;else resolve(false)};
-   reader.readAsDataURL(file);
+ form.schoolPhotos??=[];
+ form.dataset.child=parentProfile;
+ form.schoolPhotos.push(...files.map(file=>({file,text:'',scan:'pending'})));
+ input.value='';
+ schoolRenderPhotos(form,false);
+ form.querySelector('#school-status').textContent=form.schoolPhotos.length+' foto’s klaar om op te slaan en in te lezen.';
+}
+function schoolRemovePhoto(button,index){
+ const form=button.form;
+ form.schoolPhotos.splice(index,1);
+ schoolRenderPhotos(form,false);
+ form.querySelector('#school-status').textContent=form.schoolPhotos.length
+  ?form.schoolPhotos.length+' foto’s klaar om op te slaan en in te lezen.'
+  :'Maak of kies foto’s voor dit onderdeel.';
+ if(!form.schoolPhotos.length){
+  schoolPhotoStore(form.dataset.child,null).catch(()=>{
+   if(form.isConnected)form.querySelector('#school-status').textContent='Het opgeslagen fotoconcept kon niet worden gewist.';
   });
- });
- status.textContent=files.length+' foto’s laden…';
- const loaded=await Promise.all(previews);
- if(!current())return;
- form.dataset.image=loaded.every(Boolean)?'ready':'failed';
- if(form.dataset.image==='failed'){
-  form.dataset.scan='done';
-  status.textContent='Een foto kon niet worden geopend. Selecteer de foto’s opnieuw.';
-  return;
  }
- const fallback='Kopieer zo nodig de tekst met Live Text in Foto’s en plak die in het tekstvak.';
- const scanned=[];
- if(window.TextDetector&&window.createImageBitmap){
-  status.textContent='Tekst lezen uit '+files.length+' foto’s…';
-  for(const file of files){
+}
+function schoolRenderPhotos(form,review){
+ const pages=form.schoolPhotos;
+ const original=form.querySelector('#school-original');
+ const images=form.querySelector('#school-images');
+ const verification=form.querySelector('#school-verification');
+ form.dataset.photo=pages.length?'yes':'';
+ form.dataset.scan=review?'done':'pending';
+ original.hidden=!pages.length;
+ verification.hidden=!review;
+ form.querySelector('#school-import').disabled=!pages.length;
+ form.querySelector('#school-text').required=!pages.length;
+ for(const img of images.querySelectorAll('img'))URL.revokeObjectURL(img.src);
+ images.innerHTML=pages.map((page,i)=>`<article>
+  <h4>Foto ${i+1}</h4>
+  <img alt="Schoolblad ${i+1}">
+  <button type="button" onclick="schoolRemovePhoto(this,${i})">Verwijder foto ${i+1}</button>
+  ${review?`<label for="school-page-${i}">Tekst van foto ${i+1}</label>
+  <textarea id="school-page-${i}" rows="5" oninput="schoolEditPhoto(this,${i})">${esc(page.text)}</textarea>
+  <label><input type="checkbox" class="school-page-checked" onchange="schoolInvalidatePreview(true)"> Foto ${i+1} volledig gecontroleerd</label>`:''}
+ </article>`).join('');
+ images.querySelectorAll('img').forEach((img,i)=>{
+  const url=URL.createObjectURL(pages[i].file);
+  img.onload=img.onerror=()=>URL.revokeObjectURL(url);
+  img.src=url;
+ });
+ schoolInvalidatePreview(Boolean(pages.length));
+ if(!pages.length)form.querySelector('#school-generate').disabled=false;
+}
+function schoolEditPhoto(input,index){
+ input.form.schoolPhotos[index].text=input.value;
+ input.closest('article').querySelector('.school-page-checked').checked=false;
+ schoolInvalidatePreview(true);
+}
+async function schoolSaveAndRead(button){
+ const form=button.form;
+ const pages=form.schoolPhotos;
+ if(!pages?.length||button.disabled)return;
+ const status=form.querySelector('#school-status');
+ const child=form.dataset.child;
+ const draft={pages,subject:form.querySelector('#school-subject').value,title:form.querySelector('#school-title').value};
+ form.querySelector('fieldset').disabled=true;
+ button.disabled=true;
+ schoolInvalidatePreview(true);
+ status.textContent='Foto’s opslaan…';
+ try{
+  await schoolPhotoStore(child,draft);
+  for(const [i,page] of pages.entries()){
+   if(!form.isConnected)return;
+   if(page.scan!=='pending')continue;
+   status.textContent=`Foto ${i+1} van ${pages.length} inlezen…`;
+   page.scan='manual';
    let bitmap;
    try{
-    bitmap=await createImageBitmap(file);
+    if(!window.TextDetector||!window.createImageBitmap)continue;
+    bitmap=await createImageBitmap(page.file);
     const lines=await new TextDetector().detect(bitmap);
-    scanned.push(lines.map(line=>line.rawValue).join('\n'));
-   }catch(e){scanned.push('')}
+    page.text=lines.map(line=>line.rawValue).join('\n');
+    if(page.text.trim())page.scan='read';
+   }catch(e){/* De ouder kan de tekst van dit blad handmatig invullen. */}
    finally{bitmap?.close()}
-   if(!current())return;
+  }
+  await schoolPhotoStore(child,{...draft,inlined:true});
+  if(!form.isConnected)return;
+  schoolRenderPhotos(form,true);
+  status.textContent=pages.some(page=>page.scan==='manual')
+   ?'Foto’s opgeslagen. Vul ontbrekende tekst per foto aan, bijvoorbeeld met Live Text in Foto’s.'
+   :'Foto’s opgeslagen en ingelezen. Vergelijk elke tekst met de bijbehorende foto.';
+ }catch(e){if(form.isConnected)status.textContent='Foto’s opslaan is niet gelukt. Probeer het opnieuw.'}
+ finally{
+  if(form.isConnected){
+   form.querySelector('fieldset').disabled=false;
+   button.disabled=false;
   }
  }
- form.dataset.scan='done';
- if(!text.value.trim())text.value=scanned.filter(Boolean).join('\n\n').slice(0,12000);
- status.textContent=files.length+' foto’s toegevoegd. '+(scanned.length&&scanned.every(Boolean)?'Vergelijk de tekst met alle foto’s.':fallback);
-
 }
 function schoolGenerate(text,subject){
  const questions=[];
  const add=(prompt,answer)=>{
-  if(prompt&&answer&&!questions.some(q=>q.prompt===prompt)&&questions.length<12)
+  if(prompt&&answer&&!questions.some(q=>q.prompt===prompt)&&questions.length<120)
    questions.push({prompt:prompt.slice(0,400),answer:String(answer).slice(0,160)});
  };
  for(const line of text.split('\n')){
@@ -1251,7 +1347,10 @@ function schoolPreview(event){
  if(!schoolSourceApproved(event.currentTarget))return;
  const subject=document.querySelector('#school-subject').value;
  const title=document.querySelector('#school-title').value.trim()||schoolSubjects[parentProfile][subject]+' · Schoolblad';
- const questions=schoolGenerate(document.querySelector('#school-text').value,subject);
+ const form=event.currentTarget;
+ const texts=(form.schoolPhotos||[]).map(page=>page.text);
+ texts.push(form.querySelector('#school-text').value);
+ const questions=schoolGenerate(texts.join('\n\n'),subject);
  schoolDraft={child:parentProfile,subject,title,photoChecked:event.currentTarget.dataset.photo==='yes'};
  document.querySelector('#school-preview').innerHTML=questions.length?`
   <form class="sound-option" onsubmit="schoolApprove(event)">
@@ -1260,6 +1359,7 @@ function schoolPreview(event){
    <label>Opgave<textarea name="prompt" required maxlength="400">${esc(q.prompt)}</textarea></label>
    <label>Antwoord<input name="answer" required maxlength="160" value="${esc(q.answer)}"></label>
    <label><input name="use" type="checkbox" checked value="${i}"> Deze vraag toevoegen</label></fieldset>`).join('')}
+   ${iepSubjects[subject]?'<label><input type="checkbox" name="includeIep"> Ook gebruiken in IEP-stijlrondes</label>':''}
    <button class="primary">Goedgekeurde vragen toevoegen</button>
   </form>`:'<p>Geen vragen herkend. Typ bijvoorbeeld <b>34 + 8 =</b> of zet elke eigen vraag op één regel als <b>vraag | antwoord</b>.</p>';
 }
@@ -1273,17 +1373,21 @@ function schoolApprove(event){
  if(!questions.length){alert('Vink minstens één complete vraag aan.');return}
  try{
   const own=familyRead(schoolStorageKey,[]);
-  const next=[...own,{...schoolDraft,id:familyRandom(12),at:Date.now(),questions}];
+  const next=[...own,{...schoolDraft,includeIep:data.has('includeIep'),id:familyRandom(12),at:Date.now(),questions}];
   familyWrite(schoolStorageKey,next);
  }catch(e){alert('De oefenvragen konden niet worden opgeslagen.');return}
+ const form=document.querySelector('#school-source');
+ if(form.schoolPhotos?.length)schoolPhotoStore(parentProfile,null).catch(()=>{});
  schoolDraft=null;
  familyQueue();
  parentView();
 }
 function schoolButton(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
- return sets.length?'<section><h2>Schoolbladen</h2>'+sets.map(set=>
-  button('📄 '+esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+'</section>':'';
+ const school=sets.length?'<h2>Oefenen met schoolstof</h2>'+sets.map(set=>
+  button('📄 '+esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+button('Alle schoolstof',`schoolMenu('${subject}')`,'menu-item'):
+  button('Oefenen met schoolstof',`schoolMenu('${subject}')`,'menu-item');
+ return '<section>'+iepRoute(subject)+school+'</section><h2>Vrij oefenen</h2>';
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
@@ -1291,8 +1395,126 @@ function schoolBack(subject){
 }
 function schoolMenu(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
- page('Oefenen met schoolstof',`<section>${sets.map(set=>button(esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')||'<p>Er staan nog geen schoolbladen klaar.</p>'}</section>`,schoolBack(subject));
+ const builtIn=activeProfile==='sara'&&subject==='nature'?button('Zintuigen',"ss='nature';saraTopic(0)",'menu-item'):
+  activeProfile==='julia'&&subject==='language'?THEMES.map((theme,i)=>button(esc(theme.name),`theme(${i})`,'menu-item')).join(''):
+  activeProfile==='julia'&&subject==='spelling'?button('Spelling · blok 3','juliaSpellingHome()','menu-item'):'';
+ page('Oefenen met schoolstof',`<section>${sets.map(set=>button(esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+builtIn||'<p>Er staan nog geen schoolbladen klaar.</p>'}</section>`,schoolBack(subject));
 }
+const iepSubjects={math:'Rekenen',reading:'Begrijpend lezen',spelling:'Spelling en taalverzorging'};
+const iepMath={
+ julia:[
+  ['In de klas liggen 24 rode en 17 blauwe potloden. Hoeveel potloden zijn er samen?',41,'24 + 17 = 41.'],
+  ['Lina heeft 52 stickers. Ze geeft er 18 weg. Hoeveel houdt ze over?',34,'52 − 18 = 34.'],
+  ['Er staan 5 borden met elk 2 koekjes. Hoeveel koekjes zijn er in totaal?',10,'5 × 2 = 10.'],
+  ['Een boek kost € 7. Je betaalt met € 10. Hoeveel euro krijg je terug?',3,'10 − 7 = 3.'],
+  ['De les begint om 9:00 en duurt een half uur. Hoe laat is de les klaar?','9:30','Een half uur na 9:00 is 9:30.'],
+  ['Een lint is 36 cm lang. Je knipt er 10 cm af. Hoeveel centimeter blijft over?',26,'36 − 10 = 26.'],
+  ['Hoeveel kinderen kiezen samen appel en peer?',13,'8 + 5 = 13.',[['Fruit','Kinderen'],['Appel',8],['Peer',5],['Banaan',4]]],
+  ['Hoeveel stemmen kreeg voetbal meer dan dansen?',6,'15 − 9 = 6.',[['Sport','Stemmen'],['Voetbal',15],['Dansen',9],['Hockey',12]]],
+  ['Een bus heeft 30 stoelen. Er zitten 19 kinderen in. Hoeveel stoelen zijn leeg?',11,'30 − 19 = 11.'],
+  ['Je verdeelt 20 knikkers eerlijk over 4 kinderen. Hoeveel krijgt ieder kind?',5,'4 × 5 = 20.']
+ ],
+ sara:[
+  ['Hoeveel boeken zijn op dinsdag en woensdag samen uitgeleend?',58,'26 + 32 = 58.',[['Dag','Boeken'],['Maandag',18],['Dinsdag',26],['Woensdag',32]]],
+  ['Met hoeveel graden is de temperatuur tussen 8:00 en 14:00 gestegen?',7,'19 − 12 = 7.',[['Tijd','Temperatuur in °C'],['8:00',12],['11:00',15],['14:00',19]]],
+  ['Elke ■ staat voor 4 stemmen. Hoeveel stemmen kreeg fietsen meer dan lopen?',8,'Twee blokjes verschil is 2 × 4 stemmen.',[['Vervoer','Stemmen'],['Fietsen','■■■■■'],['Lopen','■■■'],['Bus','■■']]],
+  ['Drie kaartjes kosten elk € 8,50. Je betaalt € 30. Hoeveel euro krijg je terug?','4,50','3 × € 8,50 = € 25,50. Het verschil met € 30 is € 4,50.'],
+  ['Een jas van € 60 krijgt 25% korting. Hoeveel euro betaal je?',45,'Een kwart van € 60 is € 15. Je betaalt € 60 − € 15.'],
+  ['Een rechthoekige tuin is 8 meter lang en 5 meter breed. Er blijft 1 meter open voor een hek. Hoeveel meter afrastering heb je nodig?',25,'De omtrek is 26 meter. Trek daar 1 meter vanaf.'],
+  ['Een kan bevat 1,5 liter sap. Je vult 6 glazen met elk 200 ml. Hoeveel milliliter blijft over?',300,'1500 − 6 × 200 = 300 ml.'],
+  ['4 broodjes kosten € 6. Hoeveel euro kosten 10 broodjes?',15,'Eén broodje kost € 1,50.'],
+  ['3/4 van 48 kinderen doet mee. Hoeveel kinderen doen niet mee?',12,'Een kwart van 48 is 12.']
+ ]
+};
+const iepSpelling={
+ julia:[
+  ['Welk teken hoort aan het einde? Waar is mijn jas','?',['.','!'],'Deze zin stelt een vraag.'],
+  ['Welke zin begint goed?','Morgen gaan we zwemmen.',['morgen gaan we zwemmen.','morGen gaan we zwemmen.'],'Je begint een zin met een hoofdletter.'],
+  ['Kies het juiste woord. Hij rijdt op zijn …','fiets',['fiedts','fietsj','fiests'],'Je schrijft fiets met ts.'],
+  ['Kies het juiste woord. De vogels … in de boom.','zingen',['zingenen','zinken','zinggen'],'Je schrijft zingen met ng.'],
+  ['Kies het juiste woord. Ik zie een … in de lucht.','wolk',['wolluk','wolkc','walk'],'Je schrijft wolk zonder extra u tussen de l en k.']
+ ],
+ sara:[
+  ['Welke zin gebruikt de komma’s goed?','We kopen appels, peren en druiven.',['We kopen, appels peren en druiven.','We kopen appels peren, en druiven.'],'Een komma scheidt de eerste twee dingen in deze opsomming.'],
+  ['Welk teken hoort aan het einde? Hoe laat begint de film','?',['.','!'],'Dit is een vraag.'],
+  ['Welke zin gebruikt de dubbele punt goed?','Neem dit mee: een pen, een gum en een schrift.',['Neem: dit mee een pen, een gum en een schrift.','Neem dit mee een pen: een gum en een schrift.'],'De dubbele punt kondigt de opsomming aan.'],
+  ['Welke zin gebruikt een hoofdletter goed?','In april gaan we naar Utrecht.',['In April gaan we naar utrecht.','In April gaan we naar Utrecht.'],'Een plaatsnaam krijgt een hoofdletter. Een maandnaam schrijf je klein.'],
+  ['Kies de juiste vorm. Morgen … jij de brief.','verstuur',['verstuurt','verstuurd'],'Bij jij achter de persoonsvorm schrijf je hier de stam.']
+ ]
+};
+const iepReading={
+ julia:[
+  {text:'Op maandag zag Noor dat de grond in de plantenbak droog was. Ze wilde meteen water geven, maar de meester vroeg haar tot dinsdag te wachten. Volgens het weerbericht zou het maandagnacht flink regenen. Dinsdag voelde Noor aan de grond. Die was nat. Ze zette de gieter terug.',
+   qs:[
+    ['Waarom zette Noor de gieter terug?','De regen had de grond al nat gemaakt.',['De plantenbak was weg.','De gieter was kapot.'],'Noor voelde dat de grond al nat was.'],
+    ['Welke titel past het best?','Regen voor de plantenbak',['Een nieuwe gieter','De meester zoekt Noor'],'De regen geeft de planten het water dat ze nodig hebben.'],
+    ['Wat zou er waarschijnlijk gebeuren als het niet had geregend?','Noor zou de planten water geven.',['Noor zou de planten weggooien.','Noor zou stoppen met kijken.'],'Noor wilde water geven omdat de grond droog was.']
+   ]}
+ ],
+ sara:[
+  {text:'Een school plaatste een kraan waar leerlingen hun drinkfles konden vullen. Na een maand lagen er minder wegwerpflessen in de prullenbak. In diezelfde maand was het ook koeler en waren er minder sportdagen. De leerlingenraad wil daarom over drie maanden opnieuw tellen en de cijfers vergelijken met dezelfde periode van vorig jaar.',
+   qs:[
+    ['Welke samenvatting past het best?','Er zijn minder wegwerpflessen. De raad onderzoekt nog waardoor dat komt.',['De kraan blijkt overbodig omdat leerlingen minder sporten.','De school wil wegwerpflessen verbieden.'],'Het verschil is gemeten, maar de oorzaak is nog onzeker.'],
+    ['Waarom is opnieuw meten verstandig?','Het weer en het aantal sportdagen kunnen ook invloed hebben.',['De kraan werkte de eerste maand niet.','De prullenbakken werden overal weggehaald.'],'Andere veranderingen kunnen een deel van het verschil verklaren.'],
+    ['Wat is het doel van vergelijken met dezelfde periode vorig jaar?','De invloed van het seizoen kleiner maken.',['Ervoor zorgen dat de uitkomst gelijk is.','Meten hoeveel water de kraan gebruikt.'],'Vergelijkbare maanden maken het aannemelijker dat het seizoen weinig verschil maakt.']
+   ]}
+ ]
+};
+function iepRoute(subject){
+ return iepSubjects[subject]?button('Oefenen in IEP-stijl',`iepStart('${subject}')`,'menu-item'):'';
+}
+function iepChoice([prompt,answer,options,explanation]){
+ return {prompt,answer,options,explanation};
+}
+function iepStart(subject){
+ const child=activeProfile;
+ let questions;
+ if(subject==='math'){
+  const added=iepMath[child].map(([prompt,answer,explanation,table])=>({prompt,answer:String(answer),explanation,table}));
+  const generated=child==='sara'?saraSubjects.math.topics.map((_,i)=>saraMath(i)).map(q=>(
+   {prompt:q.q,answer:q.c,options:q.options,explanation:q.why})): [
+   {prompt:'46 + 18 = ?',answer:'64',explanation:'46 + 10 + 8 = 64.'},
+   {prompt:'73 − 26 = ?',answer:'47',explanation:'73 − 20 − 6 = 47.'},
+   {prompt:'Welk getal heeft 6 tientallen en 3 eenheden?',answer:'63',explanation:'60 + 3 = 63.'}
+  ];
+  const includesTable=added.filter(q=>q.table);
+  const rest=added.filter(q=>!q.table);
+  questions=shuffle([...shuffle(includesTable).slice(0,2),...shuffle(rest).slice(0,5),...shuffle(generated).slice(0,5)]);
+ }else if(subject==='reading'){
+  const original=child==='sara'?saraPassages:readingTexts.map(({text,qs})=>(
+   {text,qs:qs.map(([prompt,answer,a,b,explanation])=>[prompt,answer,[a,b],explanation])}));
+  questions=[...iepReading[child],...shuffle(original).slice(0,1)].flatMap(({text,qs})=>
+   qs.map(q=>({...iepChoice(q),passage:text})));
+ }else{
+  const original=child==='sara'?saraSpelling.flat().map(iepChoice):
+   juliaSpelling.flatMap(category=>category.items.map(([word,sentence])=>({
+    prompt:sentence,answer:word,dictation:true,explanation:category.rule
+   })));
+  questions=shuffle([...shuffle(original).slice(0,7),...shuffle(iepSpelling[child]).slice(0,5).map(iepChoice)]);
+ }
+ const shared=schoolRecords().filter(set=>set.child===child&&set.subject===subject&&set.includeIep===true)
+  .flatMap(set=>set.questions);
+ questions.push(...shuffle(shared).slice(0,2).map(q=>({...q})));
+ for(const q of questions){
+  if(q.options?.length)q.choices=shuffle([q.answer,...q.options]);
+ }
+ schoolRound={set:{title:'Oefenen in IEP-stijl · '+iepSubjects[subject],child,subject,questions},pos:0,correct:0,locked:false};
+ schoolQuestion();
+}
+function iepSpeak(){
+ const q=schoolRound.set.questions[schoolRound.pos];
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+  document.querySelector('#school-feedback').textContent='Voorlezen is op dit toestel niet beschikbaar.';
+  return;
+ }
+ const voice=new SpeechSynthesisUtterance(q.answer+'. '+q.prompt.replace('…',q.answer)+' '+q.answer+'.');
+ voice.lang='nl-NL';
+ voice.pitch=1.28;
+ voice.rate=.88;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(voice);
+}
+
 let schoolRound;
 function schoolStart(subject,id){
  const set=schoolRecords().find(set=>set.id===id&&set.child===activeProfile&&set.subject===subject);
@@ -1305,8 +1527,15 @@ function schoolQuestion(){
  const q=set.questions[pos];
  page(esc(set.title),`<section><form onsubmit="schoolCheck(event)">
  <small>Vraag ${pos+1} van ${set.questions.length}</small>
- <h2>${esc(q.prompt)}</h2><label for="school-answer">Jouw antwoord</label>
- <input id="school-answer" required autocomplete="off" ${set.subject==='math'?'inputmode="decimal"':''}>
+ ${q.passage?`<details open><summary>Lees de tekst</summary><p>${esc(q.passage)}</p></details>`:''}
+ ${q.table?`<table style="width:100%;text-align:left"><thead><tr>${q.table[0].map(cell=>`<th scope="col">${esc(String(cell))}</th>`).join('')}</tr></thead>
+ <tbody>${q.table.slice(1).map(row=>`<tr>${row.map(cell=>`<td>${esc(String(cell))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+ <h2>${esc(q.prompt)}</h2>
+ ${q.dictation?'<button type="button" onclick="iepSpeak()">🔊 Luister naar het woord</button>':''}
+ ${q.choices?`<fieldset><legend>Kies je antwoord</legend>${q.choices.map((choice,i)=>`<label style="display:block"><input type="radio" name="school-choice" value="${i}" required> ${esc(choice)}</label>`).join('')}</fieldset>`:
+ `<label for="school-answer">Jouw antwoord</label>
+ <input id="school-answer" required autocomplete="off" ${set.subject==='math'&&/^[-\d.,]+$/.test(q.answer)?'inputmode="decimal"':''}>`}
+
  <p id="school-feedback" role="status"></p><button class="primary" id="school-check">Controleer mijn antwoord</button>
  </form></section>`,schoolBack(set.subject));
 }
@@ -1315,16 +1544,17 @@ function schoolCheck(event){
  const round=schoolRound;
  if(round.locked)return;
  const q=round.set.questions[round.pos], input=document.querySelector('#school-answer');
- const answer=input.value.trim();
+ const selectedChoice=event.currentTarget.querySelector('input[name="school-choice"]:checked');
+ const answer=q.choices?q.choices[selectedChoice?.value]:input.value.trim();
  if(!answer)return;
- const normalize=s=>s.trim().toLocaleLowerCase('nl-NL').replace(/\s+/g,' ').replace(/[.!?]$/,'');
+ const normalize=s=>s.trim().toLocaleLowerCase('nl-NL').replace(/\s+/g,' ').replace(/^(?:0(?=\d:))/,'').replace(/[.!?]$/,'');
  const numeric=round.set.subject==='math'&&/^-?\d+(?:[.,]\d+)?$/.test(q.answer);
- const ok=numeric?Number(answer.replace(',','.'))===Number(q.answer.replace(',','.')):normalize(answer)===normalize(q.answer);
+ const ok=q.choices?answer===q.answer:numeric?Number(answer.replace(',','.'))===Number(q.answer.replace(',','.')):normalize(answer)===normalize(q.answer);
  round.locked=true;
  if(ok){round.correct++;praiseSoundPlay()}
  const feedback=document.querySelector('#school-feedback');
- feedback.textContent=ok?'✓ Goed gedaan!':'Het antwoord is: '+q.answer;
- input.disabled=true;
+ feedback.textContent=(ok?'✓ Goed gedaan!':'Het antwoord is: '+q.answer)+(q.explanation?' '+q.explanation:'');
+ event.currentTarget.querySelectorAll('input').forEach(field=>{field.disabled=true});
  document.querySelector('#school-check').outerHTML=button(round.pos+1===round.set.questions.length?'Bekijk resultaat':'Volgende vraag','schoolNext()','primary').replace('<button','<button type="button"');
 }
 function schoolNext(){
