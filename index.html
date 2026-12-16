@@ -80,7 +80,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V75.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V76.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 function rewardAnswer(ok){rewards.tries++;rewards.stars+=ok?2:1;if(ok)rewards.right++;saveRewards();return ok?['Goed gedaan, Julia!','Goed gedaan!','Knap gedaan!'][rewards.right%3]:'Bijna!'}
@@ -258,7 +258,7 @@ function parentSetRek(on){parentRekEnabled=on;try{localStorage.setItem('julia-pa
 
 function parentOpen(){let pin=localStorage.getItem('julia-parent-pin');if(!pin){let a=prompt('Stel een oudercode in (4 tot 8 cijfers).');if(a===null)return;if(!/^\d{4,8}$/.test(a)){alert('Kies 4 tot 8 cijfers.');return}try{localStorage.setItem('julia-parent-pin',a)}catch(e){alert('Code opslaan lukt niet.');return}}else if(prompt('Voer je oudercode in')!==pin){return}parentFilter='all';parentDays='7';parentView()}
 function parentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('julia','errors',parentErrors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter)));let groups={};rows.forEach(x=>groups[x.topic]=(groups[x.topic]||0)+1);let opts=(values,current)=>values.map(([v,n])=>`<option value="${v}" ${v===current?'selected':''}>${n}</option>`).join('');let recent=rows.slice().reverse();let previous=Object.entries(reviewStore).flatMap(([scope,b])=>Object.values(b).filter(x=>x.errors>0).map(x=>({scope,...x}))).sort((a,b)=>b.errors-a.errors);
-return `<details class="parent-panel" id="parent-rekenen"><summary>Rekeninstellingen</summary><label style="display:flex;align-items:center;gap:12px"><input type="checkbox" style="width:22px;height:22px" ${parentRekEnabled?'checked':''} onchange="parentSetRek(this.checked)"> Rekenrek toestaan</label><p><small>${parentRekEnabled?'Het rekenrek is beschikbaar bij geschikte oefensommen.':'Het rekenrek is verborgen. Julia oefent zoveel mogelijk zelfstandig.'}</small></p></details><details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary><p>Inclusief tussentijdse rekenstappen.</p>${parentSaveFailed?'<p>Let op: sommige fouten konden niet blijvend worden opgeslagen.</p>':''}<label>Periode<select style="width:100%;padding:12px;margin:6px 0" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px;margin:6px 0" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Begrijpend lezen','Begrijpend lezen']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<p><b>${esc(t)}</b> · ${n}</p>`).join('')}<h3>Welke fouten maakte Julia?</h3>${recent.length?recent.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b>${x.step?'<br>'+esc(x.step):''}</p><p style="color:#a12424">Julia: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten geregistreerd in deze periode.</p>'}<details><summary>Herhaaloverzicht (ook oudere oefeningen)</summary><p>Historische foutentellingen; oude gekozen antwoorden zijn niet opgeslagen. Dit overzicht is onafhankelijk van de filters hierboven.</p>${previous.length?previous.map(x=>`<p><b>${esc(x.q.q)}</b><br>${esc(x.scope)} · ${x.errors} foutieve pogingen</p>`).join(''):'Nog geen herhaalvragen.'}</details></details>`}
+return `<details class="parent-panel" id="parent-rekenen"><summary>Rekeninstellingen</summary><label style="display:flex;align-items:center;gap:12px"><input type="checkbox" style="width:22px;height:22px" ${parentRekEnabled?'checked':''} onchange="parentSetRek(this.checked)"> Rekenrek toestaan</label><p><small>${parentRekEnabled?'Het rekenrek is beschikbaar bij geschikte oefensommen.':'Het rekenrek is verborgen. Julia oefent zoveel mogelijk zelfstandig.'}</small></p></details><details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary><p>Inclusief tussentijdse rekenstappen.</p>${parentSaveFailed?'<p>Let op: sommige fouten konden niet blijvend worden opgeslagen.</p>':''}<label>Periode<select style="width:100%;padding:12px;margin:6px 0" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px;margin:6px 0" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<p><b>${esc(t)}</b> · ${n}</p>`).join('')}<h3>Welke fouten maakte Julia?</h3>${recent.length?recent.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b>${x.step?'<br>'+esc(x.step):''}</p><p style="color:#a12424">Julia: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten geregistreerd in deze periode.</p>'}<details><summary>Herhaaloverzicht (ook oudere oefeningen)</summary><p>Historische foutentellingen; oude gekozen antwoorden zijn niet opgeslagen. Dit overzicht is onafhankelijk van de filters hierboven.</p>${previous.length?previous.map(x=>`<p><b>${esc(x.q.q)}</b><br>${esc(x.scope)} · ${x.errors} foutieve pogingen</p>`).join(''):'Nog geen herhaalvragen.'}</details></details>`}
 
 
 const readingTheme='Ongewone ontmoetingen';
@@ -446,7 +446,7 @@ function home(){
  const subjects=isSara
   ? Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index])
   : [['🔢','Rekenen','mathHome()',1],['📚','Staal Taal','languageHome()',0],
-     ['📖','Begrijpend lezen','readingHome()',4],['🏆','Mijn prijzen','prizes()',2]];
+     ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const tiles=subjects.map(([icon,name,action,tone])=>
   button(`<span class="tileicon" aria-hidden="true">${icon}</span><strong>${name}</strong>`,action,`tile tile${tone}`));
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
@@ -463,7 +463,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V75.0'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V76.0'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -1085,7 +1085,7 @@ if(typeof window.addEventListener==='function'){
 }
 
 const schoolSubjects={
- julia:{math:'Rekenen',language:'Taal',reading:'Begrijpend lezen'},
+ julia:{math:'Rekenen',language:'Taal',reading:'Begrijpend lezen',spelling:'Spelling'},
  sara:{math:'Rekenen',nature:'Natuur',language:'Taal',reading:'Begrijpend lezen'}
 };
 const schoolStorageKey='sz-school-exercises-v1';
@@ -1278,7 +1278,7 @@ function schoolButton(subject){
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
- return {math:'mathHome()',language:'languageHome()',reading:'readingHome()'}[subject];
+ return {math:'mathHome()',language:'languageHome()',reading:'readingHome()',spelling:'juliaSpellingHome()'}[subject];
 }
 function schoolMenu(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
@@ -1337,5 +1337,102 @@ function schoolNext(){
  page('Resultaat',`<section><h2>${correct} van ${set.questions.length} goed</h2></section>`,`schoolMenu('${set.subject}')`);
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=75',{updateViaCache:'none'}).catch(()=>{});
+const juliaSpelling=[
+ {name:'Eeuw-ieuw-woorden',rule:'Schrijf eeuw of ieuw. Vlak voor de w schrijf je een u.',items:[
+  ['leeuw','De … brult hard.','lee…'],['sneeuw','Er ligt … op het dak.','snee…'],
+  ['nieuw','Mijn schrift is … .','nie…'],['kieuw','Een vis haalt adem door een … .','kie…'],
+  ['meeuw','De … vliegt boven zee.','mee…'],['schreeuw','Ik … om hulp.','schree…'],
+  ['geeuw','Ik … als ik moe ben.','gee…'],['nieuws','Papa leest het … in de krant.','nie…s']]},
+ {name:'Langermaakwoorden',rule:'Maak het woord langer. Bij honden hoor je de d van hond. Bij katten hoor je de t van kat.',items:[
+  ['hond','De … blaft.','hon…'],['paard','Het … eet hooi.','paar…'],
+  ['hand','Ik geef jou een … .','han…'],['brood','Wij eten vers … .','broo…'],
+  ['kat','De … miauwt.','ka…'],['taart','Op tafel staat een … .','taar…'],
+  ['tent','We slapen in een … .','ten…'],['hoed','Opa zet zijn … op.','hoe…']]},
+ {name:'Voorvoegsels',rule:'Hoor je aan het begin van een langer woord bu-, gu- of vur-? Bij deze woorden schrijf je be-, ge- of ver-.',items:[
+  ['betalen','Mag ik de rekening …?','…talen'],['begin','Ik … straks.','…gin'],
+  ['bezoek','Oma komt op … .','…zoek'],['gemaakt','Wie heeft die tekening …?','…maakt'],
+  ['gedaan','Dat heb je goed … .','…daan'],['geluk','Wat een … dat het droog bleef!','…luk'],
+  ['vergeten','Ik ben mijn jas … .','…geten'],['verhaal','Papa leest een … voor.','…haal'],
+  ['vertellen','Kun jij dat aan mij …?','…tellen']]}
+];
+let juliaSpellingRound;
+function juliaSpellingHome(){
+ const categories=juliaSpelling.map((topic,i)=>button(esc(topic.name),`juliaSpellingStart(${i})`,'menu-item')).join('');
+ page('Spelling · blok 3',`<section>${categories}${button('Gemengd oefendictee','juliaSpellingStart(-1)','primary')}${schoolButton('spelling')}</section>`,'home()');
+}
+function juliaSpellingStart(topic){
+ const items=topic<0?shuffle(juliaSpelling.flatMap(category=>shuffle(category.items).slice(0,4)
+  .map(item=>({item,category})))):shuffle(juliaSpelling[topic].items)
+  .map(item=>({item,category:juliaSpelling[topic]}));
+ juliaSpellingRound={topic,items,pos:0,correct:0,locked:false};
+ juliaSpellingQuestion();
+}
+function juliaSpellingQuestion(){
+ const round=juliaSpellingRound;
+ const {item,category}=round.items[round.pos];
+ const mixed=round.topic<0;
+ page(mixed?'Gemengd oefendictee':category.name,`<section>
+  <small>Woord ${round.pos+1} van ${round.items.length}</small>
+  <progress value="${round.pos}" max="${round.items.length}"></progress>
+  ${mixed?'':`<p>${esc(category.rule)}</p>`}
+  <p>${esc(item[1])}</p>
+  ${button('🔊 Luister naar het woord','juliaSpellingSpeak()')}
+  <details><summary>Toon woord met ontbrekende letters</summary><p><strong>${esc(item[2])}</strong></p></details>
+  <form onsubmit="juliaSpellingCheck(event)">
+   <label for="julia-spelling-answer">Schrijf het hele woord</label>
+   <input id="julia-spelling-answer" required autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+   <p id="julia-spelling-feedback" role="status"></p>
+   <button id="julia-spelling-check" class="primary">Controleer mijn antwoord</button>
+  </form>
+ </section>`,'juliaSpellingHome()');
+}
+function juliaSpellingSpeak(){
+ const round=juliaSpellingRound;
+ const feedback=document.querySelector('#julia-spelling-feedback');
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+  feedback.textContent='Op dit toestel is voorlezen niet beschikbaar. Open het woord met ontbrekende letters.';
+  return;
+ }
+ const [word,sentence]=round.items[round.pos].item;
+ const voice=new SpeechSynthesisUtterance(word+'. '+sentence.replace('…',word)+' '+word+'.');
+ voice.lang='nl-NL';
+ voice.rate=.82;
+ voice.onerror=()=>{if(feedback.isConnected)feedback.textContent='Voorlezen lukt niet. Open het woord met ontbrekende letters.'};
+ speechSynthesis.cancel();
+ speechSynthesis.speak(voice);
+}
+function juliaSpellingCheck(event){
+ event.preventDefault();
+ const round=juliaSpellingRound;
+ if(round.locked)return;
+ const input=document.querySelector('#julia-spelling-answer'), answer=input.value.trim();
+ if(!answer)return;
+ const {item,category}=round.items[round.pos];
+ const ok=answer.toLocaleLowerCase('nl-NL')===item[0];
+ round.locked=true;
+ if(ok)round.correct++;
+ else parentLog('Spelling – '+category.name,item[1],answer,item[0],'oefenen');
+ const praise=rewardAnswer(ok);
+ if(ok)praiseSoundPlay();
+ input.disabled=true;
+ document.querySelector('#julia-spelling-feedback').textContent=ok?praise:'Het juiste woord is '+item[0]+'. '+category.rule;
+ const next=document.querySelector('#julia-spelling-check');
+ next.type='button';
+ next.textContent=round.pos+1===round.items.length?'Bekijk resultaat':'Volgende woord';
+ next.onclick=juliaSpellingNext;
+}
+function juliaSpellingNext(){
+ const round=juliaSpellingRound;
+ if(!round.locked)return;
+ round.locked=false;
+ if(++round.pos<round.items.length){juliaSpellingQuestion();return}
+ const label='Spelling – '+(round.topic<0?'Gemengd blok 3':juliaSpelling[round.topic].name);
+ const {correct,items}=round;
+ const total=items.length;
+ historyData.push({label,mode:'oefenen',correct,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});
+ try{familyWrite('julia-results',historyData)}catch(e){}
+ page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2></section>`,'juliaSpellingHome()');
+}
+
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=76',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
