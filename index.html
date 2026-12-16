@@ -38,10 +38,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 #parent-school textarea{display:block;width:100%;font:inherit;padding:8px}#parent-school fieldset{margin:8px 0;border:1px solid #dcdff0;border-radius:8px}#parent-school select{max-width:100%;font:inherit}
  .school-compare{display:grid;gap:12px}
 .school-compare img{display:block;width:100%;height:auto;margin:8px 0}
-.school-verification{margin:12px 0;padding:10px;border:1px solid #dcdff0;border-radius:8px}
-.school-verification p{margin:4px 0 8px}
 #school-review-status{font-weight:700}
-@media(min-width:650px){.school-compare:has(details:not([hidden])){grid-template-columns:1fr 1fr;align-items:start}}
 .parent-tabs{margin:0 0 10px}
 .parent-panel{background:white;border:1px solid #e2e5f0;border-radius:12px;padding:12px;margin:8px 0}
 .parent-panel>summary{cursor:pointer;font-weight:700}
@@ -1127,74 +1124,97 @@ function schoolRecords(){
 function schoolParentMarkup(){
  const options=Object.entries(schoolSubjects[parentProfile]).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
  const sets=schoolRecords().filter(set=>set.child===parentProfile);
- return `<details class="parent-panel" id="parent-school" ontoggle="schoolRestorePhotos(this)"><summary>Schoolbladen <small>(${sets.length})</small></summary>
+ return `<details class="parent-panel" id="parent-uploads" ontoggle="schoolRestorePhotos(this)"><summary>Uploads</summary>
+ <div id="school-uploads" aria-live="polite"></div>
  <p>Kies een vak en voeg foto’s of tekst toe voor één oefenonderdeel.</p>
  <form onsubmit="schoolPreview(event)" class="sound-option" id="school-source">
+ <fieldset style="border:0;padding:0;margin:0">
  <label for="school-subject">Vak</label><select id="school-subject" onchange="schoolInvalidatePreview()">${options}</select>
  <label for="school-title">Titel</label><input id="school-title" maxlength="70" placeholder="Bijvoorbeeld Schoolboek" oninput="schoolInvalidatePreview()">
- <fieldset style="border:0;padding:0;margin:0">
+ <button type="button" id="school-new-upload" hidden onclick="schoolNewUpload(this)">Nieuwe upload</button>
  <label for="school-camera">Maak een foto</label><input id="school-camera" type="file" accept="image/*" capture="environment" onchange="schoolReadPhoto(this)">
  <label for="school-photo">Of kies één of meer foto’s</label><input id="school-photo" type="file" accept="image/*" multiple onchange="schoolReadPhoto(this)">
  <p id="school-status" class="portfolio-muted" role="status">Maak of kies foto’s voor dit onderdeel.</p>
  <button type="button" id="school-import" class="primary" disabled onclick="schoolSaveAndRead(this)">Opslaan en inlezen</button>
- <div id="school-compare" class="school-compare">
- <details id="school-original" hidden open><summary>Originele foto’s</summary><div id="school-images"></div></details>
- <div><label for="school-text">Eigen vragen of tekst zonder foto</label><textarea id="school-text" rows="5" maxlength="12000" required oninput="schoolInvalidatePreview(true)" placeholder="Plak de tekst. Voor een eigen vraag gebruik je: vraag | antwoord"></textarea></div>
- </div>
- <div id="school-verification" class="school-verification" hidden>
- <p id="school-review-status" role="status">Nog te controleren</p>
- <p>Vergelijk alle foto’s met de tekst. Controleer alle opgaven, nummers, rekentekens en informatie uit tekeningen.</p>
- <button type="button" class="primary" onclick="schoolVerify(true)">Bevestig 100% controle</button>
- <button type="button" onclick="schoolVerify(false)">Foto of tekst onvolledig</button>
+ <div class="school-compare">
+ <details id="school-original" hidden><summary>Originele foto’s</summary><div id="school-images"></div></details>
+ <div id="school-manual"><label for="school-text">Eigen vragen of tekst zonder foto</label><textarea id="school-text" rows="5" maxlength="12000" required oninput="schoolInvalidatePreview()" placeholder="Plak de tekst. Voor een eigen vraag gebruik je: vraag | antwoord"></textarea></div>
  </div></fieldset>
  <button class="primary" id="school-generate">Maak oefenvragen</button>
  </form><div id="school-preview"></div>
+ </details>
+ <details class="parent-panel" id="parent-school"><summary>Schoolbladen <small>(${sets.length})</small></summary>
  ${sets.length?`<p><b>Toegevoegd</b></p><ul>${sets.map(set=>`<li>${esc(schoolSubjects[set.child][set.subject])} · ${esc(set.title)} (${set.questions.length})${set.photoChecked?' · Foto gecontroleerd':''}</li>`).join('')}</ul>`:''}
  </details>`;
 }
-function schoolInvalidatePreview(resetCheck=false){
- const form=document.querySelector('#school-source');
- if(!form)return;
+function schoolInvalidatePreview(){
  schoolDraft=null;
- document.querySelector('#school-preview').replaceChildren();
- if(resetCheck&&form.dataset.photo==='yes'){
-  form.dataset.review='pending';
-  document.querySelector('#school-review-status').textContent='Nog te controleren';
-  document.querySelector('#school-generate').disabled=true;
- }
-}
-function schoolVerify(complete){
- const form=document.querySelector('#school-source');
- if(!form||form.dataset.photo!=='yes')return;
- schoolInvalidatePreview();
- const status=document.querySelector('#school-review-status');
- const checks=[...form.querySelectorAll('.school-page-checked')];
- const ready=complete&&form.dataset.scan==='done'&&checks.length===form.schoolPhotos.length&&
-  checks.every(check=>check.checked)&&form.schoolPhotos.every(page=>page.text.trim())&&
-  [...form.querySelectorAll('#school-images img')].every(img=>img.complete&&img.naturalWidth>0);
- form.dataset.review=ready?'complete':complete?'pending':'incomplete';
- document.querySelector('#school-generate').disabled=!ready;
- status.textContent=ready?'Volledig gecontroleerd door jou.':complete
-  ?'Zorg dat elke foto zichtbaar is, vul de tekst in en vink de controle per foto aan.'
-  :'Niet volledig gecontroleerd. Maak een scherpere foto of vul de ontbrekende tekst aan.';
+ document.querySelector('#school-preview')?.replaceChildren();
 }
 function schoolSourceApproved(form){
- return form&&(!form.dataset.photo||form.dataset.review==='complete');
+ return form&&(!form.schoolPhotos?.length||form.schoolPhotos.some(page=>page.scan==='read'&&page.text.trim()));
 }
-function schoolPhotoStore(child, draft){
+function schoolPhotoStore(child,draft,list=false){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open('sz-school-photo-drafts',1);
-  request.onupgradeneeded=()=>request.result.createObjectStore('drafts');
+  const request=indexedDB.open('sz-school-photo-drafts',2);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains('drafts'))db.createObjectStore('drafts');
+   db.createObjectStore('uploads',{keyPath:'id'}).createIndex('child','child');
+  };
   request.onerror=()=>reject(request.error);
+  request.onblocked=()=>reject(new Error('Photo database upgrade blocked'));
   request.onsuccess=()=>{
    const db=request.result;
-   const transaction=db.transaction('drafts',draft===undefined?'readonly':'readwrite');
-   const store=transaction.objectStore('drafts');
-   const operation=draft===undefined?store.get(child):draft===null?store.delete(child):store.put(draft,child);
+   db.onversionchange=()=>db.close();
+   const transaction=db.transaction(['drafts','uploads'],draft===undefined?'readonly':'readwrite');
+   const drafts=transaction.objectStore('drafts');
+   const uploads=transaction.objectStore('uploads');
+   let operation;
+   if(list)operation=uploads.index('child').getAll(child);
+   else if(draft===undefined)operation=drafts.get(child);
+   else if(draft===null)operation=drafts.delete(child);
+   else{
+    operation=drafts.put(draft,child);
+    uploads.put(draft);
+   }
    transaction.oncomplete=()=>{db.close();resolve(operation.result)};
    transaction.onabort=()=>{db.close();reject(transaction.error)};
   };
  });
+}
+async function schoolShowUploads(panel,child){
+ const uploads=await schoolPhotoStore(child,undefined,true);
+ if(!panel.isConnected)return;
+ const list=panel.querySelector('#school-uploads');
+ const exercises=new Set(schoolRecords().filter(set=>set.child===child).map(set=>set.uploadId));
+ panel.schoolUploads=uploads.sort((a,b)=>b.at-a.at);
+ list.innerHTML=uploads.length?`<ul class="school-upload-list">${uploads.map((upload,index)=>{
+  const title=upload.title.trim()||schoolSubjects[child][upload.subject]||'Schoolbladen';
+  const read=upload.pages.filter(page=>page.scan==='read'&&page.text.trim()).length;
+  return `<li><b>${esc(title)}</b><br>
+   <small>${upload.pages.length} foto’s · ${read} ingelezen${exercises.has(upload.id)?' · Oefenvragen toegevoegd':''}</small><br>
+   <button type="button" onclick="schoolOpenUpload(this,${index})">Open upload</button></li>`;
+ }).join('')}</ul>`:'<p>Hier verschijnen je opgeslagen foto’s.</p>';
+}
+function schoolOpenUpload(button,index){
+ const panel=button.closest('#parent-uploads');
+ const form=panel.querySelector('#school-source');
+ if(form.querySelector('fieldset').disabled)return;
+ if(form.schoolDirty&&!confirm('De wijzigingen aan deze foto’s zijn nog niet opgeslagen. Andere upload openen?'))return;
+ schoolUseUpload(form,panel.schoolUploads[index]);
+ form.querySelector('#school-original').open=true;
+ form.querySelector('#school-subject').focus();
+ form.querySelector('#school-status').textContent='Tik op Opslaan en inlezen om oefenvragen te maken.';
+}
+function schoolUseUpload(form,draft){
+ form.querySelector('#school-subject').value=draft.subject;
+ form.querySelector('#school-title').value=draft.title;
+ form.schoolUploadId=draft.id;
+ form.schoolUploadAt=draft.at;
+ form.schoolDirty=false;
+ form.schoolPhotos=draft.pages.map(page=>({...page}));
+ schoolRenderPhotos(form);
 }
 async function schoolRestorePhotos(panel){
  const form=panel.querySelector('form');
@@ -1202,17 +1222,36 @@ async function schoolRestorePhotos(panel){
  const child=parentProfile;
  form.schoolPhotos=[];
  form.dataset.child=child;
+ const fieldset=form.querySelector('fieldset');
+ fieldset.disabled=true;
  try{
-  const draft=await schoolPhotoStore(child);
-  if(!form.isConnected||form.schoolPhotos.length||!draft?.pages?.length)return;
-  form.querySelector('#school-subject').value=draft.subject;
-  form.querySelector('#school-title').value=draft.title;
-  form.schoolPhotos=draft.pages;
-  schoolRenderPhotos(form,Boolean(draft.inlined));
-  form.querySelector('#school-status').textContent=draft.inlined
-   ?'Concept hersteld. Controleer iedere foto.'
-   :'Concept hersteld. Tik op Opslaan en inlezen.';
+  let draft=await schoolPhotoStore(child);
+  if(!form.isConnected)return;
+  if(draft?.pages?.length){
+   if(!draft.id){
+    draft={...draft,id:familyRandom(12),at:Date.now(),child};
+    await schoolPhotoStore(child,draft);
+   }
+   if(!form.isConnected)return;
+   schoolUseUpload(form,draft);
+   form.querySelector('#school-status').textContent='Foto’s hersteld. Tik op Opslaan en inlezen.';
+  }
+  await schoolShowUploads(panel,child);
  }catch(e){if(form.isConnected)form.querySelector('#school-status').textContent='Foto’s lokaal opslaan is op dit toestel niet beschikbaar.'}
+ finally{fieldset.disabled=false}
+}
+function schoolNewUpload(button){
+ const form=button.form;
+ if(form.schoolDirty&&!confirm('De wijzigingen aan deze foto’s zijn nog niet opgeslagen. Nieuwe upload beginnen?'))return;
+ const fieldset=form.querySelector('fieldset');
+ fieldset.disabled=true;
+ schoolPhotoStore(form.dataset.child,null).then(()=>{
+  form.reset();
+  schoolUseUpload(form,{subject:form.querySelector('#school-subject').value,title:'',pages:[]});
+  form.querySelector('#school-status').textContent='Maak of kies foto’s voor dit onderdeel.';
+ }).catch(()=>{
+  form.querySelector('#school-status').textContent='Een nieuwe upload starten is niet gelukt. Probeer het opnieuw.';
+ }).finally(()=>{fieldset.disabled=false});
 }
 function schoolReadPhoto(input){
  const files=Array.from(input.files);
@@ -1220,15 +1259,17 @@ function schoolReadPhoto(input){
  const form=input.form;
  form.schoolPhotos??=[];
  form.dataset.child=parentProfile;
+ form.schoolDirty=true;
  form.schoolPhotos.push(...files.map(file=>({file,text:'',scan:'pending'})));
  input.value='';
- schoolRenderPhotos(form,false);
+ schoolRenderPhotos(form);
  form.querySelector('#school-status').textContent=form.schoolPhotos.length+' foto’s klaar om op te slaan en in te lezen.';
 }
 function schoolRemovePhoto(button,index){
  const form=button.form;
+ form.schoolDirty=true;
  form.schoolPhotos.splice(index,1);
- schoolRenderPhotos(form,false);
+ schoolRenderPhotos(form);
  form.querySelector('#school-status').textContent=form.schoolPhotos.length
   ?form.schoolPhotos.length+' foto’s klaar om op te slaan en in te lezen.'
   :'Maak of kies foto’s voor dit onderdeel.';
@@ -1238,38 +1279,40 @@ function schoolRemovePhoto(button,index){
   });
  }
 }
-function schoolRenderPhotos(form,review){
+function schoolRenderPhotos(form){
  const pages=form.schoolPhotos;
  const original=form.querySelector('#school-original');
  const images=form.querySelector('#school-images');
- const verification=form.querySelector('#school-verification');
- form.dataset.photo=pages.length?'yes':'';
- form.dataset.scan=review?'done':'pending';
  original.hidden=!pages.length;
- verification.hidden=!review;
  form.querySelector('#school-import').disabled=!pages.length;
+ form.querySelector('#school-new-upload').hidden=!pages.length&&!form.schoolUploadId;
+ form.querySelector('#school-manual').hidden=Boolean(pages.length);
  form.querySelector('#school-text').required=!pages.length;
+ form.querySelector('#school-generate').hidden=Boolean(pages.length);
  for(const img of images.querySelectorAll('img'))URL.revokeObjectURL(img.src);
  images.innerHTML=pages.map((page,i)=>`<article>
   <h4>Foto ${i+1}</h4>
   <img alt="Schoolblad ${i+1}">
   <button type="button" onclick="schoolRemovePhoto(this,${i})">Verwijder foto ${i+1}</button>
-  ${review?`<label for="school-page-${i}">Tekst van foto ${i+1}</label>
-  <textarea id="school-page-${i}" rows="5" oninput="schoolEditPhoto(this,${i})">${esc(page.text)}</textarea>
-  <label><input type="checkbox" class="school-page-checked" onchange="schoolInvalidatePreview(true)"> Foto ${i+1} volledig gecontroleerd</label>`:''}
  </article>`).join('');
  images.querySelectorAll('img').forEach((img,i)=>{
   const url=URL.createObjectURL(pages[i].file);
   img.onload=img.onerror=()=>URL.revokeObjectURL(url);
   img.src=url;
  });
- schoolInvalidatePreview(Boolean(pages.length));
- if(!pages.length)form.querySelector('#school-generate').disabled=false;
+ schoolInvalidatePreview();
 }
-function schoolEditPhoto(input,index){
- input.form.schoolPhotos[index].text=input.value;
- input.closest('article').querySelector('.school-page-checked').checked=false;
- schoolInvalidatePreview(true);
+let schoolOcrLibrary;
+function schoolLoadOcr(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ schoolOcrLibrary??=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  script.onload=()=>resolve(window.Tesseract);
+  script.onerror=()=>{script.remove();reject(new Error('OCR library unavailable'))};
+  document.head.append(script);
+ }).catch(error=>{schoolOcrLibrary=null;throw error});
+ return schoolOcrLibrary;
 }
 async function schoolSaveAndRead(button){
  const form=button.form;
@@ -1277,40 +1320,61 @@ async function schoolSaveAndRead(button){
  if(!pages?.length||button.disabled)return;
  const status=form.querySelector('#school-status');
  const child=form.dataset.child;
- const draft={pages,subject:form.querySelector('#school-subject').value,title:form.querySelector('#school-title').value};
- form.querySelector('fieldset').disabled=true;
+ const draft={id:form.schoolUploadId||familyRandom(12),at:form.schoolUploadAt||Date.now(),child,pages,subject:form.querySelector('#school-subject').value,title:form.querySelector('#school-title').value};
+ const fieldset=form.querySelector('fieldset');
+ fieldset.disabled=true;
  button.disabled=true;
- schoolInvalidatePreview(true);
+ schoolInvalidatePreview();
  status.textContent='Foto’s opslaan…';
+ let worker;
  try{
   await schoolPhotoStore(child,draft);
+  form.schoolUploadId=draft.id;
+  form.schoolUploadAt=draft.at;
+  form.schoolDirty=false;
   for(const [i,page] of pages.entries()){
    if(!form.isConnected)return;
-   if(page.scan!=='pending')continue;
+   if(page.scan==='read'&&page.text.trim())continue;
    status.textContent=`Foto ${i+1} van ${pages.length} inlezen…`;
-   page.scan='manual';
-   let bitmap;
+   if(!worker){
+    try{
+     const ocr=await schoolLoadOcr();
+     worker=await ocr.createWorker('nld');
+    }catch(error){
+     status.textContent='Foto’s opgeslagen. Tekstherkenning kon niet laden. Controleer je internetverbinding en probeer opnieuw.';
+     break;
+    }
+   }
    try{
-    if(!window.TextDetector||!window.createImageBitmap)continue;
-    bitmap=await createImageBitmap(page.file);
-    const lines=await new TextDetector().detect(bitmap);
-    page.text=lines.map(line=>line.rawValue).join('\n');
-    if(page.text.trim())page.scan='read';
-   }catch(e){/* De ouder kan de tekst van dit blad handmatig invullen. */}
-   finally{bitmap?.close()}
+    const {data}=await worker.recognize(page.file);
+    page.text=data.text.trim();
+    page.scan=page.text?'read':'unreadable';
+   }catch(error){
+    page.scan='unreadable';
+   }
   }
-  await schoolPhotoStore(child,{...draft,inlined:true});
+  await schoolPhotoStore(child,draft);
   if(!form.isConnected)return;
-  schoolRenderPhotos(form,true);
-  status.textContent=pages.some(page=>page.scan==='manual')
-   ?'Foto’s opgeslagen. Vul ontbrekende tekst per foto aan, bijvoorbeeld met Live Text in Foto’s.'
-   :'Foto’s opgeslagen en ingelezen. Vergelijk elke tekst met de bijbehorende foto.';
- }catch(e){if(form.isConnected)status.textContent='Foto’s opslaan is niet gelukt. Probeer het opnieuw.'}
- finally{
+  await schoolShowUploads(form.closest('#parent-uploads'),child).catch(()=>{});
+  if(!form.isConnected)return;
+  const count=pages.filter(page=>page.scan==='read'&&page.text.trim()).length;
+  if(count||worker){
+   status.textContent=count===pages.length
+    ?`${count} van ${pages.length} foto’s ingelezen.`
+    :`${count} van ${pages.length} foto’s ingelezen. Probeer voor de overige pagina’s een scherpere foto.`;
+  }
+  if(count){
+   form.querySelector('#school-original').open=false;
+   schoolPreview({preventDefault(){},currentTarget:form});
+  }
+ }catch(error){
+  if(form.isConnected)status.textContent='Foto’s opslaan is niet gelukt. Probeer het opnieuw.';
+ }finally{
   if(form.isConnected){
-   form.querySelector('fieldset').disabled=false;
+   fieldset.disabled=false;
    button.disabled=false;
   }
+  if(worker)await worker.terminate().catch(()=>{});
  }
 }
 function schoolGenerate(text,subject){
@@ -1348,10 +1412,11 @@ function schoolPreview(event){
  const subject=document.querySelector('#school-subject').value;
  const title=document.querySelector('#school-title').value.trim()||schoolSubjects[parentProfile][subject]+' · Schoolblad';
  const form=event.currentTarget;
- const texts=(form.schoolPhotos||[]).map(page=>page.text);
- texts.push(form.querySelector('#school-text').value);
+ const texts=form.schoolPhotos?.length
+  ?form.schoolPhotos.filter(page=>page.scan==='read').map(page=>page.text)
+  :[form.querySelector('#school-text').value];
  const questions=schoolGenerate(texts.join('\n\n'),subject);
- schoolDraft={child:parentProfile,subject,title,photoChecked:event.currentTarget.dataset.photo==='yes'};
+ schoolDraft={child:parentProfile,subject,title,photoChecked:false,uploadId:form.schoolPhotos?.length?form.schoolUploadId:undefined};
  document.querySelector('#school-preview').innerHTML=questions.length?`
   <form class="sound-option" onsubmit="schoolApprove(event)">
    <h3>Controleer de oefenvragen</h3>
@@ -1361,9 +1426,9 @@ function schoolPreview(event){
    <label><input name="use" type="checkbox" checked value="${i}"> Deze vraag toevoegen</label></fieldset>`).join('')}
    ${iepSubjects[subject]?'<label><input type="checkbox" name="includeIep"> Ook gebruiken in IEP-stijlrondes</label>':''}
    <button class="primary">Goedgekeurde vragen toevoegen</button>
-  </form>`:'<p>Geen vragen herkend. Typ bijvoorbeeld <b>34 + 8 =</b> of zet elke eigen vraag op één regel als <b>vraag | antwoord</b>.</p>';
+  </form>`:form.schoolPhotos?.length?'<p>Er is tekst ingelezen, maar de app heeft geen oefenvragen uit deze pagina’s kunnen maken.</p>':'<p>Geen vragen herkend. Typ bijvoorbeeld <b>34 + 8 =</b> of zet elke eigen vraag op één regel als <b>vraag | antwoord</b>.</p>';
 }
-function schoolApprove(event){
+async function schoolApprove(event){
  event.preventDefault();
  if(!schoolDraft||schoolDraft.child!==parentProfile||!schoolSourceApproved(document.querySelector('#school-source')))return;
  const data=new FormData(event.currentTarget);
@@ -1373,14 +1438,16 @@ function schoolApprove(event){
  if(!questions.length){alert('Vink minstens één complete vraag aan.');return}
  try{
   const own=familyRead(schoolStorageKey,[]);
-  const next=[...own,{...schoolDraft,includeIep:data.has('includeIep'),id:familyRandom(12),at:Date.now(),questions}];
+  const previous=schoolDraft.uploadId&&schoolRecords().find(set=>set.child===parentProfile&&set.uploadId===schoolDraft.uploadId);
+  const next=[...own.filter(set=>set.id!==previous?.id),{...schoolDraft,includeIep:data.has('includeIep'),id:previous?.id||familyRandom(12),at:Date.now(),questions}];
   familyWrite(schoolStorageKey,next);
  }catch(e){alert('De oefenvragen konden niet worden opgeslagen.');return}
  const form=document.querySelector('#school-source');
- if(form.schoolPhotos?.length)schoolPhotoStore(parentProfile,null).catch(()=>{});
  schoolDraft=null;
+ event.currentTarget.querySelector('button').disabled=true;
+ if(form.schoolPhotos?.length)await schoolPhotoStore(parentProfile,null).catch(()=>{});
  familyQueue();
- parentView();
+ if(form.isConnected)parentView();
 }
 function schoolButton(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
@@ -1674,5 +1741,5 @@ function juliaSpellingNext(){
  page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2></section>`,'juliaSpellingHome()');
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=78',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83-uploads',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
