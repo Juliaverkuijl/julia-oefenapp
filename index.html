@@ -71,7 +71,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V69.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V70.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 function rewardAnswer(ok){rewards.tries++;rewards.stars+=ok?2:1;if(ok)rewards.right++;saveRewards();return ok?['Goed gedaan, Julia!','Goed gedaan!','Knap gedaan!'][rewards.right%3]:'Bijna!'}
@@ -418,7 +418,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V69.0'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V70.0'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');page('🔒 Ouderoverzicht – Sara',`<section><h2>Sara · groep 7</h2><p>${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</section>`)}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -663,16 +663,23 @@ function praiseSoundSlot(profile, activity){
 }
 function praiseSoundPlay(preview=false,activity='general',child=parentProfile){
   const profile=praiseSoundSlot(preview?child:activeProfile,activity);
-  const source=praiseSoundOverride(profile)||praiseSoundDefaults[profile];
-  if(!source)return;
-  try{
+  const standard=praiseSoundDefaults[profile];
+  const custom=praiseSoundOverride(profile);
+  const play=async source=>{
     if(!praiseAudio || praiseAudio.getAttribute('src')!==source){
       if(praiseAudio)praiseAudio.pause();
       praiseAudio=new Audio(source);
     }
     praiseAudio.currentTime=0;
-    praiseAudio.play().catch(()=>{if(preview)alert('Deze opname kan niet worden afgespeeld.')});
-  }catch(e){if(preview)alert('Deze opname kan niet worden afgespeeld.')}
+    await praiseAudio.play();
+  };
+  if(!standard)return;
+  play(custom||standard).catch(async ()=>{
+    if(custom&&!preview){
+      try{await play(standard);return}catch(e){}
+    }
+    if(preview)alert('Deze opname kan niet worden afgespeeld. Controleer het audiobestand op dit toestel.');
+  });
 }
 function praiseSoundImport(file,activity,child){
   if(!file)return;
@@ -962,5 +969,5 @@ if(typeof window.addEventListener==='function'){
   setInterval(()=>{if(!document.hidden)familyQueue()},30000);
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=69',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=70',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
