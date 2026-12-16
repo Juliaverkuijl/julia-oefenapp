@@ -1,4 +1,4 @@
-const CACHE = 'julia-v83-uploads';
+const CACHE = 'julia-v83.1';
 const ASSETS = [
   './', './index.html', './data.js?v=65', './sync-config.js?v=65',
   './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png',
