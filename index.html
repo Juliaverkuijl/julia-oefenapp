@@ -1109,20 +1109,20 @@ function schoolParentMarkup(){
  const options=Object.entries(schoolSubjects[parentProfile]).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
  const sets=schoolRecords().filter(set=>set.child===parentProfile);
  return `<details class="parent-panel" id="parent-school"><summary>Schoolbladen <small>(${sets.length})</small></summary>
- <p>Kies een vak en voeg een foto of tekst van het blad toe.</p>
+ <p>Kies een vak en voeg foto’s of tekst toe voor één oefenonderdeel.</p>
  <form onsubmit="schoolPreview(event)" class="sound-option" id="school-source">
  <label for="school-subject">Vak</label><select id="school-subject" onchange="schoolInvalidatePreview()">${options}</select>
- <label for="school-title">Titel</label><input id="school-title" maxlength="70" placeholder="Bijvoorbeeld Blok 4" oninput="schoolInvalidatePreview()">
+ <label for="school-title">Titel</label><input id="school-title" maxlength="70" placeholder="Bijvoorbeeld Schoolboek" oninput="schoolInvalidatePreview()">
  <label for="school-camera">Maak een foto</label><input id="school-camera" type="file" accept="image/*" capture="environment" onchange="schoolReadPhoto(this)">
- <label for="school-photo">Of kies een foto</label><input id="school-photo" type="file" accept="image/*" onchange="schoolReadPhoto(this)">
- <p id="school-status" class="portfolio-muted" role="status">Voeg één blad per keer toe.</p>
+ <label for="school-photo">Of kies één of meer foto’s</label><input id="school-photo" type="file" accept="image/*" multiple onchange="schoolReadPhoto(this)">
+ <p id="school-status" class="portfolio-muted" role="status">Foto’s die je samen kiest, komen onder dezelfde titel.</p>
  <div id="school-compare" class="school-compare">
- <details id="school-original" hidden open><summary>Originele foto</summary><img id="school-image" alt="Originele foto van het schoolblad"></details>
+ <details id="school-original" hidden open><summary>Originele foto’s</summary><div id="school-images"></div></details>
  <div><label for="school-text">Tekst van het blad of eigen vragen</label><textarea id="school-text" rows="5" maxlength="12000" required oninput="schoolInvalidatePreview(true)" placeholder="Plak de tekst. Voor een eigen vraag gebruik je: vraag | antwoord"></textarea></div>
  </div>
  <div id="school-verification" class="school-verification" hidden>
  <p id="school-review-status" role="status">Nog te controleren</p>
- <p>Vergelijk de foto met de tekst. Controleer alle opgaven, nummers, rekentekens en informatie uit tekeningen.</p>
+ <p>Vergelijk alle foto’s met de tekst. Controleer alle opgaven, nummers, rekentekens en informatie uit tekeningen.</p>
  <button type="button" class="primary" onclick="schoolVerify(true)">Alles gecontroleerd</button>
  <button type="button" onclick="schoolVerify(false)">Foto of tekst onvolledig</button>
  </div>
@@ -1147,67 +1147,75 @@ function schoolVerify(complete){
  if(!form||form.dataset.photo!=='yes')return;
  schoolInvalidatePreview();
  const status=document.querySelector('#school-review-status');
- const ready=complete&&form.dataset.image==='ready'&&document.querySelector('#school-text').value.trim();
+ const ready=complete&&form.dataset.image==='ready'&&form.dataset.scan!=='pending'&&document.querySelector('#school-text').value.trim();
  form.dataset.review=ready?'complete':complete?'pending':'incomplete';
  document.querySelector('#school-generate').disabled=!ready;
  status.textContent=ready?'Volledig gecontroleerd door jou.':complete
-  ?'Zorg dat de foto zichtbaar is en vul eerst de tekst in.'
+  ?'Zorg dat alle foto’s zichtbaar zijn en vul eerst de tekst in.'
   :'Niet volledig gecontroleerd. Maak een scherpere foto of vul de ontbrekende tekst aan.';
 }
 function schoolSourceApproved(form){
  return form&&(!form.dataset.photo||form.dataset.review==='complete');
 }
 async function schoolReadPhoto(input){
- const file=input.files[0];
- if(!file)return;
+ const files=Array.from(input.files);
+ if(!files.length)return;
  const form=input.form;
  const status=document.querySelector('#school-status');
  const text=document.querySelector('#school-text');
- const photo=document.querySelector('#school-image');
+ const images=document.querySelector('#school-images');
  const other=document.querySelector(input.id==='school-camera'?'#school-photo':'#school-camera');
  other.value='';
  form.dataset.photo='yes';
  form.dataset.image='loading';
+ form.dataset.scan='pending';
  text.value='';
  schoolInvalidatePreview(true);
  document.querySelector('#school-original').hidden=false;
  document.querySelector('#school-verification').hidden=false;
- photo.removeAttribute('src');
- const current=()=>input.isConnected&&input.files[0]===file;
- const reader=new FileReader();
- reader.onload=()=>{
-  if(!current())return;
-  photo.onload=()=>{if(current())form.dataset.image='ready'};
-  photo.onerror=()=>{
+ images.replaceChildren();
+ const current=()=>input.isConnected&&input.files.length===files.length&&files.every((file,i)=>input.files[i]===file);
+ const previews=files.map((file,i)=>{
+  const photo=document.createElement('img');
+  photo.alt='Originele foto '+(i+1);
+  images.append(photo);
+  return new Promise(resolve=>{
+   const reader=new FileReader();
+   reader.onerror=()=>resolve(false);
+   photo.onerror=()=>resolve(false);
+   photo.onload=()=>resolve(true);
+   reader.onload=()=>{if(current())photo.src=reader.result;else resolve(false)};
+   reader.readAsDataURL(file);
+  });
+ });
+ status.textContent=files.length+' foto’s laden…';
+ const loaded=await Promise.all(previews);
+ if(!current())return;
+ form.dataset.image=loaded.every(Boolean)?'ready':'failed';
+ if(form.dataset.image==='failed'){
+  form.dataset.scan='done';
+  status.textContent='Een foto kon niet worden geopend. Selecteer de foto’s opnieuw.';
+  return;
+ }
+ const fallback='Kopieer zo nodig de tekst met Live Text in Foto’s en plak die in het tekstvak.';
+ const scanned=[];
+ if(window.TextDetector&&window.createImageBitmap){
+  status.textContent='Tekst lezen uit '+files.length+' foto’s…';
+  for(const file of files){
+   let bitmap;
+   try{
+    bitmap=await createImageBitmap(file);
+    const lines=await new TextDetector().detect(bitmap);
+    scanned.push(lines.map(line=>line.rawValue).join('\n'));
+   }catch(e){scanned.push('')}
+   finally{bitmap?.close()}
    if(!current())return;
-   form.dataset.image='failed';
-   schoolInvalidatePreview(true);
-   document.querySelector('#school-review-status').textContent='De foto kan niet worden geopend. Kies een nieuwe foto of screenshot.';
-  };
-  photo.src=reader.result;
- };
- reader.onerror=()=>{
-  if(current())document.querySelector('#school-review-status').textContent='De foto kan niet worden gelezen. Kies een nieuwe foto.';
- };
- reader.readAsDataURL(file);
- const fallback='Kopieer de tekst met Live Text in Foto’s en plak die in het tekstvak.';
- if(!window.TextDetector||!window.createImageBitmap){status.textContent=fallback;return}
- status.textContent='Tekst lezen…';
- let bitmap;
- try{
-  bitmap=await createImageBitmap(file);
-  const lines=await new TextDetector().detect(bitmap);
-  if(!current())return;
-  if(lines.length){
-   const scanned=lines.map(line=>line.rawValue).join('\n');
-   if(!text.value.trim()){
-    text.value=scanned.slice(0,12000);
-    schoolInvalidatePreview(true);
-   }
-   status.textContent='Vergelijk de tekst met het originele blad.';
-  }else status.textContent=fallback;
- }catch(e){if(current())status.textContent=fallback}
- finally{bitmap?.close()}
+  }
+ }
+ form.dataset.scan='done';
+ if(!text.value.trim())text.value=scanned.filter(Boolean).join('\n\n').slice(0,12000);
+ status.textContent=files.length+' foto’s toegevoegd. '+(scanned.length&&scanned.every(Boolean)?'Vergelijk de tekst met alle foto’s.':fallback);
+
 }
 function schoolGenerate(text,subject){
  const questions=[];
@@ -1273,8 +1281,9 @@ function schoolApprove(event){
  parentView();
 }
 function schoolButton(subject){
- return schoolRecords().some(set=>set.child===activeProfile&&set.subject===subject)
-  ?button('📄 Oefenen met schoolstof',`schoolMenu('${subject}')`,'menu-item'):'';
+ const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
+ return sets.length?'<section><h2>Schoolbladen</h2>'+sets.map(set=>
+  button('📄 '+esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+'</section>':'';
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
@@ -1299,7 +1308,7 @@ function schoolQuestion(){
  <h2>${esc(q.prompt)}</h2><label for="school-answer">Jouw antwoord</label>
  <input id="school-answer" required autocomplete="off" ${set.subject==='math'?'inputmode="decimal"':''}>
  <p id="school-feedback" role="status"></p><button class="primary" id="school-check">Controleer mijn antwoord</button>
- </form></section>`,`schoolMenu('${set.subject}')`);
+ </form></section>`,schoolBack(set.subject));
 }
 function schoolCheck(event){
  event.preventDefault();
@@ -1334,7 +1343,7 @@ function schoolNext(){
   try{familyWrite('julia-results',historyData)}catch(e){}
  }
  familyQueue();
- page('Resultaat',`<section><h2>${correct} van ${set.questions.length} goed</h2></section>`,`schoolMenu('${set.subject}')`);
+ page('Resultaat',`<section><h2>${correct} van ${set.questions.length} goed</h2></section>`,schoolBack(set.subject));
 }
 
 const juliaSpelling=[
@@ -1358,7 +1367,7 @@ const juliaSpelling=[
 let juliaSpellingRound;
 function juliaSpellingHome(){
  const categories=juliaSpelling.map((topic,i)=>button(esc(topic.name),`juliaSpellingStart(${i})`,'menu-item')).join('');
- page('Spelling · blok 3',`<section>${categories}${button('Gemengd oefendictee','juliaSpellingStart(-1)','primary')}${schoolButton('spelling')}</section>`,'home()');
+ page('Spelling · blok 3',`<section>${categories}${button('Gemengd oefendictee','juliaSpellingStart(-1)','primary')}</section>${schoolButton('spelling')}`,'home()');
 }
 function juliaSpellingStart(topic){
  const items=topic<0?shuffle(juliaSpelling.flatMap(category=>shuffle(category.items).slice(0,4)
@@ -1396,7 +1405,8 @@ function juliaSpellingSpeak(){
  const [word,sentence]=round.items[round.pos].item;
  const voice=new SpeechSynthesisUtterance(word+'. '+sentence.replace('…',word)+' '+word+'.');
  voice.lang='nl-NL';
- voice.rate=.82;
+ voice.pitch=1.28;
+ voice.rate=.88;
  voice.onerror=()=>{if(feedback.isConnected)feedback.textContent='Voorlezen lukt niet. Open het woord met ontbrekende letters.'};
  speechSynthesis.cancel();
  speechSynthesis.speak(voice);
