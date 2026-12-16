@@ -82,7 +82,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .julia-prize-room{background:#fbf8ff}.julia-prize-world{border:1px solid #d6cde8;border-radius:14px;padding:12px;background:#fff}.julia-prize-world summary{font-weight:700}.julia-prize-world summary small{display:inline-block;margin-left:8px}.julia-prize-world.forest{background:#e2f5df}.julia-prize-world.sea{background:#dff4fb}.julia-prize-world.sky{background:#fff1c9}.julia-prize-world.ice{background:#e6eeff}.julia-prize-world.moon{background:#ece2ff}.julia-prize-world.dragon{background:#ffe5d9}.julia-prize-reveal{background:linear-gradient(145deg,#fff1bf,#f6deff);border:2px solid #b58127}.julia-prize-reveal li{margin:8px 0}.julia-prize-room progress{height:12px}
 .subject-school-links .menu-item{margin:0 6px 6px 0}.subject-school-links p{margin:4px 0 0}#parent-school input[type="file"]{max-width:100%}.school-upload-list{padding-left:22px}.school-upload-list li{margin-bottom:12px}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.10</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.11</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -727,7 +727,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.10'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.11'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -1386,7 +1386,7 @@ function schoolParentMarkup(){
  const sets=schoolRecords().filter(set=>set.child===parentProfile);
  return `<details class="parent-panel" id="parent-school" ontoggle="schoolRestorePhotos(this)">
  <summary>Schoolbladen <small>(${sets.length} klaar om te oefenen)</small></summary>
- <p>Voeg foto’s van een schoolblad toe. De app leest de foto’s in en stelt vragen voor. Na jouw goedkeuring verschijnen de vragen bij <strong>Oefenen met mijn schoolbladen</strong> in het gekozen vak.</p>
+ <p>Voeg foto’s van een schoolblad toe. De app leest de foto’s in en stelt vragen voor. Na jouw goedkeuring worden de vragen opgeslagen. De oefenknop bij de vakken is tijdelijk verborgen.</p>
  <h3>Schoolblad toevoegen</h3>
  <form onsubmit="schoolPreview(event)" class="sound-option" id="school-source">
  <fieldset style="border:0;padding:0;margin:0">
@@ -1712,11 +1712,8 @@ async function schoolApprove(event){
  if(form.isConnected)parentView();
 }
 function schoolButton(subject){
- const count=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject).length;
- const school=button('📄 Oefenen met mijn schoolbladen',`schoolMenu('${subject}')`,'menu-item');
- return `<section class="subject-school-links">${subject==='math'&&activeProfile==='julia'?'':iepRoute(subject)}${school}
-  <p class="portfolio-muted">Oefeningen uit jullie uploads voor dit vak${count?` · ${count} ${count===1?'onderdeel':'onderdelen'} klaar`:''}.</p>
- </section><h2>Vrij oefenen</h2>`;
+ const iep=subject==='math'&&activeProfile==='julia'?'':iepRoute(subject);
+ return `${iep?`<section class="subject-school-links">${iep}</section>`:''}<h2>Vrij oefenen</h2>`;
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
@@ -2060,5 +2057,5 @@ readingQuestion=carefulWrapRender(readingQuestion,'reading',8000);readingConfirm
 schoolQuestion=carefulWrapRender(schoolQuestion,'school',4500);schoolCheck=carefulWrapCheck(schoolCheck,'school','#school-feedback');
 juliaSpellingQuestion=carefulWrapRender(juliaSpellingQuestion,'spelling',3500);juliaSpellingCheck=carefulWrapCheck(juliaSpellingCheck,'spelling','#julia-spelling-feedback');
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.10',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.11',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
