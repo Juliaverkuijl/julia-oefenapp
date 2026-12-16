@@ -80,8 +80,9 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .school-tip{padding:0;border:0;margin:12px 0}.school-tip summary{width:fit-content;padding:9px 14px;border-radius:12px;background:#fff0c8;font-weight:600}.school-tip p{margin:8px 0 0}
 .practice-again{width:fit-content;margin:6px 0;padding:4px 10px;border-radius:8px;background:#fff0c8;color:#513900;font-size:.9rem;font-weight:650}
 .julia-prize-room{background:#fbf8ff}.julia-prize-world{border:1px solid #d6cde8;border-radius:14px;padding:12px;background:#fff}.julia-prize-world summary{font-weight:700}.julia-prize-world summary small{display:inline-block;margin-left:8px}.julia-prize-world.forest{background:#e2f5df}.julia-prize-world.sea{background:#dff4fb}.julia-prize-world.sky{background:#fff1c9}.julia-prize-world.ice{background:#e6eeff}.julia-prize-world.moon{background:#ece2ff}.julia-prize-world.dragon{background:#ffe5d9}.julia-prize-reveal{background:linear-gradient(145deg,#fff1bf,#f6deff);border:2px solid #b58127}.julia-prize-reveal li{margin:8px 0}.julia-prize-room progress{height:12px}
+.subject-school-links .menu-item{margin:0 6px 6px 0}.subject-school-links p{margin:4px 0 0}#parent-school input[type="file"]{max-width:100%}.school-upload-list{padding-left:22px}.school-upload-list li{margin-bottom:12px}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.5</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.6</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -714,7 +715,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.5'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.6'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -1371,14 +1372,15 @@ function schoolRecords(){
 function schoolParentMarkup(){
  const options=Object.entries(schoolSubjects[parentProfile]).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
  const sets=schoolRecords().filter(set=>set.child===parentProfile);
- return `<details class="parent-panel" id="parent-uploads" ontoggle="schoolRestorePhotos(this)"><summary>Uploads</summary>
- <div id="school-uploads" aria-live="polite"></div>
- <p>Kies een vak en voeg foto’s of tekst toe voor één oefenonderdeel.</p>
+ return `<details class="parent-panel" id="parent-school" ontoggle="schoolRestorePhotos(this)">
+ <summary>Schoolbladen <small>(${sets.length} klaar om te oefenen)</small></summary>
+ <p>Voeg foto’s van een schoolblad toe. De app leest de foto’s in en stelt vragen voor. Na jouw goedkeuring verschijnen de vragen bij <strong>Oefenen met mijn schoolbladen</strong> in het gekozen vak.</p>
+ <h3>Schoolblad toevoegen</h3>
  <form onsubmit="schoolPreview(event)" class="sound-option" id="school-source">
  <fieldset style="border:0;padding:0;margin:0">
  <label for="school-subject">Vak</label><select id="school-subject" onchange="schoolInvalidatePreview()">${options}</select>
  <label for="school-title">Titel</label><input id="school-title" maxlength="70" placeholder="Bijvoorbeeld Schoolboek" oninput="schoolInvalidatePreview()">
- <button type="button" id="school-new-upload" hidden onclick="schoolNewUpload(this)">Nieuwe upload</button>
+ <button type="button" id="school-new-upload" hidden onclick="schoolNewUpload(this)">Nieuw schoolblad</button>
  <label for="school-camera">Maak een foto</label><input id="school-camera" type="file" accept="image/*" capture="environment" onchange="schoolReadPhoto(this)">
  <label for="school-photo">Of kies één of meer foto’s</label><input id="school-photo" type="file" accept="image/*" multiple onchange="schoolReadPhoto(this)">
  <p id="school-status" class="portfolio-muted" role="status">Maak of kies foto’s voor dit onderdeel.</p>
@@ -1389,9 +1391,10 @@ function schoolParentMarkup(){
  </div></fieldset>
  <button class="primary" id="school-generate">Maak oefenvragen</button>
  </form><div id="school-preview"></div>
- </details>
- <details class="parent-panel" id="parent-school"><summary>Schoolbladen <small>(${sets.length})</small></summary>
- ${sets.length?`<p><b>Toegevoegd</b></p><ul>${sets.map(set=>`<li>${esc(schoolSubjects[set.child][set.subject])} · ${esc(set.title)} (${set.questions.length})${set.photoChecked?' · Foto gecontroleerd':''}</li>`).join('')}</ul>`:''}
+ <h3>Opgeslagen schoolfoto’s</h3>
+ <div id="school-uploads" aria-live="polite"></div>
+ <h3>Klaar om te oefenen</h3>
+ ${sets.length?`<ul>${sets.map(set=>`<li><strong>${esc(set.title)}</strong> · ${esc(schoolSubjects[set.child][set.subject])} · ${set.questions.length} vragen${set.uploadId||set.photoChecked?' · Uit schoolfoto’s':''}</li>`).join('')}</ul>`:'<p>Hier komen de oefenvragen die je hebt toegevoegd.</p>'}
  </details>`;
 }
 function schoolInvalidatePreview(){
@@ -1440,12 +1443,12 @@ async function schoolShowUploads(panel,child){
   const title=upload.title.trim()||schoolSubjects[child][upload.subject]||'Schoolbladen';
   const read=upload.pages.filter(page=>page.scan==='read'&&page.text.trim()).length;
   return `<li><b>${esc(title)}</b><br>
-   <small>${upload.pages.length} foto’s · ${read} ingelezen${exercises.has(upload.id)?' · Oefenvragen toegevoegd':''}</small><br>
-   <button type="button" onclick="schoolOpenUpload(this,${index})">Open upload</button></li>`;
- }).join('')}</ul>`:'<p>Hier verschijnen je opgeslagen foto’s.</p>';
+   <small>${upload.pages.length} foto’s · ${read} ingelezen${exercises.has(upload.id)?' · Klaar om te oefenen':' · Wacht op oefenvragen'}</small><br>
+   <button type="button" onclick="schoolOpenUpload(this,${index})">Bekijk schoolfoto’s</button></li>`;
+ }).join('')}</ul>`:'<p>Je hebt op dit toestel nog geen schoolfoto’s opgeslagen.</p>';
 }
 function schoolOpenUpload(button,index){
- const panel=button.closest('#parent-uploads');
+ const panel=button.closest('#parent-school');
  const form=panel.querySelector('#school-source');
  if(form.querySelector('fieldset').disabled)return;
  if(form.schoolDirty&&!confirm('De wijzigingen aan deze foto’s zijn nog niet opgeslagen. Andere upload openen?'))return;
@@ -1602,7 +1605,7 @@ async function schoolSaveAndRead(button){
   }
   await schoolPhotoStore(child,draft);
   if(!form.isConnected)return;
-  await schoolShowUploads(form.closest('#parent-uploads'),child).catch(()=>{});
+  await schoolShowUploads(form.closest('#parent-school'),child).catch(()=>{});
   if(!form.isConnected)return;
   const count=pages.filter(page=>page.scan==='read'&&page.text.trim()).length;
   if(count||worker){
@@ -1697,11 +1700,11 @@ async function schoolApprove(event){
  if(form.isConnected)parentView();
 }
 function schoolButton(subject){
- const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
- const school=sets.length?'<h2>Oefenen met schoolstof</h2>'+sets.map(set=>
-  button('📄 '+esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+button('Alle schoolstof',`schoolMenu('${subject}')`,'menu-item'):
-  button('Oefenen met schoolstof',`schoolMenu('${subject}')`,'menu-item');
- return '<section>'+iepRoute(subject)+school+'</section><h2>Vrij oefenen</h2>';
+ const count=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject).length;
+ const school=button('📄 Oefenen met mijn schoolbladen',`schoolMenu('${subject}')`,'menu-item');
+ return `<section class="subject-school-links">${iepRoute(subject)}${school}
+  <p class="portfolio-muted">Oefeningen uit jullie uploads voor dit vak${count?` · ${count} ${count===1?'onderdeel':'onderdelen'} klaar`:''}.</p>
+ </section><h2>Vrij oefenen</h2>`;
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
@@ -1709,10 +1712,15 @@ function schoolBack(subject){
 }
 function schoolMenu(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
- const builtIn=activeProfile==='sara'&&subject==='nature'?button('Zintuigen',"ss='nature';saraTopic(0)",'menu-item'):
-  activeProfile==='julia'&&subject==='language'?THEMES.map((theme,i)=>button(esc(theme.name),`theme(${i})`,'menu-item')).join(''):
-  activeProfile==='julia'&&subject==='spelling'?button('Spelling · blok 3','juliaSpellingHome()','menu-item'):'';
- page('Oefenen met schoolstof',`<section>${sets.map(set=>button(esc(set.title),`schoolStart('${subject}','${set.id}')`,'menu-item')).join('')+builtIn||'<p>Er staan nog geen schoolbladen klaar.</p>'}</section>`,schoolBack(subject));
+ const name=schoolSubjects[activeProfile][subject];
+ const items=sets.map(set=>button(
+  `<strong>${esc(set.title)}</strong><span class="menu-desc">${set.questions.length} vragen${set.uploadId||set.photoChecked?' · Uit schoolfoto’s':''}</span>`,
+  `schoolStart('${subject}','${set.id}')`,'menu-item'
+ )).join('');
+ page('Mijn schoolbladen · '+esc(name),`<section>
+  ${items?'<p>Hier oefen je met de schoolbladen die thuis zijn toegevoegd.</p>'+items:
+   '<p>Er staan nog geen schoolbladen klaar voor dit vak. Voeg in <strong>Ouderoverzicht → Schoolbladen</strong> foto’s toe en keur de voorgestelde vragen goed.</p>'}
+ </section>`,schoolBack(subject));
 }
 const iepSubjects={math:'Rekenen',reading:'Begrijpend lezen',spelling:'Spelling en taalverzorging'};
 const iepMath={
@@ -2023,5 +2031,5 @@ function juliaSpellingNext(){
  page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2>${button('Nieuwe ronde',`juliaSpellingStart(${round.topic})`,'primary')}</section>`,'juliaSpellingHome()');
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.5',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.6',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
