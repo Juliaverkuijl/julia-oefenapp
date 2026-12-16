@@ -77,12 +77,12 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .learning-progress details{margin-bottom:0}
 .learning-progress .portfolio-score b{font-size:16px!important}
 .prize-figures{margin-top:14px}.prize-figure{min-width:0;padding:14px 8px;overflow-wrap:anywhere}.prize-figure:not(.won){background:#f0f2f8}.prize-figure-art{position:relative;font-size:clamp(34px,8vw,56px);line-height:1.28}.prize-figure-art span{position:absolute;right:-.55em;bottom:-.05em;font-size:.52em}.prize-shelf progress{width:100%}
-.school-tip{padding:0;border:0;margin:12px 0}.school-tip summary{width:fit-content;padding:9px 14px;border-radius:12px;background:#fff0c8;font-weight:600}.school-tip p{margin:8px 0 0}
+.school-tip{padding:0;border:0;margin:12px 0}.school-tip summary{width:fit-content;padding:9px 14px;border-radius:12px;background:#fff0c8;font-weight:600}.school-tip p{margin:8px 0 0}.school-tip ol{padding-left:26px;margin:10px 0}.school-tip li+li{margin-top:6px}
 .practice-again{width:fit-content;margin:6px 0;padding:4px 10px;border-radius:8px;background:#fff0c8;color:#513900;font-size:.9rem;font-weight:650}
 .julia-prize-room{background:#fbf8ff}.julia-prize-world{border:1px solid #d6cde8;border-radius:14px;padding:12px;background:#fff}.julia-prize-world summary{font-weight:700}.julia-prize-world summary small{display:inline-block;margin-left:8px}.julia-prize-world.forest{background:#e2f5df}.julia-prize-world.sea{background:#dff4fb}.julia-prize-world.sky{background:#fff1c9}.julia-prize-world.ice{background:#e6eeff}.julia-prize-world.moon{background:#ece2ff}.julia-prize-world.dragon{background:#ffe5d9}.julia-prize-reveal{background:linear-gradient(145deg,#fff1bf,#f6deff);border:2px solid #b58127}.julia-prize-reveal li{margin:8px 0}.julia-prize-room progress{height:12px}
 .subject-school-links .menu-item{margin:0 6px 6px 0}.subject-school-links p{margin:4px 0 0}#parent-school input[type="file"]{max-width:100%}.school-upload-list{padding-left:22px}.school-upload-list li{margin-bottom:12px}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.7</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.9</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -299,7 +299,7 @@ const mathGroups=[
  {title:'Klok en puzzels',icon:'🕒',desc:'Klokkijken en rekenpuzzels',tone:'more',items:[[7,'Klokkijken','Hoe laat is het?'],[8,'Rekenpuzzels','Maak samen 20']]}
 ];
 function mathHome(){
-page('Rekenen 🔢',`<p class="math-menu-intro">Wat wil je oefenen?</p>${schoolButton('math')}<section class="math-category-list">${mathGroups.map((g,i)=>button(`<span class="math-category-icon" aria-hidden="true">${g.icon}</span><span class="math-category-copy"><strong>${g.title}</strong><span>${g.desc}</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>`,`mathCategory(${i})`,`math-category ${g.tone}`)).join('')}${button('🎯 10 minuten oefenen',"dailyMenu('math')",'primary math-daily-entry')}</section>`)
+page('Rekenen 🔢',`<p class="math-menu-intro">Wat wil je oefenen?</p>${schoolButton('math')}<section class="math-category-list">${mathGroups.map((g,i)=>button(`<span class="math-category-icon" aria-hidden="true">${g.icon}</span><span class="math-category-copy"><strong>${g.title}</strong><span>${g.desc}</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>`,`mathCategory(${i})`,`math-category ${g.tone}`)).join('')}${button('<span class="math-category-icon" aria-hidden="true">📖</span><span class="math-category-copy"><strong>Verhaaltjessommen en tabellen</strong><span>Rekenen met een verhaal of tabel</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>',"iepStart('math')",'math-category numbers')}${button('🎯 10 minuten oefenen',"dailyMenu('math')",'primary math-daily-entry')}</section>`)
 }
 function mathCategory(groupIndex){
 const g=mathGroups[groupIndex];
@@ -351,7 +351,19 @@ function linkedSum(q,count){let m=q.q.match(/^(\d+) ([+−]) (\d+) = \?$/);if(!m
 function renderMathStep(q){completedMath(q,stage);jumpVisual(q,stage);if(!q.groups&&stage>=1){let hero=document.querySelector(".sumhero");hero.innerHTML=linkedSum(q,stage);hero.style.display="block";}let label=q.groups?(q.op==='−'&&stage===0?'Haal tientallen weg':placeLabels[stage]):stage===0?'Spring naar het tiental':stage===1?'Je hebt '+q.splitFirst+' van de '+q.splitN+' gebruikt. Hoeveel blijft over?' :'Maak je laatste sprong';let sum=q.steps[stage][0].replace(/^Splits \d+: /,'');let colored=esc(sum);if(!q.groups&&stage===1)colored='';if(!q.groups&&stage===2)colored=colored.replace(/([+−]) (\d+) =/, '$1 <span class="jump-orange">$2</span> =');document.querySelector('#mathstep').innerHTML=`<span class="math-step-label">Stap ${stage+1} van 3</span><span>${label}</span><span class="math-step-sum">${colored}</span>`;}
 function fullMath(q){if(q.groups)return `<div class="full-solution">${q.q.replace('?',q.a)}</div>`;let m=q.q.match(/^(\d+) ([+−]) (\d+) = \?$/);if(!m||!q.steps)return '';let [,a,op,b]=m;return `<div class="full-solution">${a} ${op} ${b} = ${q.a}<br>${a} ${op} <span class="jump-blue">${q.splitFirst}</span> ${op} <span class="jump-orange">${q.splitN-q.splitFirst}</span> = ${q.a}</div>`;}
 function visualAid(q){if(q.groups)return placePicture(q);if(q.line)return line(q);if(mt===9){let m=q.q.match(/^(\d+) × (\d+)/);if(m)return '<div style="display:flex;flex-wrap:wrap;gap:8px">'+Array.from({length:+m[1]},()=>'<div style="background:#e8e2ff;border-radius:10px;padding:8px;letter-spacing:3px;color:#5945a8">'+ '●'.repeat(+m[2])+'</div>').join('')+'</div><p>'+m[1]+' groepjes van '+m[2]+'</p>';}if(q.steps)return '<p>Spring eerst naar het tiental.</p><div>'+esc(q.steps[0][0])+'</div>';return '';}function escapeSplitQuestion(q){return esc(q.part+" + ? = "+q.n)}
-function mathQuestion(){questionHelp=false;locked=false;stage=0;picks=[];clockH=12;clockM=0;let q=mq[mi];if(mt===5){let m=q.q.match(/^(\d+) ([+−]) (\d+)/);q.groups=[+m[1],+m[3]];q.op=m[2];}if(q.groups){delete q.steps;if(mm==='oefenen'&&roundPhase<3)q.steps=placeSteps(q);}if(mt===6&&q.line){let [a,k,r]=q.line;delete q.steps;if(mm==='oefenen'&&roundPhase<3){q.splitN=k+r;q.splitFirst=k;q.steps=[[`${a} + ? = ${a+k}`,k],[`Splits ${k+r}: ${k} + ? = ${k+r}`,r],[`${a+k} + ${r} = ?`,q.a]];}}page(mm==='toets'?'Rekentoets':'Rekenen oefenen',`<section class="math-game"><div class="mathbar"><small>${mathTopics[mt][1]}<br><b>Vraag ${mi+1} van ${mq.length}</b></small>${helpMarkup(q)}</div><div id="rekpanel" hidden></div>${practiceLabel(q)}<progress value="${mi}" max="${mq.length}"></progress><div class="sumhero"><span>✦</span><h2>${q.n!==undefined?escapeSplitQuestion(q):q.q}</h2><span>✦</span></div><p class="reading">${q.n!==undefined?`Hoeveel moet erbij om ${q.n} te krijgen?`:'Neem je tijd. Jij kunt dit!'}</p>${q.groups?(mm==='oefenen'&&roundPhase<3?placePicture(q):''):''}${mm==='oefenen'&&roundPhase<3&&q.frame!==undefined?frame(q.frame):''}${mm==='oefenen'&&roundPhase<3&&mt===9?visualAid(q):''}${q.clock?`<div id="clockface"></div><p style="text-align:center;font-size:14px">Sleep de wijzers</p><p id="clockval" style="text-align:center"></p><div class="grid">${button('Uur −','clockMove(0,-1)')}${button('Uur +','clockMove(0,1)')}${button('Minuten − 15','clockMove(1,-15)')}${button('Minuten + 15','clockMove(1,15)')}</div>`:q.cells?`<div class="puzzle">${q.cells.map((n,i)=>button(n,`puzzlePick(${i})`)).join('')}</div>`:`<div id="jumpvisual"></div><div id="completedsteps"></div><h3 id="mathstep"></h3><div id="splitvisual"></div><input id="mathinput" type="number" inputmode="numeric" placeholder="Jouw antwoord" aria-label="Jouw antwoord">`}<p id="mathfeedback" aria-live="polite"></p><div id="mathnext">${button('Controleer mijn antwoord','mathCheck()','primary')}</div></section>`,'mathMenu(mt)');rekReset();splitStage(q);if(q.clock)clockDraw();if(q.steps)renderMathStep(q);let inp=document.querySelector('#mathinput');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')mathCheck()})}
+function tipMarkup(tip, onOpen=''){
+ const content=Array.isArray(tip)?`<ol>${tip.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:`<p>${esc(tip)}</p>`;
+ return `<details class="school-tip"${onOpen}><summary>💡 Tip</summary>${content}</details>`;
+}
+function sumTip(q){
+ const [,a,op,b]=q.q.match(/^(\d+) ([+−×]) (\d+) = \?$/);
+ if(mt===9)return [`Denk aan ${a} groepjes van ${b}.`,`Tel ${b} steeds erbij. Doe dat ${a} keer.`];
+ if(mt===5)return [`Begin bij ${a}. ${b} is ${Number(b)/10} tientallen.`,op==='+'?'Tel die tientallen erbij.':'Haal die tientallen eraf.'];
+ const first=Number(a)+(op==='+'?q.splitFirst:-q.splitFirst);
+ return [`Spring van ${a} naar ${first}. Je gebruikt ${q.splitFirst} van de ${b}.`,
+  `Er blijft ${Number(b)-q.splitFirst} over. ${op==='+'?'Tel dat erbij':'Haal dat eraf'} vanaf ${first}.`];
+}
+function mathQuestion(){questionHelp=false;locked=false;stage=0;picks=[];clockH=12;clockM=0;let q=mq[mi];if(mt===5){let m=q.q.match(/^(\d+) ([+−]) (\d+)/);q.groups=[+m[1],+m[3]];q.op=m[2];}if(q.groups){delete q.steps;if(mm==='oefenen'&&roundPhase<3)q.steps=placeSteps(q);}if(mt===6&&q.line){let [a,k,r]=q.line;delete q.steps;if(mm==='oefenen'&&roundPhase<3){q.splitN=k+r;q.splitFirst=k;q.steps=[[`${a} + ? = ${a+k}`,k],[`Splits ${k+r}: ${k} + ? = ${k+r}`,r],[`${a+k} + ${r} = ?`,q.a]];}}page(mm==='toets'?'Rekentoets':'Rekenen oefenen',`<section class="math-game"><div class="mathbar"><small>${mathTopics[mt][1]}<br><b>Vraag ${mi+1} van ${mq.length}</b></small>${helpMarkup(q)}</div><div id="rekpanel" hidden></div>${practiceLabel(q)}<progress value="${mi}" max="${mq.length}"></progress><div class="sumhero"><span>✦</span><h2>${q.n!==undefined?escapeSplitQuestion(q):q.q}</h2><span>✦</span></div><p class="reading">${q.n!==undefined?`Hoeveel moet erbij om ${q.n} te krijgen?`:'Neem je tijd. Jij kunt dit!'}</p>${q.groups?(mm==='oefenen'&&roundPhase<3?placePicture(q):''):''}${mm==='oefenen'&&roundPhase<3&&q.frame!==undefined?frame(q.frame):''}${mm==='oefenen'&&roundPhase<3&&mt===9?visualAid(q):''}${q.clock?`<div id="clockface"></div><p style="text-align:center;font-size:14px">Sleep de wijzers</p><p id="clockval" style="text-align:center"></p><div class="grid">${button('Uur −','clockMove(0,-1)')}${button('Uur +','clockMove(0,1)')}${button('Minuten − 15','clockMove(1,-15)')}${button('Minuten + 15','clockMove(1,15)')}</div>`:q.cells?`<div class="puzzle">${q.cells.map((n,i)=>button(n,`puzzlePick(${i})`)).join('')}</div>`:`<div id="jumpvisual"></div><div id="completedsteps"></div><h3 id="mathstep"></h3><div id="splitvisual"></div><input id="mathinput" type="number" inputmode="numeric" placeholder="Jouw antwoord" aria-label="Jouw antwoord">`}${mm==='oefenen'&&[2,3,5,9].includes(mt)?tipMarkup(sumTip(q),' ontoggle="if(this.open)markHelp()"'):''}<p id="mathfeedback" aria-live="polite"></p><div id="mathnext">${button('Controleer mijn antwoord','mathCheck()','primary')}</div></section>`,'mathMenu(mt)');rekReset();splitStage(q);if(q.clock)clockDraw();if(q.steps)renderMathStep(q);let inp=document.querySelector('#mathinput');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')mathCheck()})}
 function mathRetryHint(q){
  if(q.clock)return 'Kijk eerst waar de lange wijzer hoort. Controleer daarna de korte wijzer.';
  if(q.n!==undefined)return `Begin bij ${q.part} en tel door tot ${q.n}. Hoeveel tel je erbij?`;
@@ -698,7 +710,7 @@ function home(){
  const subjects=isSara
   ? [...Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
   : [['🔢','Rekenen','mathHome()',1],['📚','Staal Taal','languageHome()',0],
-     ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🌿','Natuur','juliaNatureHome()',1],['🏆','Mijn prijzen','prizes()',2]];
+     ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const tiles=subjects.map(([icon,name,action,tone])=>
   button(`<span class="tileicon" aria-hidden="true">${icon}</span><strong>${name}</strong>`,action,`tile tile${tone}`));
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
@@ -715,7 +727,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.7'}};
+const profilePage=page;page=function(title,body,back){profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.9'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -917,7 +929,7 @@ function learningProgress(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
   ? Object.values(saraSubjects).map(({name,icon})=>[name,icon])
-  : [['Rekenen','🔢'],['Taal','📚'],['Begrijpend lezen','📖'],['Natuur','🌿']];
+  : [['Rekenen','🔢'],['Taal','📚'],['Begrijpend lezen','📖']];
  const rows=familyRows(activeProfile,'results',isSara?saraData.results:historyData).filter(validRound);
  const cards=subjects.map(([subject,icon])=>{
   const rounds=rows.filter(row=>portfolioSubject(row)===subject);
@@ -1349,7 +1361,7 @@ if(typeof window.addEventListener==='function'){
 }
 
 const schoolSubjects={
- julia:{math:'Rekenen',language:'Taal',reading:'Begrijpend lezen',spelling:'Spelling',nature:'Natuur'},
+ julia:{math:'Rekenen',language:'Taal',reading:'Begrijpend lezen',spelling:'Spelling'},
  sara:{math:'Rekenen',nature:'Natuur',language:'Taal',reading:'Begrijpend lezen'}
 };
 const schoolStorageKey='sz-school-exercises-v1';
@@ -1699,19 +1711,16 @@ async function schoolApprove(event){
  familyQueue();
  if(form.isConnected)parentView();
 }
-function juliaNatureHome(){
- page('🌿 Natuur',schoolButton('nature',false),'home()');
-}
-function schoolButton(subject,showFree=true){
+function schoolButton(subject){
  const count=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject).length;
  const school=button('📄 Oefenen met mijn schoolbladen',`schoolMenu('${subject}')`,'menu-item');
- return `<section class="subject-school-links">${iepRoute(subject)}${school}
+ return `<section class="subject-school-links">${subject==='math'&&activeProfile==='julia'?'':iepRoute(subject)}${school}
   <p class="portfolio-muted">Oefeningen uit jullie uploads voor dit vak${count?` · ${count} ${count===1?'onderdeel':'onderdelen'} klaar`:''}.</p>
- </section>${showFree?'<h2>Vrij oefenen</h2>':''}`;
+ </section><h2>Vrij oefenen</h2>`;
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
- return {math:'mathHome()',language:'languageHome()',reading:'readingHome()',spelling:'juliaSpellingHome()',nature:'juliaNatureHome()'}[subject];
+ return {math:'mathHome()',language:'languageHome()',reading:'readingHome()',spelling:'juliaSpellingHome()'}[subject];
 }
 function schoolMenu(subject){
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
@@ -1728,16 +1737,16 @@ function schoolMenu(subject){
 const iepSubjects={math:'Rekenen',reading:'Begrijpend lezen',spelling:'Spelling en taalverzorging'};
 const iepMath={
  julia:[
-  ['In de klas liggen 24 rode en 17 blauwe potloden. Hoeveel potloden zijn er samen?',41,'24 + 17 = 41.', 'Samen betekent dat je de aantallen rode en blauwe potloden bij elkaar telt.'],
-  ['Lina heeft 52 stickers. Ze geeft er 18 weg. Hoeveel houdt ze over?',34,'52 − 18 = 34.', 'Begin met het aantal stickers dat Lina heeft. Haal de stickers die ze weggeeft eraf.'],
-  ['Er staan 5 borden met elk 2 koekjes. Hoeveel koekjes zijn er in totaal?',10,'5 × 2 = 10.', 'Elk bord heeft evenveel koekjes. Je kunt voor ieder bord twee koekjes erbij tellen.'],
-  ['Een boek kost € 7. Je betaalt met € 10. Hoeveel euro krijg je terug?',3,'10 − 7 = 3.', 'Het wisselgeld is het verschil tussen wat je betaalt en wat het boek kost.'],
-  ['De les begint om 9:00 en duurt een half uur. Hoe laat is de les klaar?','9:30','Een half uur na 9:00 is 9:30.', 'Een half uur is 30 minuten. Tel die minuten bij de begintijd op.'],
-  ['Een lint is 36 cm lang. Je knipt er 10 cm af. Hoeveel centimeter blijft over?',26,'36 − 10 = 26.', 'Begin met de hele lengte. Trek het afgeknipte stuk ervan af.'],
-  ['Hoeveel kinderen kiezen samen appel en peer?',13,'8 + 5 = 13.', 'Zoek appel en peer op in de tabel. Tel alleen die twee aantallen bij elkaar.',[['Fruit','Kinderen'],['Appel',8],['Peer',5],['Banaan',4]]],
-  ['Hoeveel stemmen kreeg voetbal meer dan dansen?',6,'15 − 9 = 6.', 'Zoek voetbal en dansen op. Trek het kleinste aantal stemmen van het grootste af.',[['Sport','Stemmen'],['Voetbal',15],['Dansen',9],['Hockey',12]]],
-  ['Een bus heeft 30 stoelen. Er zitten 19 kinderen in. Hoeveel stoelen zijn leeg?',11,'30 − 19 = 11.', 'Van alle stoelen zijn er al een aantal bezet. Trek het aantal bezette stoelen af.'],
-  ['Je verdeelt 20 knikkers eerlijk over 4 kinderen. Hoeveel krijgt ieder kind?',5,'4 × 5 = 20.', 'Maak vier even grote groepjes. Verdeel de knikkers één voor één over de groepjes.']
+  ['In de klas liggen 24 rode en 17 blauwe potloden. Hoeveel potloden zijn er samen?',41,'24 + 17 = 41.', ['Zoek de twee aantallen. Er zijn 24 rode en 17 blauwe potloden.', 'Tel 24 en 17 bij elkaar op.']],
+  ['Lina heeft 52 stickers. Ze geeft er 18 weg. Hoeveel houdt ze over?',34,'52 − 18 = 34.', ['Begin met de 52 stickers van Lina.', 'Haal de 18 stickers die ze weggeeft eraf.']],
+  ['Er staan 5 borden met elk 2 koekjes. Hoeveel koekjes zijn er in totaal?',10,'5 × 2 = 10.', ['Denk aan 5 groepjes van 2 koekjes.', 'Tel voor elk bord 2 koekjes erbij.']],
+  ['Een boek kost € 7. Je betaalt met € 10. Hoeveel euro krijg je terug?',3,'10 − 7 = 3.', ['Begin met de € 10 waarmee je betaalt.', 'Haal de € 7 die het boek kost eraf.']],
+  ['De les begint om 9:00 en duurt een half uur. Hoe laat is de les klaar?','9:30','Een half uur na 9:00 is 9:30.', ['Een half uur is 30 minuten.', 'Begin om 9:00 en tel er 30 minuten bij.']],
+  ['Een lint is 36 cm lang. Je knipt er 10 cm af. Hoeveel centimeter blijft over?',26,'36 − 10 = 26.', ['Begin met het hele lint van 36 cm.', 'Haal het afgeknipte stuk van 10 cm eraf.']],
+  ['Hoeveel kinderen kiezen samen appel en peer?',13,'8 + 5 = 13.', ['Zoek appel en peer op in de tabel.', 'Tel de twee aantallen bij elkaar op.'],[['Fruit','Kinderen'],['Appel',8],['Peer',5],['Banaan',4]]],
+  ['Hoeveel stemmen kreeg voetbal meer dan dansen?',6,'15 − 9 = 6.', ['Zoek voetbal en dansen op in de tabel.', 'Trek het aantal stemmen voor dansen af van dat voor voetbal.'],[['Sport','Stemmen'],['Voetbal',15],['Dansen',9],['Hockey',12]]],
+  ['Een bus heeft 30 stoelen. Er zitten 19 kinderen in. Hoeveel stoelen zijn leeg?',11,'30 − 19 = 11.', ['Begin met alle 30 stoelen.', 'Haal de 19 bezette stoelen eraf.']],
+  ['Je verdeelt 20 knikkers eerlijk over 4 kinderen. Hoeveel krijgt ieder kind?',5,'4 × 5 = 20.', ['Maak 4 groepjes, één voor elk kind.', 'Verdeel de 20 knikkers eerlijk en tel hoeveel er in één groepje liggen.']]
  ],
  sara:[
   ['Hoeveel boeken zijn op dinsdag en woensdag samen uitgeleend?',58,'26 + 32 = 58.', 'Lees de twee gevraagde dagen af in de tabel en tel die aantallen op.',[['Dag','Boeken'],['Maandag',18],['Dinsdag',26],['Woensdag',32]]],
@@ -1760,10 +1769,10 @@ function contextVariants(child){
   const groups=3+index,each=2+index%4;
   if(child==='julia'){
    questions.push(
-    {prompt:`${name} heeft ${a} stickers en krijgt er ${b} bij. Hoeveel heeft ${name} nu?`,answer:String(a+b),explanation:`${a} + ${b} = ${a+b}.`,tip:'Tel het aantal dat erbij komt op bij het aantal waarmee je begint.'},
-    {prompt:`De bibliotheek heeft ${a} stripboeken. Er worden ${b} boeken uitgeleend. Hoeveel stripboeken blijven er staan?`,answer:String(a-b),explanation:`${a} − ${b} = ${a-b}.`,tip:'Haal de uitgeleende boeken van het totale aantal af.'},
-    {prompt:`Er zijn ${groups} zakjes met in elk zakje ${each} knikkers. Hoeveel knikkers zijn er samen?`,answer:String(groups*each),explanation:`${groups} × ${each} = ${groups*each}.`,tip:'Tel voor elk zakje hetzelfde aantal knikkers erbij.'},
-    {prompt:'Hoeveel kinderen kiezen samen tekenen en knutselen?',answer:String(a+b),explanation:`${a} + ${b} = ${a+b}.`,tip:'Zoek de twee activiteiten op in de tabel en tel die aantallen bij elkaar.',table:[['Activiteit','Kinderen'],['Tekenen',a],['Knutselen',b],['Zingen',each]]}
+    {prompt:`${name} heeft ${a} stickers en krijgt er ${b} bij. Hoeveel heeft ${name} nu?`,answer:String(a+b),explanation:`${a} + ${b} = ${a+b}.`,tip:['Kijk hoeveel stickers er eerst zijn en hoeveel erbij komen.', 'Tel de twee aantallen bij elkaar op.']},
+    {prompt:`De bibliotheek heeft ${a} stripboeken. Er worden ${b} boeken uitgeleend. Hoeveel stripboeken blijven er staan?`,answer:String(a-b),explanation:`${a} − ${b} = ${a-b}.`,tip:['Begin met het aantal stripboeken in de bibliotheek.', 'Haal het aantal uitgeleende stripboeken eraf.']},
+    {prompt:`Er zijn ${groups} zakjes met in elk zakje ${each} knikkers. Hoeveel knikkers zijn er samen?`,answer:String(groups*each),explanation:`${groups} × ${each} = ${groups*each}.`,tip:['Kijk hoeveel zakjes er zijn en hoeveel knikkers in één zakje zitten.', 'Tel voor elk zakje dat aantal knikkers erbij.']},
+    {prompt:'Hoeveel kinderen kiezen samen tekenen en knutselen?',answer:String(a+b),explanation:`${a} + ${b} = ${a+b}.`,tip:['Zoek tekenen en knutselen op in de tabel.', 'Tel de twee aantallen bij elkaar op.'],table:[['Activiteit','Kinderen'],['Tekenen',a],['Knutselen',b],['Zingen',each]]}
    );
   }else{
    const price=36+index*4, discount=price/4;
@@ -1841,7 +1850,7 @@ function iepStart(subject){
  const shared=schoolRecords().filter(set=>set.child===child&&set.subject===subject&&set.includeIep===true)
   .flatMap(set=>set.questions);
  questions.unshift(...shuffle(shared).slice(0,2).map(q=>({...q,tip:subject==='math'
-  ?'Kijk wat er gevraagd wordt. Welke getallen heb je nodig en welke bewerking past erbij?':q.tip})));
+  ?['Lees de vraag en zoek de getallen die je nodig hebt.', 'Kies de bewerking die bij de vraag past en reken uit.']:q.tip})));
  const scope=child+':extra:'+subject;
  const normalCount={math:10,reading:8,spelling:12}[subject];
  const count=normalCount+Math.min(shared.length,2);
@@ -1889,7 +1898,7 @@ function schoolQuestion(){
  `<label for="school-answer">Jouw antwoord</label>
  <input id="school-answer" required autocomplete="off" ${set.subject==='math'&&/^[-\d.,]+$/.test(q.answer)?'inputmode="decimal"':''}>`}
 
- ${set.contextMath&&q.tip?`<details class="school-tip"><summary>💡 Tip</summary><p>${esc(q.tip)}</p></details>`:''}
+ ${set.contextMath&&q.tip?`${tipMarkup(q.tip)}`:''}
  <p id="school-feedback" role="status"></p><button class="primary" id="school-check">Controleer mijn antwoord</button>
  </form></section>`,schoolBack(set.subject));
 }
@@ -2034,5 +2043,5 @@ function juliaSpellingNext(){
  page('Spelling afgerond',rewardRound(label,correct,total)+`<section><h2>${correct} van ${total} goed</h2>${button('Nieuwe ronde',`juliaSpellingStart(${round.topic})`,'primary')}</section>`,'juliaSpellingHome()');
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.7',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.9',{updateViaCache:'none'}).catch(()=>{});
 </script></html>
