@@ -257,7 +257,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.6</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.7</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -479,7 +479,7 @@ const mathGroups=[
 function mathHome(){
  mathResumeSave();
  const entries=mathGroups.map((g,i)=>button(`<span class="math-category-icon">${g.icon}</span><span class="math-category-copy"><strong>${g.title}</strong><span>${g.desc}</span></span><span class="math-choice-arrow">›</span>`,`mathCategory(${i})`,`math-category ${g.tone}`)).join('');
- page('Rekenwereld 🔢',`${button('<strong>🌿 Rekentuin</strong><small>Uitleg en rondes van 5 sommen</small>','gardenHome()','garden-launch')}<nav class="math-category-list">${entries}</nav><div class="math-menu-tools">${button('⏱️ Temporekenen','tempoMenu()')}${button('🎯 10 minuten spelen',"dailyMenu('math')")}</div><div class="math-menu-tools">${button('📖 Verhaaltjessommen en tabellen',"iepStart('math')")}${button('IEP-oefentoets',"iepExamStart('math')")}</div>`);
+ page('Rekenwereld 🔢',`${button('<strong>🌿 Rekentuin</strong><small>Uitleg en rondes van 5 sommen</small>','gardenHome()','garden-launch')}<details><summary style="padding:14px;font-weight:700">Vrij oefenen · ook grotere sommen en de klok</summary><nav class="math-category-list">${entries}</nav></details><div class="math-menu-tools">${button('⏱️ Temporekenen','tempoMenu()')}${button('🎯 10 minuten tot 20',"dailyMenu('math')")}</div><div class="math-menu-tools">${button('📖 Verhaaltjessommen en tabellen',"iepStart('math')")}${button('Oefentoets tot 20',"iepExamStart('math')")}</div>`);
 }
 const gardenLessons=[
  {title:'Hoeveel moet erbij?',icon:'🌱',example:'Er staan 5 planten. Hoeveel komen erbij om er 8 te krijgen?',solution:'Tel door: 6, 7, 8. Er komen 3 planten bij.',cells:[5,8],tip:'Tel vanaf het aantal dat er al staat verder tot het doelgetal.'},
@@ -1081,8 +1081,15 @@ const originalTheme=theme;theme=function(i){if(lockedSubjects.has("language"))re
 let dailyStore={};try{dailyStore=JSON.parse(localStorage.getItem('julia-daily-v1')||'{}')}catch(e){}let dailyActive=null,dailyOn=false,dailyLast=Date.now();
 const dailyDate=()=>new Date().toLocaleDateString('en-CA');
 function dailySave(){try{localStorage.setItem('julia-daily-v1',JSON.stringify(dailyStore))}catch(e){}}
-function dailyOptions(kind){return kind==='math'?[[0,0,'Hoeveel moet erbij? · tot 10'],[0,1,'Hoeveel moet erbij? · tot 20'],[1,0,'Aanvullen tot 10'],...[2,3].flatMap(m=>[0,1,2].map(v=>[m,v,mathTopics[m][1]+' – via '+['10','20','30–90'][v]])),[4,0,'Tientallen en eenheden'],[5,0,'Optellen tot 100'],[5,1,'Aftrekken tot 100'],...[6,7,8,9].map(m=>[m,0,mathTopics[m][1]])]:THEMES.map((x,i)=>[i,0,x.name])}
-function dailyState(k){let s=dailyStore[k];if(!s||s.date!==dailyDate()){s=dailyStore[k]={date:dailyDate(),choices:s?.choices||[],seconds:0,index:0,count:0,done:false,snapshot:null,days:s?.days||{}};dailySave()}return s}
+function allDailyOptions(kind){return kind==='math'?[[0,0,'Hoeveel moet erbij? · tot 10'],[0,1,'Hoeveel moet erbij? · tot 20'],[1,0,'Aanvullen tot 10'],...[2,3].flatMap(m=>[0,1,2].map(v=>[m,v,mathTopics[m][1]+' – via '+['10','20','30–90'][v]])),[4,0,'Tientallen en eenheden'],[5,0,'Optellen tot 100'],[5,1,'Aftrekken tot 100'],...[6,7,8,9].map(m=>[m,0,mathTopics[m][1]])]:THEMES.map((x,i)=>[i,0,x.name])}
+function dailyOptions(kind){const opts=allDailyOptions(kind);return kind==='math'?opts.filter(([m,v])=>m<2||((m===2||m===3)&&v===0)):opts}
+function dailyState(k){if(k==='math'&&dailyStore[k]&&!dailyStore[k].basis20){
+ const d=dailyStore[k],old=allDailyOptions(k),now=dailyOptions(k);
+ const map=i=>now.findIndex(a=>a[0]===old[i]?.[0]&&a[1]===old[i]?.[1]);
+ d.choices=d.choices.map(map).filter(i=>i>=0);
+ if(d.snapshot){const n=map(d.snapshot.choice);if(n<0)d.snapshot=null;else d.snapshot.choice=n}
+ d.basis20=true;dailySave()
+}let s=dailyStore[k];if(!s||s.date!==dailyDate()){s=dailyStore[k]={date:dailyDate(),basis20:true,choices:s?.choices||[],seconds:0,index:0,count:0,done:false,snapshot:null,days:s?.days||{}};dailySave()}return s}
 function dailyMenu(k){if(lockedSubjects.has(k))return lockedSubjectPage();let s=dailyState(k),opts=dailyOptions(k);page(k==='math'?'Mijn rekenmoment 🎯':'Mijn taalmoment 🎯',`<section><h2>10 minuten oefenen</h2><p>${s.done?'✓ Vandaag klaar!':Math.min(10,Math.floor(s.seconds/60))+' van 10 minuten'}</p><progress max="600" value="${Math.min(600,s.seconds)}"></progress><p>Kies je onderdelen</p>${opts.map(([m,v,n],i)=>`<label style="display:flex;align-items:center;gap:12px;padding:10px 0"><input style="width:22px;height:22px" type="checkbox" ${s.choices.includes(i)?'checked':''} onchange="dailySelect('${k}',${i},this.checked)">${esc(n)}</label>`).join('')}${button(s.done?'Extra oefenen':s.snapshot?'Ga verder':'Start mijn oefenmoment',`dailyBegin('${k}')`,'primary')}<p><small>${s.count} vragen vandaag gemaakt</small></p></section>`,k==='math'?'mathHome()':'languageHome()')}
 function dailySelect(k,i,on){let s=dailyState(k);s.choices=on?[...new Set([...s.choices,i])]:s.choices.filter(x=>x!==i);if(s.snapshot&&!s.choices.includes(s.snapshot.choice))s.snapshot=null;dailySave()}
 function dailyBegin(k){if(lockedSubjects.has(k))return lockedSubjectPage();let s=dailyState(k);if(!s.choices.length){alert('Kies minstens één onderdeel.');return}if(s.done){s.seconds=0;s.done=false;s.snapshot=null}dailyActive=k;dailyOn=true;dailyLast=Date.now();if(s.snapshot){let x=s.snapshot;s.current=x.choice;if(k==='math'){mt=x.mt;mathVariant=x.v;mm='oefenen';mq=x.items;mi=x.pos;ms=x.ms;roundPhase=x.phase;roundHelp=x.help;independentCorrect=x.ind;mathWrong=x.wrong;if(x.answered){dailyAdvance();return}mathQuestion()}else{t=x.mt;mode='oefenen';items=x.items;pos=x.pos;answers=x.answers;if(x.answered){dailyAdvance();return}question()}}else dailyNew()}
@@ -1483,7 +1490,7 @@ parentView=function(){
     ${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
     ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()}
-    ${taskParentMarkup()}
+    <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. Dit is de selectie voor de missie, de mix en de rekenoefentoets. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Eerst afstemmen</b> · Grotere sommen, tafels, kwartieren en puzzels staan bij vrij oefenen. Kies die als Julia ze al heeft gehad. Voor haar ontbreekt een volledig overzicht van de schooldoelen.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${praiseSoundSettings()}
     ${familyMarkup()}
@@ -2564,10 +2571,22 @@ function iepRoute(subject){
 function iepChoice([prompt,answer,options,explanation]){
  return {prompt,answer,options,explanation};
 }
+function juliaJanuary(){
+ const rows=[],names=['Noor','Sam','Lina','Amir','Sofia','Milan','Nora','Daan','Liv','Yara'];
+ for(let i=0;i<10;i++){
+  const name=names[i],a=5+i%5,b=2+i,total=a+b;
+  const plus=[ 'Zoek de twee aantallen.', 'Tel de aantallen bij elkaar op.'];
+  rows.push({prompt:name+' heeft '+a+' stickers en krijgt er '+b+' bij. Hoeveel zijn het er nu?',answer:String(total),explanation:a+' + '+b+' = '+total+'.',tip:plus},
+   {prompt:'Er zitten '+total+' vogels op een tak. Er vliegen er '+b+' weg. Hoeveel blijven er zitten?',answer:String(a),explanation:total+' − '+b+' = '+a+'.',tip:['Begin bij alle vogels.','Trek de vogels die wegvliegen ervan af.']},
+   {prompt:name+' heeft '+a+' knikkers. Hoeveel zijn er nog nodig om er '+total+' te hebben?',answer:String(b),explanation:a+' + '+b+' = '+total+'.',tip:['Begin met de knikkers die er al zijn.','Tel verder tot het totaal.']},
+   {prompt:'Hoeveel kinderen kiezen bij '+name+' samen voor appel en peer?',table:[['Fruit','Kinderen'],['Appel',a],['Peer',b],['Banaan',3]],answer:String(total),explanation:a+' + '+b+' = '+total+'.',tip:['Lees de rijen appel en peer.','Tel die twee aantallen bij elkaar op.']})
+ }
+ return rows
+}
 function iepStart(subject,exam=false){if(lockedSubjects.has(subject))return lockedSubjectPage();
  const child=activeProfile;
  let questions;
- if(subject==='math'){
+ if(child==='julia'&&subject==='math'){questions=shuffle(juliaJanuary())}else if(subject==='math'){
   const originals=iepMath[child].map(([prompt,answer,explanation,tip,table])=>(
    {prompt,answer:String(answer),explanation,tip,table}
   ));
@@ -2584,11 +2603,11 @@ function iepStart(subject,exam=false){if(lockedSubjects.has(subject))return lock
    })));
   questions=shuffle([...original,...iepSpelling[child].map(iepChoice)]);
  }
- const shared=schoolRecords().filter(set=>set.child===child&&set.subject===subject&&set.includeIep===true)
+ const shared=child==='julia'&&subject==='math'?[]:schoolRecords().filter(set=>set.child===child&&set.subject===subject&&set.includeIep===true)
   .flatMap(set=>set.questions);
  if(!exam)questions.unshift(...shuffle(shared).slice(0,2).map(q=>({...q,tip:subject==='math'
   ?['Lees de vraag en zoek de getallen die je nodig hebt.', 'Kies de bewerking die bij de vraag past en reken uit.']:q.tip})));
- const scope=child+':extra:'+subject;
+ const scope=child+':extra:'+subject+(subject==='math'?':basis20':'');
  const normalCount={math:10,reading:8,spelling:12}[subject];
  const count=exam?normalCount*2:normalCount+Math.min(shared.length,2);
  questions=exam?shuffle(questions).slice(0,count):practicePlan(scope,questions,count,practicePromptKey,true);
@@ -2805,8 +2824,8 @@ function iepExamStart(subject){iepStart(subject,true)}
 function iepExamInit(subject,questions){
  const child=activeProfile;
  if(subject==='math'){
- const pairs=child==='julia'?[['8 + 7','15'],['20 − 8','12'],['4 × 3','12']]:[['25% van 80','20'],['0,5 × 60','30'],['3/4 van 80','60']];
- pairs[2]=child==='julia'?['4 × 4','16']:['3/4 van 80','60'];
+ const pairs=child==='julia'?[['8 + 7','15'],['20 − 8','12'],['8 + 4','12']]:[['25% van 80','20'],['0,5 × 60','30'],['3/4 van 80','60']];
+ pairs[2]=child==='julia'?['9 + 7','16']:['3/4 van 80','60'];
  questions.push({prompt:'Verbind elke som met het juiste antwoord.',pairs,answer:pairs.map(x=>x[1]).join('|')});
  }
  iepExam={subject,child,questions,answers:{},pos:0,part:0,start:0};
@@ -2880,9 +2899,9 @@ function previousWrap(render,advance,kind,index,round){const r=render(),n=advanc
 
 
 let tempoType=0,tempoMinutes=1,tempoRun=null,tempoTimer=null;
-const tempoNames=['Plus en min tot 10','Plus en min tot 20','Splitsen en aanvullen','Tafels 2, 5 en 10','Gemengde sommen'];
+const tempoNames=['Plus en min tot 10','Plus en min tot 20','Splitsen en aanvullen','Extra · tafels 2, 5 en 10','Gemengd tot 20'];
 function tempoMenu(){clearInterval(tempoTimer);tempoRun=null;page('⏱️ Temporekenen',`<section><p>Reken vlot, maar kijk goed naar elke som.</p><label>Soort sommen<select id="tempo-type" style="width:100%;padding:12px">${tempoNames.map((n,i)=>`<option value="${i}" ${i===tempoType?'selected':''}>${n}</option>`).join('')}</select></label><p>Kies je tijd:</p><div class="grid">${[1,2,3].map(n=>button(n+' min',`tempoStart(${n})`,'primary')).join('')}</div></section>`,'mathHome()')}
-function tempoMake(type){if(type===4)type=rnd(0,3);let n,a,b;if(type===2){n=rnd(5,20);a=rnd(1,n-1);return {prompt:`${a} + ? = ${n}`,answer:String(n-a)}}if(type===3){a=rnd(1,10);b=[2,5,10][rnd(0,2)];return {prompt:`${a} × ${b} = ?`,answer:String(a*b)}}n=rnd(2,type===0?10:20);a=rnd(1,n-1);b=n-a;return rnd(0,1)?{prompt:`${a} + ${b} = ?`,answer:String(n)}:{prompt:`${n} − ${a} = ?`,answer:String(b)}}
+function tempoMake(type){if(type===4)type=rnd(0,2);let n,a,b;if(type===2){n=rnd(5,20);a=rnd(1,n-1);return {prompt:`${a} + ? = ${n}`,answer:String(n-a)}}if(type===3){a=rnd(1,10);b=[2,5,10][rnd(0,2)];return {prompt:`${a} × ${b} = ?`,answer:String(a*b)}}n=rnd(2,type===0?10:20);a=rnd(1,n-1);b=n-a;return rnd(0,1)?{prompt:`${a} + ${b} = ?`,answer:String(n)}:{prompt:`${n} − ${a} = ?`,answer:String(b)}}
 function tempoStart(n){tempoType=Number(document.querySelector('#tempo-type').value);tempoMinutes=n;tempoRun={end:Date.now()+n*60000,rows:[],q:tempoMake(tempoType)};tempoRender();clearInterval(tempoTimer);tempoTimer=setInterval(tempoTick,200)}
 function tempoTick(){if(!tempoRun||!document.querySelector('#tempo-clock')){clearInterval(tempoTimer);return}let left=Math.max(0,Math.ceil((tempoRun.end-Date.now())/1000));document.querySelector('#tempo-clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)tempoFinish()}
 function tempoRender(){let r=tempoRun;page('Temporekenen',`<section><div style="display:flex;justify-content:space-between"><small>Som ${r.rows.length+1}</small><strong id="tempo-clock"></strong></div><h2 style="text-align:center;font-size:36px">${esc(r.q.prompt)}</h2><form onsubmit="event.preventDefault();tempoSubmit()"><input id="tempo-answer" inputmode="numeric" autocomplete="off" style="width:100%;font:inherit;font-size:26px;text-align:center;padding:12px;box-sizing:border-box" aria-label="Jouw antwoord" placeholder="Jouw antwoord"><button class="primary" style="width:100%;margin-top:12px;text-align:center">Volgende som</button></form></section>`,'tempoMenu()');tempoTick();document.querySelector('#tempo-answer')?.focus()}
@@ -2900,6 +2919,12 @@ function lockedSubjectPage(){
 function taskRead(child){
  try{
   const tasks=JSON.parse(localStorage.getItem(taskStorage))?.[child]||{};
+  if(child==='julia')for(const key of ['math','mission','mix']){
+    const t=tasks[key];if(!t)continue;
+    const match=q=>dailyOptions('math').findIndex(([m,v])=>m===q.i&&v===(q.v||0));
+    if(t.questions.some(q=>q.math&&match(q)<0))delete tasks[key];
+    else if(key==='math')t.topics=[...new Set(t.questions.map(match))];
+  }
   const mix=tasks.mix;
   if(mix&&!mix.finished&&mix.questions.length>mixQuestionLimit){
    mix.questions=mix.questions.slice(0,Math.max(mixQuestionLimit,mix.answers.length));

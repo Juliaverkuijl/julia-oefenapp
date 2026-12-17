@@ -238,7 +238,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .task-status:empty{display:none}
 .jp{color:#193758;text-align:left}.jp section,.jpBox,.jpGroup{border:1px solid #d5e4ef;border-radius:16px;background:white;padding:13px;margin:10px 0;box-shadow:0 3px 6px #143b6a08}.jpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jpBox{margin:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between}.jp small{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:#415976}.jpLine{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.jp summary{cursor:pointer;font-weight:700;color:#205697;padding:5px 0}.jpGroup{border-left:5px solid var(--ink)}.jpGroup summary{color:var(--ink)}.jpGroup summary span{float:right}.jp progress{display:block;width:100%;height:8px;margin:9px 0 2px;accent-color:var(--ink,#198269)}.jp button{font-size:14px;width:100%;margin:7px 0 0;min-height:44px;padding:8px}.jp article{border-top:1px solid #dce5ef;padding:14px 0}.jp p{font-size:14px;margin:5px 0}.jp .jpTag{padding:3px 8px;border-radius:9px;background:#edf2f7}.jp .s0{background:#d9f6e8;color:#096242}.jp .s1{background:#fff1b6;color:#805400}.jp .s2{background:#ffe5e5;color:#a52a38}.jp .s4{background:#deeafe;color:#205297}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.10</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.11</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1205,7 +1205,7 @@ function methodResultsRows(data){
 function saraSchoolResultsMarkup(){
  const data=methodResultsRead(saraSchoolResultsKey);
  const settings=saraMixFocusSettings();
- const topics=[...saraFocusTopics,...saraJanuaryGoals.map(i=>({subject:'math',topics:[i],test:'Rekenen',match:null}))];
+ const topics=[...saraFocusTopics.filter(t=>!lockedSubjects.has(t.subject)),...saraJanuaryGoals.map(i=>({subject:'math',topics:[i],test:'Rekenen',match:null}))];
  const focus=topics.map(({subject,topics,label,test,match})=>{
   const id=saraMixFocusId(subject,topics[0]);
   const name=label||saraSubjects[subject].topics[topics[0]];
@@ -1246,7 +1246,7 @@ const saraMathMenuGroups=[
  ['Blok 4',[13,14,15,16,17]],
  ['Stappenplan',[18]]
 ];
-function saraMenu(k){
+function saraMenu(k){if(lockedSubjects.has(k))return lockedSubjectPage();
  ss=k;
  if(k==='math'){
   page('🔢 Rekenen',`<div class="sara-math-menu">
@@ -1492,7 +1492,7 @@ function saraJanuaryTaskStats(questions,answers,subject){
  return stats;
 }
 
-const saraRouteSubjects=['math','language','reading'];
+const saraRouteSubjects=['math','reading'];
 const saraRouteTopics={math:[...saraJanuaryGoals],language:[1,2],reading:[0,1,2]};
 const saraRouteHints={math:[
  ['Bekijk de rechthoek. De lengte staat bovenaan en de breedte staat aan de zijkant.','Omtrek: tel de vier zijden op. Oppervlakte: vermenigvuldig lengte en breedte.'],
@@ -1503,7 +1503,7 @@ const saraRouteHints={math:[
  ['Lees de zin: Morgen leest Sara een boek.','Zet de zin in het verleden. Leest wordt las, dus leest is de persoonsvorm. Wie leest? Sara is het onderwerp.'],
  ['Kijk naar de woordgroep: de rode jas.','Jas is een zelfstandig naamwoord. Rode beschrijft de jas en is een bijvoeglijk naamwoord.']
 ],reading:[['Lees eerst de tekst en bekijk waar elk stukje over gaat.','Zoek de woorden uit de vraag terug en lees ook de zin ervoor en erna.']]};
-const saraSpeedLabels={tables:'Slim vermenigvuldigen',scale:'Breukenkaart',verbs:'Werkwoordsvormen'};
+const saraSpeedLabels={tables:'Slim vermenigvuldigen',scale:'Breukenkaart'};
 let saraRoundContext=null;
 const saraBlockGoals=[
  [13,'Grote getallen','Getallen tot in de miljarden ordenen, in cijfers schrijven en schattend plaatsen of aflezen op een getallenlijn.'],
@@ -1566,15 +1566,15 @@ function saraBlock4Pool(topic){if(topic>=19)return schoolPool(topic);
  const unit=(question,answer,why)=>choose(question,answer,['duizend','miljoen','miljard'].filter(s=>s!==answer),why);
  const jug=(a,b,d,c,wrong)=>fraction('Samen 1 liter. Hoeveel liter moet er in de derde kan?',c,wrong,
   'Tel de eerste twee hoeveelheden op en trek dat af van 1 liter.',{kind:'jugs',a,b,d});
- const row=(labels,c,options,why)=>fraction('Welk getal hoort op de lege plek?',c,options,why,{kind:'row',labels});
- const table=(rows,c,options,why)=>fraction('Welke breuk hoort bij het vraagteken?',c,options,why,{kind:'table',rows});
+ const row=(labels,c,options,why)=>fraction('De sprongen zijn even groot. Welk getal ontbreekt?',c,options,why,{kind:'row',labels});
+ const table=(rows,c,options,why)=>fraction('De eerste drie vakjes zijn samen het laatste getal. Welke breuk ontbreekt?',c,options,why,{kind:'table',rows});
  switch(topic){
  case 13:return [
   closest(4000000,[4000010,4000006,3999996]),closest(2200000,[2198000,2205000,2203000]),
   closest(3500000,[3499000,3499090,3500100]),closest(23850000,[23850400,23849500,23890099]),
   closest(8615000,[8614800,8614850,8615100]),closest(450200000,[500000000,400000000,455700000]),
   line(1000000,100000,0),line(2000000,100000,1),line(5000000,100000,2),line(1000000000,100000000,1),
-  unit('7.595.000.000 is meer dan 7 …','miljard','Een miljard is 1.000.000.000.'),
+  unit('7.595.000.000 ligt tussen 7 en 8 …','miljard','Een miljard is 1.000.000.000.'),
   unit('39.999.900 is bijna 40 …','miljoen','40 miljoen is 40.000.000.'),
   unit('2 kilometer is 2 … meter.','duizend','1 kilometer is 1000 meter.'),
   unit('54.000.000.000 is precies 54 …','miljard','Tel negen nullen achter 54.'),
@@ -1684,7 +1684,7 @@ function saraTodayHome(){
     button('Begin →',"saraTodayStart('"+subject+"')",'primary')+button('Eerst uitleg',"saraTodayExplain('"+subject+"',0)")+'</div></details>';
  }).join('');
  const quick=Object.entries(saraSpeedLabels).map(([key,title],i)=>button('<span aria-hidden="true">'+['✖️','🔟','✍️'][i]+'</span><strong>'+title+'</strong>',"saraSpeedStart('"+key+"')",'sara-today-quick-card')).join('');
- page('Vandaag oefenen','<section class="sara-route-status"><strong>'+done.size+' van 3 vakken afgerond</strong><progress aria-label="Vandaag afgerond" max="3" value="'+done.size+'"></progress></section><div class="sara-today-cards">'+cards+'</div><section class="sara-today-quick"><h2>Vlot oefenen</h2><div class="sara-today-quick-grid">'+quick+'</div></section>'+button('📊 Mijn leerroute','saraLearningRoute()','sara-today-progress'));
+ page('Vandaag oefenen','<section class="sara-route-status"><strong>'+done.size+' van 2 vakken afgerond</strong><progress aria-label="Vandaag afgerond" max="2" value="'+done.size+'"></progress></section><div class="sara-today-cards">'+cards+'</div><section class="sara-today-quick"><h2>Vlot oefenen</h2><div class="sara-today-quick-grid">'+quick+'</div></section>'+button('📊 Mijn leerroute','saraLearningRoute()','sara-today-progress'));
 }
 function saraTodayExplain(subject,step){
  const index=saraRouteIndex(subject), topic=saraRouteTopics[subject][index];
@@ -1744,7 +1744,7 @@ function saraGraphMarkup(question){
  return '<figure class="sara-graph" role="img" aria-label="Staafdiagram bezoekers. '+question.graph.map((v,i)=>labels[i]+': '+v).join(', ')+'"><figcaption>Bezoekers</figcaption><div class="sara-graph-body" aria-hidden="true"><div class="sara-graph-axis">'+[20,15,10,5,0].map(v=>'<span>'+v+'</span>').join('')+'</div><div class="sara-graph-bars">'+question.graph.map(v=>'<div><span style="height:'+v*5+'%"></span></div>').join('')+'</div><div class="sara-graph-days">'+labels.map(d=>'<span>'+d+'</span>').join('')+'</div></div></figure>';
 }
 
-function saraStart(mode,context=null){
+function saraStart(mode,context=null){if(lockedSubjects.has(ss))return lockedSubjectPage();
  saraRoundContext=context?.january?{...context,goalDay:missionDate()}:context;
  smode=mode;
  spassage=ss==='reading'?saraPassages[si].text:'';
@@ -1752,7 +1752,7 @@ function saraStart(mode,context=null){
   sitems=practicePlan(saraPracticeScope(),saraSpeedPool(context.speed),6,saraPracticeKey);
  }else if(ss==='math'){
   const pool=si>=13&&si!==18?shuffle(saraBlock4Pool(si)):Array.from({length:80},()=>saraMath(si));
-  sitems=practicePlan(saraPracticeScope(),pool,context?6:10,saraPracticeKey,!context?.january);
+  sitems=practicePlan(saraPracticeScope(),pool,context?6:10,saraPracticeKey,false);
  }else{
   const raw=ss==='reading'?saraPassages[si].qs:ss==='language'?saraLanguage[si]:ss==='nature'?saraNature:saraSpellingRows(si);
   const pool=(ss==='reading'?raw:shuffle(raw)).map(x=>sq(...x));
@@ -1799,7 +1799,7 @@ function home(){
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
  page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">
-  ${isSara?`<div class="grid">${button('<strong>Vandaag oefenen</strong><small>Rekenen, taal en lezen</small>','saraTodayHome()','sara-today-tile')}${button(janTile(),'saraJanuaryHome()','sara-today-tile')}</div>`:''}
+  ${isSara?`<div class="grid">${button('<strong>Vandaag oefenen</strong><small>Rekenen en lezen</small>','saraTodayHome()','sara-today-tile')}${button(janTile(),'saraJanuaryHome()','sara-today-tile')}</div>`:''}
   <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
    ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
@@ -1831,7 +1831,7 @@ parentView=function(){
     ${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
     ${isSara?'<section class="parent-panel">'+button('📌 Voortgang IEP januari','saraJanuaryHome(true)')+'</section>'+saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()}
-    ${taskParentMarkup()}
+    <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Schoolmateriaal</b> · Blok 1, 2 en 4, de tien stappen van 12 × 64 en de breukenkaart. De 15 doelen zijn gekoppeld aan deze bladen. De vragen bevatten ook varianten met andere getallen.</p><p><b>Vrij oefenen</b> · Natuur blijft apart. Begrijpend lezen oefent onder andere tekstverbanden en samenvatten. De leesvragen tellen niet mee voor de rekendoelen.</p><p><b>Op slot</b> · Taal en spelling zijn ook uit de automatische rondes gehaald.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${praiseSoundSettings()}
     ${familyMarkup()}
@@ -3262,7 +3262,7 @@ function taskRead(child){
   if(child==='sara'){
    for(const k of ['math','mix','mission']){
     const t=tasks[k];if(!t)continue;
-    if(t.questions.some(q=>(k==='math'||q.subject==='math')&&!saraJanuaryGoals.includes(q.i)))delete tasks[k];
+    if(t.questions.some(q=>(k==='math'||q.subject==='math')?!saraJanuaryGoals.includes(q.i):q.subject!=='reading'))delete tasks[k];
     else if(k==='math')t.topics=[...new Set(t.questions.map(q=>saraJanuaryGoals.indexOf(q.i)))];
    }
   }
@@ -3289,7 +3289,7 @@ function taskOptions(child,subject){
  if(subject==='reading')return readingTexts.map(({title:label},i)=>({label,i}));
  return dailyOptions('math').map(([i,v,label])=>({label,i,v}));
 }
-function taskKinds(child){return child==='sara'?['math','reading','language','spelling','nature']:['math','reading']}
+function taskKinds(child){return ['math','reading']}
 function taskCountLabel(subject,count){
  return count+' '+(subject==='math'?(count===1?'som':'sommen'):(count===1?'vraag':'vragen'));
 }
@@ -3469,13 +3469,20 @@ function missionStart(){const child=activeProfile,old=taskRead(child).mission,da
   const dayIndex=Math.floor(Date.UTC(...day.split('-').map((part,i)=>Number(part)-(i===1?1:0)))/86400000);
   const priority=saraJanuaryGoals.filter(topic=>!saraGoalReport(topic,saraRouteGoalRows()).done);
   const rotating=priority.length?priority:saraJanuaryGoals;
-  const topics=[['math',rotating[dayIndex%rotating.length]],['math',24],['language',1],['math',25],['reading',rnd(0,saraPassages.length-1)],['spelling',0],['math',23],['language',2],['math',rotating[(dayIndex+1)%rotating.length]],['reading',rnd(0,saraPassages.length-1)]];
+  const topics=Array.from({length:10},(_,k)=>[ 'math',rotating[(dayIndex+k)%rotating.length]]);
   const seen=new Set(), questions=[];
   for(const [subject,i] of topics){
    const pool=taskPool(child,subject,taskOptions(child,subject).find(o=>o.i===i));
    const history=practiceHistory('sara:'+subject+':'+i);
    const item=shuffle(pool).sort((a,b)=>Number(Boolean(history[practicePromptKey(b.item)]?.wrong))-Number(Boolean(history[practicePromptKey(a.item)]?.wrong))).find(q=>!seen.has(q.item.q));
    if(item){seen.add(item.item.q);questions.push({...item,subject,i});}
+  }
+  if(questions.length<10){
+   for(const i of shuffle(saraJanuaryGoals)){
+    const q=taskPool(child,'math',taskOptions(child,'math').find(o=>o.i===i)).find(x=>!seen.has(x.item.q));
+    if(q){questions.push({...q,subject:'math',i});seen.add(q.item.q)}
+    if(questions.length===10)break;
+   }
   }
   if(taskWrite(child,'mission',{id:Date.now(),day,questions,answers:[]}))taskPlay('mission');
   return;
