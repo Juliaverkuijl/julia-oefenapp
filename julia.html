@@ -259,8 +259,9 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .task-status:empty{display:none}
 .jtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:5px 0}.jtiles button,.jgoalBtn{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;background:#d9ecff;border:1px solid #a8c9ec;color:#173b68;padding:10px;border-radius:13px;font-size:15px;line-height:1.2;min-height:62px;margin:0;width:100%}.jtiles small,.jgoalBtn small,.jg small{display:block;color:#385674;font-size:12px;line-height:1.4;margin-top:3px}.jtiles progress,.jgoalBtn progress,.jg progress{display:block;height:7px;width:100%;margin:5px 0 0;accent-color:#147d69}.jg section{margin:10px 0;padding:14px}.jg h2{font-size:18px;margin:0 0 6px}.jg p{font-size:15px;margin:7px 0}.jg summary{cursor:pointer;padding:9px 0;color:#155a98}.jg small{font-size:15px}.jg button{min-height:44px;font-size:15px;padding:9px}.jgoalBtn{margin:8px 0;font-size:18px}
 .jsch{text-align:center;padding:12px}.jsch h2{font-size:clamp(17px,5vw,22px);margin:10px auto}.jsch small{display:block;color:#26436c;margin:8px}.jsch button{min-height:44px;font-size:16px;padding:10px;margin:5px 0}.jsch input{background:#fff;text-align:center;border:2px solid #3777be;border-radius:10px;color:#162946;padding:6px;width:86px;font-size:22px;min-height:44px;margin:6px auto}.jfour{display:grid;grid-template-columns:repeat(auto-fit,minmax(131px,1fr));gap:7px}.jfour>*{background:#eef6ff;border-radius:11px;padding:4px;font-size:17px;font-weight:700}.jfour input{width:49px;font-size:18px}.jfour svg{max-width:100%}.jsch #jmsg:empty{margin:0}.jsch #jmsg{font-weight:bold;color:#175b54}
-</style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+</style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><style>.jhub{display:grid;gap:10px;color:#213452}.jhub h2{margin:5px 0;font-size:19px}.jhub p{margin:5px 0 11px}.jhub section,.jhub .jgoalBtn{margin:0;padding:14px;border-radius:17px}.jhub .jhero{background:linear-gradient(115deg,#fff,#fff1d2);border:2px solid #efb64d}.jhero h2{font-size:23px;margin-top:8px}.jhero small{font-weight:800;color:#754114}.jhub button{min-height:44px;touch-action:manipulation}.jhub .primary{background:#275dbe;color:white}.jhub .jrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:left;gap:10px;padding:12px;background:white;color:#1b3050;border:1px solid #d5deeb;border-radius:16px;box-shadow:0 2px 3px #2538730c;margin:0}.jhub .jrow strong{font-size:16px}.jhub .jrow small,.jcount small{display:block;color:#495c74;font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.jrow b{color:#2455ad;font-size:14px}.jcicon{display:grid;place-items:center;background:#edf3ff;border-radius:12px;height:38px;font-size:21px}.jhub .jfocus{border:2px solid #3476cf;background:#f3f8ff}.jhub .jgreen{border:1px solid #6ac4a3;background:#effdf6}.jgreen .jcicon{background:#14765d;color:white}.jhub .jgreen small,.jhub .jgreen b,.jhub .jgreen p{color:#116449;font-weight:700}.jhub details{padding:0 10px 9px;font-size:14px;line-height:1.55}.jhub summary{padding:12px 0;font-weight:700;cursor:pointer}.jcount progress{width:100%;accent-color:#14765d}.jg .jpass{background:#effdf6;border:1px solid #6ac4a3}
+</style><script>
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.1</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -479,10 +480,48 @@ const mathGroups=[
  {title:'Sommen',icon:'➕',desc:'Optellen, aftrekken en tafels',tone:'sums',items:[[2,'Optellen via het tiental','8 + 5 = ?'],[3,'Aftrekken via het tiental','13 − 5 = ?'],[5,'Rekenen tot 100','36 + 20 of 56 − 20'],[9,'Tafels','2 × 5 = ?']]},
  {title:'Klok en puzzels',icon:'🕒',desc:'Klokkijken en rekenpuzzels',tone:'more',items:[[7,'Klokkijken','Hoe laat is het?'],[8,'Rekenpuzzels','Maak samen 20']]}
 ];
+const jCacheKey='julia-doel-rondes-1';
+let jOpen={};
+try{jOpen=JSON.parse(localStorage.getItem(jCacheKey))||{}}catch{}
+function jStore(r,finished=false){
+ if(!r||r.lesson<0)return;
+ if(finished)delete jOpen[r.lesson];
+ else jOpen[r.lesson]={...r,at:Date.now()};
+ try{localStorage.setItem(jCacheKey,JSON.stringify(jOpen))}catch{}
+}
+function jPlan(gs){
+ const open=Object.values(jOpen).filter(x=>x?.questions?.[x.index]&&gs[x.lesson]).sort((a,b)=>b.at-a.at)[0];
+ return open?gs[open.lesson]:gs.slice().sort((a,b)=>a.done-b.done||a.today-b.today||b.hits-a.hits||a.count-b.count||Number(a.i<4)-Number(b.i<4)||a.i-b.i)[0]
+}
+function jFree(i){
+ const names=i===2||i===3?['Via 10','Via 20','Via 30 t/m 90']:i===0?['Sommen tot 10','Sommen tot 20']:i===5?['Optellen tot 100','Aftrekken tot 100']:['10 vragen'];
+ const rows=familyRows('julia','results',historyData).filter(x=>x.label==='Rekenen – '+mathTopics[i][1]&&x.total===10&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=10&&portfolioDate(x)>0&&!x.retryOnly&&['oefenen','toets'].includes(x.mode));
+ const levels=names.map((name,v)=>{
+  const dates=new Map();
+  for(const x of rows)if(x.variant===v||(names.length===1&&x.variant==null))dates.set(new Date(portfolioDate(x)).toLocaleDateString('sv-SE'),x);
+  const recent=[...dates.values()].slice(-2),last=recent.at(-1),done=recent.length===2&&recent.every(x=>x.correct>=8);
+  return {name,done,last,info:done?'✓ Beheerst':last?last.correct+'/10 goed'+(last.correct>=8?' · Nog één oefendag':''):'Nog niet geoefend'}
+ });
+ const n=levels.filter(x=>x.done).length,done=n===names.length;
+ const next=levels.find(x=>!x.done)||levels[0];
+ return {levels,done,next,n}
+}
+function jChoose(i){const r=mathResumeLatest(i);if(r)return mathResumeOpen(mathRoundKey(i,r.variant,r.mode));mathMenu(i)}
 function mathHome(){
- mathResumeSave();
- const entries=mathGroups.map((g,i)=>button(`<span class="math-category-icon">${g.icon}</span><span class="math-category-copy"><strong>${g.title}</strong><span>${g.desc}</span></span><span class="math-choice-arrow">›</span>`,`mathCategory(${i})`,`math-category ${g.tone}`)).join('');
- page('Rekenwereld 🔢',`${button('<strong>🎯 Leerdoelen</strong><small>Getallenlijn · splitsen · klok</small>'+jSummary(jProgress()),'jGoals(1)','jgoalBtn')}${button('<strong>🌿 Rekentuin</strong><small>Uitleg en rondes van 5 sommen</small>','gardenHome()','garden-launch')}<details><summary style="padding:14px;font-weight:700">Vrij oefenen · ook grotere sommen en de klok</summary><nav class="math-category-list">${entries}</nav></details><div class="math-menu-tools">${button('⏱️ Temporekenen','tempoMenu()')}${button('🎯 10 minuten tot 20',"dailyMenu('math')")}</div><div class="math-menu-tools">${button('📖 Verhaaltjessommen en tabellen',"iepStart('math')")}${button('Oefentoets rekenen',"iepExamStart('math')")}</div>`);
+ mathResumeSave();mathScreen=false;
+ const gs=jProgress(),g=jPlan(gs),saved=jOpen[g.i],today=gs.some(x=>x.today);
+ const free=mathGroups.map(group=>group.items.map(([i])=>jFree(i)));
+ const latest=mathTopics.map((_,i)=>mathResumeLatest(i)).filter(r=>r&&(r.pos||r.answered||r.stage||r.input)).sort((a,b)=>b.at-a.at)[0];
+ const resume=latest&&(!saved||latest.at>saved.at);
+ const title=resume?mathTopicTitle(latest.mt):g.title;
+ const action=resume?'jChoose('+latest.mt+')':'gardenStart('+g.i+',&quot;goal1&quot;)';
+ const info=resume?((latest.mode==='toets'?'Oefentoets':'Oefenen')+' · '+mathResumeStatus(latest)):saved?'Vraag '+(saved.index+1)+' van 5':'5 vragen op je eigen tempo';
+ const entries=mathGroups.map((group,i)=>{const n=free[i].filter(x=>x.done).length;
+ return button(`<span class="jcicon">${group.icon}</span><span><strong>${group.title}</strong><small>${n===group.items.length?'✓ Alles beheerst':n+' van '+group.items.length+' beheerst'}</small></span><b>›</b>`,`mathCategory(${i})`,'jrow '+(n===group.items.length?'jgreen':''))}).join('');
+ page('Rekenen',`<div class="jhub"><section class="jhero"><small>${resume||saved?'📌 Ga hier verder':today?'⭐ Vandaag klaar · Nog een ronde?':g.done?'⭐ Alles beheerst · Nog eens oefenen?':'🌱 Begin hier'}</small><h2>${title}</h2><p>${info}</p>${button(resume||saved?'Ga verder →':'Start de ronde →',action,'primary')}</section>
+ ${button('<strong>🎯 Leerdoelen</strong>'+jSummary(gs),'jGoals(1)','jgoalBtn')}
+ <h2>Zelf kiezen</h2>${entries}
+ <details><summary>Spelletjes en extra oefenen</summary>${button('🌿 Rekentuin','gardenHome()')}${button('⏱️ Temporekenen','tempoMenu()')}${button('10 minuten tot 20',"dailyMenu('math')")}${button('Verhaaltjessommen en tabellen',"iepStart('math')")}${button('Oefentoets rekenen',"iepExamStart('math')")}</details></div>`);
 }
 const gardenLessons=[
  {title:'Hoeveel moet erbij?',icon:'🌱',example:'Er staan 5 planten. Hoeveel komen erbij om er 8 te krijgen?',solution:'Tel door: 6, 7, 8. Er komen 3 planten bij.',cells:[5,8],tip:'Tel vanaf het aantal dat er al staat verder tot het doelgetal.'},
@@ -643,7 +682,7 @@ function jTap(e,svg){
 }
 function jPick(v){const r=gardenRound;if(!r||r.checked)return;r.pick=v;r.note='';jShow()}
 function jShift(d){const r=gardenRound,q=r.questions[r.index];jPick(((r.pick??q.t)+2*d+24)%24)}
-function jShow(){
+function jShow(){jStore(gardenRound);
  const r=gardenRound,i=r.lesson,g=jSchool[i-4],q=r.questions[r.index],ok=r.checked,p=r.pick;
  const field=(k=0)=>'<input aria-label="Antwoord '+(k+1)+'" type="text" inputmode="numeric" autocomplete="off" maxlength="3" '+(ok?'readonly':'')+' value="'+(ok?(Array.isArray(q.answer)?q.answer[k]:q.answer):r.inputs?.[k]??'')+'">';
  let body=i>=10?jExtraArt(q,ok,field,p):'';
@@ -689,16 +728,16 @@ function jTiles(){
 function jGoals(source=0){
  const gs=jProgress();
  page(source===1?'🎯 Leerdoelen':'IEP januari · Rekenen','<div class="jg"><section><strong>Mijn rekentuin</strong>'+jSummary(gs)+'<details><summary>Hoe werkt het?</summary><p>Je hebt 19 doelen uit de klas en vier basisdoelen uit de Rekentuin. Bij een splitsing horen vier sommen bij elkaar. Alleen afgeronde rondes van vijf opdrachten bij één doel tellen mee. De laatste ronde per dag telt. Haal op je twee laatste oefendagen minstens vier sommen in één keer goed.</p><p>Dit is een oefennorm van de app. Je IEP-score kan anders zijn.</p></details></section>'+
- [['Getallenlijn',[4,5,6]],['Splitsen en rekenen tot 20',[7,10,11,12,0,1,2,3]],['Tientallen',[13,14,15,16,17,18]],['Keersommen en wegen',[19,20]],['Klok en tijd',[8,9,21,22]]].map(([title,ids])=>'<details><summary>'+title+' · '+ids.filter(i=>gs[i].done).length+'/'+ids.length+'</summary>'+ids.map(i=>gs[i]).map(g=>'<section><h2>'+g.icon+' '+esc(g.title)+'</h2><small>'+(g.done?'✅ Beheerst':!g.count?'Nog niet geoefend':g.last.correct>=4?'🌟 Nog één oefendag':'🌱 Aan het oefenen')+'</small>'+
+ [['Getallenlijn',[4,5,6]],['Splitsen en rekenen tot 20',[7,10,11,12,0,1,2,3]],['Tientallen',[13,14,15,16,17,18]],['Keersommen en wegen',[19,20]],['Klok en tijd',[8,9,21,22]]].map(([title,ids])=>'<details><summary>'+title+' · '+ids.filter(i=>gs[i].done).length+'/'+ids.length+'</summary>'+ids.map(i=>gs[i]).map(g=>'<section class="'+(g.done?'jpass':'')+'"><h2>'+g.icon+' '+esc(g.title)+'</h2><small>'+(g.done?'✅ Beheerst':!g.count?'Nog niet geoefend':g.last.correct>=4?'🌟 Nog één oefendag':'🌱 Aan het oefenen')+'</small>'+
  (g.last?'<p>Laatste ronde · '+new Date(portfolioDate(g.last)).toLocaleDateString('nl-NL')+' · '+g.last.correct+' van 5 goed</p>':'')+
- (source===2?'<p>'+esc(g.tip)+'</p>':'<div class="grid">'+button('Uitleg','gardenExample('+g.i+',0)')+button('Oefen 5 keer','gardenStart('+g.i+',&quot;goal'+source+'&quot;)','primary')+'</div>')+'</section>').join('')+'</details>').join('')+'</div>',source===2?'parentView()':source===1?'mathHome()':'home()')
+ (source===2?'<p>'+esc(g.tip)+'</p>':'<div class="grid">'+button('Uitleg','gardenExample('+g.i+',0)')+button(jOpen[g.i]?'Ga verder':g.done?'Nog eens':'Oefen 5 keer','gardenStart('+g.i+',&quot;goal'+source+'&quot;)','primary')+'</div>')+'</section>').join('')+'</details>').join('')+'</div>',source===2?'parentView()':source===1?'mathHome()':'home()')
 }
 function jToday(){
- const gs=jProgress(),g=gs.slice().sort((a,b)=>a.today-b.today||a.done-b.done||a.count-b.count||Number(a.i<4)-Number(b.i<4)||a.i-b.i)[0];
+ const gs=jProgress(),g=jPlan(gs);
  const rows=familyRows('julia','results',historyData).filter(r=>r.total===5&&r.label?.startsWith('Begrijpend lezen – ')&&new Date(portfolioDate(r)).toLocaleDateString('sv-SE')===missionDate());
  const read=rows.at(-1),math=gs.find(x=>x.today),index=Math.floor(Date.parse(missionDate())/86400000)%readingTexts.length;
  page('Vandaag oefenen','<div class="jg"><section><strong>'+[math,read].filter(Boolean).length+' van 2 klaar</strong><p>Kies waarmee je begint.</p></section>'+
- '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button('Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
+ '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button(jOpen[g.i]?'Ga verder':'Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
  '<section><h2>📖 Lezen '+(read?'✓':'')+'</h2>'+(read?'<p>'+esc(read.label.split(' – ').slice(1).join(' – '))+' · klaar voor vandaag</p>':'<p>'+esc(readingTexts[index].title)+'</p>'+button('Lees en oefen','readingMenu('+index+')','primary'))+'</section></div>')
 }
 function jBack(r){return r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
@@ -707,11 +746,11 @@ function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
 }
 function gardenHome(){
- const results=gardenHistory(), completed=new Set(results.map(row=>row.garden.lesson));
+ const results=gardenHistory(), completed=new Set(results.map(row=>row.garden.lesson)), goals=jProgress();
  page('🌿 Rekentuin',`<div class="garden-menu">
  ${gardenRound?button('Verder met je ronde','gardenQuestion()','primary'):''}
  <section class="garden-week-card"><h2>Mijn tuin deze week</h2>${gardenWeek(results)}</section>
- ${gardenLessons.map((lesson,i)=>`<section class="garden-lesson"><h2>${lesson.icon} ${esc(lesson.title)} ${completed.has(i)?'<span aria-label="Sticker verdiend">⭐</span>':''}</h2><div class="grid">${button('Uitleg',`gardenExample(${i},0)`)}${button('Speel 5 sommen',`gardenStart(${i})`,'primary')}</div></section>`).join('')}
+ ${gardenLessons.map((lesson,i)=>`<section class="garden-lesson"><h2>${lesson.icon} ${esc(lesson.title)} ${goals[i].done?'✅ Beheerst':completed.has(i)?'<span aria-label="Sticker verdiend">⭐</span>':''}</h2><div class="grid">${button('Uitleg',`gardenExample(${i},0)`)}${button(jOpen[i]?'Ga verder':goals[i].done?'Nog eens':'Speel 5 sommen',`gardenStart(${i})`,'primary')}</div></section>`).join('')}
  ${button('🎮 Spelletjes','gardenGamesHome()','primary garden-games-link')}
  </div></section>
  </div>`,'mathHome()');
@@ -855,7 +894,10 @@ function gardenRoundProgress(round){
  ${round.questions.map((_,i)=>`<span aria-hidden="true" class="${i<round.index||i===round.index&&round.checked?'garden-round-done':''}">${i===round.index?'🐸':i<round.index?'✓':'·'}</span>`).join('')}
  </div>`;
 }
-function gardenStart(lesson,source='route'){if(lesson>=4)return jStart(lesson,source);
+function gardenStart(lesson,source='route'){
+ const old=jOpen[lesson];
+ if(lesson>=0&&old?.questions?.[old.index]){gardenRound={...old,source};return gardenQuestion()}
+ if(lesson>=4)return jStart(lesson,source);
  const order=lesson===-1?shuffle([0,1,2,3]).concat(rnd(0,3))
   :lesson===-2?Array(5).fill(1)
   :lesson===-4?Array(5).fill(0)
@@ -877,7 +919,7 @@ function gardenStart(lesson,source='route'){if(lesson>=4)return jStart(lesson,so
  gardenRound={lesson,source,questions,index:0,right:0,count:questions[0].start,answer:'',missed:false,checked:false,viaTen:false};
  gardenQuestion();
 }
-function gardenQuestion(){if(gardenRound?.lesson>=4)return jShow();
+function gardenQuestion(){jStore(gardenRound);if(gardenRound?.lesson>=4)return jShow();
  const r=gardenRound;
  if(!r)return gardenHome();
  const q=r.questions[r.index];
@@ -955,7 +997,7 @@ function gardenCheck(event){
  const prompt=firstJump?q.prompt+' · eerste sprong naar 10':q.prompt;
  if(Number(r.answer)!==expected){
   if(!r.missed)parentLog(gardenLabel+' – '+(r.lesson===-4?'Stapstenen':gardenLessons[q.lesson].title),prompt,r.answer,expected,'oefenen');
-  r.missed=true;
+  r.missed=true;r.answer='';jStore(r);
   const help=app.querySelector('.garden-help');
   help.open=true;
   feedback.textContent='Probeer het nog eens. '+(r.lesson===-4?'Tel één verder vanaf de tweede steen.':gardenLessons[q.lesson].tip);
@@ -985,6 +1027,7 @@ function gardenNext(){
   gardenQuestion();
   return;
  }
+ jStore(r,true);
  const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||[...gardenLessons,...jSchool][r.lesson].title);
  const timestamp=Date.now();
  historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson}});
@@ -992,7 +1035,8 @@ function gardenNext(){
  familyQueue();
  const back=jBack(r);
  gardenRound=null;
- page('🌟 Oogst binnen!',rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='today'?'Vandaag oefenen':r.source.startsWith('goal')?'Mijn leerdoelen':r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
+ const badge=r.lesson>=0&&jProgress()[r.lesson].done?'<section class="jgreen"><strong>✅ Leerdoel beheerst!</strong></section>':'';
+ page('🌟 Oogst binnen!',badge+rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='today'?'Vandaag oefenen':r.source.startsWith('goal')?'Mijn leerdoelen':r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
 }
 function gardenParentMarkup(){
  const results=gardenHistory(), since=Date.now()-7*86400000;
@@ -1008,21 +1052,27 @@ function gardenParentMarkup(){
 }
 
 function mathCategory(groupIndex){
-const g=mathGroups[groupIndex];
-page(g.icon+' '+g.title,`<section class="math-choice-group ${g.tone}"><div class="math-choice-grid">${g.items.map(([i,label,example])=>button(`<span class="math-choice-icon" aria-hidden="true">${mathTopics[i][0]}</span><span class="math-choice-copy"><strong>${label}</strong><span>${mathResumeLatest(i)?mathResumeStatus(mathResumeLatest(i)):example}</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>`,`mathMenu(${i})`,'math-choice')).join('')}</div></section>`,'mathHome()')
+ const group=mathGroups[groupIndex],cards=group.items.map(([i,label,example])=>({i,label,example,...jFree(i),r:mathResumeLatest(i)}));
+ const next=cards.filter(x=>x.r&&(x.r.pos||x.r.answered||x.r.stage||x.r.input)).sort((a,b)=>b.r.at-a.r.at)[0]||cards.find(x=>!x.done);
+ const n=cards.filter(x=>x.done).length;
+ page(group.icon+' '+group.title,`<div class="jhub"><section class="jcount"><strong>${n} van ${cards.length} beheerst</strong><progress value="${n}" max="${cards.length}"></progress><small>${next?'Kies een rij. Je kunt ook iets opnieuw doen.':'Alles gelukt! Je mag elke rij opnieuw doen.'}</small></section>
+ ${cards.map(x=>{
+ const {i,label,r,done,levels}=x;
+ const status=done?'✓ Beheerst':levels.length>1&&levels.some(l=>l.last)?x.n+' van '+levels.length+' niveaus beheerst':x.next.last?x.next.info:x.example;
+ return button(`<span class="jcicon">${done?'✓':mathTopics[i][0]}</span><span><strong>${label}</strong><small>${status}</small>${r?'<small>'+mathResumeStatus(r)+'</small>':''}</span><b>${r?'Verder':done?'Nog eens':x===next?'Start':'›'}</b>`,`mathMenu(${i})`,'jrow '+(done?'jgreen':x===next?'jfocus':''))
+ }).join('')}
+ <details><summary>Wanneer krijg ik een vinkje?</summary>Haal op je laatste twee oefendagen per niveau minstens 8 van de 10 in één keer goed. De laatste hele ronde van elke dag telt. Oefenen en oefentoetsen tellen mee. Bij Leerdoelen oefen je apart met 5 vragen.</details></div>`,'mathHome()')
 }
-function mathCategoryBack(topic){return 'mathHome()'}
+function mathCategoryBack(topic){return 'mathCategory('+mathGroups.findIndex(g=>g.items.some(([i])=>i===topic))+')'}
 function mathMenu(i){
- mathResumeSave();
- mathScreen=false;
- mt=i;
- const variants=i===2||i===3?['Via 10','Via 20','Via 30 t/m 90']:i===0?['Sommen tot 10','Sommen tot 20']:i===5?['Optellen tot 100','Aftrekken tot 100']:['10 vragen'];
- const entries=variants.map((label,v)=>{
-  const practice=mathResumes[mathRoundKey(i,v,'oefenen')];
-  const test=mathResumes[mathRoundKey(i,v,'toets')];
-  return `<section><h2>${label}</h2><div class="grid">${button(practice?'Oefenen · '+mathResumeStatus(practice):'✏️ Oefenen',`mathStart(false,${v})`,'primary')}${button(test?'Oefentoets · '+mathResumeStatus(test):'🏆 Oefentoets',`mathStart(true,${v})`)}</div></section>`;
+ mathResumeSave();mathScreen=false;mt=i;
+ const {levels,next}=jFree(i),recent=mathResumeLatest(i);
+ const entries=levels.map((level,v)=>{
+ const practice=mathResumes[mathRoundKey(i,v,'oefenen')],test=mathResumes[mathRoundKey(i,v,'toets')];
+ const recommended=recent?recent.variant===v:level===next;
+ return `<section class="${level.done?'jgreen':recommended?'jfocus':''}"><h2>${level.name}</h2><p>${level.info}</p>${button(practice?'Ga verder · '+mathResumeStatus(practice):level.done?'Nog eens oefenen':'Oefenen',`mathStart(false,${v})`,recommended&&recent?.mode!=='toets'?'primary':'')}${button(test?'Verder met toets · '+mathResumeStatus(test):'Oefentoets',`mathStart(true,${v})`,recommended&&recent?.mode==='toets'?'primary':'')}</section>`
  }).join('');
- page(mathTopics[i][0]+' '+mathTopicTitle(i),entries,'mathHome()');
+ page(mathTopics[i][0]+' '+mathTopicTitle(i),'<div class="jhub">'+entries+'</div>',mathCategoryBack(i));
 }
 const lessons=['8 kun je splitsen in 5 en 3. Samen zijn ze 8.','Bij 6 heb je nog 4 nodig om 10 te maken.','5 + 8: splits 8 in 5 en 3. Eerst 5 + 5 = 10. Dan 10 + 3 = 13.','13 − 5: splits 5 in 3 en 2. Eerst 13 − 3 = 10. Dan 10 − 2 = 8.','12 is één groepje van tien en twee losse eenheden. 12 + 12 = 24.','19 + 40: tel vier tientallen erbij. 19 + 40 = 59.','39 + 6: spring eerst 1 naar 40, dan 5 naar 45.','De lange wijzer wijst de minuten aan. Bij half 9 staat hij op 6 en de korte wijzer tussen 8 en 9.','Kies drie vakjes op één rechte rij. Tel ze op. Samen moeten ze 20 zijn.','3 × 5 betekent drie groepjes van vijf. Samen 15.'];
 function placeSteps(q){let [a,b]=q.groups,A=Math.floor(a/10)*10,B=Math.floor(b/10)*10,u=a%10,w=b%10;if(q.op==='−')return [[`${A} − ${B} = ?`,A-B],[`${u} + 0 = ?`,u],[`${A-B} + ${u} = ?`,a-b]];return [[`${A} + ${B} = ?`,A+B],[`${u} + ${w} = ?`,u+w],[`${A+B} + ${u+w} = ?`,a+b]];}
@@ -1037,7 +1087,7 @@ function markHelp(){roundHelp=true;questionHelp=true}
 function helpMarkup(q){if(mm==='oefenen'&&[0,1,2,3,6].includes(mt))return '';if(mm!=='oefenen'||roundPhase===4||q.clock||q.cells)return '';if(mt>=4||((mt===2||mt===3)&&!/^([1-9]|1[0-9]|20) [+-−]/.test(q.q)))return '<button class="rekshortcut" onclick="toggleRek(this)">💡 Hulp</button>';if(!parentRekEnabled)return '';return '<button type="button" class="rekshortcut" aria-label="Rekenrek" aria-expanded="false" onclick="toggleRek(this)">🧮 Rekenrek</button>'}
 function toggleRek(btn){let panel=document.querySelector('#rekpanel');if(!panel)return;if(!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');return;}if(roundPhase===3&&!questionHelp&&!locked&&!document.querySelector('#mathinput')?.value.trim()){let f=document.querySelector('#mathfeedback');f.textContent='Probeer eerst zelf.';return;}panel.hidden=false;btn.setAttribute('aria-expanded','true');markHelp();if(!panel.innerHTML){let q=mq[mi];if(btn.textContent.includes('Hulp')){panel.innerHTML='<div class="completed-step">'+visualAid(q)+'</div>';}else{panel.innerHTML=rekMarkup(q);rekDraw();panel.querySelector('details').open=true;}}}
 function finishIndependence(){if(mm!=='oefenen'||mt>6||mq.length!==10)return '';let st=skillState(),good=!roundHelp&&ms>=8;st.rounds++;st.best=Math.max(st.best,independentCorrect);st.streak=good?st.streak+1:0;let msg='Je oefent stap voor stap.';if(st.streak>=2&&st.phase<4){st.phase++;st.streak=0;msg='🌟 Je gaat naar de volgende stap!';}else if(ms<6&&st.phase>1){st.phase--;msg='We oefenen nog even met wat extra hulp.';}independence[skillKey()]=st;try{localStorage.setItem('julia-independence',JSON.stringify(independence))}catch(e){}return `<section><h2>🧠 Zelfstandig rekenen</h2><p>${independentCorrect} van 10 zelfstandig goed. ${msg}</p><p>Fase ${st.phase} van 4</p></section>`}
-function mathStart(test,v){mathVariant=v||0;roundHelp=false;independentCorrect=0;roundPhase=skillState().phase;mm=test?'toets':'oefenen';mq=Array.from({length:80},(_,i)=>mathMake(v,i%10+1));const plan=reviewPlan('rekenen:'+skillKey(),mq,10,true);mq=[...plan,...mq.slice(0,10-plan.length)];mi=ms=stage=0;mathWrong=[];mathQuestion()}
+function mathStart(test,v){mathRetryOnly=false;mathVariant=v||0;roundHelp=false;independentCorrect=0;roundPhase=skillState().phase;mm=test?'toets':'oefenen';mq=Array.from({length:80},(_,i)=>mathMake(v,i%10+1));const plan=reviewPlan('rekenen:'+skillKey(),mq,10,true);mq=[...plan,...mq.slice(0,10-plan.length)];mi=ms=stage=0;mathWrong=[];mathQuestion()}
 function frame(n){return `<div class="tenframe">${Array.from({length:10},(_,i)=>`<span class="${i<n?'filled':''}"></span>`).join('')}</div>`}
 function groups(n){return `<div class="blocks">${Array.from({length:Math.floor(n/10)},()=>'<span class="rod">'+Array.from({length:10},()=>'<i></i>').join('')+'</span>').join('')}${Array.from({length:n%10},()=>'<i class="unit"></i>').join('')}</div>`}
 function line(q){let [a,k,r]=q.line;return `<svg viewBox="0 0 320 100" width="100%"><path d="M20 65 H300 M30 60 Q65 0 110 60 M110 60 Q200 -5 280 60" fill="none" stroke="#4658b8" stroke-width="3"/><g fill="currentColor" font-size="16" text-anchor="middle"><text x="30" y="87">${a}</text><text x="110" y="87">${a+k}</text><text x="280" y="87">?</text><text x="70" y="28">+${k}</text><text x="195" y="23">+${r}</text></g></svg>`}
@@ -1177,8 +1227,8 @@ function mathCheck(){if(locked)return;let q=mq[mi],inp=document.querySelector('#
 if(ok&&mm==='oefenen'&&q.hadError)q.selfCorrected=true;
 locked=true;let praise=rewardAnswer(ok);
 if(q.selfCorrected)praise='Goed gedaan, je hebt je antwoord verbeterd!';if(ok&&mm==='oefenen')praiseSoundPlay(false,q.clock?'clock':'general');let bonus=recordReview('rekenen:'+skillKey(),q,ok&&!q.hadError,!questionHelp);if(mm!=='toets'&&!app.querySelector('[data-task-math]')&&(!ok||q.hadError))scheduleRepeat(mq,mi,q);if(q.n!==undefined){let el=document.querySelector('#splitvisual');if(el)el.innerHTML=splitDiagram(q.n,q.part,q.a)+`<h3 style="text-align:center">${q.part} + ${q.a} = ${q.n}</h3>`}if(ok&&!q.hadError){ms++;if(!questionHelp)independentCorrect++;}else mathWrong.push(q);if(inp)inp.disabled=true;f.className=ok?'feedback-good':'feedback-bad';f.textContent=(ok?'✓ '+praise+' ⭐':'✗ '+praise+' ⭐')+(!q.clock&&!q.cells?' · '+(q.q.includes('?')?q.q.replace('?',String(q.a)): 'Antwoord: '+q.a):'')+((!ok||steps)?'\n'+q.help.replace(/; /g,'\n'):'');if(steps){if(mt===0&&q.n>10&&q.part<10){const hero=document.querySelector('.sumhero');hero.hidden=false;hero.innerHTML='<h2>'+szSplitColor(q,q.a)+'</h2>';}else document.querySelector('.sumhero').textContent=q.q.replace('?',String(q.a));completedMath(q,ok?steps.length:stage);if(!(mt===0&&q.n>10&&q.part<10))jumpVisual(q,steps.length);const host=document.querySelector('#mathstep'), next=document.querySelector('#mathnext');host.after(f,next);host.innerHTML='';document.querySelector('#splitvisual').innerHTML='';inp.hidden=true;f.textContent=ok?'✓ '+(q.selfCorrected?praise:'Goed gedaan!')+' ⭐':'✗ Kijk naar de uitwerking. ⭐';f.insertAdjacentHTML('afterend',fullMath(q));}document.querySelector('#mathnext').innerHTML=button(mi+1===mq.length?'Bekijk resultaat':'Volgende vraag','mathNext()','primary')}
-function mathNext(){if(!locked)return;mi++;if(mi<mq.length)mathQuestion();else{historyData.push({label:'Rekenen – '+mathTopics[mt][1],mode:mm,correct:ms,total:mq.length,variant:mathVariant,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed geoefend! 🏆',rewardRound('Rekenen – '+mathTopics[mt][1],ms,mq.length)+finishIndependence()+`<section><h2>${ms} van ${mq.length} in één keer goed</h2>${mq.some(q=>q.selfCorrected)?'<p>Goed verbeterd: '+mq.filter(q=>q.selfCorrected).length+' '+(mq.filter(q=>q.selfCorrected).length===1?'som':'sommen')+'.</p>':''}${mathWrong.length?button('Oefen mijn fouten opnieuw','mathRetry()','primary'):''}${button('↻ Nieuwe ronde',`mathStart(${mm==='toets'},${mathVariant})`,'primary')}</section>`,'mathMenu(mt)')}}
-function mathRetry(){roundHelp=false;independentCorrect=0;roundPhase=skillState().phase;mq=mathWrong.map(q=>({...cleanQuestion(q),practiceAgain:true}));mi=ms=0;mathWrong=[];mm='oefenen';mathQuestion()}
+function mathNext(){if(!locked)return;mi++;if(mi<mq.length)mathQuestion();else{historyData.push({label:'Rekenen – '+mathTopics[mt][1],mode:mm,correct:ms,total:mq.length,variant:mathVariant,retryOnly:mathRetryOnly,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}familyQueue();page('Goed geoefend! 🏆',(jFree(mt).levels[mathVariant]?.done?'<section>✅ '+(jFree(mt).done?'Onderdeel':'Niveau')+' beheerst!</section>':'')+rewardRound('Rekenen – '+mathTopics[mt][1],ms,mq.length)+finishIndependence()+`<section><h2>${ms} van ${mq.length} in één keer goed</h2>${mq.some(q=>q.selfCorrected)?'<p>Goed verbeterd: '+mq.filter(q=>q.selfCorrected).length+' '+(mq.filter(q=>q.selfCorrected).length===1?'som':'sommen')+'.</p>':''}${mathWrong.length?button('Oefen mijn fouten opnieuw','mathRetry()','primary'):''}${button('↻ Nieuwe ronde',`mathStart(${mm==='toets'},${mathVariant})`,'primary')}</section>`,'mathMenu(mt)')}}
+let mathRetryOnly=false;function mathRetry(){mathRetryOnly=true;roundHelp=false;independentCorrect=0;roundPhase=skillState().phase;mq=mathWrong.map(q=>({...cleanQuestion(q),practiceAgain:true}));mi=ms=0;mathWrong=[];mm='oefenen';mathQuestion()}
 
 
 let reviewStore={};try{reviewStore=JSON.parse(localStorage.getItem('julia-review-v1')||'{}')}catch(e){}
@@ -1823,7 +1873,7 @@ function mathResumeStatus(round){
 function mathResumeOpen(key){
  let x=mathResumes[key];if(!x||!Array.isArray(x.items)||!x.items[x.pos])return;
  mathScreen=false;mathResumeKey=key;mathRestoring=true;
- mt=x.mt;mathVariant=x.variant;mm=x.mode;mq=x.items;mi=x.pos;ms=x.score;mathWrong=x.wrong||[];roundPhase=x.phase;roundHelp=x.help;independentCorrect=x.ind;
+ mathRetryOnly=false;mt=x.mt;mathVariant=x.variant;mm=x.mode;mq=x.items;mi=x.pos;ms=x.score;mathWrong=x.wrong||[];roundPhase=x.phase;roundHelp=x.help;independentCorrect=x.ind;
  try{
   if(x.answered){locked=true;mathRestoring=false;mathNext();return}
   mathQuestion();stage=x.stage||0;questionHelp=!!x.questionHelp;clockH=x.clockH||12;clockM=x.clockM||0;picks=x.picks||[];
