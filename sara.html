@@ -135,6 +135,33 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #garden-answer{width:100%;font:inherit;font-size:21px;padding:7px;border:1px solid #83a293;border-radius:9px;text-align:center;background:white;color:#214d3d}
 .garden-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}.garden-pad button{text-align:center;background:#e9f2ee}.garden-pad button:nth-child(10){grid-column:span 2}
 #garden-check,#garden-next button{width:100%;text-align:center}#garden-feedback{font-size:15px;margin:6px 0}#garden-feedback:empty{display:none}
+
+.sara-math-menu{display:grid;gap:8px}.sara-math-menu section{margin:0}
+.sara-math-group{padding:10px;border:1px solid #d6e5f7;border-radius:15px}
+.sara-math-group h2{color:#2456a6;font-size:17px;margin:0 0 7px}
+.sara-math-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sara-math-tile{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:7px 9px;border-radius:10px;background:#edf4ff;font-size:14px;line-height:1.2}
+.sara-math-tile span{color:#2456a6;font-size:20px;flex:none}
+.sara-math-group:first-child .sara-math-tile{background:#e2efff}
+.sara-math-group:first-child .sara-math-tile:first-child{grid-column:1/-1}
+.sara-math-menu .subject-school-links{padding:8px}.sara-math-menu .subject-school-links button{min-height:44px}
+.sara-activity h2{font-size:clamp(20px,5vw,25px);margin:8px 0}
+#sarainput{width:100%;font:inherit;font-size:20px;padding:8px 10px;min-height:46px;border:2px solid #a6bfde;border-radius:11px;background:white;color:#24304a}
+#saranext button{min-height:44px;width:100%;text-align:center}
+.sara-figure{margin:8px 0 12px;padding:8px;background:#f1f7ff;border:1px solid #d4e4f9;border-radius:13px;text-align:center}
+.sara-figure-content{max-width:320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 8px;align-items:center}
+.sara-measure-length{grid-column:1}.sara-measure-width{grid-column:2;grid-row:2}
+.sara-measure-length,.sara-measure-width{font-size:15px;font-weight:750;color:#234b81}
+.sara-rectangle{grid-column:1;grid-row:2;aspect-ratio:var(--rect-ratio)}
+.sara-rectangle-outline{background:#fff;border:4px solid #285da7}
+.sara-rectangle-solid{background:#cfe9ff;border:1px solid #76a6d7}
+.sara-rectangle-fill{background-color:#cfe9ff;background-image:linear-gradient(to right,#76a6d7 1px,transparent 1px),linear-gradient(to bottom,#76a6d7 1px,transparent 1px);background-size:calc(100% / var(--rect-cols)) calc(100% / var(--rect-rows));border:1px solid #76a6d7;background-origin:border-box}
+.sara-figure figcaption{font-size:13px;color:#234b81;margin-top:5px}
+@media(max-width:600px){
+ main:has(>.sara-math-menu,.sara-activity){padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .sara-activity{margin:8px 0;padding:11px}
+ .sara-figure-content{max-width:255px}
+}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -158,7 +185,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.1</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.2</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -928,6 +955,35 @@ const saraSubjects={
 const sq=(q,c,wrong,why)=>({q,c:String(c),options:wrong.map(String),why});
 function saraNum(q,c,why,wrong=[]){return {q,c:String(c),options:wrong.map(String),why,numeric:!wrong.length}}
 const fmt=n=>String(Math.round(n*10000)/10000).replace('.',',');
+function saraRectangle(length,width,unit,kind){
+ [length,width]=[Math.max(length,width),Math.min(length,width)];
+ const perimeter=kind==='perimeter', label=perimeter?'omtrek':'oppervlakte';
+ const answer=perimeter?2*(length+width):length*width;
+ return {...saraNum(`Wat is de ${label} in ${unit}${perimeter?'':'²'}?`,answer,perimeter
+ ?`Tel de vier zijden op: ${length} + ${width} + ${length} + ${width} = ${answer} ${unit}.`
+ :`Lengte × breedte: ${length} × ${width} = ${answer} ${unit}².`),
+ q:`Wat is de ${label} in ${unit}${perimeter?'':'²'} van een rechthoek van ${length} bij ${width} ${unit}?`,
+ rectangle:{length,width,unit,kind}};
+}
+function saraRectangleMarkup(question){
+ const legacy=question.rectangle?null:question.q.match(/^Een rechthoek is (\d+) (cm|m) lang en (\d+) \2 breed\. Wat is de (omtrek|oppervlakte)/);
+ const rect=question.rectangle||(legacy?{length:Number(legacy[1]),width:Number(legacy[3]),unit:legacy[2],kind:legacy[4]==='omtrek'?'perimeter':'area'}:null);
+ if(!rect)return '';
+ const {length,width,unit,kind}=rect;
+ const ratio=legacy?Math.max(1,Math.min(length/width,3.8)):length/width;
+ return `<figure class="sara-figure" role="img" aria-label="Rechthoek van ${length} ${unit} lang en ${width} ${unit} breed">
+ <div class="sara-figure-content" style="--rect-ratio:${ratio};--rect-cols:${length};--rect-rows:${width}">
+ <span class="sara-measure-length" aria-hidden="true">${length} ${unit}</span>
+ <div class="sara-rectangle ${kind==='perimeter'?'sara-rectangle-outline':legacy&&length>20?'sara-rectangle-solid':'sara-rectangle-fill'}" aria-hidden="true"></div>
+ <span class="sara-measure-width" aria-hidden="true">${width} ${unit}</span>
+ </div>
+ <figcaption>${kind==='perimeter'?'Omtrek · langs de rand':'Oppervlakte · binnen de rand'}${legacy?' · schets':''}</figcaption>
+ </figure>`;
+}
+function saraQuestionPrompt(question){
+ const rect=question.rectangle;
+ return rect?`Wat is de ${rect.kind==='perimeter'?'omtrek':'oppervlakte'} in ${rect.unit}${rect.kind==='area'?'²':''}?`:question.q;
+}
 function saraMath(i){let a=rnd(12,99),b=rnd(3,9),c=rnd(100,999),d=rnd(1000,8999),p=[10,20,25,50,75][rnd(0,4)],n=rnd(2,20)*20;
 switch(i){
 case 7:{
@@ -939,10 +995,8 @@ case 8:return [
  saraNum('Reken onder elkaar: '+d+' − '+c+' = ?',d-c,'Begin bij de eenheden en leen uit de volgende kolom als dat nodig is.'),
  saraNum('Reken onder elkaar: '+b+' × '+c+' = ?',b*c,'Vermenigvuldig van rechts naar links. Schrijf de eenheden op en onthoud de tientallen.')
  ][rnd(0,2)];
-case 9:{
- const unit=rnd(0,1)?'cm':'m';
- return rnd(0,1)?saraNum('Een rechthoek is '+a+' '+unit+' lang en '+b+' '+unit+' breed. Wat is de omtrek in '+unit+'?',2*(a+b),'Tel alle vier de zijden op.'):saraNum('Een rechthoek is '+a+' '+unit+' lang en '+b+' '+unit+' breed. Wat is de oppervlakte in '+unit+'²?',a*b,'Vermenigvuldig de lengte met de breedte.');
-}
+case 9:
+ return saraRectangle(rnd(4,12),rnd(3,8),rnd(0,1)?'cm':'m',rnd(0,1)?'perimeter':'area');
 case 10:{
  const thousands=rnd(10,99)*10+rnd(1,9), rest=rnd(1,9);
  return saraNum('Schrijf in cijfers: '+thousands+' duizend en '+rest,thousands*1000+rest,'Zet drie cijfers achter het aantal duizendtallen. Schrijf '+rest+' als 00'+rest+'.');
@@ -956,7 +1010,7 @@ case 1:return rnd(0,1)?saraNum(a+' × '+b+' = ?',a*b,'Splits '+a+' in tientallen
 case 2:{let m=rnd(1,4),den=[2,4,5,8,10][rnd(0,4)],num=rnd(1,den-1),whole=den*rnd(3,20);return rnd(0,1)?saraNum('Wat is '+num+'/'+den+' van '+whole+'?',whole/den*num,'Deel door '+den+' en vermenigvuldig met '+num+'.'):sq('Welke breuk is gelijk aan '+num+'/'+den+'?',(num*2)+'/'+(den*2),[(num+1)+'/'+den,num+'/'+(den*2),(num*2)+'/'+den],'Vermenigvuldig teller én noemer met hetzelfde getal.');}
 case 3:{let x=a/10,y=b/10;return rnd(0,1)?saraNum(fmt(x)+' + '+fmt(y)+' = ?',fmt(x+y),'Zet de komma’s onder elkaar.'):saraNum(fmt(x)+' × '+b+' = ?',fmt(x*b),'Reken eerst zonder komma en plaats de komma terug.');}
 case 4:return rnd(0,1)?saraNum('Hoeveel is '+p+'% van '+n+'?',fmt(n*p/100),'Deel door 100 en vermenigvuldig met '+p+'.'):saraNum('Voor '+b+' boeken betaal je € '+a*b+'. Wat kosten '+(b+2)+' boeken?',a*(b+2),'Bereken eerst de prijs per boek.');
-case 5:return [saraNum('Een rechthoek is '+a+' cm lang en '+b+' cm breed. Wat is de oppervlakte in cm²?',a*b,'Lengte × breedte.'),saraNum('Hoeveel centimeter is '+fmt(a/10)+' meter?',a*10,'1 meter = 100 centimeter.'),saraNum('Hoeveel minuten zijn '+b+' uur en 15 minuten?',b*60+15,'1 uur = 60 minuten.')][rnd(0,2)];
+case 5:return [saraRectangle(rnd(4,12),rnd(3,8),'cm','area'),saraNum('Hoeveel centimeter is '+fmt(a/10)+' meter?',a*10,'1 meter = 100 centimeter.'),saraNum('Hoeveel minuten zijn '+b+' uur en 15 minuten?',b*60+15,'1 uur = 60 minuten.')][rnd(0,2)];
 default:return [saraNum('Een bus heeft '+a+' zitplaatsen. Er rijden '+b+' bussen. Hoeveel zitplaatsen zijn er samen?',a*b,'Vermenigvuldig het aantal bussen met de zitplaatsen.'),saraNum('Sara spaart € '+a+' per maand. Na '+b+' maanden koopt ze iets van € '+c%a+'. Hoeveel houdt ze over?',a*b-c%a,'Bereken eerst het gespaarde bedrag en trek de uitgave af.'),saraNum('Je fietst in totaal '+a*b+' km verdeeld over '+b+' gelijke ritten. Hoeveel kilometer is elke rit?',a,'Deel de totale afstand door het aantal ritten.')][rnd(0,2)];
 }}
 const saraLanguage=[
@@ -1135,7 +1189,23 @@ async function methodResultsImport(input,child){
 }
 let ss='math' ,si=0,smode='oefenen',sitems=[],spos=0,sanswer=null,slocked=false,sright=0,spassage='';
 
-function saraMenu(k){ss=k;let v=saraSubjects[k];page(v.icon+' '+v.name,`${schoolButton(k)}<section><p>Kies een onderdeel.</p>${v.topics.map((n,i)=>({n,i})).sort((a,b)=>saraFocus(k,b.i)-saraFocus(k,a.i)).map(({n,i})=>button('<strong>'+esc(n)+'</strong>',`saraTopic(${i})`,'menu-item')).join('')}</section>`)}
+const saraMathMenuGroups=[
+ ['Extra oefenen',[7,8,9,10,11]],
+ ['Getallen en breuken',[0,1,2,3,4]],
+ ['Meten en toepassen',[5,6]]
+];
+function saraMenu(k){
+ ss=k;
+ if(k==='math'){
+  page('🔢 Rekenen',`<div class="sara-math-menu">
+   ${saraMathMenuGroups.map(([label,topics])=>`<section class="sara-math-group"><h2>${label}</h2><div class="sara-math-tiles">
+    ${topics.map(i=>button('<strong>'+esc(saraSubjects.math.topics[i])+'</strong><span aria-hidden="true">›</span>',`saraTopic(${i})`,'sara-math-tile')).join('')}
+   </div></section>`).join('')}
+   ${schoolButton(k,false)}
+  </div>`);
+  return;
+ }
+ let v=saraSubjects[k];page(v.icon+' '+v.name,`${schoolButton(k)}<section><p>Kies een onderdeel.</p>${v.topics.map((n,i)=>({n,i})).sort((a,b)=>saraFocus(k,b.i)-saraFocus(k,a.i)).map(({n,i})=>button('<strong>'+esc(n)+'</strong>',`saraTopic(${i})`,'menu-item')).join('')}</section>`)}
 function saraTopic(i){si=i;page(saraSubjects[ss].topics[i],`${ss==='nature'?'<section><h2>Leren</h2><p>Ontdek hoe je vijf bekende zintuigen, zenuwen en hersenen werken.</p>'+button('📖 Bekijk de uitleg','sensesLesson()','primary')+'</section>':''}<section><h2>Oefenen</h2><p>Je krijgt na elk antwoord uitleg.</p>${button('Start oefenen',"saraStart('oefenen')",'primary')}</section><section><h2>Oefentoets</h2><p>Werk zelfstandig. Je ziet aan het eind je resultaat.</p>${button('Start oefentoets',"saraStart('toets')",'primary')}</section>`,'saraMenu(ss)')}
 function saraPracticeScope(){return 'sara:'+ss+':'+si}
 function saraStart(mode){
@@ -1152,7 +1222,7 @@ function saraStart(mode){
  }
  spos=0;sright=0;saraQuestion();
 }
-function saraQuestion(){let q=sitems[spos];slocked=false;sanswer=null;let options=shuffle([q.c,...q.options]);q.shown=options;page(smode==='toets'?'Oefentoets':'Oefenen',`<section><small>${esc(saraSubjects[ss].topics[si])} · Vraag ${spos+1} / ${sitems.length}</small><progress value="${spos}" max="${sitems.length}"></progress>${spassage?`<details open><summary>📖 Lees de tekst</summary><p style="line-height:1.75">${esc(spassage)}</p></details>`:''}${practiceLabel(q)}<h2>${esc(q.q)}</h2>${q.numeric?'<input id="sarainput" inputmode="decimal" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':`<div id="saraopts" class="stack">${options.map((o,i)=>answerRow(button(esc(o),`saraChoose(${i})`),options.length)).join('')}</div>`}<p id="sarafeedback" aria-live="polite"></p><div id="saranext">${button('Bevestig mijn antwoord','saraCheck()','primary')}</div></section>`,'saraTopic(si)')}
+function saraQuestion(){let q=sitems[spos];slocked=false;sanswer=null;let options=shuffle([q.c,...q.options]);q.shown=options;page(smode==='toets'?'Oefentoets':'Oefenen',`<section class="sara-activity"><small>${esc(saraSubjects[ss].topics[si])} · Vraag ${spos+1} / ${sitems.length}</small><progress value="${spos}" max="${sitems.length}"></progress>${spassage?`<details open><summary>📖 Lees de tekst</summary><p style="line-height:1.75">${esc(spassage)}</p></details>`:''}${practiceLabel(q)}<h2>${esc(saraQuestionPrompt(q))}</h2>${saraRectangleMarkup(q)}${q.numeric?'<input id="sarainput" inputmode="decimal" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':`<div id="saraopts" class="stack">${options.map((o,i)=>answerRow(button(esc(o),`saraChoose(${i})`),options.length)).join('')}</div>`}<p id="sarafeedback" aria-live="polite"></p><div id="saranext">${button('Bevestig mijn antwoord','saraCheck()','primary')}</div></section>`,'saraTopic(si)')}
 function saraChoose(i){if(slocked||answerIsStruck("saraopts",i))return;sanswer=sitems[spos].shown[i];document.querySelectorAll('#saraopts button:not(.answer-strike)').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function saraCheck(){if(slocked)return;let q=sitems[spos],f=document.querySelector('#sarafeedback');if(q.numeric)sanswer=document.querySelector('#sarainput').value.trim();if(sanswer===null||sanswer===''){f.textContent='Vul eerst een antwoord in.';return}let ok=q.numeric?Number(sanswer.replace(',','.'))===Number(q.c.replace(',','.')):sanswer===q.c;slocked=true;practiceMark(saraPracticeScope(),q,practicePromptKey,ok);finishAnswerStrikes("saraopts");if(ok){
  sright++;
@@ -2188,9 +2258,9 @@ async function schoolApprove(event){
  familyQueue();
  if(form.isConnected)parentView();
 }
-function schoolButton(subject){
+function schoolButton(subject,showFreeTitle=true){
  const iep=subject==='math'&&activeProfile==='julia'?'':iepRoute(subject); const toets=iepSubjects[subject]?button('IEP-oefentoets',`iepExamStart('${subject}')`,'menu-item'):'';
- return `${iep||toets?`<section class="subject-school-links">${iep}${toets}</section>`:''}<h2>Vrij oefenen</h2>`;
+ return `${iep||toets?`<section class="subject-school-links">${iep}${toets}</section>`:''}${showFreeTitle?'<h2>Vrij oefenen</h2>':''}`;
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
@@ -2783,7 +2853,7 @@ function taskPlay(subject){
   <small>${esc(label)} · Vraag ${index+1} van ${task.questions.length}</small>
   <progress value="${index}" max="${task.questions.length}"></progress>
   ${text?`<details open><summary>📖 Lees de tekst</summary><p class="reading">${esc(text)}</p></details>`:''}
-  <h2>${esc(item.q)}</h2>
+  <h2>${esc(saraQuestionPrompt(item))}</h2>${saraRectangleMarkup(item)}
   <form id="task-answer" onsubmit="taskCheck(event)">
    ${item.numeric?'<input name="answer" inputmode="decimal" aria-label="Jouw antwoord" required>':choices.map(choice=>`<label class="task-choice"><input type="radio" name="answer" value="${esc(choice)}" required>${esc(choice)}</label>`).join('')}
    <button class="primary" type="submit">Controleer</button>
