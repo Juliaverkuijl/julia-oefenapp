@@ -144,7 +144,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.41</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.43</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -737,7 +737,7 @@ function chooseProfile(){
   <button onclick="switchProfile('sara')"><span class="profile-avatar" aria-hidden="true">⚡</span><span><strong>Sara</strong><small>Groep 7</small></span></button>
  </div>`,null);
  delete document.body.dataset.profile;
- app.querySelector('header small').textContent='SUPER ZUSJES · V83.41';
+ app.querySelector('header small').textContent='SUPER ZUSJES · V83.43';
 }
 const saraSubjects={
  math:{name:'Rekenen',icon:'🔢',topics:['Grote getallen','Vermenigvuldigen en delen','Breuken','Kommagetallen','Procenten en verhoudingen','Meten en meetkunde','Redactiesommen','Vermenigvuldigen en delen met een kleine som','Cijferend rekenen','Omtrek en oppervlakte','Getallen tot 1 miljoen schrijven','Helen uit breuken halen']},
@@ -849,18 +849,63 @@ const saraPassages=[
 ['Wat kun je afleiden over het doel van Noor?','Ze wil de planten water geven met minder drinkwater.',['Ze wil de klas binnenhouden.','Ze wil het fietsenhok verplaatsen.','Ze wil geen planten meer.'],'Ze komt op het idee als de klas dagelijks drinkwater naar buiten draagt.']
 ]}];
 function saraSpellingRows(i){return i===3?[...saraLanguage[1],...saraLanguage[2]]:saraSpelling[i]}
+const saraFocusTopics=[
+ {subject:'math',topics:[7],test:'Rekenen',match:/vermenigvuldigen en delen.*kleine som/i},
+ {subject:'math',topics:[8],test:'Rekenen',match:/^cijferend/i},
+ {subject:'math',topics:[9],test:'Rekenen',match:/omtrek/i},
+ {subject:'math',topics:[10],test:'Rekenen',match:/tot 1 miljoen in cijfers/i},
+ {subject:'math',topics:[11],test:'Rekenen',match:/helen eruit/i},
+ {subject:'reading',topics:[0,1,2],label:'Leesvaardigheden',test:'Begrijpend lezen',match:/^Alle vragen$/i},
+ {subject:'language',topics:[1,2],label:'Taal verkennen',test:'Taal',match:/^Taal verkennen$/i},
+ {subject:'spelling',topics:[0],label:'Gemengde werkwoordspelling',test:'Spelling',match:/werkwoordspelling: alles door elkaar/i},
+ {subject:'spelling',topics:[3],test:'Spelling',match:/^Grammatica$/i}
+];
 function saraFocus(subject,i){
  const topics={math:{7:6,8:6,9:5,10:2,11:2},reading:{0:4,1:4,2:4},language:{1:6,2:5},spelling:{0:5,3:4}};
  return topics[subject]?.[i]||0;
 }
 
+const saraMixFocusKey='sz-sara-mix-focus-v1';
+function saraMixFocusSettings(){
+ try{return JSON.parse(localStorage.getItem(saraMixFocusKey))||{}}catch{return {}}
+}
+function saraMixFocusId(subject,i){return subject+':'+i}
+function saraMixBoost(settings,subject,i){
+ const focus=saraFocusTopics.find(topic=>topic.subject===subject&&topic.topics.includes(i));
+ return focus&&settings[saraMixFocusId(subject,focus.topics[0])]!==false?saraFocus(subject,i):0;
+}
+function saraMixFocusChange(input,id){
+ try{
+  localStorage.setItem(saraMixFocusKey,JSON.stringify({...saraMixFocusSettings(),[id]:input.checked}));
+  document.getElementById('sara-mix-focus-status').textContent='Opgeslagen voor de volgende ronde.';
+ }catch{
+  input.checked=!input.checked;
+  document.getElementById('sara-mix-focus-status').textContent='Opslaan lukt niet op dit apparaat.';
+ }
+}
 const saraSchoolResultsKey='sz-sara-methodetoetsen-v1';
 function saraSchoolResultsMarkup(){
  let data={};
  try{data=JSON.parse(localStorage.getItem(saraSchoolResultsKey))||{}}catch{}
  const grade=n=>n===null?'Geen score':String(n).replace('.',',');
+ const settings=saraMixFocusSettings();
+ const focus=saraFocusTopics.map(({subject,topics,label,test,match})=>{
+  const id=saraMixFocusId(subject,topics[0]);
+  const name=label||saraSubjects[subject].topics[topics[0]];
+  const scores=(data[test]||[]).flatMap(([title,date,total,parts])=>parts.filter(([part])=>match.test(part)).map(([part,value])=>`<small style="display:block">${esc(title)} · ${grade(value)}</small>`)).join('');
+  return `<div class="portfolio-row"><div><strong>${esc(name)}</strong>${scores}</div><input type="checkbox" style="min-width:24px;min-height:24px;align-self:start" aria-label="Extra oefenen met ${esc(name)}" ${settings[id]!==false?'checked':''} onchange="saraMixFocusChange(this,'${id}')"></div>`;
+ }).join('');
+
  const subjects=Object.entries(data).map(([name,tests])=>`<details><summary>${esc(name)}</summary>${tests.map(([label,date,total,parts])=>`<div class="portfolio-row"><div><strong>${esc(label)}</strong>${date?'<small>'+esc(date)+'</small>':''}${parts.map(([part,value])=>'<small>'+esc(part)+' · '+grade(value)+'</small>').join('')}</div><strong>${grade(total)}</strong></div>`).join('')}</details>`).join('');
- return `<details class="parent-panel" id="sara-methodetoetsen"><summary>📝 Methodetoetsen · 2026–2027</summary><p>Extra oefenen bij rekenen, begrijpend lezen, taal verkennen en gemengde werkwoordspelling.</p>${subjects}<label>Importeer Sara’s toetsresultaten <input type="file" accept=".json,application/json" onchange="saraSchoolResultsImport(this)" style="display:block;max-width:100%"></label><p id="sara-school-status" role="status"></p></details>`;
+ return `<details class="parent-panel" id="sara-methodetoetsen"><summary>📝 Methodetoetsen en oefenfocus</summary>
+ <h3>Extra in Mix &amp; Match</h3>
+ <p>Vink aan wat extra vaak mag terugkomen in de volgende ronde. Uitgevinkte onderdelen kunnen nog gewoon langskomen.</p>
+ ${focus}
+ <p id="sara-mix-focus-status" role="status"></p>
+ <details><summary>Alle methodetoetsen · 2026–2027</summary>${subjects}</details>
+ ${subjects?'':'<p>Importeer het cijferbestand om bij elk oefenonderdeel de bijbehorende cijfers te zien.</p>'}
+ <label>Importeer Sara’s toetsresultaten <input type="file" accept=".json,application/json" onchange="saraSchoolResultsImport(this)" style="display:block;max-width:100%"></label>
+ <p id="sara-school-status" role="status"></p></details>`;
 }
 async function saraSchoolResultsImport(input){
  const file=input.files[0];
@@ -943,7 +988,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.41'}};
+const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.43'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -2376,13 +2421,21 @@ function tempoFinish(){clearInterval(tempoTimer);let r=tempoRun;if(!r)return;tem
 let tempoRetry=[];function tempoRetryStart(){tempoRetry=iepRetryRows.slice();tempoRetryRender()}function tempoRetryRender(){if(!tempoRetry.length){page('Goed geoefend!',`<section>${button('Terug naar temporekenen','tempoMenu()','primary')}</section>`,'mathHome()');return}page('Oefen mijn fouten',`<section><h2>${esc(tempoRetry[0].prompt)}</h2><form onsubmit="event.preventDefault();tempoRetryCheck()"><input id="tempo-retry" inputmode="numeric" aria-label="Jouw antwoord" style="width:100%;font:inherit;padding:12px"><button class="primary">Controleer</button></form><p id="tempo-feedback" aria-live="polite"></p></section>`,'tempoMenu()')}function tempoRetryCheck(){let a=document.querySelector('#tempo-retry').value.trim();if(!a)return;let f=document.querySelector('#tempo-feedback');if(Number(a)===Number(tempoRetry[0].answer)){f.textContent='✓ Goed gedaan!';f.className='feedback-good';tempoRetry.shift();document.querySelector('#tempo-retry').closest('form').remove();f.insertAdjacentHTML('afterend',button('Volgende','tempoRetryRender()','primary'))}else{f.textContent='Nog niet goed. Probeer het nog eens.';f.className='feedback-bad'}}
 
 const taskStorage = 'sz-tasks-v1';
+const mixQuestionLimit = 25;
 const taskSubjects = {mix:'Mix & Match',mission:'Mijn missie',math:'Rekenen', reading:'Begrijpend lezen', language:'Taal', spelling:'Spelling', nature:'Natuur'};
 const lockedSubjects = new Set(['language','spelling']);
 function lockedSubjectPage(){
  page('Tijdelijk op slot 🔒','<section><p>Taal en Spelling zijn tijdelijk op slot.</p></section>');
 }
 function taskRead(child){
- try{return JSON.parse(localStorage.getItem(taskStorage))?.[child]||{}}catch{return {}}
+ try{
+  const tasks=JSON.parse(localStorage.getItem(taskStorage))?.[child]||{};
+  const mix=tasks.mix;
+  if(mix&&!mix.finished&&mix.questions.length>mixQuestionLimit){
+   mix.questions=mix.questions.slice(0,Math.max(mixQuestionLimit,mix.answers.length));
+  }
+  return tasks;
+ }catch{return {}}
 }
 function taskWrite(child, subject, task){
  try{
@@ -2607,8 +2660,8 @@ mathNext=function(){
 
 
 function mixTile(){const t=taskRead(activeProfile).mix;return `<section class="home-activity" style="background:linear-gradient(120deg,#fff0b8,#e6dcff);border-radius:18px;padding:12px"><h2>🎲 Mix &amp; Match</h2><p>Van alles wat · 10 of 15 minuten</p>${button(t&&!t.finished&&Date.now()<t.end?'Verder spelen ▶':'Start mix ▶','mixMenu()','primary')}</section>`}
-function mixMenu(){const t=taskRead(activeProfile).mix;if(t&&!t.finished&&Date.now()<t.end){taskPlay('mix');return}page('🎲 Mix & Match',`<section><h2>Kies je speeltijd</h2>${button('10 minuten','mixStart(10)','primary')}${button('15 minuten','mixStart(15)','primary')}</section>`,'home()')}
-function mixStart(minutes){const child=activeProfile, subjects=taskKinds(child), groups=(child==='sara'?[...subjects,'reading']:subjects).map(subject=>({subject,topics:taskOptions(child,subject).map(o=>{const scope=child==='sara'?'sara:'+subject+':'+o.i:subject==='math'?'rekenen:'+o.i+':'+o.v:'mix:julia:'+subject+':'+o.i;const rows=Object.values(practiceHistory(scope));return {...o,scope,weight:1+(child==='sara'?saraFocus(subject,o.i):0)+3*rows.filter(r=>r.wrong).length/(rows.length+1)}})}));const questions=[],seen=new Set();for(let n=0;n<100;n++){const g=groups[n%groups.length];const topics=shuffle(g.topics).sort((a,b)=>Math.random()*b.weight-Math.random()*a.weight);let found=false;for(const o of topics){const pool=taskPool(child,g.subject,o);for(const q of pool){const key=q.math?reviewKey(q.math):q.item.q;if(seen.has(key))continue;seen.add(key);questions.push({...q,subject:g.subject,i:o.i});found=true;break}if(found)break}if(!found&&n>30)break}if(taskWrite(child,'mix',{id:Date.now(),end:Date.now()+minutes*60000,minutes,questions,answers:[]}))taskPlay('mix')}
+function mixMenu(){const t=taskRead(activeProfile).mix;if(t&&!t.finished&&Date.now()<t.end){taskPlay('mix');return}page('🎲 Mix & Match',`<section><h2>Kies je speeltijd</h2><p>Maximaal ${mixQuestionLimit} vragen</p>${button('10 minuten','mixStart(10)','primary')}${button('15 minuten','mixStart(15)','primary')}</section>`,'home()')}
+function mixStart(minutes){const child=activeProfile, settings=child==='sara'?saraMixFocusSettings():{}, subjects=taskKinds(child), groups=(child==='sara'&&saraMixBoost(settings,'reading',0)?[...subjects,'reading']:subjects).map(subject=>({subject,topics:taskOptions(child,subject).map(o=>{const scope=child==='sara'?'sara:'+subject+':'+o.i:subject==='math'?'rekenen:'+o.i+':'+o.v:'mix:julia:'+subject+':'+o.i;const rows=Object.values(practiceHistory(scope));return {...o,scope,weight:1+(child==='sara'?saraMixBoost(settings,subject,o.i):0)+3*rows.filter(r=>r.wrong).length/(rows.length+1)}})}));const questions=[],seen=new Set();for(let n=0;n<100&&questions.length<mixQuestionLimit;n++){const g=groups[n%groups.length];const topics=g.topics.map(o=>({topic:o,order:Math.pow(Math.random(),1/o.weight)})).sort((a,b)=>b.order-a.order).map(({topic})=>topic);let found=false;for(const o of topics){const pool=taskPool(child,g.subject,o);for(const q of pool){const key=q.math?reviewKey(q.math):q.item.q;if(seen.has(key))continue;seen.add(key);questions.push({...q,subject:g.subject,i:o.i});found=true;break}if(found)break}if(!found&&n>30)break}if(taskWrite(child,'mix',{id:Date.now(),end:Date.now()+minutes*60000,minutes,questions,answers:[]}))taskPlay('mix')}
 let mixInterval;
 function mixClock(){clearInterval(mixInterval);const el=document.createElement('div');el.id='mix-clock';el.style.cssText='padding:8px;text-align:center;font-weight:bold';app.querySelector('header').after(el);const tick=()=>{if(!el.isConnected){clearInterval(mixInterval);return}const t=taskRead(activeProfile).mix;const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));el.textContent=left?'🎲 '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' speeltijd':'🎉 Tijd voorbij! Rond je vraag af.';};tick();mixInterval=setInterval(tick,1000)}
 function mixFinish(){clearInterval(mixInterval);const child=activeProfile,t=taskRead(child).mix;if(!t)return home();if(!t.finished&&taskWrite(child,'mix',{...t,finished:true})){const result={label:'Mix & Match',mode:'oefenen',correct:t.answers.filter(Boolean).length,total:t.answers.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')};if(child==='sara'){saraData.results.push(result);saraData.stars+=5;saraSave()}else{historyData.push(result);localStorage.setItem('julia-results',JSON.stringify(historyData));rewards.stars+=5;saveRewards();familyQueue()}}page('Mix voltooid! 🎉',`<section><h2>Wat goed gespeeld!</h2><p>${t.answers.length} uitdagingen gedaan ⭐</p>${button('Mijn prijzen','prizes()','primary')}${button('Naar huis','home()')}</section>`,'home()')}
