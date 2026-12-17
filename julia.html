@@ -135,6 +135,13 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #garden-answer{width:100%;font:inherit;font-size:21px;padding:7px;border:1px solid #83a293;border-radius:9px;text-align:center;background:white;color:#214d3d}
 .garden-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}.garden-pad button{text-align:center;background:#e9f2ee}.garden-pad button:nth-child(10){grid-column:span 2}
 #garden-check,#garden-next button{width:100%;text-align:center}#garden-feedback{font-size:15px;margin:6px 0}#garden-feedback:empty{display:none}
+
+.garden-week-card{margin:0;padding:10px;background:#e8f4eb;border:1px solid #cce0d4;border-radius:14px}
+.garden-week-card h2{font-size:17px;margin:0 0 7px}.garden-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:7px 0}
+.garden-week span{min-width:0;display:grid;gap:3px;text-align:center}.garden-week b{display:grid;place-items:center;min-height:28px;border-radius:7px;background:#fff;color:#547567}
+.garden-week .garden-played{background:#26604b;color:#fff}.garden-games{display:grid;gap:5px}.garden-games button{background:#e8f4eb;color:#214d3d}
+.garden-jumps{display:flex;align-items:center;gap:9px;margin:6px 0 9px}.garden-jumps span{display:grid;place-items:center;min-width:38px;min-height:38px;background:#d7e9ff;color:#214772;border-radius:9px;font-weight:700}
+.garden-step{font-weight:600;margin:2px 0}.garden-game-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}.garden-game-options button{text-align:center}.garden-choice-complete{opacity:.55}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -158,7 +165,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.1</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.2</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -389,6 +396,23 @@ const gardenLessons=[
  {title:'Aftrekken via 10',icon:'🍃',example:'Hoeveel is 14 − 6?',solution:'Haal eerst 4 weg. Dan heb je 10. Er moeten nog 2 weg. 10 − 2 = 8.',cells:[14,10,8],tip:'Ga eerst terug naar 10. Vraag daarna hoeveel er nog af moet.'}
 ];
 const gardenLabel='Rekenen · Rekentuin';
+const gardenGames={
+ '-1':{title:'Mix van 5 sommen',icon:'🎲'},
+ '-2':{title:'Tienmaatjes',icon:'🍓'},
+ '-3':{title:'Spring via 10',icon:'🐸'}
+};
+function gardenWeek(results){
+ const today=new Date(), monday=new Date(today);
+ monday.setDate(today.getDate()-(today.getDay()+6)%7);
+ const days=new Set(results.map(row=>new Date(portfolioDate(row)).toLocaleDateString('sv-SE')));
+ return `<div class="garden-week" aria-label="Deze week gespeeld">${Array.from({length:7},(_,i)=>{
+  const date=new Date(monday);
+  date.setDate(monday.getDate()+i);
+  const played=days.has(date.toLocaleDateString('sv-SE'));
+  const name=date.toLocaleDateString('nl-NL',{weekday:'long'});
+  return `<span aria-label="${name}: ${played?'gespeeld':'geen afgeronde ronde'}"><b class="${played?'garden-played':''}">${played?'✓':'·'}</b><small aria-hidden="true">${name.slice(0,2)}</small></span>`;
+ }).join('')}</div>`;
+}
 let gardenRound=null;
 
 function gardenSpeak(text){
@@ -402,11 +426,14 @@ function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
 }
 function gardenHome(){
- const completed=new Set(gardenHistory().map(row=>row.garden.lesson));
+ const results=gardenHistory(), completed=new Set(results.map(row=>row.garden.lesson));
  page('🌿 Rekentuin',`<div class="garden-menu">
  ${gardenRound?button('Verder met je ronde','gardenQuestion()','primary'):''}
+ <section class="garden-week-card"><h2>Mijn tuin deze week</h2>${gardenWeek(results)}</section>
  ${gardenLessons.map((lesson,i)=>`<section class="garden-lesson"><h2>${lesson.icon} ${esc(lesson.title)} ${completed.has(i)?'<span aria-label="Sticker verdiend">⭐</span>':''}</h2><div class="grid">${button('Uitleg',`gardenExample(${i},0)`)}${button('Speel 5 sommen',`gardenStart(${i})`,'primary')}</div></section>`).join('')}
- ${button('🎲 Mix van 5 sommen','gardenStart(-1)','primary garden-mix')}
+ <section class="garden-lesson"><h2>Spelletjes</h2><div class="garden-games">
+ ${Object.entries(gardenGames).reverse().map(([key,game])=>button(`${game.icon} ${game.title}${completed.has(Number(key))?' ⭐':''}`,`gardenStart(${key})`)).join('')}
+ </div></section>
  </div>`,'mathHome()');
 }
 function gardenBoard(start,count,size,interactive=false){
@@ -451,26 +478,45 @@ function gardenPool(lesson){
  return questions;
 }
 function gardenStart(lesson){
- const order=lesson===-1?shuffle([0,1,2,3]).concat(rnd(0,3)):Array(5).fill(lesson);
+ const order=lesson===-1?shuffle([0,1,2,3]).concat(rnd(0,3))
+  :lesson===-2?Array(5).fill(1)
+  :lesson===-3?shuffle([2,2,3,3,rnd(2,3)])
+  :Array(5).fill(lesson);
  const pools=gardenLessons.map((_,i)=>shuffle(gardenPool(i)));
- const questions=order.map(i=>pools[i].pop());
- gardenRound={lesson,questions,index:0,right:0,count:questions[0].start,answer:'',missed:false,checked:false};
+ const questions=order.map(i=>{
+  const q=pools[i].pop();
+  if(lesson===-2){
+   const other=shuffle(Array.from({length:10},(_,n)=>n).filter(n=>n!==q.answer)).slice(0,3);
+   q.options=shuffle([q.answer,...other]);
+  }
+  return q;
+ });
+ gardenRound={lesson,questions,index:0,right:0,count:questions[0].start,answer:'',missed:false,checked:false,viaTen:false};
  gardenQuestion();
 }
 function gardenQuestion(){
  const r=gardenRound;
  if(!r)return gardenHome();
  const q=r.questions[r.index];
+ const game=gardenGames[r.lesson];
+ const firstJump=r.lesson===-3&&!r.viaTen&&!r.checked;
+ const stepText=r.lesson===-3&&!r.checked
+  ?firstJump?'Hoeveel spring je om bij 10 te komen?':'Je staat op 10. Wat wordt het eindantwoord?'
+  :'';
  page('🌿 Rekentuin',`<section class="garden-card">
- <div class="garden-meta"><strong>${esc(gardenLessons[q.lesson].title)}</strong><span>${r.index+1} / ${r.questions.length}</span></div>
+ <div class="garden-meta"><strong>${esc(game?.title||gardenLessons[q.lesson].title)}</strong><span>${r.index+1} / ${r.questions.length}</span></div>
  <progress aria-label="Voortgang" value="${r.index+Number(r.checked)}" max="${r.questions.length}"></progress>
  <div class="garden-sum"><h2>${q.prompt}</h2>${button('🔊 Lees', 'gardenReadQuestion()')}</div>
+ ${stepText?`<p class="garden-step">${stepText}</p><div class="garden-jumps"><span>${q.start}</span><b>→</b><span>10</span><b>→</b><span>?</span></div>`:''}
+ ${q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
  <details class="garden-help"><summary>Telbord</summary><div id="garden-board">${gardenBoard(q.start,r.count,q.size,true)}</div><p id="garden-count" aria-live="polite">${r.count} op het bord</p>${button('Beginstand', 'gardenCount('+q.start+')')}${button('Leegmaken','gardenCount(0)')}</details>
- <form onsubmit="gardenCheck(event)">
+ ${q.options
+ ?`<div class="garden-game-options">${q.options.map(n=>button(n,`gardenPick(${n})`,r.checked?'garden-choice-complete':'')).join('')}</div>`
+ :`<form onsubmit="gardenCheck(event)">
  <input id="garden-answer" type="text" inputmode="none" autocomplete="off" maxlength="2" value="${r.answer}" aria-label="Jouw antwoord" placeholder="Jouw antwoord" oninput="gardenInput(this)" ${r.checked?'disabled':''}>
  <div class="garden-pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>button(n,`gardenDigit('${n}')`)).join('')}${button('⌫ Wis','gardenDigit()')}</div>
  <button id="garden-check" class="primary" type="submit" ${r.checked?'hidden':''}>Nakijken ✓</button>
- </form>
+ </form>`}
  <p id="garden-feedback" role="status">${r.checked?esc(gardenSolution(q)):(r.missed?'Probeer het nog eens. Je mag het telbord gebruiken.':'')}</p>
  <div id="garden-next">${r.checked?button(r.index+1===r.questions.length?'Bekijk je beloning':'Volgende som →','gardenNext()','primary'):''}</div>
  </section>`,'gardenHome()');
@@ -505,20 +551,35 @@ function gardenSolution(q){
  const toTen=Math.abs(10-q.start), remaining=Math.abs(q.answer-10);
  return q.lesson===2?`Eerst ${toTen} erbij tot 10, daarna nog ${remaining}. Samen ${q.answer}!`:`Eerst ${toTen} eraf tot 10, daarna nog ${remaining} eraf. Er blijven ${q.answer} over!`;
 }
+function gardenPick(number){
+ const r=gardenRound;
+ if(!r||r.checked)return;
+ r.answer=String(number);
+ gardenCheck();
+}
 function gardenCheck(event){
- event.preventDefault();
+ event?.preventDefault();
  const r=gardenRound;
  if(!r||r.checked)return;
  const q=r.questions[r.index], feedback=document.getElementById('garden-feedback');
  if(!r.answer){feedback.textContent='Vul je antwoord in.';return;}
- if(Number(r.answer)!==q.answer){
-  if(!r.missed)parentLog(gardenLabel+' – '+gardenLessons[q.lesson].title,q.prompt,r.answer,q.answer,'oefenen');
+ const firstJump=r.lesson===-3&&!r.viaTen;
+ const expected=firstJump?Math.abs(10-q.start):q.answer;
+ const prompt=firstJump?q.prompt+' · eerste sprong naar 10':q.prompt;
+ if(Number(r.answer)!==expected){
+  if(!r.missed)parentLog(gardenLabel+' – '+gardenLessons[q.lesson].title,prompt,r.answer,expected,'oefenen');
   r.missed=true;
   const help=app.querySelector('.garden-help');
   help.open=true;
   feedback.textContent='Probeer het nog eens. '+gardenLessons[q.lesson].tip;
   r.answer='';
-  document.getElementById('garden-answer').value='';
+  const field=document.getElementById('garden-answer');
+  if(field)field.value='';
+  return;
+ }
+ if(firstJump){
+  Object.assign(r,{viaTen:true,answer:'',count:10});
+  gardenQuestion();
   return;
  }
  r.right+=Number(!r.missed);
@@ -532,11 +593,11 @@ function gardenNext(){
  if(!r?.checked)return;
  r.index++;
  if(r.index<r.questions.length){
-  Object.assign(r,{answer:'',count:r.questions[r.index].start,missed:false,checked:false});
+  Object.assign(r,{answer:'',count:r.questions[r.index].start,missed:false,checked:false,viaTen:false});
   gardenQuestion();
   return;
  }
- const label=gardenLabel+' – '+(r.lesson===-1?'Mix':gardenLessons[r.lesson].title);
+ const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||gardenLessons[r.lesson].title);
  const timestamp=Date.now();
  historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson}});
  try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch{}
@@ -549,6 +610,7 @@ function gardenParentMarkup(){
  const days=new Set(results.filter(r=>portfolioDate(r)>=since).map(r=>new Date(portfolioDate(r)).toLocaleDateString('nl-NL')));
  const errors=familyRows('julia','errors',parentErrors).filter(e=>e.topic.startsWith(gardenLabel+' – ')&&e.date>=since);
  return `<details class="parent-panel" id="parent-rekentuin"><summary>🌿 Rekentuin · ${days.size} oefendagen in de afgelopen 7 dagen</summary>
+ ${gardenWeek(results)}
  ${gardenLessons.map(lesson=>{
   const misses=errors.filter(e=>e.topic===gardenLabel+' – '+lesson.title), last=misses[misses.length-1];
   return `<div class="portfolio-row"><div><strong>${esc(lesson.title)}</strong><small>${misses.length} keer hulp nodig bij het eerste antwoord</small>${last?`<small>${esc(last.question)} · eerst ${esc(last.given)} · goed antwoord ${esc(last.expected)}</small><small>${esc(lesson.tip)}</small>`:''}</div></div>`;
