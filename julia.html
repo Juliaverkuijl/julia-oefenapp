@@ -212,6 +212,28 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
  .garden-demo .garden-demo-line{margin:5px 0}
  .garden-demo .garden-demo-path{margin:5px 0}
 }
+
+.garden-round-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}
+.garden-round-progress span{display:grid;place-items:center;min-height:23px;border-radius:20px;background:#e6f1e9;color:#365c4e;font-size:13px;font-weight:700}
+.garden-round-progress .garden-round-done{background:#c9ebd3;color:#214d3d}
+.garden-split{margin:8px 0;padding:9px;border-radius:16px;background:#edf5ee;border:1px solid #cce0d4}
+.garden-split-total{display:grid;justify-items:center;gap:1px;margin:0 auto 8px;padding:4px 12px;width:max-content;border-radius:13px;background:#26604b;color:white}
+.garden-split-total small{color:white;font-weight:650}.garden-split strong{font-size:clamp(23px,6vw,35px);line-height:1.15}
+.garden-split-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.garden-split-parts>div{display:grid;align-content:start;justify-items:center;gap:4px;min-height:64px;padding:6px;background:#fff;border:2px solid #a6c8ec;border-radius:11px;color:#23486d}
+.garden-split-parts>.garden-seed-unknown{border-style:dashed;background:#f8fffa}.garden-split-parts>.garden-seed-solved{border-color:#64a481;background:#e7f7e9;color:#214d3d}
+.garden-split-parts span{width:100%;max-width:100px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.garden-split-parts i{aspect-ratio:1;border-radius:50%;background:#5587c4}.garden-split-parts .garden-seed-found{background:#409063}
+.garden-card .garden-choice-correct{background:#d8f3df;color:#165332;outline:2px solid #64a481}
+.garden-celebrate{display:flex;align-items:center;justify-content:center;gap:9px;padding:3px;font-size:28px;line-height:1.15}
+.garden-celebrate span{animation:garden-cheer .6s ease-out 2}.garden-celebrate span:last-child{animation-delay:.11s}.garden-celebrate strong{color:#9d6404;animation:garden-spark .7s ease-out 2}
+@keyframes garden-cheer{0%,100%{transform:translateY(0)}45%{transform:translateY(-13px) rotate(-9deg)}}
+@keyframes garden-spark{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+@media(prefers-reduced-motion:reduce){.garden-celebrate span,.garden-celebrate strong{animation:none}}
+@media(orientation:landscape) and (max-width:970px) and (hover:none) and (pointer:coarse){
+ .garden-play>.garden-round-progress{grid-column:1/-1}
+ .garden-split{margin:4px 0;padding:6px}.garden-split-parts>div{min-height:54px}
+}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -235,7 +257,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.5</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.6</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -630,6 +652,21 @@ function gardenPool(lesson){
  }
  return questions;
 }
+function gardenSplitVisual(q,checked){
+ const dots=(amount,style)=>Array.from({length:amount},()=>`<i class="${style}"></i>`).join('');
+ const second=checked?q.answer:'?';
+ return `<div class="garden-split" role="img" aria-label="${q.target} is ${q.start} en ${checked?q.answer:'hoeveel?'}">
+ <div class="garden-split-total"><small>Samen</small><strong>${q.target}</strong></div>
+ <div class="garden-split-parts">
+ <div><strong>${q.start}</strong><span aria-hidden="true">${dots(q.start,'garden-seed-known')}</span></div>
+ <div class="${checked?'garden-seed-solved':'garden-seed-unknown'}"><strong>${second}</strong><span aria-hidden="true">${checked?dots(q.answer,'garden-seed-found'):''}</span></div>
+ </div></div>`;
+}
+function gardenRoundProgress(round){
+ return `<div class="garden-round-progress" role="progressbar" aria-label="Rondevoortgang" aria-valuemin="0" aria-valuemax="${round.questions.length}" aria-valuenow="${round.index+Number(round.checked)}">
+ ${round.questions.map((_,i)=>`<span aria-hidden="true" class="${i<round.index||i===round.index&&round.checked?'garden-round-done':''}">${i===round.index?'🐸':i<round.index?'✓':'·'}</span>`).join('')}
+ </div>`;
+}
 function gardenStart(lesson,source='route'){
  const order=lesson===-1?shuffle([0,1,2,3]).concat(rnd(0,3))
   :lesson===-2?Array(5).fill(1)
@@ -643,8 +680,8 @@ function gardenStart(lesson,source='route'){
    const answer=q.target, start=answer-2;
    return {...q,answer,start,target:answer,prompt:`${start} → ${start+1} → ?`,spoken:`Welk getal komt na ${start+1}?`};
   }
-  if(lesson===-2){
-   const other=shuffle(Array.from({length:10},(_,n)=>n).filter(n=>n!==q.answer)).slice(0,3);
+  if(lesson===-2||q.lesson===0){
+   const other=shuffle(Array.from({length:q.target+1},(_,n)=>n).filter(n=>n!==q.answer)).slice(0,3);
    q.options=shuffle([q.answer,...other]);
   }
   return q;
@@ -665,20 +702,20 @@ function gardenQuestion(){
   :'';
  page(card?card[2]+' '+card[1]:'🌿 Rekentuin',`<section class="garden-card garden-play">
  <div class="garden-meta"><strong>${esc(game?.title||gardenLessons[q.lesson].title)}</strong><span>${r.index+1} / ${r.questions.length}</span></div>
- <progress aria-label="Voortgang" value="${r.index+Number(r.checked)}" max="${r.questions.length}"></progress>
+ ${gardenRoundProgress(r)}
  <div class="garden-question-column"><div class="garden-sum"><h2>${q.prompt}</h2>${button('🔊 Lees', 'gardenReadQuestion()')}</div>
  ${stepText?`<p class="garden-step">${stepText}</p><div class="garden-jumps"><span>${q.start}</span><b>→</b><span>10</span><b>→</b><span>?</span></div>`:''}
  ${r.lesson===-4?`<div class="garden-stepping" aria-label="Getallenrij"><span>${q.start}</span><span>${q.start+1}</span><span>${r.checked?q.answer:'?'}</span></div>`:''}
- ${q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
+ ${q.lesson===0&&r.lesson!==-4?gardenSplitVisual(q,r.checked):q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
  <details class="garden-help"><summary>Telbord</summary><div id="garden-board">${gardenBoard(q.start,r.count,q.size,true)}</div><p id="garden-count" aria-live="polite">${r.count} op het bord</p>${button('Beginstand', 'gardenCount('+q.start+')')}${button('Leegmaken','gardenCount(0)')}</details></div>
  <div class="garden-answer-column">${q.options
- ?`<div class="garden-game-options">${q.options.map(n=>button(n,`gardenPick(${n})`,r.checked?'garden-choice-complete':'')).join('')}</div>`
+ ?`<div class="garden-game-options">${q.options.map(n=>`<button type="button" class="${r.checked?(n===q.answer?'garden-choice-correct':'garden-choice-complete'):''}" onclick="gardenPick(${n})" ${r.checked?'disabled':''}>${n}${r.checked&&n===q.answer?' ✓':''}</button>`).join('')}</div>`
  :`<form onsubmit="gardenCheck(event)">
  <input id="garden-answer" type="text" inputmode="none" autocomplete="off" maxlength="2" value="${r.answer}" aria-label="Jouw antwoord" placeholder="Jouw antwoord" oninput="gardenInput(this)" ${r.checked?'disabled':''}>
  <div class="garden-pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>button(n,`gardenDigit('${n}')`)).join('')}${button('⌫ Wis','gardenDigit()')}</div>
  <button id="garden-check" class="primary" type="submit" ${r.checked?'hidden':''}>Nakijken ✓</button>
  </form>`}
- ${r.checked&&card?'<span class="garden-game-hop" aria-hidden="true">🐸</span>':''}
+ ${r.checked?`<div class="garden-celebrate" aria-hidden="true"><span>🐸</span><strong>✦</strong><span>🐞</span></div>`:''}
  <p id="garden-feedback" role="status">${r.checked?esc(r.lesson===-4?`Na ${q.start+1} komt ${q.answer}. Goed gevonden!`:gardenSolution(q)):(r.missed?'Probeer het nog eens. Je mag het telbord gebruiken.':'')}</p>
  <div id="garden-next">${r.checked?button(r.index+1===r.questions.length?'Bekijk je beloning':'Volgende som →','gardenNext()','primary'):''}</div>
  </div></section>`,back);
@@ -747,7 +784,7 @@ function gardenCheck(event){
  r.right+=Number(!r.missed);
  r.checked=true;
  rewardAnswer(!r.missed);
- if(r.source==='games')gardenDemoSound();
+ gardenDemoSound();
  praiseSoundPlay();
  gardenQuestion();
 }
