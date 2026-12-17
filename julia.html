@@ -234,6 +234,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
  .garden-play>.garden-round-progress{grid-column:1/-1}
  .garden-split{margin:4px 0;padding:6px}.garden-split-parts>div{min-height:54px}
 }
+.jsch .jsteps label{display:block;margin:7px auto}section.jsch input{width:53px;padding:4px;font-size:19px}.jb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto}.jb b{background:#e2f1ff;color:#185282;padding:8px;border-radius:10px}.jpclock{width:125px;aspect-ratio:1;border-radius:50%;border:3px solid #204676;background:repeating-conic-gradient(#234 0deg 1deg,transparent 1deg 90deg),conic-gradient(#69cfbf var(--pct),#e2edf8 0);margin:14px auto}.jg>details{background:#fff;border:1px solid #cbdfea;border-radius:16px;margin:10px 0;padding:4px 10px}.jg>details>summary{cursor:pointer;color:#174e85;font-weight:800;padding:14px 0}.jg>details section{margin:8px 0}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -256,8 +257,10 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken fieldset{margin-bottom:12px;border:1px solid #d5dbeb;border-radius:12px}
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
+.jtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:5px 0}.jtiles button,.jgoalBtn{display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;background:#d9ecff;border:1px solid #a8c9ec;color:#173b68;padding:10px;border-radius:13px;font-size:15px;line-height:1.2;min-height:62px;margin:0;width:100%}.jtiles small,.jgoalBtn small,.jg small{display:block;color:#385674;font-size:12px;line-height:1.4;margin-top:3px}.jtiles progress,.jgoalBtn progress,.jg progress{display:block;height:7px;width:100%;margin:5px 0 0;accent-color:#147d69}.jg section{margin:10px 0;padding:14px}.jg h2{font-size:18px;margin:0 0 6px}.jg p{font-size:15px;margin:7px 0}.jg summary{cursor:pointer;padding:9px 0;color:#155a98}.jg small{font-size:15px}.jg button{min-height:44px;font-size:15px;padding:9px}.jgoalBtn{margin:8px 0;font-size:18px}
+.jsch{text-align:center;padding:12px}.jsch h2{font-size:clamp(17px,5vw,22px);margin:10px auto}.jsch small{display:block;color:#26436c;margin:8px}.jsch button{min-height:44px;font-size:16px;padding:10px;margin:5px 0}.jsch input{background:#fff;text-align:center;border:2px solid #3777be;border-radius:10px;color:#162946;padding:6px;width:86px;font-size:22px;min-height:44px;margin:6px auto}.jfour{display:grid;grid-template-columns:repeat(auto-fit,minmax(131px,1fr));gap:7px}.jfour>*{background:#eef6ff;border-radius:11px;padding:4px;font-size:17px;font-weight:700}.jfour input{width:49px;font-size:18px}.jfour svg{max-width:100%}.jsch #jmsg:empty{margin:0}.jsch #jmsg{font-weight:bold;color:#175b54}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V1.7</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -466,7 +469,7 @@ let pending=-1,ready=false,questionToken=0,firstWrongChoice=-1;function question
  finishAnswerStrikes("opts");
  answers.push({...q,answer:a});
  let praise=rewardAnswer(a===q.correct);if(a===q.correct&&mode==='oefenen')praiseSoundPlay();let bonus=recordReview(languageScope(q),q,a===q.correct&&firstWrongChoice<0,true);if(mode!=='toets'&&(a!==q.correct||firstWrongChoice>=0))scheduleRepeat(items,pos,q);let bs=document.querySelectorAll('#opts button:not(.answer-strike)');bs.forEach((b,j)=>{b.disabled=true;b.classList.remove('chosen');if(q.options[j]===q.correct){b.classList.add('good');b.insertAdjacentHTML('beforeend',' <strong>✓ Goed</strong>')}else if(i===j){b.classList.add('bad');b.insertAdjacentHTML('beforeend',' <strong>✗ Fout</strong>')}});document.querySelector('#feedback').textContent=a===q.correct?'✓ '+praise+' ⭐':'✗ '+praise+' ⭐ · Juist: '+q.correct;document.querySelector('#feedback').className=a===q.correct?'feedback-good':'feedback-bad';document.querySelector('#feedback').insertAdjacentHTML('beforeend',`<details ${a!==q.correct?'open':''}><summary>Uitleg</summary>${review(q)}</details>`);document.querySelector('#next').innerHTML=button(pos+1===items.length?'Bekijk resultaat':'Volgende vraag','next()','primary')}function next(){pos++;if(pos<items.length)question();else finish()}function finish(){let correct=answers.filter(x=>x.answer===x.correct).length;let wrong=answers.filter(x=>x.answer!==x.correct);let label=[...new Set(answers.map(x=>x.theme))].join(', ');historyData.push({label,mode,correct,total:answers.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});let saved=true;try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){saved=false}page('Goed geoefend! 🏆',rewardRound(label,correct,answers.length)+`<section><h2>${correct} van ${answers.length} goed</h2><p>${Math.round(correct/answers.length*100)}% · Oefencijfer: ${(1+9*correct/answers.length).toFixed(1).replace('.',',')}</p>${saved?'':'<p>Resultaat kon niet blijvend worden opgeslagen.</p>'}${button('Nieuwe ronde',languageRestart,'primary')}${wrong.length?button('Oefen mijn fouten opnieuw','retry()'):''}</section>`,`theme(${t})`)}function retry(){items=answers.filter(x=>x.answer!==x.correct).map(x=>({...x,options:shuffle(x.options),practiceAgain:true}));mode='oefenen';pos=0;answers=[];question()}function results(){learningProgress()}
-const mathTopics=[['🧩','Splitsen','Splits getallen tot 10 en 20'],['🔟','Aanvullen tot 10','Maak eerst een tiental'],['➕','Optellen over het tiental','Splits en reken via 10, 20, 30 …'],['➖','Aftrekken over het tiental','Splits en reken terug via 10, 20, 30 …'],['📦','Tientallen en eenheden','Tel groepjes van tien'],['🔢','Rekenen tot 100','Plus en min apart'],['📏','Getallenlijn','Maak sprongen via een tiental'],['🕒','Klokkijken','Hele uren, halve uren en kwartieren'],['🎲','Rekenpuzzels','Drie op een rij samen 20'],['✖️','Tafels','Tafels van 2, 5 en 10']];
+const mathTopics=[['🧩','Splitsen','Splits getallen tot 10 en 20'],['🔟','Aanvullen tot 10','Maak eerst een tiental'],['➕','Optellen over het tiental','Splits en reken via 10, 20, 30 …'],['➖','Aftrekken over het tiental','Splits en reken terug via 10, 20, 30 …'],['📦','Tientallen en eenheden','Tel groepjes van tien'],['🔢','Rekenen tot 100','Plus en min apart'],['📏','Getallenlijn','Maak sprongen via een tiental'],['🕒','Klokkijken','Uren en kwartieren'],['🎲','Rekenpuzzels','Drie op een rij samen 20'],['✖️','Tafels','Tafels van 2, 5 en 10']];
 const missingAddendTitle='Hoeveel moet erbij?';
 function mathTopicTitle(i){return i===0?missingAddendTitle:mathTopics[i][1];}
 
@@ -479,7 +482,7 @@ const mathGroups=[
 function mathHome(){
  mathResumeSave();
  const entries=mathGroups.map((g,i)=>button(`<span class="math-category-icon">${g.icon}</span><span class="math-category-copy"><strong>${g.title}</strong><span>${g.desc}</span></span><span class="math-choice-arrow">›</span>`,`mathCategory(${i})`,`math-category ${g.tone}`)).join('');
- page('Rekenwereld 🔢',`${button('<strong>🌿 Rekentuin</strong><small>Uitleg en rondes van 5 sommen</small>','gardenHome()','garden-launch')}<details><summary style="padding:14px;font-weight:700">Vrij oefenen · ook grotere sommen en de klok</summary><nav class="math-category-list">${entries}</nav></details><div class="math-menu-tools">${button('⏱️ Temporekenen','tempoMenu()')}${button('🎯 10 minuten tot 20',"dailyMenu('math')")}</div><div class="math-menu-tools">${button('📖 Verhaaltjessommen en tabellen',"iepStart('math')")}${button('Oefentoets tot 20',"iepExamStart('math')")}</div>`);
+ page('Rekenwereld 🔢',`${button('<strong>🎯 Leerdoelen</strong><small>Getallenlijn · splitsen · klok</small>'+jSummary(jProgress()),'jGoals(1)','jgoalBtn')}${button('<strong>🌿 Rekentuin</strong><small>Uitleg en rondes van 5 sommen</small>','gardenHome()','garden-launch')}<details><summary style="padding:14px;font-weight:700">Vrij oefenen · ook grotere sommen en de klok</summary><nav class="math-category-list">${entries}</nav></details><div class="math-menu-tools">${button('⏱️ Temporekenen','tempoMenu()')}${button('🎯 10 minuten tot 20',"dailyMenu('math')")}</div><div class="math-menu-tools">${button('📖 Verhaaltjessommen en tabellen',"iepStart('math')")}${button('Oefentoets rekenen',"iepExamStart('math')")}</div>`);
 }
 const gardenLessons=[
  {title:'Hoeveel moet erbij?',icon:'🌱',example:'Er staan 5 planten. Hoeveel komen erbij om er 8 te krijgen?',solution:'Tel door: 6, 7, 8. Er komen 3 planten bij.',cells:[5,8],tip:'Tel vanaf het aantal dat er al staat verder tot het doelgetal.'},
@@ -515,6 +518,191 @@ function gardenSpeak(text){
  window.speechSynthesis.cancel();
  window.speechSynthesis.speak(voice);
 }
+const jSchool=[
+ ['🎯','Het midden tot 100','Van 0 tot 100 is het midden 50. Halverwege 0 en 50 ligt 25. Halverwege 50 en 100 ligt 75.'],
+ ['🐸','Sprongen van 10','Spring vanaf 23 twee keer 10 vooruit. Eerst naar 33, dan naar 43. Het laatste cijfer blijft gelijk.'],
+ ['📍','Schat de plek','Waar ligt 70? Het midden van 50 en 100 is 75. Tik dus iets links van het midden.'],
+ ['🧩','Eén splitsing, vier sommen','Splits 8 in 6 en 2. Tel de delen op in beide volgordes. Begin de twee minsommen steeds met 8.'],
+ ['🕒','Hele en halve uren','Staat de lange wijzer op 12? Dan is het een heel uur. Staat hij op 6 en de korte tussen 3 en 4? Dan is het half vier.'],
+ ['⏪','Uren vooruit en terug','Twee uur na half vier is het half zes. De lange wijzer blijft staan. Alleen de korte gaat twee uur vooruit.']
+].map(([icon,title,tip])=>({icon,title,tip}));
+const jRanges=[[0,100],[0,50],[50,100]];
+const newJL=[
+ ['🧱','Splitsen tot 100','64 bestaat uit 6 tientallen en 4 losse. Schrijf 64 als 60 en 4.'],
+ ['➕','Plussommen tot 20','Bij 8 + 7 ga je eerst naar 10. Daarna tel je er nog 5 bij.'],
+ ['➖','Minsommen tot 20','Bij 17 − 9 haal je eerst 7 weg. Vanaf 10 haal je nog 2 weg.'],
+ ['🎯','Aanvullen tot een tiental','Bij 34 kijk je naar de 4. Van 4 naar 10 is 6. Dus 34 + 6 = 40.'],
+ ['↩️','Terug vanaf een tiental','30 − 7 is 20 en 10 − 7. Je houdt 20 en 3 over. Samen 23.'],
+ ['🟦','Tientallen erbij','34 + 20 is twee sprongen van 10 vooruit. Van 34 naar 44 en dan naar 54.'],
+ ['🟩','Tientallen eraf','76 − 30 is drie sprongen van 10 terug. Van 76 naar 66, 56 en 46.'],
+ ['🐸','Optellen in twee sprongen','37 + 8. Splits 8 in 3 en 5. Spring eerst naar 40 en daarna naar 45.'],
+ ['🍃','Aftrekken in twee sprongen','43 − 7. Splits 7 in 3 en 4. Spring eerst terug naar 40 en daarna naar 36.'],
+ ['🍒','Van groepjes naar keer','Drie groepjes van twee schrijf je als 2 + 2 + 2. Korter is 3 × 2. Samen zijn het 6.'],
+ ['⚖️','Wegen met 1 kilogram','De lage kant is zwaarder. Staat de balans recht met links 1 kg? Dan weegt het pak rechts ook 1 kg.'],
+ ['🕒','Kwart over en kwart voor','De lange wijzer op de 3 is kwart over. Op de 9 is het kwart voor het volgende uur.'],
+ ['⏱️','Minuten in een uur','Een kwartier is 15 minuten. Een half uur is 30 minuten. Drie kwartier is 45 minuten. Een heel uur is 60 minuten.']
+];
+jSchool.push(...newJL.map(([icon,title,tip])=>({icon,title,tip})));
+const jDuration=['een kwartier','een half uur','drie kwartier','een heel uur'];
+function jQTime(t){return t%4===1?'kwart over '+(Math.floor(t/4)||12):'kwart voor '+(Math.floor(t/4)+1)}
+function jExtraSet(i){
+ const order=shuffle([0,1,2,3]),offset=rnd(0,7);
+ return Array.from({length:5},(_,k)=>{
+ let a,b,t,u,d,answer,prompt;
+ const plus=i===11||i===15||i===17,op=plus?' + ':' − ';
+ const ten=10*(2+(offset+k)%7),unit=rnd(1,9);
+ if(i===10){a=k?ten+unit:64;answer=[a-unitPart(a),unitPart(a)];prompt='Splits '+a+' in tientallen en losse eenheden.'}
+ if(i===11||i===12){t=k?rnd(6,20):plus?15:17;b=k?rnd(1,t-1):plus?7:9;a=plus?t-b:t;answer=plus?t:t-b;prompt=a+op+b+' = ?'}
+ if(i===13){a=k?ten-unit:34;t=k?ten:40;answer=t-a;prompt=a+' + ? = '+t}
+ if(i===14){a=k?ten:30;b=k?unit:7;answer=a-b;prompt=a+' − '+b+' = ?'}
+ if(i===15||i===16){b=k?rnd(1,3)*10:plus?20:30;a=k?(plus?rnd(1,6):rnd(4,9))*10+unit:plus?34:76;answer=plus?a+b:a-b;prompt=a+op+b+' = ?'}
+ if(i===17||i===18){
+ t=k?ten:40;u=k?rnd(1,7):3;b=k?rnd(u+1,9):plus?8:7;a=plus?t-u:t+u;
+ answer=[u,b-u,plus?a+b:a-b];prompt=a+op+b+' = ?'}
+ if(i===19){a=k?2+(k%4):3;b=k?rnd(2,4):2;if(k&&a===3&&b===2)b=3;answer=[a,b,a*b];prompt='Welke keersom hoort bij de groepjes?'}
+ if(i===20){d=[0,1,-1,1,-1][k];if(offset%2)d=-d;answer=d+1;prompt='Wat weegt het pak rechts?'}
+ if(i===21){t=((offset+k)%12)*4+(k%2?3:1);answer=jQTime(t);prompt='Hoe laat is het?'}
+ if(i===22){d=order[k%4];answer=(d+1)*15;prompt='Hoeveel minuten is '+jDuration[d]+'?'}
+ return {i,a,b,t,d,answer,prompt,plus,op}
+ })
+}
+function unitPart(a){return a%10}
+function jArc(q,ok){
+ const x=q.plus?32:288,y=160,z=320-x;
+ return '<svg viewBox="0 0 320 109" width="100%" font-size="16" font-weight="700" text-anchor="middle" fill="#204676"><path d="M12 73H308 M32 66v14 M160 66v14 M288 66v14" stroke="#264468" stroke-width="2"/>'+[x,y].map((p,k)=>{
+ const end=k?z:y,color=k?'#137961':'#2257c0',dir=q.plus?1:-1;
+ return '<path d="M'+p+' 66 Q'+(p+end)/2+' -6 '+end+' 66 l'+(-dir*11)+' -5 M'+end+' 66v-12" fill="none" stroke="'+color+'" stroke-width="3"/><text x="'+(p+end)/2+'" y="22" fill="'+color+'">'+q.op+(ok?q.answer[k]:'?')+'</text>'
+ }).join('')+[x,y,z].map((p,k)=>'<text x="'+p+'" y="99">'+[q.a,q.t,ok?q.answer[2]:'?'][k]+'</text>').join('')+'</svg>'
+}
+function jBalance(d){
+ const y=76-d*20,z=76+d*20;
+ return '<svg viewBox="0 0 320 138" width="100%" text-anchor="middle"><path d="M160 76L132 129H188Z" fill="#8ea3c4"/><path stroke="#294267" stroke-width="6" stroke-linecap="round" d="M18 '+y+' L302 '+z+'"/><circle cx="160" cy="76" r="6" fill="#fcb633"/>'+[[64,y-9,'#2768b7','1 kg'],[256,z-9,'#a95918','Pak']].map(([x,h,c,n])=>'<rect x="'+(x-31)+'" y="'+(h-34)+'" rx="6" width="62" height="36" fill="'+c+'"/><text x="'+x+'" y="'+(h-10)+'" font-size="17" font-weight="700" fill="white">'+n+'</text>').join('')+'</svg>'
+}
+function jLabel(q,v){return q.i===20?['Minder dan 1 kg','Precies 1 kg','Meer dan 1 kg'][v]:String(v)}
+function jExtraArt(q,ok,field,p){
+ const {i,a,b,t,op,answer}=q;
+ if(i===10)return '<div class="jb">'+Array(Math.floor(a/10)).fill('<b>10</b>').join('')+'</div><p style="color:#207363;letter-spacing:3px">'+'●'.repeat(a%10)+'</p><label>Tientallen '+field(0)+'</label> + <label>losse '+field(1)+'</label><small>Schrijf de waarde van alle tientallen samen.</small>';
+ if(i<=14)return field();
+ if(i<=16)return jLine(0,100,ok?answer:null,false,a,(answer-a)/10)+field();
+ if(i<=18)return jArc(q,ok)+'<div class="jsteps"><label>1. '+a+op+field(0)+' = '+t+'</label><label>2. Van '+b+' blijft '+field(1)+' over</label><label>3. Uitkomst '+field(2)+'</label></div>';
+ if(i===19)return '<div class="jb">'+Array(a).fill('<b>'+('●'.repeat(b))+'</b>').join('')+'</div><p>'+Array(a).fill(b).join(' + ')+'</p><small>Eerst het aantal groepjes, dan het aantal per groepje.</small>'+field(0)+' × '+field(1)+' = '+field(2);
+ if(i===20)return jBalance(q.d)+(ok?'<b>'+jLabel(q,answer)+'</b>':[0,1,2].map(n=>button(jLabel(q,n),'jPick('+n+')',p===n?'primary':'')).join(''));
+ if(i===21)return jClock(t/2)+(ok?'<strong>'+answer+'</strong>':'<div class="grid">'+[Math.floor(t/4),Math.floor(t/4)+1].flatMap(h=>['kwart over ','kwart voor '].map(w=>w+(h%12||12))).map((label,k)=>button(label,'jPick(&quot;'+label+'&quot;)',p===label?'primary':'')).join('')+'</div>');
+ return '<div class="jpclock" style="--pct:'+((q.d+1)*25)+'%"></div>'+field()+' minuten'
+}
+function jExtraExplain(i){
+ const q=jExtraSet(i)[0],g=jSchool[i-4];
+ if(i===22){q.d=0;q.answer=15;q.prompt='Hoeveel minuten is een kwartier?'}
+ const f=(k=0)=>'<b style="color:#12654d">'+(Array.isArray(q.answer)?q.answer[k]:q.answer)+'</b>';
+ page(g.icon+' '+g.title,'<section class="jsch"><h2>'+q.prompt+'</h2>'+jExtraArt(q,true,f)+'<p>'+g.tip+'</p>'+button('🔊 Lees voor','gardenSpeak(jSchool['+(i-4)+'].tip)')+button('Zelf oefenen','gardenStart('+i+',&quot;goal1&quot;)','primary')+'</section>','jGoals(1)')
+}
+
+function jTime(t){let n=(t+240)%24;return n%2?'half '+(Math.floor(n/2)+1):((n/2)||12)+' uur'}
+function jClock(t){
+ let ang=(t+240)%24*15;
+ return '<svg viewBox="0 0 200 200" style="width:min(48vw,205px);display:block;margin:auto" aria-label="Wijzerklok"><circle cx="100" cy="100" r="95" fill="white" stroke="#285987" stroke-width="5"/>'+
+ Array.from({length:12},(_,i)=>'<text text-anchor="middle" x="'+(100+76*Math.sin(i*Math.PI/6))+'" y="'+(106-76*Math.cos(i*Math.PI/6))+'" font-size="16" font-weight="700" fill="#133558">'+(i||12)+'</text>').join('')+
+ '<g stroke-linecap="round"><path d="M100 100V39" stroke="#166dc6" stroke-width="5" transform="rotate('+t%2*180+' 100 100)"/><path d="M100 100V57" stroke="#d64c32" stroke-width="8" transform="rotate('+ang+' 100 100)"/></g><circle cx="100" cy="100" r="5" fill="#18324a"/></svg>'
+}
+function jLine(lo,hi,n=null,active=false,a=null,step=0){
+ const x=v=>26+268*(v-lo)/(hi-lo),lab=(v,y,c)=>'<text x="'+x(v)+'" y="'+y+'" font-size="16" font-weight="700" text-anchor="middle" fill="'+c+'">'+v+'</text>';
+ let art='';
+ if(a!==null){
+ for(let k=0;k<Math.abs(step);k++){
+ let p=x(a+10*k*Math.sign(step)),q=x(a+10*(k+1)*Math.sign(step));
+ art+='<path d="M'+p+' 66 Q'+(p+q)/2+' 8 '+q+' 66" fill="none" stroke="#168361" stroke-width="2"/><text x="'+(p+q)/2+'" y="28" fill="#08684e" font-size="12" text-anchor="middle">'+(step>0?'+10':'−10')+'</text><circle cx="'+q+'" cy="66" r="3" fill="#168361"/>'
+ }
+ art+=lab(a,55,'#163551')
+ }
+ if(n!==null)art+='<circle cx="'+x(n)+'" cy="66" r="7" fill="#df5721" stroke="white" stroke-width="2"/>'+(active?'':lab(n,a===null?48:15,'#af3910'));
+ return '<svg viewBox="0 0 320 104" style="width:100%;display:block;touch-action:manipulation" '+(active?'onclick="jTap(event,this)" role="group" aria-label="Tik op de getallenlijn"':'')+'><rect width="320" height="104" rx="14" fill="#edf6ff"/><path d="M26 66H294 M26 58v16 M294 58v16" stroke="#214474" stroke-width="2"/>'+lab(lo,94,'#143966')+lab(hi,94,'#143966')+art+'</svg>'
+}
+function jExplain(i){if(i>=10)return jExtraExplain(i);
+ let g=jSchool[i-4],art=[jRanges.map(([l,h])=>jLine(l,h,(l+h)/2)).join(''),jLine(0,100,43,false,23,2),jLine(50,100,70),'<div class="jfour"><b>6 + 2 = 8</b><b>2 + 6 = 8</b><b>8 − 2 = 6</b><b>8 − 6 = 2</b></div>',jClock(7),'<div class="jfour"><div>'+jClock(7)+'half 4</div><div>'+jClock(11)+'half 6</div></div>'][i-4];
+ page(g.icon+' '+g.title,'<section class="jsch">'+art+'<p>'+g.tip+'</p>'+button('🔊 Lees voor','gardenSpeak(jSchool['+(i-4)+'].tip)')+button('Zelf oefenen','gardenStart('+i+',&quot;goal1&quot;)','primary')+'</section>','jGoals(1)')
+}
+function jSet(i){if(i>=10)return jExtraSet(i);
+ const ranges=[...shuffle(jRanges),...shuffle(jRanges).slice(0,2)],pairs=[[6,2],...shuffle([[3,4],[5,4],[7,3],[2,4],[1,8],[6,4],[3,2],[5,3]]).slice(0,4)];
+ return ranges.map(([l,h],k)=>{
+ if(i===4)return {prompt:'Wat is het midden tussen '+l+' en '+h+'?',l,h,answer:(l+h)/2};
+ if(i===5){const step=[1,-1,2,-2,3][k],a=rnd(1,5)*10+rnd(1,9)+(step<0?20:0);return {a,step,l:0,h:100,prompt:'Start op '+a+'. Spring '+Math.abs(step)+' keer 10 '+(step>0?'vooruit':'terug')+'. Waar kom je?',answer:a+10*step}}
+ if(i===6){let answer=rnd(l+5,h-5);return {prompt:'Tik ongeveer op '+answer+'.',l,h,answer}}
+ if(i===7){let [a,b]=pairs[k],t=a+b;return {a,b,t,prompt:'Splits '+t+' in '+a+' en '+b+'. Maak de vier sommen.',answer:[t,t,b,a]}}
+ const t=rnd(0,11)*2+k%2;
+ if(i===8)return {t,prompt:'Hoe laat is het?',opts:shuffle([t,(t+2)%24,(t+22)%24,t^1]),answer:t};
+ const step=[2,-2,3,-3,1][k];return {t,step,prompt:'Zet de klok '+Math.abs(step)+' uur '+(step>0?'vooruit.':'terug.'),answer:(t+step*2+24)%24}
+ })
+}
+function jStart(i,source){
+ gardenRound={lesson:i,source,index:0,right:0,checked:false,missed:false,questions:jSet(i)};jShow()
+}
+function jTap(e,svg){
+ const r=gardenRound,q=r.questions[r.index],box=svg.getBoundingClientRect();
+ const v=(320*(e.clientX-box.left)/box.width-26)/268;
+ jPick(Math.max(q.l,Math.min(q.h,Math.round(q.l+(q.h-q.l)*v))))
+}
+function jPick(v){const r=gardenRound;if(!r||r.checked)return;r.pick=v;r.note='';jShow()}
+function jShift(d){const r=gardenRound,q=r.questions[r.index];jPick(((r.pick??q.t)+2*d+24)%24)}
+function jShow(){
+ const r=gardenRound,i=r.lesson,g=jSchool[i-4],q=r.questions[r.index],ok=r.checked,p=r.pick;
+ const field=(k=0)=>'<input aria-label="Antwoord '+(k+1)+'" type="text" inputmode="numeric" autocomplete="off" maxlength="3" '+(ok?'readonly':'')+' value="'+(ok?(Array.isArray(q.answer)?q.answer[k]:q.answer):r.inputs?.[k]??'')+'">';
+ let body=i>=10?jExtraArt(q,ok,field,p):'';
+ if(i===4||i===5)body=jLine(q.l,q.h,ok?q.answer:null,false,q.a??null,q.step)+field();
+ if(i===6)body=jLine(q.l,q.h,ok?q.answer:p??null,!ok)+(ok?'':('<small>Tik op de lijn. Je mag '+Math.floor((q.h-q.l)/20)+' ernaast zitten.</small><div class="grid">'+button('← 1','jPick(Math.max('+q.l+','+(p??(q.l+q.h)/2)+'-1))')+button('1 →','jPick(Math.min('+q.h+','+(p??(q.l+q.h)/2)+'+1))')+'</div>'));
+ if(i===7)body='<div class="jfour">'+[q.a+' + '+q.b,q.b+' + '+q.a,q.t+' − '+q.a,q.t+' − '+q.b].map((v,k)=>'<label>'+v+' = '+field(k)+'</label>').join('')+'</div>';
+ if(i===8)body=jClock(q.t)+'<div class="grid">'+q.opts.map(n=>button(jTime(n),'jPick('+n+')',p===n?'primary':'')).join('')+'</div>';
+ if(i===9)body='<small>Je begon om '+jTime(q.t)+'.</small>'+jClock(p??q.t)+(ok?'':'<div class="grid">'+button('− 1 uur','jShift(-1)')+button('+ 1 uur','jShift(1)')+'</div>'+button('Terug naar de begintijd','jPick('+q.t+')'));
+ page(g.icon+' '+g.title,'<section class="jsch">'+gardenRoundProgress(r)+'<h2>'+q.prompt+'</h2>'+body+'<p role="status" id="jmsg">'+(ok?'🌟 Goed zo! '+(i===8||i===9?'Het is '+jTime(q.answer)+'.':i===6?'De stip staat nu precies op '+q.answer+'.':''):r.note||'')+'</p>'+button(ok?(r.index===4?'Bekijk resultaat':'Volgende →'):'Nakijken',ok?'gardenNext()':'jCheck()','primary')+button('🔊 Lees voor','gardenSpeak(gardenRound.questions[gardenRound.index].prompt)')+'</section>',jBack(r))
+}
+function jCheck(){
+ const r=gardenRound;if(!r||r.checked)return;
+ const q=r.questions[r.index],i=r.lesson,fields=[...app.querySelectorAll('.jsch input')];
+ if(fields.some(f=>!/^\d+$/.test(f.value))||(!fields.length&&r.pick==null)){document.getElementById('jmsg').textContent=fields.length?'Vul alle vakjes in.':'Kies eerst je antwoord.';return}
+ const vals=fields.map(f=>Number(f.value)),v=vals[0]??r.pick;
+ const good=Array.isArray(q.answer)?q.answer.every((a,k)=>a===vals[k]):i===6?Math.abs(v-q.answer)<=(q.h-q.l)/20:v===q.answer;
+ if(!good){
+ if(!r.missed)parentLog(gardenLabel+' – '+jSchool[i-4].title,q.prompt+(i===8?' '+jTime(q.t):i===9?' Vanaf '+jTime(q.t):''),Array.isArray(q.answer)?vals.join(', '):i===8||i===9?jTime(v):jLabel(q,v),Array.isArray(q.answer)?q.answer.join(', '):i===8||i===9?jTime(q.answer):jLabel(q,q.answer),'oefenen');
+ r.missed=true;
+ r.inputs=vals.map((a,k)=>Array.isArray(q.answer)&&q.answer[k]===a?a:'');
+ r.note=i>=10?jSchool[i-4].tip:i===6?'Kijk naar het midden, bij '+((q.l+q.h)/2)+'. Tik iets meer naar '+(v<q.answer?'rechts.':'links.'):i===7?'De goede antwoorden blijven staan. Probeer de lege vakjes nog eens.':i===9?'Ga terug naar de begintijd en tel de uren één voor één.':i===8?'Kijk eerst of de lange wijzer op 12 of op 6 staat.':i===5?'Bij elke sprong verandert alleen het aantal tientallen.':'Hoeveel is de helft van '+(q.h-q.l)+'? Tel dat bij '+q.l+' op.';
+ jShow();return
+ }
+ r.right+=Number(!r.missed);r.checked=true;rewardAnswer(!r.missed);gardenDemoSound();praiseSoundPlay();jShow()
+}
+
+function jProgress(){
+ const rows=gardenHistory().filter(r=>r.total===5&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=5&&portfolioDate(r)>0);
+ return [...gardenLessons,...jSchool].map((lesson,i)=>{
+ const rounds=rows.filter(r=>r.garden.lesson===i);
+ const dates=new Map(rounds.map(r=>[new Date(portfolioDate(r)).toLocaleDateString('sv-SE'),r]));
+ const last=rounds.at(-1),hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4).length;
+ return {...lesson,i,last,hits,done:hits===2,today:dates.has(missionDate()),count:rounds.length}
+ })
+}
+function jSummary(gs){
+ let n=gs.filter(g=>g.done).length;
+ return '<small>'+n+' van '+gs.length+' beheerst · '+gs.filter(g=>g.count).length+' geoefend</small><progress aria-label="Leerdoelen beheerst" value="'+n+'" max="'+gs.length+'"></progress>'
+}
+function jTiles(){
+ return '<div class="jtiles">'+button('<strong>Vandaag oefenen</strong><small>Rekenen en lezen</small>','jToday()')+button('<strong>IEP januari</strong>'+jSummary(jProgress()),'jGoals()')+'</div>'
+}
+function jGoals(source=0){
+ const gs=jProgress();
+ page(source===1?'🎯 Leerdoelen':'IEP januari · Rekenen','<div class="jg"><section><strong>Mijn rekentuin</strong>'+jSummary(gs)+'<details><summary>Hoe werkt het?</summary><p>Je hebt 19 doelen uit de klas en vier basisdoelen uit de Rekentuin. Bij een splitsing horen vier sommen bij elkaar. Alleen afgeronde rondes van vijf opdrachten bij één doel tellen mee. De laatste ronde per dag telt. Haal op je twee laatste oefendagen minstens vier sommen in één keer goed.</p><p>Dit is een oefennorm van de app. Je IEP-score kan anders zijn.</p></details></section>'+
+ [['Getallenlijn',[4,5,6]],['Splitsen en rekenen tot 20',[7,10,11,12,0,1,2,3]],['Tientallen',[13,14,15,16,17,18]],['Keersommen en wegen',[19,20]],['Klok en tijd',[8,9,21,22]]].map(([title,ids])=>'<details><summary>'+title+' · '+ids.filter(i=>gs[i].done).length+'/'+ids.length+'</summary>'+ids.map(i=>gs[i]).map(g=>'<section><h2>'+g.icon+' '+esc(g.title)+'</h2><small>'+(g.done?'✅ Beheerst':!g.count?'Nog niet geoefend':g.last.correct>=4?'🌟 Nog één oefendag':'🌱 Aan het oefenen')+'</small>'+
+ (g.last?'<p>Laatste ronde · '+new Date(portfolioDate(g.last)).toLocaleDateString('nl-NL')+' · '+g.last.correct+' van 5 goed</p>':'')+
+ (source===2?'<p>'+esc(g.tip)+'</p>':'<div class="grid">'+button('Uitleg','gardenExample('+g.i+',0)')+button('Oefen 5 keer','gardenStart('+g.i+',&quot;goal'+source+'&quot;)','primary')+'</div>')+'</section>').join('')+'</details>').join('')+'</div>',source===2?'parentView()':source===1?'mathHome()':'home()')
+}
+function jToday(){
+ const gs=jProgress(),g=gs.slice().sort((a,b)=>a.today-b.today||a.done-b.done||a.count-b.count||Number(a.i<4)-Number(b.i<4)||a.i-b.i)[0];
+ const rows=familyRows('julia','results',historyData).filter(r=>r.total===5&&r.label?.startsWith('Begrijpend lezen – ')&&new Date(portfolioDate(r)).toLocaleDateString('sv-SE')===missionDate());
+ const read=rows.at(-1),math=gs.find(x=>x.today),index=Math.floor(Date.parse(missionDate())/86400000)%readingTexts.length;
+ page('Vandaag oefenen','<div class="jg"><section><strong>'+[math,read].filter(Boolean).length+' van 2 klaar</strong><p>Kies waarmee je begint.</p></section>'+
+ '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button('Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
+ '<section><h2>📖 Lezen '+(read?'✓':'')+'</h2>'+(read?'<p>'+esc(read.label.split(' – ').slice(1).join(' – '))+' · klaar voor vandaag</p>':'<p>'+esc(readingTexts[index].title)+'</p>'+button('Lees en oefen','readingMenu('+index+')','primary'))+'</section></div>')
+}
+function jBack(r){return r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
+
 function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
 }
@@ -564,7 +752,7 @@ const gardenDemoLines=[
  ['Begin bij 14. We halen er 6 af.','Spring eerst 4 terug. Je staat op 10.','Er moeten nog 2 af. Spring naar 8.']
 ];
 let gardenDemoAudio=null, gardenDemoTimer=null;
-function gardenExample(index,step,playing=false){
+function gardenExample(index,step,playing=false){if(index>=4)return jExplain(index);
  clearTimeout(gardenDemoTimer);
  const lesson=gardenLessons[index], lines=gardenDemoLines[index], last=lines.length-1;
  const count=lesson.cells[step], size=index>=2?20:10;
@@ -667,7 +855,7 @@ function gardenRoundProgress(round){
  ${round.questions.map((_,i)=>`<span aria-hidden="true" class="${i<round.index||i===round.index&&round.checked?'garden-round-done':''}">${i===round.index?'🐸':i<round.index?'✓':'·'}</span>`).join('')}
  </div>`;
 }
-function gardenStart(lesson,source='route'){
+function gardenStart(lesson,source='route'){if(lesson>=4)return jStart(lesson,source);
  const order=lesson===-1?shuffle([0,1,2,3]).concat(rnd(0,3))
   :lesson===-2?Array(5).fill(1)
   :lesson===-4?Array(5).fill(0)
@@ -689,13 +877,13 @@ function gardenStart(lesson,source='route'){
  gardenRound={lesson,source,questions,index:0,right:0,count:questions[0].start,answer:'',missed:false,checked:false,viaTen:false};
  gardenQuestion();
 }
-function gardenQuestion(){
+function gardenQuestion(){if(gardenRound?.lesson>=4)return jShow();
  const r=gardenRound;
  if(!r)return gardenHome();
  const q=r.questions[r.index];
  const game=gardenGames[r.lesson];
  const card=r.source==='games'?gardenGameCards.find(([id])=>id===r.lesson):null;
- const back=card?'gardenGamesHome()':'gardenHome()';
+ const back=jBack(r);
  const firstJump=r.lesson===-3&&!r.viaTen&&!r.checked;
  const stepText=r.lesson===-3&&!r.checked
   ?firstJump?'Hoeveel spring je om bij 10 te komen?':'Je staat op 10. Wat wordt het eindantwoord?'
@@ -793,18 +981,18 @@ function gardenNext(){
  if(!r?.checked)return;
  r.index++;
  if(r.index<r.questions.length){
-  Object.assign(r,{answer:'',count:r.questions[r.index].start,missed:false,checked:false,viaTen:false});
+  Object.assign(r,{pick:null,inputs:null,note:'',answer:'',count:r.questions[r.index].start,missed:false,checked:false,viaTen:false});
   gardenQuestion();
   return;
  }
- const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||gardenLessons[r.lesson].title);
+ const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||[...gardenLessons,...jSchool][r.lesson].title);
  const timestamp=Date.now();
  historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson}});
  try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch{}
  familyQueue();
- const back=r.source==='games'?'gardenGamesHome()':'gardenHome()';
+ const back=jBack(r);
  gardenRound=null;
- page('🌟 Oogst binnen!',rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
+ page('🌟 Oogst binnen!',rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='today'?'Vandaag oefenen':r.source.startsWith('goal')?'Mijn leerdoelen':r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
 }
 function gardenParentMarkup(){
  const results=gardenHistory(), since=Date.now()-7*86400000;
@@ -812,7 +1000,7 @@ function gardenParentMarkup(){
  const errors=familyRows('julia','errors',parentErrors).filter(e=>e.topic.startsWith(gardenLabel+' – ')&&e.date>=since);
  return `<details class="parent-panel" id="parent-rekentuin"><summary>🌿 Rekentuin · ${days.size} oefendagen in de afgelopen 7 dagen</summary>
  ${gardenWeek(results)}
- ${[...gardenLessons,{title:'Stapstenen',tip:'Tel vanaf de tweede steen één verder.'}].map(lesson=>{
+ ${[...gardenLessons,...jSchool,{title:'Stapstenen',tip:'Tel vanaf de tweede steen één verder.'}].map(lesson=>{
   const misses=errors.filter(e=>e.topic===gardenLabel+' – '+lesson.title), last=misses[misses.length-1];
   return `<div class="portfolio-row"><div><strong>${esc(lesson.title)}</strong><small>${misses.length} keer hulp nodig bij het eerste antwoord</small>${last?`<small>${esc(last.question)} · eerst ${esc(last.given)} · goed antwoord ${esc(last.expected)}</small><small>${esc(lesson.tip)}</small>`:''}</div></div>`;
  }).join('')}
@@ -836,7 +1024,7 @@ function mathMenu(i){
  }).join('');
  page(mathTopics[i][0]+' '+mathTopicTitle(i),entries,'mathHome()');
 }
-const lessons=['8 kun je splitsen in 5 en 3. Samen zijn ze 8.','Bij 6 heb je nog 4 nodig om 10 te maken.','5 + 8: splits 8 in 5 en 3. Eerst 5 + 5 = 10. Dan 10 + 3 = 13.','13 − 5: splits 5 in 3 en 2. Eerst 13 − 3 = 10. Dan 10 − 2 = 8.','12 is één groepje van tien en twee losse eenheden. 12 + 12 = 24.','19 + 40: tel vier tientallen erbij. 19 + 40 = 59.','39 + 6: spring eerst 1 naar 40, dan 5 naar 45.','De lange wijzer wijst de minuten aan. Bij kwart voor 9 staat hij op 9 en de korte wijzer bijna op 9.','Kies drie vakjes op één rechte rij. Tel ze op. Samen moeten ze 20 zijn.','3 × 5 betekent drie groepjes van vijf. Samen 15.'];
+const lessons=['8 kun je splitsen in 5 en 3. Samen zijn ze 8.','Bij 6 heb je nog 4 nodig om 10 te maken.','5 + 8: splits 8 in 5 en 3. Eerst 5 + 5 = 10. Dan 10 + 3 = 13.','13 − 5: splits 5 in 3 en 2. Eerst 13 − 3 = 10. Dan 10 − 2 = 8.','12 is één groepje van tien en twee losse eenheden. 12 + 12 = 24.','19 + 40: tel vier tientallen erbij. 19 + 40 = 59.','39 + 6: spring eerst 1 naar 40, dan 5 naar 45.','De lange wijzer wijst de minuten aan. Bij half 9 staat hij op 6 en de korte wijzer tussen 8 en 9.','Kies drie vakjes op één rechte rij. Tel ze op. Samen moeten ze 20 zijn.','3 × 5 betekent drie groepjes van vijf. Samen 15.'];
 function placeSteps(q){let [a,b]=q.groups,A=Math.floor(a/10)*10,B=Math.floor(b/10)*10,u=a%10,w=b%10;if(q.op==='−')return [[`${A} − ${B} = ?`,A-B],[`${u} + 0 = ?`,u],[`${A-B} + ${u} = ?`,a-b]];return [[`${A} + ${B} = ?`,A+B],[`${u} + ${w} = ?`,u+w],[`${A+B} + ${u+w} = ?`,a+b]];}
 const placeLabels=['Tel de tientallen','Tel de losse blokjes','Tel alles bij elkaar'];
 function placePicture(q){return `<div class="place-picture">${q.groups.map(n=>`<div class="place-number"><strong>${n}</strong>${groups(n)}</div>`).join('<b>'+(q.op||'+')+'</b>')}</div><div class="place-legend"><span>🔵 Tientallen</span><span>🟠 Eenheden</span></div>`;}
@@ -1155,10 +1343,37 @@ const readingTexts=[
 {"group": "Nieuws en uitleg", "icon": "🌧️", "title": "Een ton vol regen", "text": "De school heeft een regenton naast het schuurtje gezet. Als het regent, stroomt water van het dak door een buis naar de ton. De kinderen gebruiken dat water voor de planten. Eerst vulden ze hun gieters bij de kraan. Nu kunnen ze bij droog weer het bewaarde regenwater gebruiken. Na een lange droge week is de ton soms leeg. Dan gebruiken ze de kraan weer.", "qs": [["Waar staat de regenton?", "Naast het schuurtje", "Onder het klimrek", "In het klaslokaal", "Dat lees je in de eerste zin."], ["Hoe komt regenwater in de ton?", "Via een buis vanaf het dak", "Via de drinkkraan", "Via een gat in de grond", "De buis leidt het regenwater naar de ton."], ["Waarvoor gebruiken de kinderen het water?", "Om planten water te geven.", "Om ramen te wassen.", "Om soep te maken.", "Ze vullen er hun gieters mee."], ["Wanneer kan de ton leeg zijn?", "Na een lange droge week.", "Meteen na een flinke bui.", "Als niemand water gebruikt.", "Bij droog weer komt er geen nieuwe regen bij."], ["Waarover gaat deze tekst vooral?", "Hoe de school regenwater bewaart en gebruikt.", "Hoe kinderen een schuur bouwen.", "Waarom planten geen water nodig hebben.", "De ton vangt water op voor later."]]},
 {"group": "Fantasieverhalen", "icon": "🐈", "title": "De kat op de verkeerde stoel", "text": "Sara legt een kussen klaar voor haar kat Moos. Maar Moos springt op de stoel waar Julia net wil gaan zitten. Julia wijst naar het kussen. Moos doet één oog open en blijft liggen. Dan voelt Sara aan de stoel. ‘Die is warm van de zon,’ zegt ze. Ze schuift het kussen naar een zonnig plekje op de vloer. Even later ligt Moos languit op het kussen. Julia kan eindelijk aan tafel tekenen.", "qs": [["Waar gaat Moos eerst liggen?", "Op Julia’s stoel", "Op het kussen", "Onder de tafel", "Hij springt op de stoel."], ["Waarom vindt Moos die stoel fijn?", "De stoel is warm door de zon.", "Er ligt eten op de stoel.", "Julia aait hem daar steeds.", "Sara voelt hoe warm de stoel is."], ["Wat doet Sara met het kussen?", "Ze schuift het naar een zonnige plek.", "Ze zet het buiten in de regen.", "Ze legt het in de kast.", "Ze maakt het kussen aantrekkelijk voor Moos."], ["Wat betekent ‘languit’?", "Helemaal uitgestrekt", "Helemaal opgerold", "Rechtop zittend", "Moos ligt met zijn lijf uitgestrekt."], ["Hoe wordt het probleem opgelost?", "Moos gaat op het warme kussen liggen.", "Julia stopt met tekenen.", "Moos blijft op Julia’s stoel.", "Zo is de stoel weer vrij."]]}
 ];
+readingTexts.push(
+{group:'Uit de klas',icon:'🍿',title:'Bedenk een titel',text:'Plaatje 1. Noor zet een pan met mais op het vuur. Plof! Het deksel wipt op. Plaatje 2. Een wit wolkje vliegt door de keuken. De kat springt erachteraan. Plaatje 3. Noor wijst lachend naar de kop van de kat. Tussen zijn oren zit één stukje popcorn. Bedenk zelf een titel voor deze strip.',qs:[
+['Wat doet Noor eerst?','Ze zet een pan op het vuur.','Ze pakt de kat.','Ze eet popcorn.','Kijk naar het eerste plaatje.'],
+['Wat is het witte wolkje?','Een stukje popcorn','Een veer','Een prop papier','Aan het eind zie je wat er is geland.'],
+['Waar landt het stukje?','Tussen de oren','In de pan','Op de vloer','Kijk bij plaatje 3.'],
+['Wie springt er?','De kat','Noor','De buurman','De kat wil het wolkje vangen.'],
+['Welke titel past het best?','Een popcornhoedje voor de kat','De kat wil naar buiten','Een pan vol soep','De titel vertelt wat er zo grappig is.']]},
+{group:'Uit de klas',icon:'🎵',title:'Dans in de klas',text:'Elk groepje leest een ander hoofdstuk over dans. Pim leest over ballet. Hij laat zien hoe je op je tenen staat. De groep van Roos leest over tapdans. Onder hun schoenen zitten geen metalen plaatjes. Daarom maken ze het tikken na met twee lepels. De hele klas klapt mee op de maat.',qs:[
+['Waar gaat het boek over?','Dans','Koken','Dieren','Elk hoofdstuk beschrijft een dans.'],
+['Wat laat Pim zien?','Op je tenen staan','Op je handen lopen','Een sprong maken','Pim leest over ballet.'],
+['Welke dans onderzoekt Roos?','Tapdans','Ballet','De polonaise','Kijk naar de groep van Roos.'],
+['Waarom gebruiken ze lepels?','Om het tikken na te doen','Om te eten','Om iets af te meten','Ze missen de plaatjes onder hun schoenen.'],
+['Hoe doet de klas mee?','Door te klappen','Door te zingen','Door te fluiten','Kijk in de laatste zin.']]},
+{group:'Uit de klas',icon:'🔐',title:'Een gat in het hek',text:'De juf tekent een hek met een gat. Ook een website kan een zwakke plek hebben, vertelt ze. Een goede hacker zoekt met toestemming naar zo’n plek en vertelt de eigenaar waar die zit. Dan kan de eigenaar de plek maken. Een dief probeert via zo’n gat gegevens te stelen. Dat is een voorbeeld van misdaad op internet.',qs:[
+['Wat tekent de juf?','Een hek','Een computer','Een dief','Kijk naar het begin.'],
+['Wat betekent het gat bij een website?','Een zwakke plek','Een plaatje','Een knop','Het hek is een voorbeeld.'],
+['Wat vraagt de goede hacker vooraf?','Toestemming','Een sleutel','Een fiets','De eigenaar moet het goed vinden.'],
+['Wie hoort waar het gat zit?','De eigenaar','Alle buren','De bakker','De eigenaar kan het probleem oplossen.'],
+['Wat wil de dief?','Gegevens stelen','Het hek verven','De eigenaar helpen','Het gaat om misdaad op internet.']]},
+{group:'Uit de klas',icon:'🔎',title:'Is het echt?',text:'Opa krijgt een bericht. Hij zou kaartjes voor de dierentuin hebben gewonnen. Hij hoeft alleen maar op een link te klikken. Noor twijfelt. Samen zoeken ze zelf de website van de dierentuin op. Daar staat dat de actie nep is. Op een poster voor opa en oma schrijft Noor haar tip. Twijfel je? Klik niet en kijk ook bij een andere bron.',qs:[
+['Wat zou opa hebben gewonnen?','Kaartjes','Een poster','Een telefoon','Lees de tweede zin.'],
+['Hoe voelt Noor zich eerst?','Ze twijfelt.','Ze is boos.','Ze is moe.','Ze weet nog niet of het klopt.'],
+['Waar kijken ze nog meer?','Op de website van de dierentuin','Op de link in het bericht','Op een landkaart','Ze zoeken de site zelf op.'],
+['Wat ontdekken ze?','De actie is nep.','De dierentuin is dicht.','Opa mag gratis naar binnen.','Op de site staat een waarschuwing.'],
+['Waarom maakt Noor een poster?','Om opa en oma een tip te geven','Om kaartjes te verkopen','Om dieren te tekenen','De poster helpt bij twijfel.']]}
+);
+
 let readText=0,readMode='oefenen',readPos=0,readAnswers=[],readOptions=[],readChoice=-1,readLocked=false;
 function readingHome(){
   const completed=new Set(familyRows('julia','results',historyData).filter(validRound).map(row=>row.label));
-  const groups=['Fantasieverhalen','Nieuws en uitleg',readingTheme];
+  const groups=['Uit de klas','Fantasieverhalen','Nieuws en uitleg',readingTheme];
   const sections=groups.map(group=>{
     const entries=readingTexts.map((story,i)=>(story.group||readingTheme)===group
       ?button(`<strong>${story.icon} ${esc(story.title)}</strong>${completed.has('Begrijpend lezen – '+story.title)?'<span class="reading-completed">✓ Afgerond</span>':''}`,`readingMenu(${i})`,'menu-item reading-story')
@@ -1181,7 +1396,7 @@ function readingStart(kind){
 function readingQuestion(){let r=readingTexts[readText],q=practiceReading[readPos].item;readChoice=-1;readLocked=false;readingRetried=false;readOptions=shuffle(q.slice(1,4));page(readMode==='toets'?'Leestoets 📖':'Lezen oefenen 📖',`<section><small>Vraag ${readPos+1} van ${practiceReading.length}</small><progress value="${readPos}" max="${practiceReading.length}"></progress><details open><summary>📖 Lees de tekst</summary>${readingPassage(r)}</details></section><section>${practiceLabel(practiceReading[readPos])}<h2>${esc(q[0])}</h2><p>Lees de vraag en zoek het antwoord in de tekst.</p><div id="readopts" class="stack">${readOptions.map((a,i)=>button(esc(a),`readingChoose(${i})`)).join('')}</div><p id="readfeedback" aria-live="polite"></p><button id="readconfirm" disabled class="primary" onclick="readingConfirm()">Bevestig mijn antwoord</button></section>`,'readingMenu(readText)')}
 function readingChoose(i){if(readLocked)return;readChoice=i;document.querySelectorAll('#readopts button').forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});document.querySelector('#readconfirm').disabled=false}
 let readingRetried=false;function readingConfirm(){if(readLocked||readChoice<0)return;readLocked=true;let r=readingTexts[readText],q=practiceReading[readPos].item,a=readOptions[readChoice],ok=a===q[1];if(!ok&&readMode==='oefenen'&&!readingRetried){readingRetried=true;readLocked=false;parentLog('Begrijpend lezen',r.title+' · '+q[0],a,q[1],readMode);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,false);document.querySelector('#readfeedback').className='feedback-bad';document.querySelector('#readfeedback').textContent='✗ Nog niet goed. Zoek het antwoord nog eens in de tekst.';readChoice=-1;document.querySelectorAll('#readopts button').forEach(b=>b.classList.remove('chosen'));document.querySelector('#readconfirm').disabled=true;return;}readAnswers.push(ok&&!readingRetried);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,ok);if(!ok)parentLog('Begrijpend lezen – '+(r.group||readingTheme),r.title+' · '+q[0],a,q[1],readMode);let praise=rewardAnswer(ok);if(ok&&readMode==='oefenen')praiseSoundPlay();document.querySelectorAll('#readopts button').forEach((b,j)=>{b.disabled=true;if(readMode==='oefenen'){if(readOptions[j]===q[1])b.classList.add('good');else if(j===readChoice)b.classList.add('bad')}});let f=document.querySelector('#readfeedback');f.className=readMode==='toets'?'':ok?'feedback-good':'feedback-bad';f.textContent=readMode==='toets'?'Je antwoord is bewaard.':(ok?'✓ ':'✗ ')+praise+' '+q[4];let c=document.querySelector('#readconfirm');c.disabled=false;c.textContent=readPos+1===practiceReading.length?'Rond af':'Volgende vraag';c.onclick=readingNext}
-function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReading.length){readingQuestion();return}let n=readAnswers.filter(Boolean).length,total=readAnswers.length,label='Begrijpend lezen – '+readingTexts[readText].title;historyData.push({label,mode:readMode,correct:n,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed gelezen! 🌟',rewardRound(label,n,total)+`<section><h2>${n} van ${total} goed</h2><p>Elke keer dat je leest, word je een betere lezer.</p>${readAnswers.some(x=>!x)?button('Oefen mijn fouten opnieuw','readingRetryWrong()','primary'):''}${button('Kies een ander verhaal','readingHome()','primary')}${button('Nog eens oefenen',"readingStart('oefenen')")}</section>`,'readingHome()')}
+function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReading.length){readingQuestion();return}let n=readAnswers.filter(Boolean).length,total=readAnswers.length,label='Begrijpend lezen – '+readingTexts[readText].title;historyData.push({label,mode:readMode,correct:n,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed gelezen! 🌟',button('Vandaag oefenen','jToday()')+rewardRound(label,n,total)+`<section><h2>${n} van ${total} goed</h2><p>Elke keer dat je leest, word je een betere lezer.</p>${readAnswers.some(x=>!x)?button('Oefen mijn fouten opnieuw','readingRetryWrong()','primary'):''}${button('Kies een ander verhaal','readingHome()','primary')}${button('Nog eens oefenen',"readingStart('oefenen')")}</section>`,'readingHome()')}
 
 // Separate profile: Julia's original storage keys remain unchanged.
 const activeProfile='julia';
@@ -1458,7 +1673,7 @@ function home(){
  });
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
- page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">
+ page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">${isSara?"":jTiles()}
   <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
    ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
@@ -1487,10 +1702,10 @@ parentView=function(){
   const name=isSara?'Sara':'Julia';
   page('🔒 Ouderoverzicht · '+name,`<div class="parent-dashboard" data-profile="${parentProfile}">
     ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
-    ${portfolioMarkup()}
+    ${button('🎯 Leerdoelen · voortgang','jGoals(2)','jgoalBtn')}${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
     ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()}
-    <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. Dit is de selectie voor de missie, de mix en de rekenoefentoets. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Eerst afstemmen</b> · Grotere sommen, tafels, kwartieren en puzzels staan bij vrij oefenen. Kies die als Julia ze al heeft gehad. Voor haar ontbreekt een volledig overzicht van de schooldoelen.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
+    <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. De missie en mix oefenen de basis. De oefentoets bevat ook vragen uit de klas. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Leerdoelen</b> · Getallenlijn, splitsen, rekenen tot 20, tientallen, groepjes, wegen en tijd. Elke ronde telt alleen mee bij het gekozen doel. Vrij oefenen bevat ook extra stof.</p><p><b>Uit de weekberichten</b> · Luchtwoord, plankwoord (geen g tussen n en k), aai, ooi en oei (je hoort j en schrijft i), klankgroepenwoord en het thema Klein. De woordenlijst is nog niet meegeleverd.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${praiseSoundSettings()}
     ${familyMarkup()}
@@ -2613,6 +2828,15 @@ function iepStart(subject,exam=false){if(lockedSubjects.has(subject))return lock
  questions=exam?shuffle(questions).slice(0,count):practicePlan(scope,questions,count,practicePromptKey,true);
  for(const q of questions){
   if(q.options?.length)q.choices=shuffle([q.answer,...q.options]);
+ }
+ if(exam&&child==='julia'&&subject==='math'){
+ const fresh=jRanges.map(([l,h])=>({prompt:'Welk getal ligt precies midden tussen '+l+' en '+h+'?',answer:String((l+h)/2)}));
+ for(let q of jSet(5).slice(0,2))fresh.push({prompt:q.prompt,answer:String(q.answer)});
+ for(let q of jSet(9).slice(0,2))fresh.push({prompt:'Het is '+jTime(q.t)+'. '+q.prompt+' Hoe laat is het dan?',answer:jTime(q.answer),choices:shuffle([jTime(q.answer),jTime(q.t),jTime(q.t-2*q.step)])});
+ const q=jSet(7)[1];fresh.push({prompt:q.a+' + '+q.b+' = '+q.t+'. Hoeveel is '+q.t+' − '+q.b+'?',answer:String(q.a)});
+ for(const i of [13,14,15,16,17,18,22]){const v=jSet(i)[rnd(0,4)];fresh.push({prompt:v.prompt,answer:String(Array.isArray(v.answer)?v.answer[2]:v.answer)})}
+ fresh.push({prompt:'Welke keersom zegt precies drie groepjes van twee?',answer:'3 × 2',choices:shuffle(['3 × 2','2 × 4','3 × 3'])},{prompt:'De balans staat recht. Links staat 1 kg. Hoe zwaar is het pak rechts?',answer:'1 kg',choices:shuffle(['1 kg','Meer dan 1 kg','Minder dan 1 kg'])},{prompt:'De lange wijzer staat op de 9. De korte wijzer staat vlak voor de 5. Hoe laat is het?',answer:'kwart voor 5',choices:shuffle(['kwart voor 5','kwart over 5','half 5'])});
+ questions=shuffle([...fresh,...questions.slice(0,20-fresh.length)])
  }
  if(exam){iepExamInit(subject,questions);return;}
  schoolRound={scope,restart:`iepStart('${subject}')`,set:{title:subject==='math'?'Verhaaltjessommen en tabellen':'Oefenen in IEP-stijl · '+iepSubjects[subject],contextMath:subject==='math',child,subject,questions},pos:0,correct:0,locked:false};
