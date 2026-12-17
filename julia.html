@@ -297,6 +297,9 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 }
 .home-quick-games small { display: block; margin-top: 2px; font-size: 11px; }
 
+.jhub section > small { display: block; margin: 4px 0; }
+.iep-practice section { border: 1px solid #d5deeb; }
+
 /* Keep the math cards and their action labels inside the phone viewport. */
 .jhub .jrow > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
 .jhub progress { min-width: 0; max-width: 100%; }
@@ -312,7 +315,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
   .jhub .jrow > b { max-width: 5em; text-align: right; }
 }
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.3</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.5</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -548,10 +551,10 @@ function jFree(i){
  const names=i===2||i===3?['Via 10','Via 20','Via 30 t/m 90']:i===0?['Sommen tot 10','Sommen tot 20']:i===5?['Optellen tot 100','Aftrekken tot 100']:['10 vragen'];
  const rows=familyRows('julia','results',historyData).filter(x=>x.label==='Rekenen – '+mathTopics[i][1]&&x.total===10&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=10&&portfolioDate(x)>0&&!x.retryOnly&&['oefenen','toets'].includes(x.mode));
  const levels=names.map((name,v)=>{
-  const dates=new Map();
-  for(const x of rows)if(x.variant===v||(names.length===1&&x.variant==null))dates.set(new Date(portfolioDate(x)).toLocaleDateString('sv-SE'),x);
+  const rounds=rows.filter(x=>x.variant===v||(names.length===1&&x.variant==null));
+  const dates=new Map(rounds.map(x=>[new Date(portfolioDate(x)).toLocaleDateString('sv-SE'),x]));
   const recent=[...dates.values()].slice(-2),last=recent.at(-1),done=recent.length===2&&recent.every(x=>x.correct>=8);
-  return {name,done,last,info:done?'✓ Beheerst':last?last.correct+'/10 goed'+(last.correct>=8?' · Nog één oefendag':''):'Nog niet geoefend'}
+  return {name,done,last,rounds,info:done?'✓ Beheerst':last?last.correct+'/10 goed'+(last.correct>=8?' · Nog één oefendag':''):'Nog niet geoefend'}
  });
  const n=levels.filter(x=>x.done).length,done=n===names.length;
  const next=levels.find(x=>!x.done)||levels[0];
@@ -766,12 +769,38 @@ function jProgress(){
  const rounds=rows.filter(r=>r.garden.lesson===i);
  const dates=new Map(rounds.map(r=>[new Date(portfolioDate(r)).toLocaleDateString('sv-SE'),r]));
  const last=rounds.at(-1),hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4).length;
- return {...lesson,i,last,hits,done:hits===2,today:dates.has(missionDate()),count:rounds.length}
+ return {...lesson,i,last,hits,done:hits===2,today:dates.has(missionDate()),count:rounds.length,rounds}
  })
 }
 function jSummary(gs){
  let n=gs.filter(g=>g.done).length;
  return '<small>'+n+' van '+gs.length+' beheerst · '+gs.filter(g=>g.count).length+' geoefend</small><progress aria-label="Leerdoelen beheerst" value="'+n+'" max="'+gs.length+'"></progress>'
+}
+function jLevelTrend(level){
+ const {rounds}=level;
+ if(!rounds.length)return '';
+ const last=rounds.at(-1),previous=rounds.at(-2);
+ const score=row=>row.correct+'/'+row.total+' goed · '+esc(portfolioDateLabel(row));
+ return '<small>Laatste ronde: '+score(last)+'</small>'+
+ (previous?'<small>Vorige ronde: '+score(previous)+'</small>':'')+
+ (rounds.length>2?'<details><summary>Alle rondes ('+rounds.length+')</summary><ul>'+
+ rounds.slice().reverse().map(row=>'<li>'+score(row)+'</li>').join('')+'</ul></details>':'');
+}
+function jPracticeProgress(){
+ const groups=mathGroups.map(group=>({
+  ...group,topics:group.items.map(([i,title])=>({i,title,...jFree(i)}))
+ }));
+ const topics=groups.flatMap(group=>group.topics);
+ const mastered=topics.filter(topic=>topic.done).length;
+ return `<section class="iep-practice"><h2>Voortgang uit Rekenen</h2>
+  <p>${mastered} van ${topics.length} onderdelen beheerst</p>
+  <p><small>Per niveau telt de laatste afgeronde ronde per dag. Voor een vinkje heb je op je twee laatste oefendagen minstens 8 van de 10 goed nodig.</small></p>
+  ${groups.map(group=>`<details><summary>${group.icon} ${group.title} · ${group.topics.filter(topic=>topic.done).length}/${group.topics.length} beheerst</summary>
+   ${group.topics.map(topic=>`<section class="${topic.done?'jpass':''}"><h2>${esc(topic.title)}</h2>
+    ${topic.levels.map(level=>`<p><strong>${esc(level.name)}</strong><small>${level.done?'✓ Beheerst':level.last?'Aan het oefenen':'Nog niet geoefend'}</small></p>${jLevelTrend(level)}`).join('')}
+   </section>`).join('')}
+  </details>`).join('')}
+ </section>`;
 }
 function jTiles(){
  return '<div class="jtiles">'+button('<strong>Vandaag oefenen</strong><small>Rekenen en lezen</small>','jToday()')+button('<strong>IEP januari</strong>'+jSummary(jProgress()),'jGoals()')+'</div>'
@@ -779,6 +808,7 @@ function jTiles(){
 function jGoals(source=0){
  const gs=jProgress();
  page(source===1?'🎯 Leerdoelen':'IEP januari · Rekenen','<div class="jg"><section><strong>Mijn rekentuin</strong>'+jSummary(gs)+'<details><summary>Hoe werkt het?</summary><p>Je hebt 19 doelen uit de klas en vier basisdoelen uit de Rekentuin. Bij een splitsing horen vier sommen bij elkaar. Alleen afgeronde rondes van vijf opdrachten bij één doel tellen mee. De laatste ronde per dag telt. Haal op je twee laatste oefendagen minstens vier sommen in één keer goed.</p><p>Dit is een oefennorm van de app. Je IEP-score kan anders zijn.</p></details></section>'+
+ (source===0?jPracticeProgress():'')+
  [['Getallenlijn',[4,5,6]],['Splitsen en rekenen tot 20',[7,10,11,12,0,1,2,3]],['Tientallen',[13,14,15,16,17,18]],['Keersommen en wegen',[19,20]],['Klok en tijd',[8,9,21,22]]].map(([title,ids])=>'<details><summary>'+title+' · '+ids.filter(i=>gs[i].done).length+'/'+ids.length+'</summary>'+ids.map(i=>gs[i]).map(g=>'<section class="'+(g.done?'jpass':'')+'"><h2>'+g.icon+' '+esc(g.title)+'</h2><small>'+(g.done?'✅ Beheerst':!g.count?'Nog niet geoefend':g.last.correct>=4?'🌟 Nog één oefendag':'🌱 Aan het oefenen')+'</small>'+
  (g.last?'<p>Laatste ronde · '+new Date(portfolioDate(g.last)).toLocaleDateString('nl-NL')+' · '+g.last.correct+' van 5 goed</p>':'')+
  (source===2?'<p>'+esc(g.tip)+'</p>':'<div class="grid">'+button('Uitleg','gardenExample('+g.i+',0)')+button(jOpen[g.i]?'Ga verder':g.done?'Nog eens':'Oefen 5 keer','gardenStart('+g.i+',&quot;goal'+source+'&quot;)','primary')+'</div>')+'</section>').join('')+'</details>').join('')+'</div>',source===2?'parentView()':source===1?'mathHome()':'home()')
@@ -791,7 +821,7 @@ function jToday(){
  '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button(jOpen[g.i]?'Ga verder':'Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
  '<section><h2>📖 Lezen '+(read?'✓':'')+'</h2>'+(read?'<p>'+esc(read.label.split(' – ').slice(1).join(' – '))+' · klaar voor vandaag</p>':'<p>'+esc(readingTexts[index].title)+'</p>'+button('Lees en oefen','readingMenu('+index+')','primary'))+'</section></div>')
 }
-function jBack(r){return r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
+function jBack(r){return r.source==='school'?'schoolLessonProgress()':r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
 
 function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
@@ -1087,7 +1117,7 @@ function gardenNext(){
  const back=jBack(r);
  gardenRound=null;
  const badge=r.lesson>=0&&jProgress()[r.lesson].done?'<section class="jgreen"><strong>✅ Leerdoel beheerst!</strong></section>':'';
- page('🌟 Oogst binnen!',badge+rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='today'?'Vandaag oefenen':r.source.startsWith('goal')?'Mijn leerdoelen':r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
+ page('🌟 Oogst binnen!',badge+rewardRound(label,r.right,r.questions.length)+`<section class="garden-card">${button(r.source==='school'?'Terug naar blokstof':r.source==='today'?'Vandaag oefenen':r.source.startsWith('goal')?'Mijn leerdoelen':r.source==='games'?'Terug naar spelletjes':'Terug naar de tuin',back,'primary')}</section>`,back);
 }
 function gardenParentMarkup(){
  const results=gardenHistory(), since=Date.now()-7*86400000;
@@ -1121,7 +1151,7 @@ function mathMenu(i){
  const entries=levels.map((level,v)=>{
  const practice=mathResumes[mathRoundKey(i,v,'oefenen')],test=mathResumes[mathRoundKey(i,v,'toets')];
  const recommended=recent?recent.variant===v:level===next;
- return `<section class="${level.done?'jgreen':recommended?'jfocus':''}"><h2>${level.name}</h2><p>${level.info}</p>${button(practice?'Ga verder · '+mathResumeStatus(practice):level.done?'Nog eens oefenen':'Oefenen',`mathStart(false,${v})`,recommended&&recent?.mode!=='toets'?'primary':'')}${button(test?'Verder met toets · '+mathResumeStatus(test):'Oefentoets',`mathStart(true,${v})`,recommended&&recent?.mode==='toets'?'primary':'')}</section>`
+ return `<section class="${level.done?'jgreen':recommended?'jfocus':''}"><h2>${level.name}</h2><p>${level.info}</p>${jLevelTrend(level)}${button(practice?'Ga verder · '+mathResumeStatus(practice):level.done?'Nog eens oefenen':'Oefenen',`mathStart(false,${v})`,recommended&&recent?.mode!=='toets'?'primary':'')}${button(test?'Verder met toets · '+mathResumeStatus(test):'Oefentoets',`mathStart(true,${v})`,recommended&&recent?.mode==='toets'?'primary':'')}</section>`
  }).join('');
  page(mathTopics[i][0]+' '+mathTopicTitle(i),'<div class="jhub">'+entries+'</div>',mathCategoryBack(i));
 }
@@ -1988,6 +2018,34 @@ function validRound(row){
  return row && Number.isFinite(row.correct) && Number.isFinite(row.total) &&
   row.total>0 && row.correct>=0 && row.correct<=row.total;
 }
+function schoolLessonProgress(){
+ const isSara=activeProfile==='sara';
+ const tests=methodResultsRead(isSara?saraSchoolResultsKey:juliaSchoolResultsKey);
+ const results=Object.keys(tests).length?methodResultsRows(tests):'<p>Er staan nog geen methodetoetsen in de app.</p>';
+ const groups=[
+  ['Getallenlijn',[4,5,6]],
+  ['Splitsen en rekenen tot 20',[7,10,11,12]],
+  ['Tientallen',[13,14,15,16,17,18]],
+  ['Keersommen en wegen',[19,20]],
+  ['Klok en tijd',[8,9,21,22]]
+ ];
+ const goals=isSara?[]:jProgress();
+ const lessons=isSara?'':`<section class="iep-practice"><h2>Rekenen · lesdoelen</h2>
+  ${jSummary(goals.slice(4))}
+  <p>Een vinkje bij minstens 4 van de 5 goed op beide laatste oefendagen.</p>
+  ${groups.map(([title,ids])=>`<details><summary>${title} · ${ids.filter(id=>goals[id].done).length}/${ids.length} beheerst</summary>
+   ${ids.map(id=>{
+    const goal=goals[id];
+    return `<section class="${goal.done?'jpass':''}"><h2>${goal.icon} ${esc(goal.title)}</h2>
+     <small>${goal.done?'✓ Beheerst':goal.count?'Aan het oefenen':'Nog niet geoefend'}</small>
+     ${jLevelTrend(goal)}
+     ${button(jOpen[id]?'Ga verder':goal.done?'Nog eens oefenen':'Oefen 5 vragen',`gardenStart(${id},&quot;school&quot;)`,'primary')}
+    </section>`;
+   }).join('')}
+  </details>`).join('')}
+ </section>`;
+ page('Blokstof en lessen',`<div class="jg">${lessons}<section><h2>Methodetoetsen</h2>${results}</section></div>`,'learningProgress()');
+}
 function learningProgress(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
@@ -2025,7 +2083,7 @@ function learningProgress(){
   </section>`;
  }).join('');
  const name=isSara?'Sara':'Julia';
- page('Mijn voortgang 📈',`<div id="learning-progress" aria-label="Oefenresultaten van ${name}">${cards}</div>`);
+ page('Mijn voortgang 📈',`<div id="learning-progress" aria-label="Oefenresultaten van ${name}">${button('📚 Blokstof en lessen','schoolLessonProgress()','primary')}${cards}</div>`);
 }
 function portfolioMarkup(){
  const f=portfolioFilters[parentProfile], source=familyRows(parentProfile,'results',parentProfile==='sara'?saraData.results:historyData);
