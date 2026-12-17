@@ -144,7 +144,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.44</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.45</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -737,7 +737,7 @@ function chooseProfile(){
   <button onclick="switchProfile('sara')"><span class="profile-avatar" aria-hidden="true">⚡</span><span><strong>Sara</strong><small>Groep 7</small></span></button>
  </div>`,null);
  delete document.body.dataset.profile;
- app.querySelector('header small').textContent='SUPER ZUSJES · V83.44';
+ app.querySelector('header small').textContent='SUPER ZUSJES · V83.45';
 }
 const saraSubjects={
  math:{name:'Rekenen',icon:'🔢',topics:['Grote getallen','Vermenigvuldigen en delen','Breuken','Kommagetallen','Procenten en verhoudingen','Meten en meetkunde','Redactiesommen','Vermenigvuldigen en delen met een kleine som','Cijferend rekenen','Omtrek en oppervlakte','Getallen tot 1 miljoen schrijven','Helen uit breuken halen']},
@@ -1000,8 +1000,9 @@ function home(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
   ? [...Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
-  : [['🔢','Rekenen','mathHome()',1],['📚','Staal Taal','languageHome()',0],
-     ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
+  : [['🔢','Rekenen','mathHome()',1],['📖','Begrijpend lezen','readingHome()',4],
+     ['📚','Staal Taal','languageHome()',0],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
+ const extraMissions=button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1');
  const tiles=subjects.map(([icon,name,action,tone])=>{
   if(!isSara&&['Staal Taal','Taal','Spelling'].includes(name))return `<button class="tile tile${tone}" disabled><span class="tileicon" aria-hidden="true">🔒</span><strong>${name}</strong><small>Tijdelijk op slot</small></button>`;
   return button(`<span class="tileicon" aria-hidden="true">${icon}</span><strong>${name}</strong>`,action,`tile tile${tone}`);
@@ -1011,8 +1012,7 @@ function home(){
  page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">
   ${button('↔ Wissel van profiel','chooseProfile()','home-profile-change')}
   <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
-   ${button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1')}
-   ${tiles.join('')}
+   ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
   </nav>
   <div class="home-footer">
@@ -1021,7 +1021,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.44'}};
+const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.45'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
