@@ -261,6 +261,42 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .jsch{text-align:center;padding:12px}.jsch h2{font-size:clamp(17px,5vw,22px);margin:10px auto}.jsch small{display:block;color:#26436c;margin:8px}.jsch button{min-height:44px;font-size:16px;padding:10px;margin:5px 0}.jsch input{background:#fff;text-align:center;border:2px solid #3777be;border-radius:10px;color:#162946;padding:6px;width:86px;font-size:22px;min-height:44px;margin:6px auto}.jfour{display:grid;grid-template-columns:repeat(auto-fit,minmax(131px,1fr));gap:7px}.jfour>*{background:#eef6ff;border-radius:11px;padding:4px;font-size:17px;font-weight:700}.jfour input{width:49px;font-size:18px}.jfour svg{max-width:100%}.jsch #jmsg:empty{margin:0}.jsch #jmsg{font-weight:bold;color:#175b54}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><style>.jhub{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#213452}.jhub h2{margin:5px 0;font-size:19px}.jhub p{margin:5px 0 11px}.jhub section,.jhub .jgoalBtn{margin:0;padding:14px;border-radius:17px}.jhub .jhero{background:linear-gradient(115deg,#fff,#fff1d2);border:2px solid #efb64d}.jhero h2{font-size:23px;margin-top:8px}.jhero small{font-weight:800;color:#754114}.jhub button{min-height:44px;touch-action:manipulation}.jhub .primary{background:#275dbe;color:white}.jhub .jrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:left;gap:10px;padding:12px;background:white;color:#1b3050;border:1px solid #d5deeb;border-radius:16px;box-shadow:0 2px 3px #2538730c;margin:0}.jhub .jrow strong{font-size:16px}.jhub .jrow small,.jcount small{display:block;color:#495c74;font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.jrow b{color:#2455ad;font-size:14px}.jcicon{display:grid;place-items:center;background:#edf3ff;border-radius:12px;height:38px;font-size:21px}.jhub .jfocus{border:2px solid #3476cf;background:#f3f8ff}.jhub .jgreen{border:1px solid #6ac4a3;background:#effdf6}.jgreen .jcicon{background:#14765d;color:white}.jhub .jgreen small,.jhub .jgreen b,.jhub .jgreen p{color:#116449;font-weight:700}.jhub details{padding:0 10px 9px;font-size:14px;line-height:1.55}.jhub summary{padding:12px 0;font-weight:700;cursor:pointer}.jcount progress{width:100%;accent-color:#14765d}.jg .jpass{background:#effdf6;border:1px solid #6ac4a3}
 
+
+.home-math {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 100px;
+  padding: 14px;
+  background: linear-gradient(125deg, #176956, #237655);
+  color: #fff;
+  border-radius: 18px;
+}
+.home-math-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  background: #ffffff29;
+  border-radius: 13px;
+  font-size: 30px;
+}
+.home-math strong { display: block; font-size: clamp(24px, 6vw, 32px); }
+.home-math small { display: block; color: inherit; margin-top: 3px; font-size: 14px; }
+.home-math-arrow { font-size: 24px; }
+.julia-home .home-grid .tile { min-height: 70px; padding: 9px; }
+.julia-home .home-grid .tile strong { overflow-wrap: anywhere; }
+.home-quick-games > button {
+  min-height: 44px;
+  padding: 7px 9px;
+  font-size: 13px;
+  background: #fff8fc;
+  border: 1px solid #e6cce0;
+  overflow-wrap: anywhere;
+}
+.home-quick-games small { display: block; margin-top: 2px; font-size: 11px; }
+
 /* Keep the math cards and their action labels inside the phone viewport. */
 .jhub .jrow > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
 .jhub progress { min-width: 0; max-width: 100%; }
@@ -276,7 +312,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
   .jhub .jrow > b { max-width: 5em; text-align: right; }
 }
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.2</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V2.3</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1729,7 +1765,7 @@ function home(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
   ? [...Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
-  : [['🔢','Rekenen','mathHome()',1],['📖','Begrijpend lezen','readingHome()',4],
+  : [['📖','Begrijpend lezen','readingHome()',4],
      ['📚','Staal Taal','languageHome()',0],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const extraMissions=button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1');
  const tiles=subjects.map(([icon,name,action,tone])=>{
@@ -1738,11 +1774,13 @@ function home(){
  });
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
- page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">${isSara?"":jTiles()}
-  <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
+ const mathTile=button('<span class="home-math-icon" aria-hidden="true">🔢</span><span><strong>Rekenen</strong><small>Speel met sommen en getallen</small></span><span class="home-math-arrow" aria-hidden="true">›</span>','mathHome()','home-math');
+ page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen${isSara?'':' julia-home'}">
+  ${isSara?`<div class="home-activities">${missionTile()}${mixTile()}</div>`:mathTile+jTiles()}<h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
    ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
   </nav>
+  ${isSara?'':`<div class="grid home-quick-games">${missionTile(true)}${mixTile(true)}</div>`}
   <div class="home-footer">
    <small>${reward}</small>
    ${button('🔒 Voor ouders','parentOpen()')}
@@ -3409,7 +3447,7 @@ function taskCheck(event){
  app.querySelector('#task-next').innerHTML=button(index+1===task.questions.length?'Bekijk resultaat':'Volgende vraag',`taskPlay('${subject}')`,'primary');
 }
 function missionDate(){return new Date().toLocaleDateString('sv-SE')}
-function missionTile(){const t=taskRead(activeProfile).mission;const n=t?.day===missionDate()?t.answers.length:0;return `<section class="home-activity" style="background:linear-gradient(125deg,#f8e6ff,#e1f4ff);color:#40305d;border-radius:20px;padding:14px"><h2>🎯 Mijn missie van vandaag</h2><p>${n===10?'Missie geslaagd! 🏆':'10 uitdagingen · verzamel sterren!'}</p><div class="activity-progress"><progress aria-label="Missievoortgang" max="10" value="${n}"></progress><span>${n}/10</span></div>${button(n===10?'Bekijk je missie':n?'Verder spelen ▶':'Start avontuur ▶','missionStart()','primary')}</section>`}
+function missionTile(compact=false){const t=taskRead(activeProfile).mission;const n=t?.day===missionDate()?t.answers.length:0;if(compact)return button(`🎯 Mijn missie<small>${n===10?'Klaar!':n+'/10 uitdagingen'}</small>`,'missionStart()');return `<section class="home-activity" style="background:linear-gradient(125deg,#f8e6ff,#e1f4ff);color:#40305d;border-radius:20px;padding:14px"><h2>🎯 Mijn missie van vandaag</h2><p>${n===10?'Missie geslaagd! 🏆':'10 uitdagingen · verzamel sterren!'}</p><div class="activity-progress"><progress aria-label="Missievoortgang" max="10" value="${n}"></progress><span>${n}/10</span></div>${button(n===10?'Bekijk je missie':n?'Verder spelen ▶':'Start avontuur ▶','missionStart()','primary')}</section>`}
 function missionStart(){const child=activeProfile,old=taskRead(child).mission,day=missionDate();if(old?.day===day){taskPlay('mission');return;}
  if(child==='sara'){
   const topics=[['math',7],['language',1],['math',8],['reading',rnd(0,saraPassages.length-1)],['spelling',0],['math',9],['language',2],['math',rnd(10,11)],['reading',rnd(0,saraPassages.length-1)],(rnd(0,1)?['spelling',3]:['math',rnd(0,6)])];
@@ -3443,7 +3481,7 @@ mathNext=function(){
 };
 
 
-function mixTile(){const t=taskRead(activeProfile).mix;return `<section class="home-activity" style="background:linear-gradient(120deg,#fff0b8,#e6dcff);border-radius:18px;padding:12px"><h2>🎲 Mix &amp; Match</h2><p>Van alles wat · 10 of 15 minuten</p>${button(t&&!t.finished&&Date.now()<t.end?'Verder spelen ▶':'Start mix ▶','mixMenu()','primary')}</section>`}
+function mixTile(compact=false){const t=taskRead(activeProfile).mix;if(compact)return button(`🎲 Mix &amp; Match<small>${t&&!t.finished&&Date.now()<t.end?'Verder spelen':'10 of 15 minuten'}</small>`,'mixMenu()');return `<section class="home-activity" style="background:linear-gradient(120deg,#fff0b8,#e6dcff);border-radius:18px;padding:12px"><h2>🎲 Mix &amp; Match</h2><p>Van alles wat · 10 of 15 minuten</p>${button(t&&!t.finished&&Date.now()<t.end?'Verder spelen ▶':'Start mix ▶','mixMenu()','primary')}</section>`}
 function mixMenu(){const t=taskRead(activeProfile).mix;if(t&&!t.finished&&Date.now()<t.end){taskPlay('mix');return}page('🎲 Mix & Match',`<section><h2>Kies je speeltijd</h2><p>Maximaal ${mixQuestionLimit} vragen</p>${button('10 minuten','mixStart(10)','primary')}${button('15 minuten','mixStart(15)','primary')}</section>`,'home()')}
 function mixStart(minutes){const child=activeProfile, settings=child==='sara'?saraMixFocusSettings():juliaMixFocusSettings(), subjects=taskKinds(child), groups=((child==='sara'?saraMixBoost(settings,'reading',0):juliaMixBoost(settings,'reading',0))?[...subjects,'reading']:subjects).map(subject=>({subject,topics:taskOptions(child,subject).map(o=>{const scope=child==='sara'?'sara:'+subject+':'+o.i:subject==='math'?'rekenen:'+o.i+':'+o.v:'mix:julia:'+subject+':'+o.i;const rows=Object.values(practiceHistory(scope));return {...o,scope,weight:1+(child==='sara'?saraMixBoost(settings,subject,o.i):juliaMixBoost(settings,subject,o.i))+3*rows.filter(r=>r.wrong).length/(rows.length+1)}})}));const questions=[],seen=new Set();for(let n=0;n<100&&questions.length<mixQuestionLimit;n++){const g=groups[n%groups.length];const topics=g.topics.map(o=>({topic:o,order:Math.pow(Math.random(),1/o.weight)})).sort((a,b)=>b.order-a.order).map(({topic})=>topic);let found=false;for(const o of topics){const pool=taskPool(child,g.subject,o);for(const q of pool){const key=q.math?reviewKey(q.math):q.item.q;if(seen.has(key))continue;seen.add(key);questions.push({...q,subject:g.subject,i:o.i});found=true;break}if(found)break}if(!found&&n>30)break}if(taskWrite(child,'mix',{id:Date.now(),end:Date.now()+minutes*60000,minutes,questions,answers:[]}))taskPlay('mix')}
 let mixInterval;
