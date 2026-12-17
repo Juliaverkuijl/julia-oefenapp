@@ -93,6 +93,34 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .home-profiles button:nth-child(2){background:#dcecff;color:#2456a6;border-color:#a5c5ee}
 .home-profiles .profile-avatar{font-size:25px;flex-shrink:0}.home-profiles strong,.home-profiles small{display:block;color:inherit;line-height:1.25}.home-profiles small{font-size:12px;font-weight:500}
 @media(max-width:360px){.home-profiles button{gap:4px;padding:7px}.home-profiles .profile-avatar{font-size:20px}}
+
+.home-activities{display:contents}
+/* Phone layouts for the child's home screen and maths menus. */
+@media(max-width:520px){
+ .home-screen{gap:7px}
+ .home-screen .home-adventure-title{margin:2px 0;font-size:19px}
+ .home-activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .home-activities section.home-activity{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:9px;border-radius:14px}
+ .home-activity h2{margin:0;font-size:16px;line-height:1.2}
+ .home-activity p{margin:0;font-size:13px;line-height:1.25}
+ .home-activity .activity-progress{display:flex;align-items:center;gap:6px;font-size:12px}
+ .activity-progress progress{min-width:0}
+ .home-activity button{margin-top:auto;min-height:44px;padding:6px 8px;font-size:14px}
+ .home-grid{gap:6px}
+ .home-grid .tile{min-height:56px;display:grid;grid-template-columns:24px minmax(0,1fr);align-content:center;align-items:center;gap:2px 6px;padding:6px 8px;border-radius:12px}
+ .home-grid .tileicon{font-size:21px;grid-row:1 / span 2}
+ .home-grid .tile strong{font-size:15px;overflow-wrap:normal}
+ .home-grid .tile small{font-size:11px;grid-column:2}
+ .home-grid .home-progress{padding:6px 10px;font-size:14px}
+ .math-menu-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .math-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .math-choice-group{padding:7px;margin:6px 0}
+ .math-choice{min-height:58px;padding:6px;gap:5px}
+ .math-choice-icon{flex-basis:22px;height:24px;font-size:16px}
+ .math-choice-copy strong{font-size:14px}
+ .math-choice-copy>span{font-size:12px}
+ .math-choice-arrow{font-size:16px}
+}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -116,7 +144,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.38</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER ZUSJES · GROEP 4 · V83.41</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -342,7 +370,7 @@ function mathHome(){
 }
 function mathCategory(groupIndex){
 const g=mathGroups[groupIndex];
-page(g.icon+' '+g.title,`<p class="math-menu-intro">Kies een oefening.</p><section class="math-choice-group ${g.tone}"><div class="math-choice-grid">${g.items.map(([i,label,example])=>button(`<span class="math-choice-icon" aria-hidden="true">${mathTopics[i][0]}</span><span class="math-choice-copy"><strong>${label}</strong><span>${mathResumeLatest(i)?mathResumeStatus(mathResumeLatest(i)):example}</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>`,`mathMenu(${i})`,'math-choice')).join('')}</div></section>`,'mathHome()')
+page(g.icon+' '+g.title,`<section class="math-choice-group ${g.tone}"><div class="math-choice-grid">${g.items.map(([i,label,example])=>button(`<span class="math-choice-icon" aria-hidden="true">${mathTopics[i][0]}</span><span class="math-choice-copy"><strong>${label}</strong><span>${mathResumeLatest(i)?mathResumeStatus(mathResumeLatest(i)):example}</span></span><span class="math-choice-arrow" aria-hidden="true">›</span>`,`mathMenu(${i})`,'math-choice')).join('')}</div></section>`,'mathHome()')
 }
 function mathCategoryBack(topic){return 'mathHome()'}
 function mathMenu(i){
@@ -709,13 +737,13 @@ function chooseProfile(){
   <button onclick="switchProfile('sara')"><span class="profile-avatar" aria-hidden="true">⚡</span><span><strong>Sara</strong><small>Groep 7</small></span></button>
  </div>`,null);
  delete document.body.dataset.profile;
- app.querySelector('header small').textContent='SUPER ZUSJES · V83.38';
+ app.querySelector('header small').textContent='SUPER ZUSJES · V83.41';
 }
 const saraSubjects={
- math:{name:'Rekenen',icon:'🔢',topics:['Grote getallen','Vermenigvuldigen en delen','Breuken','Kommagetallen','Procenten en verhoudingen','Meten en meetkunde','Redactiesommen']},
+ math:{name:'Rekenen',icon:'🔢',topics:['Grote getallen','Vermenigvuldigen en delen','Breuken','Kommagetallen','Procenten en verhoudingen','Meten en meetkunde','Redactiesommen','Vermenigvuldigen en delen met een kleine som','Cijferend rekenen','Omtrek en oppervlakte','Getallen tot 1 miljoen schrijven','Helen uit breuken halen']},
  language:{name:'Taal',icon:'📚',topics:['Woordenschat','Zinsdelen','Woordsoorten']},
- spelling:{name:'Spelling',icon:'✍️',topics:['Werkwoordspelling','Meervoud en verkleinwoorden','Moeilijke woorden']},
- reading:{name:'Begrijpend lezen',icon:'📖',topics:['Een slimme schooltuin','De route van een pakketje']},
+ spelling:{name:'Spelling',icon:'✍️',topics:['Werkwoordspelling','Meervoud en verkleinwoorden','Moeilijke woorden','Grammatica']},
+ reading:{name:'Begrijpend lezen',icon:'📖',topics:['Een slimme schooltuin','De route van een pakketje','Een regenton op school']},
  nature:{name:'Natuur',icon:'🌿',topics:['Zintuigen']}
 };
 const sq=(q,c,wrong,why)=>({q,c:String(c),options:wrong.map(String),why});
@@ -723,6 +751,27 @@ function saraNum(q,c,why,wrong=[]){return {q,c:String(c),options:wrong.map(Strin
 const fmt=n=>String(Math.round(n*10000)/10000).replace('.',',');
 function saraMath(i){let a=rnd(12,99),b=rnd(3,9),c=rnd(100,999),d=rnd(1000,8999),p=[10,20,25,50,75][rnd(0,4)],n=rnd(2,20)*20;
 switch(i){
+case 7:{
+ const small=rnd(2,9)*b, large=small*10;
+ return rnd(0,1)?saraNum((small/b)+' × '+b+' = '+small+'. Hoeveel is '+(10*small/b)+' × '+b+'?',large,'Het eerste getal is tien keer zo groot. De uitkomst dus ook.'):saraNum(small+' ÷ '+b+' = '+(small/b)+'. Hoeveel is '+large+' ÷ '+b+'?',large/b,'Je deelt een tien keer zo groot getal door hetzelfde getal.');
+}
+case 8:return [
+ saraNum('Reken onder elkaar: '+(d)+' + '+c+' = ?',d+c,'Tel van rechts naar links. Onthoud een tiental als een kolom samen 10 of meer is.'),
+ saraNum('Reken onder elkaar: '+d+' − '+c+' = ?',d-c,'Begin bij de eenheden en leen uit de volgende kolom als dat nodig is.'),
+ saraNum('Reken onder elkaar: '+b+' × '+c+' = ?',b*c,'Vermenigvuldig van rechts naar links. Schrijf de eenheden op en onthoud de tientallen.')
+ ][rnd(0,2)];
+case 9:{
+ const unit=rnd(0,1)?'cm':'m';
+ return rnd(0,1)?saraNum('Een rechthoek is '+a+' '+unit+' lang en '+b+' '+unit+' breed. Wat is de omtrek in '+unit+'?',2*(a+b),'Tel alle vier de zijden op.'):saraNum('Een rechthoek is '+a+' '+unit+' lang en '+b+' '+unit+' breed. Wat is de oppervlakte in '+unit+'²?',a*b,'Vermenigvuldig de lengte met de breedte.');
+}
+case 10:{
+ const thousands=rnd(10,99)*10+rnd(1,9), rest=rnd(1,9);
+ return saraNum('Schrijf in cijfers: '+thousands+' duizend en '+rest,thousands*1000+rest,'Zet drie cijfers achter het aantal duizendtallen. Schrijf '+rest+' als 00'+rest+'.');
+}
+case 11:{
+ const den=rnd(3,10), whole=rnd(1,9), rest=rnd(1,den-1);
+ return saraNum('Hoeveel hele zitten in '+(den*whole+rest)+'/'+den+'?',whole,'Tel hoeveel keer '+den+' helemaal in '+(den*whole+rest)+' past.');
+}
 case 0:return [saraNum(d+' + '+c+' = ?',d+c,'Tel honderdtallen, tientallen en eenheden bij elkaar.'),saraNum(d+' − '+c+' = ?',d-c,'Trek in delen af.'),saraNum('Rond '+(d*10+7)+' af op tientallen',d*10+10,'Een 7 rond je naar boven af.')][rnd(0,2)];
 case 1:return rnd(0,1)?saraNum(a+' × '+b+' = ?',a*b,'Splits '+a+' in tientallen en eenheden.'):saraNum((a*b)+' : '+b+' = ?',a,'Delen is het omgekeerde van vermenigvuldigen.');
 case 2:{let m=rnd(1,4),den=[2,4,5,8,10][rnd(0,4)],num=rnd(1,den-1),whole=den*rnd(3,20);return rnd(0,1)?saraNum('Wat is '+num+'/'+den+' van '+whole+'?',whole/den*num,'Deel door '+den+' en vermenigvuldig met '+num+'.'):sq('Welke breuk is gelijk aan '+num+'/'+den+'?',(num*2)+'/'+(den*2),[(num+1)+'/'+den,num+'/'+(den*2),(num*2)+'/'+den],'Vermenigvuldig teller én noemer met hetzelfde getal.');}
@@ -791,20 +840,55 @@ const saraPassages=[
 ['Wat betekent bestemming?','De plek waar iets naartoe gaat.',['De plaats waar iets gemaakt is.','De inhoud van een doos.','Een soort vrachtwagen.'],'Het gaat om het doel van de reis.'],
 ['Waarom kan een beschadigd etiket vertraging geven?','De bestemming moet opnieuw worden uitgezocht.',['Het pakket wordt automatisch groter.','De klant moet meer bestellen.','De bezorger heeft geen auto.'],'Zonder leesbare informatie kan sorteren lastiger zijn.'],
 ['Wat is het doel van deze tekst?','Uitleggen hoe een pakket wordt bezorgd.',['Je overtuigen om alles online te kopen.','Een spannend sprookje vertellen.','Een wedstrijd aankondigen.'],'De tekst geeft informatie over een proces.']
+]},
+{title:'Een regenton op school',text:'Na een droge week zag groep 7 dat de planten op het schoolplein slap hingen. Vanuit de school werd elke dag drinkwater naar buiten gedragen. Noor stelde voor om regenwater op te vangen in een ton naast het fietsenhok. De conciërge vond het een goed idee, maar wees erop dat de ton een deksel nodig had. Zo kunnen kinderen er niet in vallen en krijgen muggen minder kans. De klas onderzocht hoeveel water er na één bui in de ton zat. Dat bleek genoeg voor drie dagen gieten. Daarom spraken de leerlingen af dat ze eerst de regenton gebruiken. Als die leeg is, pakken ze pas water uit de kraan.',qs:[
+['Wat wil de schrijver vooral laten zien?','Hoe een klas regenwater gebruikt voor de planten.',['Hoe je bloemen kweekt.','Waarom fietsenhokken klein zijn.','Hoe muggen groeien.'],'Het hele verhaal gaat over de oplossing met de regenton.'],
+['Waarnaar verwijst de eerste “die” in de laatste zin?','De regenton',['De kraan','De school','De klas'],'De leerlingen gebruiken eerst de regenton.'],
+['Welk verband geeft “daarom” aan?','Een reden en een gevolg.',['Een opsomming.','Een tegenstelling.','Een volgorde zonder reden.'],'Omdat het genoeg water opleverde, spraken ze af eerst de ton te gebruiken.'],
+['Waarom past een deksel bij het plan?','De ton wordt veiliger en muggen krijgen minder kans.',['Dan vangt de ton meer zon.','Dan groeit de plant sneller.','Dan kan de ton naast de kraan staan.'],'De conciërge noemt beide redenen.'],
+['Wat kun je afleiden over het doel van Noor?','Ze wil de planten water geven met minder drinkwater.',['Ze wil de klas binnenhouden.','Ze wil het fietsenhok verplaatsen.','Ze wil geen planten meer.'],'Ze komt op het idee als de klas dagelijks drinkwater naar buiten draagt.']
 ]}];
-let ss='math',si=0,smode='oefenen',sitems=[],spos=0,sanswer=null,slocked=false,sright=0,spassage='';
+function saraSpellingRows(i){return i===3?[...saraLanguage[1],...saraLanguage[2]]:saraSpelling[i]}
+function saraFocus(subject,i){
+ const topics={math:{7:6,8:6,9:5,10:2,11:2},reading:{0:4,1:4,2:4},language:{1:6,2:5},spelling:{0:5,3:4}};
+ return topics[subject]?.[i]||0;
+}
 
-function saraMenu(k){if(lockedSubjects.has(k))return lockedSubjectPage();ss=k;let v=saraSubjects[k];page(v.icon+' '+v.name,`${schoolButton(k)}<section><p>Kies een onderdeel.</p>${v.topics.map((n,i)=>button('<strong>'+esc(n)+'</strong>',`saraTopic(${i})`,'menu-item')).join('')}</section>`)}
-function saraTopic(i){if(lockedSubjects.has(ss))return lockedSubjectPage();si=i;page(saraSubjects[ss].topics[i],`${ss==='nature'?'<section><h2>Leren</h2><p>Ontdek hoe je vijf bekende zintuigen, zenuwen en hersenen werken.</p>'+button('📖 Bekijk de uitleg','sensesLesson()','primary')+'</section>':''}<section><h2>Oefenen</h2><p>Je krijgt na elk antwoord uitleg.</p>${button('Start oefenen',"saraStart('oefenen')",'primary')}</section><section><h2>Oefentoets</h2><p>Werk zelfstandig. Je ziet aan het eind je resultaat.</p>${button('Start oefentoets',"saraStart('toets')",'primary')}</section>`,'saraMenu(ss)')}
+const saraSchoolResultsKey='sz-sara-methodetoetsen-v1';
+function saraSchoolResultsMarkup(){
+ let data={};
+ try{data=JSON.parse(localStorage.getItem(saraSchoolResultsKey))||{}}catch{}
+ const grade=n=>n===null?'Geen score':String(n).replace('.',',');
+ const subjects=Object.entries(data).map(([name,tests])=>`<details><summary>${esc(name)}</summary>${tests.map(([label,date,total,parts])=>`<div class="portfolio-row"><div><strong>${esc(label)}</strong>${date?'<small>'+esc(date)+'</small>':''}${parts.map(([part,value])=>'<small>'+esc(part)+' · '+grade(value)+'</small>').join('')}</div><strong>${grade(total)}</strong></div>`).join('')}</details>`).join('');
+ return `<details class="parent-panel" id="sara-methodetoetsen"><summary>📝 Methodetoetsen · 2026–2027</summary><p>Extra oefenen bij rekenen, begrijpend lezen, taal verkennen en gemengde werkwoordspelling.</p>${subjects}<label>Importeer Sara’s toetsresultaten <input type="file" accept=".json,application/json" onchange="saraSchoolResultsImport(this)" style="display:block;max-width:100%"></label><p id="sara-school-status" role="status"></p></details>`;
+}
+async function saraSchoolResultsImport(input){
+ const file=input.files[0];
+ if(!file)return;
+ const validGrade=n=>n===null||typeof n==='number'&&n>=0&&n<=10;
+ try{
+  const {subjects}=JSON.parse(await file.text());
+  if(!subjects||typeof subjects!=='object'||Array.isArray(subjects)||!Object.keys(subjects).length||!Object.values(subjects).every(tests=>Array.isArray(tests)&&tests.every(t=>Array.isArray(t)&&typeof t[0]==='string'&&typeof t[1]==='string'&&validGrade(t[2])&&Array.isArray(t[3])&&t[3].every(p=>Array.isArray(p)&&typeof p[0]==='string'&&validGrade(p[1])))))throw Error();
+  localStorage.setItem(saraSchoolResultsKey,JSON.stringify(subjects));
+  if(input.isConnected)parentView();
+ }catch{
+  const status=document.getElementById('sara-school-status');
+  if(status)status.textContent='Het bestand kon niet worden ingelezen of opgeslagen.';
+ }
+}
+let ss='math' ,si=0,smode='oefenen',sitems=[],spos=0,sanswer=null,slocked=false,sright=0,spassage='';
+
+function saraMenu(k){ss=k;let v=saraSubjects[k];page(v.icon+' '+v.name,`${schoolButton(k)}<section><p>Kies een onderdeel.</p>${v.topics.map((n,i)=>({n,i})).sort((a,b)=>saraFocus(k,b.i)-saraFocus(k,a.i)).map(({n,i})=>button('<strong>'+esc(n)+'</strong>',`saraTopic(${i})`,'menu-item')).join('')}</section>`)}
+function saraTopic(i){si=i;page(saraSubjects[ss].topics[i],`${ss==='nature'?'<section><h2>Leren</h2><p>Ontdek hoe je vijf bekende zintuigen, zenuwen en hersenen werken.</p>'+button('📖 Bekijk de uitleg','sensesLesson()','primary')+'</section>':''}<section><h2>Oefenen</h2><p>Je krijgt na elk antwoord uitleg.</p>${button('Start oefenen',"saraStart('oefenen')",'primary')}</section><section><h2>Oefentoets</h2><p>Werk zelfstandig. Je ziet aan het eind je resultaat.</p>${button('Start oefentoets',"saraStart('toets')",'primary')}</section>`,'saraMenu(ss)')}
 function saraPracticeScope(){return 'sara:'+ss+':'+si}
-function saraStart(mode){if(lockedSubjects.has(ss))return lockedSubjectPage();
+function saraStart(mode){
  smode=mode;
  spassage=ss==='reading'?saraPassages[si].text:'';
  if(ss==='math'){
   const pool=Array.from({length:80},()=>saraMath(si));
   sitems=practicePlan(saraPracticeScope(),pool,10,practicePromptKey,true);
  }else{
-  const raw=ss==='reading'?saraPassages[si].qs:ss==='language'?saraLanguage[si]:ss==='nature'?saraNature:saraSpelling[si];
+  const raw=ss==='reading'?saraPassages[si].qs:ss==='language'?saraLanguage[si]:ss==='nature'?saraNature:saraSpellingRows(si);
   const pool=(ss==='reading'?raw:shuffle(raw)).map(x=>sq(...x));
   const count=ss==='nature'?(mode==='toets'?20:10):pool.length;
   sitems=practicePlan(saraPracticeScope(),pool,count,practicePromptKey);
@@ -841,14 +925,14 @@ function home(){
   : [['🔢','Rekenen','mathHome()',1],['📚','Staal Taal','languageHome()',0],
      ['📖','Begrijpend lezen','readingHome()',4],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const tiles=subjects.map(([icon,name,action,tone])=>{
-  if(['Staal Taal','Taal','Spelling'].includes(name))return `<button class="tile tile${tone}" disabled><span class="tileicon" aria-hidden="true">🔒</span><strong>${name}</strong><small>Tijdelijk op slot</small></button>`;
+  if(!isSara&&['Staal Taal','Taal','Spelling'].includes(name))return `<button class="tile tile${tone}" disabled><span class="tileicon" aria-hidden="true">🔒</span><strong>${name}</strong><small>Tijdelijk op slot</small></button>`;
   return button(`<span class="tileicon" aria-hidden="true">${icon}</span><strong>${name}</strong>`,action,`tile tile${tone}`);
  });
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
  page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">
   ${button('↔ Wissel van profiel','chooseProfile()','home-profile-change')}
-  ${missionTile()}<h2 style="margin:8px 0">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
+  <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
    ${button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1')}
    ${tiles.join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
@@ -859,7 +943,7 @@ function home(){
   </div>
  </div>`,null);
 }
-const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.38'}};
+const profilePage=page;page=function(title,body,back){document.body.dataset.profile=activeProfile;profilePage(title,body,back);if(activeProfile==='sara'){let el=app.querySelector('header small');if(el)el.textContent='SUPER ZUSJES · GROEP 7 · V83.41'}};
 const juliaParentView=parentView;function saraParentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('sara','errors',saraData.errors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter))).slice().reverse();let opts=(arr,val)=>arr.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');return `<details class="parent-panel" id="parent-fouten"><summary>Fouten bekijken <small>(${rows.length})</small></summary>${saraSaveFailed?'<p>Opslaan is niet gelukt.</p>':''}<label>Periode<select style="width:100%;padding:12px" onchange="parentDays=this.value;parentView()">${opts([['1','Laatste 24 uur'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['all','Alles']],parentDays)}</select></label><label>Vak<select style="width:100%;padding:12px" onchange="parentFilter=this.value;parentView()">${opts([['all','Alle vakken'],['Rekenen','Rekenen'],['Taal','Taal'],['Spelling','Spelling'],['Begrijpend lezen','Begrijpend lezen'],['Natuur','Natuur']],parentFilter)}</select></label><h2>${rows.length} foutieve pogingen</h2>${rows.length?rows.map(x=>`<div style="border-bottom:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><small>${esc(new Date(x.date).toLocaleString('nl-NL'))} · ${esc(x.topic)} · ${esc(x.kind)}</small><p><b>${esc(x.question)}</b></p><p style="color:#a12424">Sara: <b>${esc(x.given)}</b></p><p style="color:#17653c">Goed: <b>${esc(x.expected)}</b></p></div>`).join(''):'<p>Geen fouten in deze periode.</p>'}</details>`}
 let parentProfile='julia';const sharedParentOpen=parentOpen;parentOpen=function(){parentProfile=activeProfile;sharedParentOpen()};function refreshSaraParentResults(){
  if(saraSaveFailed)return;
@@ -883,6 +967,7 @@ parentView=function(){
     ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
     ${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
+    ${isSara?saraSchoolResultsMarkup():''}
     ${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${praiseSoundSettings()}
@@ -2237,7 +2322,7 @@ function szZip(files){
 }
 async function szFullBackup(b){b.disabled=true;try{szBackupStatus('Appbestanden en gegevens verzamelen…');const files=[],enc=new TextEncoder();const settings=familySettings();let cloud='Geen gezinskoppeling';let packets=null;const local=szBackupLocal();if(settings){try{const {key,bearer}=await familySecrets(settings.code);const r=await fetch(familyEndpoint()+'/sync',{headers:{Authorization:'Bearer '+bearer},cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);packets=await r.json();if(!Array.isArray(packets.devices))throw Error('Ongeldige cloudgegevens');const remote=await Promise.all(packets.devices.filter(d=>d.id!==settings.device).map(d=>familyDecrypt(key,d)));local[familyCacheKey]=JSON.stringify({code:settings.code,devices:remote});cloud='Cloudmomentopname opgehaald';}catch(e){cloud='Cloud niet bereikbaar; alleen laatst lokaal gesynchroniseerde gegevens';}}
  const assets=['index.html','sw.js','data.js','sync-config.js','manifest.json','icon-180.png','icon-192.png','icon-512.png','audio/julia-goed-antwoord.m4a','audio/sara-goed-antwoord.m4a','audio/julia-klok.wav','audio/klok-tik.wav'];for(const name of assets){const path=name==='data.js'||name==='sync-config.js'?name+'?v=65':name;const r=await fetch(new URL(path,location.href),{cache:'no-store'});if(!r.ok)throw Error('Bestand ontbreekt: '+name);files.push(['app/'+name,new Uint8Array(await r.arrayBuffer())]);}
- const photos=await szBackupEncode(await szBackupPhotos());const created=new Date().toISOString();files.push(['gegevens.json',enc.encode(JSON.stringify({format:'super-zusjes-backup',schema:1,created,local,photos}))]);if(packets)files.push(['cloud-momentopname.json',enc.encode(JSON.stringify(packets))]);files.push(['LEESMIJ.txt',enc.encode('Super Zusjes v83.38\n'+created+'\n'+cloud+'\nPrivé bewaren. Pak ZIP uit. Publiceer uitsluitend de inhoud van app/ op GitHub. Herstel gegevens.json via Back-up herstellen op het oorspronkelijke toestel. Cloud-momentopname is een archief, geen automatische serverrestore. Andere toestellen kunnen eigen lokale fotos of opnames hebben. Cloudservercode en infrastructuur zijn niet inbegrepen.\n')]);const url=URL.createObjectURL(szZip(files));const a=document.createElement('a');a.href=url;a.download='Super-Zusjes-volledig-'+created.replace(/[:.]/g,'-')+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);szBackupStatus('ZIP aangeboden. '+cloud+'. Controleer je downloads.');}catch(e){szBackupStatus('Volledige back-up mislukt: '+e.message)}finally{b.disabled=false}}
+ const photos=await szBackupEncode(await szBackupPhotos());const created=new Date().toISOString();files.push(['gegevens.json',enc.encode(JSON.stringify({format:'super-zusjes-backup',schema:1,created,local,photos}))]);if(packets)files.push(['cloud-momentopname.json',enc.encode(JSON.stringify(packets))]);files.push(['LEESMIJ.txt',enc.encode('Super Zusjes v83.39\n'+created+'\n'+cloud+'\nPrivé bewaren. Pak ZIP uit. Publiceer uitsluitend de inhoud van app/ op GitHub. Herstel gegevens.json via Back-up herstellen op het oorspronkelijke toestel. Cloud-momentopname is een archief, geen automatische serverrestore. Andere toestellen kunnen eigen lokale fotos of opnames hebben. Cloudservercode en infrastructuur zijn niet inbegrepen.\n')]);const url=URL.createObjectURL(szZip(files));const a=document.createElement('a');a.href=url;a.download='Super-Zusjes-volledig-'+created.replace(/[:.]/g,'-')+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);szBackupStatus('ZIP aangeboden. '+cloud+'. Controleer je downloads.');}catch(e){szBackupStatus('Volledige back-up mislukt: '+e.message)}finally{b.disabled=false}}
 
 function szBackupKey(k){return /^(julia-|sara-|sz-|super-zusjes-|oefenapp-)/.test(k)}
 function szBackupLocal(){return Object.fromEntries(Object.keys(localStorage).filter(szBackupKey).map(k=>[k,localStorage.getItem(k)]))}
@@ -2291,7 +2376,7 @@ function tempoFinish(){clearInterval(tempoTimer);let r=tempoRun;if(!r)return;tem
 let tempoRetry=[];function tempoRetryStart(){tempoRetry=iepRetryRows.slice();tempoRetryRender()}function tempoRetryRender(){if(!tempoRetry.length){page('Goed geoefend!',`<section>${button('Terug naar temporekenen','tempoMenu()','primary')}</section>`,'mathHome()');return}page('Oefen mijn fouten',`<section><h2>${esc(tempoRetry[0].prompt)}</h2><form onsubmit="event.preventDefault();tempoRetryCheck()"><input id="tempo-retry" inputmode="numeric" aria-label="Jouw antwoord" style="width:100%;font:inherit;padding:12px"><button class="primary">Controleer</button></form><p id="tempo-feedback" aria-live="polite"></p></section>`,'tempoMenu()')}function tempoRetryCheck(){let a=document.querySelector('#tempo-retry').value.trim();if(!a)return;let f=document.querySelector('#tempo-feedback');if(Number(a)===Number(tempoRetry[0].answer)){f.textContent='✓ Goed gedaan!';f.className='feedback-good';tempoRetry.shift();document.querySelector('#tempo-retry').closest('form').remove();f.insertAdjacentHTML('afterend',button('Volgende','tempoRetryRender()','primary'))}else{f.textContent='Nog niet goed. Probeer het nog eens.';f.className='feedback-bad'}}
 
 const taskStorage = 'sz-tasks-v1';
-const taskSubjects = {mission:'Mijn missie',math:'Rekenen', reading:'Begrijpend lezen', nature:'Natuur'};
+const taskSubjects = {mix:'Mix & Match',mission:'Mijn missie',math:'Rekenen', reading:'Begrijpend lezen', language:'Taal', spelling:'Spelling', nature:'Natuur'};
 const lockedSubjects = new Set(['language','spelling']);
 function lockedSubjectPage(){
  page('Tijdelijk op slot 🔒','<section><p>Taal en Spelling zijn tijdelijk op slot.</p></section>');
@@ -2314,7 +2399,7 @@ function taskOptions(child,subject){
  if(subject==='reading')return readingTexts.map(({title:label},i)=>({label,i}));
  return dailyOptions('math').map(([i,v,label])=>({label,i,v}));
 }
-function taskKinds(child){return child==='sara'?['math','reading','nature']:['math','reading']}
+function taskKinds(child){return child==='sara'?['math','reading','language','spelling','nature']:['math','reading']}
 function taskCountLabel(subject,count){
  return count+' '+(subject==='math'?(count===1?'som':'sommen'):(count===1?'vraag':'vragen'));
 }
@@ -2353,7 +2438,8 @@ function taskPool(child,subject,topic){
   return story.qs.map(([q,c,a,b,why])=>({label,item:sq(q,c,[a,b],why),text:story.text}));
  }
  const story=subject==='reading'?saraPassages[i]:null;
- return (story?.qs||saraNature).map(row=>({label,item:sq(...row),text:story?.text}));
+ const rows=story?.qs||(subject==='language'?saraLanguage[i]:subject==='spelling'?saraSpellingRows(i):saraNature);
+ return rows.map(row=>({label,item:sq(...row),text:story?.text}));
 }
 function taskAssign(event,child,subject){
  event.preventDefault();
@@ -2407,6 +2493,7 @@ function taskHome(){
 }
 let taskPlaying;
 function taskPlay(subject){
+ if(subject==='mix'){const t=taskRead(activeProfile).mix;if(t&&(t.finished||t.answers.length>=t.questions.length||Date.now()>=t.end)){mixFinish();return;}}
  const child=activeProfile, task=taskRead(child)[subject];
  if(!task){taskHome();return}
  const index=task.answers.length;
@@ -2426,7 +2513,8 @@ function taskPlay(subject){
   const game=app.querySelector('.math-game');
   game.dataset.taskMath='true';
   const back=app.querySelector('[onclick="mathMenu(mt)"]');
-  if(back)back.setAttribute('onclick','taskHome()');
+  if(back)back.setAttribute('onclick',subject==='mix'?'home()':'taskHome()');
+  if(subject==='mix')mixClock();
   return;
  }
  const {item,text,label}=question;
@@ -2440,7 +2528,8 @@ function taskPlay(subject){
    ${item.numeric?'<input name="answer" inputmode="decimal" aria-label="Jouw antwoord" required>':choices.map(choice=>`<label class="task-choice"><input type="radio" name="answer" value="${esc(choice)}" required>${esc(choice)}</label>`).join('')}
    <button class="primary" type="submit">Controleer</button>
   </form><p id="task-feedback" role="status"></p><div id="task-next"></div>
- </section>`,'taskHome()');
+ </section>`,subject==='mix'?'home()':'taskHome()');
+ if(subject==='mix')mixClock();
 }
 function taskRecord(ok){
  const {child,subject,id,index}=taskPlaying;
@@ -2448,9 +2537,10 @@ function taskRecord(ok){
  if(task?.id!==id||task.answers.length!==index){taskPlay(subject);return false}
  if(!taskWrite(child,subject,{...task,answers:[...task.answers,ok]}))return false;
  const entry=task.questions[index];
- if(entry.item && (subject==='mission'||subject==='math')){const i=entry.i??saraSubjects.math.topics.indexOf(entry.label);if(child==='sara'&&i>=0)practiceMark('sara:math:'+i,entry.item,practicePromptKey,ok);if(child==='sara'){saraData.stars+=ok?2:1;saraSave();}if(ok)praiseSoundPlay();}
+ if(subject==='mix'&&entry.item){const scope=child==='sara'?'sara:'+entry.subject+':'+entry.i:'mix:julia:'+entry.subject+':'+entry.i;practiceMark(scope,entry.item,practicePromptKey,ok);if(child==='sara'){saraData.stars+=ok?2:1;saraSave()}else rewardAnswer(ok);if(ok)praiseSoundPlay();}
+ if(entry.item && (subject==='mission'||subject==='math')){const i=entry.i??saraSubjects.math.topics.indexOf(entry.label);if(child==='sara'&&i>=0)practiceMark('sara:'+(entry.subject||'math')+':'+i,entry.item,practicePromptKey,ok);if(child==='sara'){saraData.stars+=ok?2:1;saraSave();}if(ok)praiseSoundPlay();}
 
- if(index+1===task.questions.length){
+ if(subject!=='mix'&&index+1===task.questions.length){
   const result={label:taskSubjects[subject]+' – Taak',mode:'oefenen',correct:task.answers.filter(Boolean).length+Number(ok),total:task.questions.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')};
   if(child==='sara'){
    saraData.results.push(result);
@@ -2482,8 +2572,20 @@ function taskCheck(event){
  app.querySelector('#task-next').innerHTML=button(index+1===task.questions.length?'Bekijk resultaat':'Volgende vraag',`taskPlay('${subject}')`,'primary');
 }
 function missionDate(){return new Date().toLocaleDateString('sv-SE')}
-function missionTile(){const t=taskRead(activeProfile).mission;const n=t?.day===missionDate()?t.answers.length:0;return `<section style="background:linear-gradient(125deg,#f8e6ff,#e1f4ff);color:#40305d;border-radius:20px;padding:14px"><h2>🎯 Mijn missie van vandaag</h2><p>${n===10?'Missie geslaagd! 🏆':'10 uitdagingen · verzamel sterren!'}</p><progress max="10" value="${n}"></progress><p>${n}/10</p>${button(n===10?'Bekijk je missie':n?'Verder spelen ▶':'Start avontuur ▶','missionStart()','primary')}</section>`}
+function missionTile(){const t=taskRead(activeProfile).mission;const n=t?.day===missionDate()?t.answers.length:0;return `<section class="home-activity" style="background:linear-gradient(125deg,#f8e6ff,#e1f4ff);color:#40305d;border-radius:20px;padding:14px"><h2>🎯 Mijn missie van vandaag</h2><p>${n===10?'Missie geslaagd! 🏆':'10 uitdagingen · verzamel sterren!'}</p><div class="activity-progress"><progress aria-label="Missievoortgang" max="10" value="${n}"></progress><span>${n}/10</span></div>${button(n===10?'Bekijk je missie':n?'Verder spelen ▶':'Start avontuur ▶','missionStart()','primary')}</section>`}
 function missionStart(){const child=activeProfile,old=taskRead(child).mission,day=missionDate();if(old?.day===day){taskPlay('mission');return;}
+ if(child==='sara'){
+  const topics=[['math',7],['language',1],['math',8],['reading',rnd(0,saraPassages.length-1)],['spelling',0],['math',9],['language',2],['math',rnd(10,11)],['reading',rnd(0,saraPassages.length-1)],(rnd(0,1)?['spelling',3]:['math',rnd(0,6)])];
+  const seen=new Set(), questions=[];
+  for(const [subject,i] of topics){
+   const pool=taskPool(child,subject,taskOptions(child,subject)[i]);
+   const history=practiceHistory('sara:'+subject+':'+i);
+   const item=shuffle(pool).sort((a,b)=>Number(Boolean(history[practicePromptKey(b.item)]?.wrong))-Number(Boolean(history[practicePromptKey(a.item)]?.wrong))).find(q=>!seen.has(q.item.q));
+   if(item){seen.add(item.item.q);questions.push({...item,subject,i});}
+  }
+  if(taskWrite(child,'mission',{id:Date.now(),day,questions,answers:[]}))taskPlay('mission');
+  return;
+ }
  const options=taskOptions(child,'math').map(o=>{const scope=child==='julia'?'rekenen:'+o.i+':'+o.v:'sara:math:'+o.i;const rows=Object.values(practiceHistory(scope));const recent=rows.filter(r=>Date.now()-r.at<30*86400000);return {...o,scope,rows:recent,score:recent.filter(r=>r.wrong).length/(recent.length+2)};});
  const weak=options.filter(o=>o.score>0).sort((a,b)=>b.score-a.score);const known=options.filter(o=>o.rows.length&&o.score===0);const fresh=options.filter(o=>!o.rows.length);const questions=[],seen=new Set();
  for(let k=0;k<10;k++){const group=k<6?weak:k<9?known:fresh;const choices=group.length?group:options;let added=false;for(let j=0;j<choices.length&&!added;j++){const o=choices[(k+j)%choices.length];const pool=taskPool(child,'math',o);const misses=o.rows.filter(r=>r.wrong&&r.q).map(r=>child==='julia'?{label:o.label,math:r.q,i:o.i,v:o.v}:{label:o.label,item:r.q,i:o.i});for(const entry of [...(k<6?misses:[]),...pool]){const key=entry.math?reviewKey(entry.math):entry.item.q;if(seen.has(key))continue;seen.add(key);questions.push({...entry,i:o.i});added=true;break;}}}
@@ -2503,7 +2605,15 @@ mathNext=function(){
  taskPlay(subject);
 };
 
-chooseProfile();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.38',{updateViaCache:'none'}).catch(()=>{});
+
+function mixTile(){const t=taskRead(activeProfile).mix;return `<section class="home-activity" style="background:linear-gradient(120deg,#fff0b8,#e6dcff);border-radius:18px;padding:12px"><h2>🎲 Mix &amp; Match</h2><p>Van alles wat · 10 of 15 minuten</p>${button(t&&!t.finished&&Date.now()<t.end?'Verder spelen ▶':'Start mix ▶','mixMenu()','primary')}</section>`}
+function mixMenu(){const t=taskRead(activeProfile).mix;if(t&&!t.finished&&Date.now()<t.end){taskPlay('mix');return}page('🎲 Mix & Match',`<section><h2>Kies je speeltijd</h2>${button('10 minuten','mixStart(10)','primary')}${button('15 minuten','mixStart(15)','primary')}</section>`,'home()')}
+function mixStart(minutes){const child=activeProfile, subjects=taskKinds(child), groups=(child==='sara'?[...subjects,'reading']:subjects).map(subject=>({subject,topics:taskOptions(child,subject).map(o=>{const scope=child==='sara'?'sara:'+subject+':'+o.i:subject==='math'?'rekenen:'+o.i+':'+o.v:'mix:julia:'+subject+':'+o.i;const rows=Object.values(practiceHistory(scope));return {...o,scope,weight:1+(child==='sara'?saraFocus(subject,o.i):0)+3*rows.filter(r=>r.wrong).length/(rows.length+1)}})}));const questions=[],seen=new Set();for(let n=0;n<100;n++){const g=groups[n%groups.length];const topics=shuffle(g.topics).sort((a,b)=>Math.random()*b.weight-Math.random()*a.weight);let found=false;for(const o of topics){const pool=taskPool(child,g.subject,o);for(const q of pool){const key=q.math?reviewKey(q.math):q.item.q;if(seen.has(key))continue;seen.add(key);questions.push({...q,subject:g.subject,i:o.i});found=true;break}if(found)break}if(!found&&n>30)break}if(taskWrite(child,'mix',{id:Date.now(),end:Date.now()+minutes*60000,minutes,questions,answers:[]}))taskPlay('mix')}
+let mixInterval;
+function mixClock(){clearInterval(mixInterval);const el=document.createElement('div');el.id='mix-clock';el.style.cssText='padding:8px;text-align:center;font-weight:bold';app.querySelector('header').after(el);const tick=()=>{if(!el.isConnected){clearInterval(mixInterval);return}const t=taskRead(activeProfile).mix;const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));el.textContent=left?'🎲 '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' speeltijd':'🎉 Tijd voorbij! Rond je vraag af.';};tick();mixInterval=setInterval(tick,1000)}
+function mixFinish(){clearInterval(mixInterval);const child=activeProfile,t=taskRead(child).mix;if(!t)return home();if(!t.finished&&taskWrite(child,'mix',{...t,finished:true})){const result={label:'Mix & Match',mode:'oefenen',correct:t.answers.filter(Boolean).length,total:t.answers.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')};if(child==='sara'){saraData.results.push(result);saraData.stars+=5;saraSave()}else{historyData.push(result);localStorage.setItem('julia-results',JSON.stringify(historyData));rewards.stars+=5;saveRewards();familyQueue()}}page('Mix voltooid! 🎉',`<section><h2>Wat goed gespeeld!</h2><p>${t.answers.length} uitdagingen gedaan ⭐</p>${button('Mijn prijzen','prizes()','primary')}${button('Naar huis','home()')}</section>`,'home()')}
+
+chooseProfile();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.39',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
 new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer'),pad=document.querySelector('.sz-pad');if(!pad)return;const hide=!el||el.hidden||el.style.display==='none'||!!el.closest('[hidden]')||(el.id==='mathinput'&&typeof locked!=='undefined'&&locked);if(pad.hidden!==hide)pad.hidden=hide;}).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});szMobilePad();
