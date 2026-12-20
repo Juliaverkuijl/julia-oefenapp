@@ -780,7 +780,7 @@ function jProgress(){
  return [...gardenLessons,...jSchool].map((lesson,i)=>{
  const rounds=rows.filter(r=>r.garden.lesson===i);
  const dates=new Map(rounds.map(r=>[new Date(portfolioDate(r)).toLocaleDateString('sv-SE'),r]));
- const last=rounds.at(-1),hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4).length;
+ const last=rounds.at(-1),hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4&&(r.garden.basicLimit==null||r.garden.basicLimit>5)).length;
  return {...lesson,i,last,hits,done:hits===2,today:dates.has(missionDate()),count:rounds.length,rounds}
  })
 }
@@ -833,7 +833,7 @@ function jToday(){
  '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button(jOpen[g.i]?'Ga verder':'Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
  '<section><h2>📖 Lezen '+(read?'✓':'')+'</h2>'+(read?'<p>'+esc(read.label.split(' – ').slice(1).join(' – '))+' · klaar voor vandaag</p>':'<p>'+esc(readingTexts[index].title)+'</p>'+button('Lees en oefen','readingMenu('+index+')','primary'))+'</section></div>')
 }
-function jBack(r){return r.source==='school'?'schoolLessonProgress()':r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
+function jBack(r){return r.source==='adventure'?'adventureHome()':r.source==='school'?'schoolLessonProgress()':r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
 
 function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
@@ -997,6 +997,7 @@ function gardenStart(lesson,source='route'){
   :lesson===-3?shuffle([2,2,3,3,rnd(2,3)])
   :Array(5).fill(lesson);
  const pools=gardenLessons.map((_,i)=>shuffle(gardenPool(i)));
+ if(source==='adventure'&&lesson===0){const prev=jProgress()[0].last;const limit=!prev||prev.correct<4?5:10;pools[0]=shuffle(gardenPool(0).filter(q=>q.target<=limit));}
  const questions=order.map(i=>{
   const q=pools[i].pop();
   if(lesson===-4){
@@ -1123,7 +1124,7 @@ function gardenNext(){
  jStore(r,true);
  const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||[...gardenLessons,...jSchool][r.lesson].title);
  const timestamp=Date.now();
- historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson}});
+ historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson,...(r.source==='adventure'&&r.lesson===0?{basicLimit:Math.max(...r.questions.map(q=>q.target))}:{})},...(r.source==='adventure'?{adventure:missionDate()}: {})});
  try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch{}
  familyQueue();
  const back=jBack(r);
@@ -1882,7 +1883,7 @@ function home(){
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
  const mathTile=button('<span class="home-math-icon" aria-hidden="true">🔢</span><span><strong>Rekenen</strong><small>Speel met sommen en getallen</small></span><span class="home-math-arrow" aria-hidden="true">›</span>','mathHome()','home-math');
  page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen${isSara?'':' julia-home'}">
-  ${isSara?`<div class="home-activities">${missionTile()}${mixTile()}</div>`:mathTile+jTiles()}<h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
+  ${isSara?`<div class="home-activities">${missionTile()}${mixTile()}</div>`:button('<span class="home-math-icon">🚀</span><span><strong>Mijn rekenavontuur</strong><small>Elke dag 2 korte rondes</small></span><span class="home-math-arrow">›</span>','adventureHome()','home-math')+mathTile+jTiles()}<h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
    ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
   </nav>
@@ -1913,7 +1914,7 @@ parentView=function(){
     ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
     ${button('🎯 Leerdoelen · voortgang','jGoals(2)','jgoalBtn')}${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
-    ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()}
+    ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()+adventureParentMarkup()}
     <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. De missie en mix oefenen de basis. De oefentoets bevat ook vragen uit de klas. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Leerdoelen</b> · Getallenlijn, splitsen, rekenen tot 20, tientallen, groepjes, wegen en tijd. Elke ronde telt alleen mee bij het gekozen doel. Vrij oefenen bevat ook extra stof.</p><p><b>Uit de weekberichten</b> · Luchtwoord, plankwoord (geen g tussen n en k), aai, ooi en oei (je hoort j en schrijft i), klankgroepenwoord en het thema Klein. De woordenlijst is nog niet meegeleverd.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${praiseSoundSettings()}
@@ -3621,6 +3622,24 @@ function mixStart(minutes){const child=activeProfile, settings=child==='sara'?sa
 let mixInterval;
 function mixClock(){clearInterval(mixInterval);const el=document.createElement('div');el.id='mix-clock';el.style.cssText='padding:8px;text-align:center;font-weight:bold';app.querySelector('header').after(el);const tick=()=>{if(!el.isConnected){clearInterval(mixInterval);return}const t=taskRead(activeProfile).mix;const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));el.textContent=left?'🎲 '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' speeltijd':'🎉 Tijd voorbij! Rond je vraag af.';};tick();mixInterval=setInterval(tick,1000)}
 function mixFinish(){clearInterval(mixInterval);const child=activeProfile,t=taskRead(child).mix;if(!t)return home();if(!t.finished&&taskWrite(child,'mix',{...t,finished:true})){const result={label:'Mix & Match',mode:'oefenen',correct:t.answers.filter(Boolean).length,total:t.answers.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')};if(child==='sara'){saraData.results.push(result);saraData.stars+=5;saraSave()}else{historyData.push(result);localStorage.setItem('julia-results',JSON.stringify(historyData));rewards.stars+=5;saveRewards();familyQueue()}}page('Mix voltooid! 🎉',`<section><h2>Wat goed gespeeld!</h2><p>${t.answers.length} uitdagingen gedaan ⭐</p>${button('Mijn prijzen','prizes()','primary')}${button('Naar huis','home()')}</section>`,'home()')}
+
+
+// Rekenavontuur 2.7 – uses existing results and family synchronization.
+const adventureIds=[0,1,7,11,12,2,3,8];
+function adventurePlan(){
+ const gs=jProgress(), day=missionDate(), rows=gardenHistory().filter(r=>r.adventure===day), done=rows.length;
+ const open=Object.values(jOpen).filter(r=>r.source==='adventure'&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
+ const pending=adventureIds.map(i=>gs[i]).find(g=>!g.done)||gs[0];
+ const known=adventureIds.map(i=>gs[i]).filter(g=>g.done&&g.i!==pending.i).sort((a,b)=>portfolioDate(a.last)-portfolioDate(b.last));
+ const next=open?.lesson??(done%2===1&&known.length?known[0].i:pending.i);
+ return {gs,rows,done,next,open};
+}
+function adventureHome(){
+ const a=adventurePlan(),g=a.gs[a.next];
+ page('🚀 Mijn rekenavontuur',`<div class="jhub"><section class="jhero"><h2>${a.done>=2?'🌟 Missie geslaagd!':'Op avontuur!'}</h2><p>${Math.min(a.done,2)} van 2 rondes klaar</p><progress value="${Math.min(a.done,2)}" max="2"></progress><h2>${esc(g.title)}</h2>${button(a.open?'Ga verder':a.done>=2?'Nog een ronde spelen':'Start mijn ronde','adventureStart()','primary')}</section><section><h2>Mijn route</h2>${adventureIds.map(i=>{const x=a.gs[i];return `<div class="jrow ${x.done?'jgreen':''}"><span class="jcicon">${x.done?'✓':x.icon}</span><span><strong>${esc(x.title)}</strong><small>${x.done?'Gelukt!':i===a.next?'Volgende stap':' '}</small></span>${button('Speel',`adventureStart(${i})`)}</div>`}).join('')}</section></div>`,'home()');
+}
+function adventureStart(i){const a=adventurePlan();gardenStart(i??a.next,'adventure')}
+function adventureParentMarkup(){const a=adventurePlan();return `<details class="parent-panel"><summary>🚀 Rekenavontuur · ${a.done} rondes vandaag</summary><p>Beheersing: minimaal 4 van 5 in één keer goed op twee verschillende oefendagen. Dagelijks twee rondes; beheerste doelen worden herhaald.</p>${adventureIds.map(i=>{const g=a.gs[i];return `<p><strong>${esc(g.title)}</strong> · ${g.done?'✓ Beheerst':g.count?'In ontwikkeling':'Nog niet geoefend'}${g.last?' · '+g.last.correct+'/5':''}</p>`}).join('')}</details>`}
 
 home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.39',{updateViaCache:'none'}).catch(()=>{});
 
