@@ -238,7 +238,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .task-status:empty{display:none}
 .jp{color:#193758;text-align:left}.jp section,.jpBox,.jpGroup{border:1px solid #d5e4ef;border-radius:16px;background:white;padding:13px;margin:10px 0;box-shadow:0 3px 6px #143b6a08}.jpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jpBox{margin:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between}.jp small{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:#415976}.jpLine{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.jp summary{cursor:pointer;font-weight:700;color:#205697;padding:5px 0}.jpGroup{border-left:5px solid var(--ink)}.jpGroup summary{color:var(--ink)}.jpGroup summary span{float:right}.jp progress{display:block;width:100%;height:8px;margin:9px 0 2px;accent-color:var(--ink,#198269)}.jp button{font-size:14px;width:100%;margin:7px 0 0;min-height:44px;padding:8px}.jp article{border-top:1px solid #dce5ef;padding:14px 0}.jp p{font-size:14px;margin:5px 0}.jp .jpTag{padding:3px 8px;border-radius:9px;background:#edf2f7}.jp .s0{background:#d9f6e8;color:#096242}.jp .s1{background:#fff1b6;color:#805400}.jp .s2{background:#ffe5e5;color:#a52a38}.jp .s4{background:#deeafe;color:#205297}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.11</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.12</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1788,7 +1788,7 @@ function saraNext(){if(!slocked)return;slocked=false;spos++;if(spos<sitems.lengt
 function home(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
-  ? [...Object.entries(saraSubjects).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
+  ? [...Object.entries(saraSubjects).filter(([key])=>['math','reading'].includes(key)).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
   : [['🔢','Rekenen','mathHome()',1],['📖','Begrijpend lezen','readingHome()',4],
      ['📚','Staal Taal','languageHome()',0],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const extraMissions=button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1');
@@ -1799,9 +1799,9 @@ function home(){
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
  const reward=isSara?`⭐ ${stars} sterren`:`⭐ ${stars} sterren · Niveau ${Math.floor(stars/50)+1}`;
  page(`Hoi ${isSara?'Sara! ⚡':'Julia! 🌸'}`,`<div class="home-screen">
-  ${isSara?`<div class="grid">${button('<strong>Vandaag oefenen</strong><small>Rekenen, taal en lezen</small>','saraTodayHome()','sara-today-tile')}${button(janTile(),'saraJanuaryHome()','sara-today-tile')}</div>`:''}
-  <div class="home-activities">${missionTile()}${mixTile()}</div><h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
-   ${isSara?[extraMissions,...tiles].join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
+  ${isSara?'':`<div class="home-activities">${missionTile()}${mixTile()}</div>`}
+  <h2 class="home-adventure-title">🎮 Kies je avontuur</h2><nav class="grid home-grid" aria-label="Oefenen en voortgang">
+   ${isSara?tiles.slice(0,2).join('')+button(janTile(),'saraJanuaryHome()','sara-today-tile')+tiles.slice(2).join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
   </nav>
   <div class="home-footer">
