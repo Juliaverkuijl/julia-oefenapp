@@ -327,7 +327,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.3</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.4</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -780,7 +780,7 @@ function jProgress(){
  return [...gardenLessons,...jSchool].map((lesson,i)=>{
  const rounds=rows.filter(r=>r.garden.lesson===i);
  const dates=new Map(rounds.map(r=>[new Date(portfolioDate(r)).toLocaleDateString('sv-SE'),r]));
- const last=rounds.at(-1),hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4&&(r.garden.basicLimit==null||r.garden.basicLimit>5)).length;
+ const last=rounds[rounds.length-1],hits=[...dates.values()].slice(-2).filter(r=>r.correct>=4&&(r.garden.basicLimit==null||r.garden.basicLimit>5)).length;
  return {...lesson,i,last,hits,done:hits===2,today:dates.has(missionDate()),count:rounds.length,rounds}
  })
 }
@@ -2093,7 +2093,7 @@ if(typeof window.addEventListener==='function'){window.addEventListener('pagehid
 
 // Portfolio reuses the stored, completed round results for each child.
 let portfolioFilters={julia:{days:'all',subject:'all',mode:'all'},sara:{days:'all',subject:'all',mode:'all'}};
-function portfolioDate(row){if(Number.isFinite(row.timestamp))return row.timestamp;let m=String(row.date||'').match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0}
+function portfolioDate(row){if(!row)return 0;if(Number.isFinite(row.timestamp))return row.timestamp;let m=String(row.date||'').match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0}
 function portfolioSubject(row){let prefix=String(row.label||'').split(' – ')[0];return ['Rekenen','Taal','Spelling','Begrijpend lezen','Natuur'].includes(prefix)?prefix:'Taal'}
 function portfolioLevel(row,profile=parentProfile){if(portfolioSubject(row)!=='Rekenen'||profile!=='julia')return '';let name=String(row.label||'').split(' – ')[1],i=mathTopics.findIndex(t=>t[1]===name);if(![0,2,3,5].includes(i))return '';if(!Number.isInteger(row.variant))return 'Niveau niet vastgelegd';return i===0?['Tot 10','Tot 20'][row.variant]||'':i===5?['Optellen tot 100','Aftrekken tot 100'][row.variant]||'':['Via 10','Via 20','Via 30–90'][row.variant]||''}
 function portfolioMode(row){return row.mode==='toets'?'Oefentoets':row.mode==='oefenen'?'Oefenen':String(row.mode||'Onbekend')}
@@ -3647,7 +3647,7 @@ function adventureSchoolSets(){return schoolRecords().filter(s=>s.child===active
 const adventureBaseGroups=[['Splitsen tot 10',[0,7]],['Aanvullen tot 10',[1]],['Plussommen tot 20',[11,2]],['Minsommen tot 20',[12,3]]];
 function adventurePlan(){
  const gs=jProgress(),day=missionDate(),rows=gardenHistory().filter(r=>r.adventure===day),done=rows.length+historyData.filter(r=>r.adventureSchool===day).length;
- const open=Object.values(jOpen).filter(r=>r.source==='adventure'&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
+ const open=Object.values(jOpen).filter(r=>r&&r.source==='adventure'&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
  const ids=adventureBaseGroups.flatMap(x=>x[1]);
  const next=open?.lesson??ids.slice().sort((i,j)=>{const x=gs[i],y=gs[j];return (portfolioDate(x.last)-portfolioDate(y.last))||Number(x.done)-Number(y.done)})[0];
  return {gs,rows,done,next,open};
