@@ -327,7 +327,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.0</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.2</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1868,6 +1868,10 @@ function saraRoundReview(){
  </details></section>`;
 }
 function saraNext(){if(!slocked)return;spos++;if(spos<sitems.length){saraQuestion();return}saraData.rounds++;saraData.stars+=5;saraData.results.push({label:saraSubjects[ss].name+' – '+saraSubjects[ss].topics[si],mode:smode,correct:sright,total:sitems.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});saraSave();page('Goed gedaan, Sara! 🌟',`<section class="rewardhero"><h2>${sright} van ${sitems.length} goed</h2><p>+5 sterren voor je inzet. ⭐ ${familyTotal('sara','stars',saraData.stars)} sterren totaal</p></section>${saraRoundReview()}<section>${sitems.some(q=>q.mistake)?button('Oefen mijn fouten opnieuw','saraRetryWrong()','primary'):''}${button('Nog een ronde','saraStart(smode)','primary')}${button('Ander onderdeel','saraMenu(ss)')}</section>`)}
+function juliaMathEntry(){
+ const a=adventurePlan();
+ page('🔢 Rekenen',`<div class="jhub"><section class="jhero"><h2>🚀 Mijn dagelijkse ronde</h2><p>${Math.min(a.done,2)} van 2 rondes klaar</p><progress value="${Math.min(a.done,2)}" max="2"></progress>${button(a.open?'Ga verder':a.done>=2?'Nog een ronde':'Start hier','adventureStart()','primary')}${button('Bekijk mijn route en schoolbladen','adventureHome()')}</section>${button('<span class="jcicon">🎮</span><span><strong>Zelf oefenen</strong><small>Kies zelf wat je wilt oefenen</small></span><b>›</b>','mathHome()','jrow')}</div>`,'home()');
+}
 function juliaMore(){
  page('Meer oefenen',`<div class="grid home-grid">${button('📋 Extra missies','taskHome()','tile tile1')}${button('📅 Vandaag oefenen','jToday()','tile tile1')}${button('🎯 IEP januari','jGoals()','tile tile1')}${missionTile(true)}${mixTile(true)}<button class="tile tile0" disabled>🔒 Staal Taal<small>Tijdelijk op slot</small></button><button class="tile tile0" disabled>🔒 Spelling<small>Tijdelijk op slot</small></button></div>`,'home()');
 }
@@ -1876,8 +1880,7 @@ function home(){
  if(!isSara){
  const stars=familyTotal('julia','stars',rewards.stars);
  page('Hoi Julia! 🌸',`<div class="home-screen julia-home" style="display:grid;gap:12px">
- ${button('<span class="home-math-icon">🚀</span><span><strong>Mijn rekenavontuur</strong><small>Elke dag 2 korte rondes</small></span><span class="home-math-arrow">›</span>','adventureHome()','home-math')}
- ${button('<span class="home-math-icon">🔢</span><span><strong>Rekenen</strong><small>Zelf kiezen wat je oefent</small></span><span class="home-math-arrow">›</span>','mathHome()','home-math')}
+ ${button('<span class="home-math-icon">🔢</span><span><strong>Rekenen</strong><small>Mijn dagelijkse ronde en zelf oefenen</small></span><span class="home-math-arrow">›</span>','juliaMathEntry()','home-math')}
  <div class="grid home-grid">${button('<span class="tileicon">📖</span><strong>Begrijpend lezen</strong>','readingHome()','tile tile4')}${button('<span class="tileicon">🏆</span><strong>Mijn prijzen</strong>','prizes()','tile tile2')}</div>
  ${button('🎮 Meer oefenen ›','juliaMore()','home-progress')}
  ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
@@ -3641,20 +3644,22 @@ function mixFinish(){clearInterval(mixInterval);const child=activeProfile,t=task
 // Rekenavontuur 2.7 – uses existing results and family synchronization.
 const adventureIds=[0,1,7,11,12,2,3,8];
 function adventureSchoolSets(){return schoolRecords().filter(s=>s.child===activeProfile&&s.subject==='math'&&s.questions?.length)}
+const adventureBaseGroups=[['Splitsen tot 10',[0,7]],['Aanvullen tot 10',[1]],['Plussommen tot 20',[11,2]],['Minsommen tot 20',[12,3]]];
 function adventurePlan(){
- const gs=jProgress(), day=missionDate(), rows=gardenHistory().filter(r=>r.adventure===day), done=rows.length+historyData.filter(r=>r.adventureSchool===day).length;
+ const gs=jProgress(),day=missionDate(),rows=gardenHistory().filter(r=>r.adventure===day),done=rows.length+historyData.filter(r=>r.adventureSchool===day).length;
  const open=Object.values(jOpen).filter(r=>r.source==='adventure'&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
- const pending=adventureIds.map(i=>gs[i]).find(g=>!g.done)||gs[0];
- const known=adventureIds.map(i=>gs[i]).filter(g=>g.done&&g.i!==pending.i).sort((a,b)=>portfolioDate(a.last)-portfolioDate(b.last));
- const next=open?.lesson??(done%2===1&&known.length?known[0].i:pending.i);
+ const ids=adventureBaseGroups.flatMap(x=>x[1]);
+ const next=open?.lesson??ids.slice().sort((i,j)=>{const x=gs[i],y=gs[j];return (portfolioDate(x.last)-portfolioDate(y.last))||Number(x.done)-Number(y.done)})[0];
  return {gs,rows,done,next,open};
 }
+function adventureSchoolNext(){const sets=adventureSchoolSets().filter(s=>/^Blok [45] /.test(s.title));const last=id=>Math.max(0,...historyData.filter(r=>r.schoolSetId===id).map(r=>r.timestamp||0));return sets.sort((x,y)=>last(x.id)-last(y.id))[0]}
 function adventureHome(){
- const a=adventurePlan(),g=a.gs[a.next],sets=adventureSchoolSets(),schoolDue=!a.open&&sets.length&&a.done%2===1;
- page('🚀 Mijn rekenavontuur',`<div class="jhub"><section class="jhero"><h2>${a.done>=2?'🌟 Missie geslaagd!':'Op avontuur!'}</h2><p>${Math.min(a.done,2)} van 2 rondes klaar</p><progress value="${Math.min(a.done,2)}" max="2"></progress><h2>${schoolDue?'Rekenbladen van school':esc(g.title)}</h2>${button(a.open?'Ga verder':a.done>=2?'Nog een ronde spelen':'Start mijn ronde','adventureStart()','primary')}</section><section><h2>Mijn route</h2>${adventureIds.map(i=>{const x=a.gs[i];return `<div class="jrow ${x.done?'jgreen':''}"><span class="jcicon">${x.done?'✓':x.icon}</span><span><strong>${esc(x.title)}</strong><small>${x.done?'Gelukt!':i===a.next?'Volgende stap':' '}</small></span>${button('Speel',`adventureStart(${i})`)}</div>`}).join('')}</section><section><h2>📚 Mijn rekenbladen</h2>${sets.length?button('🎲 Blok 4 – Extra oefenen','schoolBlock(4)','menu-item')+button('✈️ Blok 5 – Extra oefenen','schoolBlock(5)','menu-item')+button('Alle schoolbladen',"schoolMenu('math')",'menu-item'):'<p>Hier komen je rekenbladen van school.</p>'}${button('🔒 Rekenbladen toevoegen (ouders)','parentOpen()')}</section></div>`,'home()');
+ const a=adventurePlan(),g=a.gs[a.next],school=adventureSchoolNext(),schoolDue=!a.open&&school&&a.done%2===1;
+ const base=adventureBaseGroups.map(([name,ids])=>`<details><summary>${ids.every(i=>a.gs[i].done)?'✓ ':''}${name}</summary>${ids.map(i=>button(esc(a.gs[i].title),`adventureStart(${i})`,'menu-item')).join('')}</details>`).join('');
+ page('🚀 Mijn rekenavontuur',`<div class="jhub"><section class="jhero"><h2>${a.done>=2?'🌟 Missie geslaagd!':'Op avontuur!'}</h2><p>${Math.min(a.done,2)} van 2 rondes klaar</p><progress value="${Math.min(a.done,2)}" max="2"></progress><h2>${schoolDue?esc(school.title):esc(g.title)}</h2>${button(a.open?'Ga verder':a.done>=2?'Nog een ronde':'Start mijn ronde','adventureStart()','primary')}</section><section><h2>🧩 Rekenbasis</h2>${base}</section><section><h2>🎲 Blok 4 – Extra oefenen</h2><p>5 leerdoelen</p>${button('Bekijk oefeningen','schoolBlock(4)','menu-item')}</section><section><h2>✈️ Blok 5 – Extra oefenen</h2><p>5 leerdoelen</p>${button('Bekijk oefeningen','schoolBlock(5)','menu-item')}</section><details><summary>Meer schoolbladen</summary>${button('Alle schoolbladen',"schoolMenu('math')")}${button('🔒 Rekenbladen toevoegen (ouders)','parentOpen()')}</details></div>`,'juliaMathEntry()');
 }
-function adventureStart(i){const a=adventurePlan(),sets=adventureSchoolSets();if(i===undefined&&!a.open&&sets.length&&a.done%2===1){const last=id=>Math.max(0,...historyData.filter(r=>r.schoolSetId===id).map(r=>r.timestamp||0));sets.sort((x,y)=>last(x.id)-last(y.id));return schoolStart('math',sets[0].id,true)}gardenStart(i??a.next,'adventure')}
-function adventureParentMarkup(){const a=adventurePlan();return `<details class="parent-panel"><summary>🚀 Rekenavontuur · ${a.done} rondes vandaag</summary><p>Beheersing: minimaal 4 van 5 in één keer goed op twee verschillende oefendagen. Dagelijks twee rondes; beheerste doelen worden herhaald.</p>${adventureIds.map(i=>{const g=a.gs[i];return `<p><strong>${esc(g.title)}</strong> · ${g.done?'✓ Beheerst':g.count?'In ontwikkeling':'Nog niet geoefend'}${g.last?' · '+g.last.correct+'/5':''}</p>`}).join('')}</details>`}
+function adventureStart(i){const a=adventurePlan(),school=adventureSchoolNext();if(i===undefined&&!a.open&&school&&a.done%2===1)return schoolStart('math',school.id,true);gardenStart(i??a.next,'adventure')}
+function adventureParentMarkup(){const a=adventurePlan();return `<details class="parent-panel"><summary>🚀 Rekenavontuur · ${a.done} rondes vandaag</summary><p>Beheersing: minimaal 4 van 5 in één keer goed op twee verschillende oefendagen. Dagelijks een basisronde en een schoolronde; alle tien schooldoelen rouleren en beheerste doelen worden herhaald.</p>${adventureIds.map(i=>{const g=a.gs[i];return `<p><strong>${esc(g.title)}</strong> · ${g.done?'✓ Beheerst':g.count?'In ontwikkeling':'Nog niet geoefend'}${g.last?' · '+g.last.correct+'/5':''}</p>`}).join('')}</details>`}
 
 
 let schoolCoins=[];
