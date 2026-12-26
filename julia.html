@@ -302,6 +302,25 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 @media(max-width:370px){.julia-bunny{flex-basis:68px;width:68px}.jb-rabbit{left:11px}.jb-shadow{left:15px}.julia-bunny[data-act="cool"] .jb-prop{left:18px}}
 @media(prefers-reduced-motion:reduce){.julia-bunny *{animation:none!important}}
 
+/* The rabbit stays lively and takes a short trip across the visible screen. */
+.julia-bunny.jb-animate .jb-rabbit{animation-iteration-count:2}
+.julia-bunny.jb-animate[data-act="wave"] .jb-arm.right,
+.julia-bunny.jb-animate[data-act="ears"] .jb-ear,
+.julia-bunny.jb-animate[data-act="carrot"] .jb-head,
+.julia-bunny.jb-animate[data-act="carrot"] .jb-prop{animation-iteration-count:2}
+.julia-bunny:not(.jb-animate) .jb-rabbit{animation:jb-idle 2.4s ease-in-out infinite}
+.julia-bunny .jb-eye{animation:jb-blink 4s ease-in-out infinite}
+.julia-bunny.jb-flying{position:fixed!important;z-index:2147483640!important;left:0;top:0;width:78px;height:77px;max-width:none;flex:none!important;margin:0!important;border:0!important;overflow:visible;background:transparent!important;box-shadow:none!important;pointer-events:none!important;will-change:transform;transform-origin:center}
+.julia-bunny.jb-flying .jb-rabbit{filter:drop-shadow(0 3px 4px #20573255);animation:jb-flightbody .48s ease-in-out infinite!important}
+.julia-bunny.jb-flying .jb-shadow{opacity:.55}
+.julia-bunny.jb-flying .jb-ear.left{animation:jb-flightear .48s ease-in-out infinite}
+.julia-bunny.jb-flying .jb-ear.right{animation:jb-flightear .48s ease-in-out infinite reverse}
+@keyframes jb-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes jb-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.13)}}
+@keyframes jb-flightbody{0%,100%{transform:scale(1.05,.95)}50%{transform:scale(.94,1.08)}}
+@keyframes jb-flightear{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.julia-bunny.jb-flying .jb-rabbit,.julia-bunny.jb-flying .jb-ear{animation:none!important}}
+
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -394,7 +413,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.10</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.11</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -3885,12 +3904,82 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
   if(one('#sarafeedback'))return ['other',title,one('section small')?.textContent].join('|');
   return null;
  }
+ // A flying copy of the mascot is purely visual and never captures taps.
+ let bunnyAnchor=null, bunnyFlight=null, bunnyFrame=0, bunnyTimer=0, bunnySerial=0, bunnyRoute=0, bunnyCelebrated=null, bunnyTitle='';
+ function stopBunny(){
+  bunnySerial++;
+  clearTimeout(bunnyTimer);bunnyTimer=0;
+  if(bunnyFrame)cancelAnimationFrame(bunnyFrame);bunnyFrame=0;
+  bunnyFlight?.remove();bunnyFlight=null;
+  if(bunnyAnchor)bunnyAnchor.style.visibility='';
+ }
+ function scheduleBunny(delay=5200){
+  clearTimeout(bunnyTimer);
+  const serial=bunnySerial;
+  bunnyTimer=setTimeout(()=>{if(serial===bunnySerial)flyBunny(false)},delay);
+ }
+ function flyBunny(celebrate=false){
+  if(!bunnyAnchor?.isConnected||document.hidden){scheduleBunny(3500);return;}
+  stopBunny();
+  const anchor=bunnyAnchor, serial=bunnySerial, rect=anchor.getBoundingClientRect();
+  const viewport=window.visualViewport;
+  const w=viewport?.width||window.innerWidth, h=viewport?.height||window.innerHeight;
+  const ox=viewport?.offsetLeft||0,oy=viewport?.offsetTop||0;
+  const size=78, left=ox+8,right=Math.max(left,ox+w-size-8);
+  const top=oy+10,bottom=Math.max(top,oy+h-size-14);
+  const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
+  const ax=clamp(rect.left,left,right), ay=clamp(rect.top,top,bottom);
+  const middle=clamp(oy+h*(celebrate?.57:.65),top,bottom);
+  const far=bunnyRoute++%2===0?left:right, near=far===left?right:left;
+  const points=[[ax,ay],[far,clamp(oy+h*.24,top,bottom)],[far,middle],[near,middle],[ax,ay]];
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total=celebrate?3900:3300;
+  const copy=anchor.cloneNode(true);
+  copy.className='julia-bunny jb-animate jb-flying';
+  if(celebrate){copy.dataset.act='magic';copy.querySelector('.jb-prop').textContent='⭐';}
+  else {copy.dataset.act=currentAct;copy.querySelector('.jb-prop').textContent=props[currentAct]||'';}
+  copy.setAttribute('aria-hidden','true');
+  copy.style.left='0px';copy.style.top='0px';
+  copy.style.transform='translate3d('+ax+'px,'+ay+'px,0)';
+  document.body.appendChild(copy);bunnyFlight=copy;anchor.style.visibility='hidden';
+  let start=null;
+  function tick(now){
+   if(serial!==bunnySerial||!anchor.isConnected||!copy.isConnected){copy.remove();if(anchor.isConnected)anchor.style.visibility='';return;}
+   if(start===null)start=now;
+   const progress=Math.min(1,(now-start)/total);
+   const p=progress*4, i=Math.min(3,Math.floor(p)), raw=p-i;
+   const eased=raw*raw*(3-2*raw);
+   let x=points[i][0]+(points[i+1][0]-points[i][0])*eased;
+   let y=points[i][1]+(points[i+1][1]-points[i][1])*eased;
+   const bounce=Math.abs(Math.sin(raw*Math.PI*(i===2?3:2)))*(reduced?14:celebrate?46:32);
+   y=clamp(y-bounce,top,bottom);
+   const tilt=reduced?0:Math.sin(raw*Math.PI*4)*(celebrate?11:7);
+   const scale=1+Math.sin(raw*Math.PI*2)*(reduced?.015:.07);
+   copy.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+tilt.toFixed(1)+'deg) scale('+scale.toFixed(3)+')';
+   if(progress<1){bunnyFrame=requestAnimationFrame(tick);return;}
+   bunnyFrame=0;copy.remove();bunnyFlight=null;anchor.style.visibility='';
+   // Pause between adventures to leave the question readable.
+   scheduleBunny(reduced?8500:4900);
+  }
+  bunnyFrame=requestAnimationFrame(tick);
+ }
+ function celebrateBunny(){
+  const key=lastKey;
+  if(!key||bunnyCelebrated===key||/toets|IEP/i.test(bunnyTitle))return;
+  bunnyCelebrated=key;
+  flyBunny(true);
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){stopBunny();}
+  else if(bunnyAnchor?.isConnected)scheduleBunny(500);
+ });
  function mount(title){
+  stopBunny();bunnyAnchor=null;bunnyTitle=title;
   if(activeProfile!=='julia'){lastKey=null;return;}
   const key=questionKey(title), header=app.querySelector(':scope > header');
   if(key===null||!header){lastKey=null;return;}
   const fresh=key!==lastKey;
-  if(fresh){currentAct=nextAct();lastKey=key;}
+  if(fresh){currentAct=nextAct();lastKey=key;bunnyCelebrated=null;}
   const el=document.createElement('span');
   el.className='julia-bunny'+(fresh?' jb-animate':'');
   el.dataset.act=currentAct;
@@ -3899,7 +3988,16 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
   el.innerHTML=markup;
   el.querySelector('.jb-prop').textContent=props[currentAct]||'';
   header.insertBefore(el,header.querySelector('button')||null);
+  bunnyAnchor=el;
+  if(app.querySelector('.garden-play,.jsch')&&gardenRound.checked&&bunnyCelebrated!==key){celebrateBunny();}
+  else scheduleBunny(fresh?180:950);
  }
+ const originalReward=rewardAnswer;
+ rewardAnswer=function(ok,subject){
+  const result=originalReward.apply(this,arguments);
+  if(ok&&lastKey){const key=lastKey;setTimeout(()=>{if(lastKey===key)celebrateBunny()},0);}
+  return result;
+ };
  const originalPage=page;
  page=function(title,body,back){
   const result=originalPage.apply(this,arguments);
