@@ -149,6 +149,21 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 @media(max-width:400px){.sara-math-tile>span:first-child strong{font-size:13px}.sara-math-tiles .sara-math-tile{padding:7px 6px;gap:4px}}
 .sara-math-group:first-child .sara-math-tile{background:#e2efff}
 .sara-math-group:first-child .sara-math-tile:first-child{grid-column:1/-1}
+
+.sara-block-key{background:#fff;border-radius:12px;padding:9px 10px;color:#23436d;font-size:13px;border:1px solid #d6e5f7}
+.sara-block-key>strong,.sara-block-key>small{display:block}.sara-block-key>small{margin-top:4px;line-height:1.35}.sara-block-key details{margin:5px 0 0;padding:0;border:0;font-size:12px}
+.sara-math-group h2{margin-bottom:5px}.sara-block-summary{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 7px;font-size:11px;font-weight:650}.sara-block-summary span{padding:3px 6px;border-radius:6px;line-height:1.25}
+.sara-math-tile.sara-status-good,.sara-detail-score.sara-status-good,.sara-summary-good{background:#e5f5e9;color:#1c6135;--status-ink:#267c42}
+.sara-math-tile.sara-status-more,.sara-math-tile.sara-status-little,.sara-detail-score.sara-status-more,.sara-detail-score.sara-status-little,.sara-summary-more{background:#fff0d9;color:#8b500c;--status-ink:#ae6915}
+.sara-math-tile.sara-status-weak,.sara-detail-score.sara-status-weak,.sara-summary-weak{background:#fce5e4;color:#942c29;--status-ink:#b9433e}
+.sara-math-tile.sara-status-none,.sara-math-tile.sara-status-unrated,.sara-detail-score.sara-status-none,.sara-detail-score.sara-status-unrated,.sara-summary-none,.sara-summary-unrated{background:#eef1f5;color:#465465;--status-ink:#64748b}
+.sara-math-tile[class*="sara-status-"]{align-items:flex-start;border:1px solid color-mix(in srgb,var(--status-ink) 24%,transparent);min-height:77px}
+.sara-math-tile[class*="sara-status-"]>span:first-child,.sara-math-tile[class*="sara-status-"]>span:last-child{color:inherit}.sara-math-tile>span:first-child .sara-status-label,.sara-detail-score .sara-status-label{font-weight:750;color:var(--status-ink);font-size:12px;margin-top:5px}
+.sara-math-tile>span:first-child .sara-score,.sara-detail-score .sara-score{font-weight:600;font-size:11px;line-height:1.35}
+.sara-score-track{display:block;background:#ffffffb8;border-radius:8px;height:5px;overflow:hidden;margin:5px 0 2px}.sara-score-track i{display:block;height:100%;border-radius:8px;background:var(--status-ink)}
+.sara-detail-score small{display:block;margin:4px 0}.sara-detail-score p{font-size:14px}.sara-detail-score .sara-score-track{height:8px}.sara-detail-score details{background:#fff9}
+@media(max-width:350px){.sara-math-tiles{grid-template-columns:1fr}}
+
 .sara-math-menu .subject-school-links{padding:8px}.sara-math-menu .subject-school-links button{min-height:44px}
 .sara-activity h2{font-size:clamp(20px,5vw,25px);margin:8px 0}
 #sarainput{width:100%;font:inherit;font-size:20px;padding:8px 10px;min-height:46px;border:2px solid #a6bfde;border-radius:11px;background:white;color:#24304a}
@@ -1266,12 +1281,14 @@ function saraMenu(k){if(k==='nature')return naturePause();
 
  ss=k;
  if(k==='math'){
+  const blockRows=saraRouteGoalRows(),blockResumes=saraResumeAll(),blockStats=Object.fromEntries(mathRouteIds.map(i=>[i,saraBlockTopicStats(i,blockRows,blockResumes)]));
   page('🔢 Rekenen',`<div class="sara-math-menu">
    ${button('🚀 Mijn rekenroute · Verder oefenen','mathRouteHome()','primary')}
    ${button('📌 IEP januari · Voortgang per doel','saraJanuaryHome()','primary')}
    ${button('Breukenkaart · 1/1 tot 1/10','fractionSheet()')}${button('Oefenen met breuken en procenten','saraTopic(27)')}
-   ${saraMathMenuGroups.map(([label,topics])=>`<section class="sara-math-group"><h2>${label}</h2><div class="sara-math-tiles">
-    ${topics.map(i=>button('<span><strong>'+esc(saraSubjects.math.topics[i])+'</strong>'+saraTileProgress(i)+'</span><span aria-hidden="true">›</span>',`saraTopic(${i})`,'sara-math-tile')).join('')}
+   <div class="sara-block-key"><strong>Jouw voortgang per blok</strong><small>Groen = goed geoefend · oranje = verder oefenen · rood = extra oefenen · grijs = nog niet geoefend</small><details><summary>Hoe wordt dit bepaald?</summary><p>Vanaf vijf antwoorden: groen bij minimaal 80% goed, oranje bij 70–79%, rood bij minder dan 70%. Bij minder dan vijf antwoorden staat ‘Nog weinig geoefend’. De meest recente oefenronde met minimaal vijf vragen bepaalt de kleur als die er is; anders tellen de beschikbare oefenantwoorden samen. Oefentoetsen staan apart. Een doel is pas beheerst na de bestaande doelchecks.</p><p>Deel en geheel en Omtrek en oppervlakte horen bij blok 1 én 2. De voortgang is voor beide blokken dezelfde.</p></details></div>
+   ${saraMathMenuGroups.map(([label,topics])=>`<section class="sara-math-group"><h2>${label}</h2>${saraBlockSummary(topics.map(i=>blockStats[i]))}<div class="sara-math-tiles">
+    ${topics.map(i=>button('<span><strong>'+esc(saraSubjects.math.topics[i])+'</strong>'+saraTileProgress(i,blockStats[i])+'</span><span aria-hidden="true">›</span>',`saraTopic(${i})`,'sara-math-tile sara-status-'+blockStats[i].status)).join('')}
    </div></section>`).join('')}
    ${button('📋 Toetsdoelen blok 4','saraBlock4Goals()','sara-math-tile')}
    ${schoolButton(k,false)}
@@ -1284,7 +1301,7 @@ function saraTopic(i){if(ss==='nature')return naturePause();si=i;
 
  if(ss==='math'&&i>=13){
  const hint=extraHints[i];
- page(esc(saraSubjects.math.topics[i]),'<section class="sara-route-card">'+(hint?'<h2>Zo werkt het</h2><p>'+hint.join('</p><p>')+'</p>':'')+(i===18?button('12 × 64 in tien stappen','saraMultiplicationGuide(0)'):'')+studyLinks(i)+'</section><section>'+button(saraResumeAll()['math:'+i+':oefenen']?'Verder oefenen':'Start oefenen', "saraStart('oefenen')",'primary')+button('Start oefentoets',"saraStart('toets')")+button('Doelcheck · 6 vragen','saraGoalPicks('+i+')')+'</section>',"saraMenu('math')");return;
+ page(esc(saraSubjects.math.topics[i]),saraBlockTopicDetail(i)+'<section class="sara-route-card">'+(hint?'<h2>Zo werkt het</h2><p>'+hint.join('</p><p>')+'</p>':'')+(i===18?button('12 × 64 in tien stappen','saraMultiplicationGuide(0)'):'')+studyLinks(i)+'</section><section>'+button(saraResumeAll()['math:'+i+':oefenen']?'Verder oefenen':'Start oefenen', "saraStart('oefenen')",'primary')+button('Start oefentoets',"saraStart('toets')")+button('Doelcheck · 6 vragen','saraGoalPicks('+i+')')+'</section>',"saraMenu('math')");return;
  }
  page(saraSubjects[ss].topics[i],`${ss==='nature'?'<section><h2>Leren</h2><p>Ontdek hoe je vijf bekende zintuigen, zenuwen en hersenen werken.</p>'+button('📖 Bekijk de uitleg','sensesLesson()','primary')+'</section>':''}<section><h2>Oefenen</h2><p>Je krijgt na elk antwoord uitleg.</p>${button(saraResumeAll()[ss+':'+i+':oefenen']?'Verder oefenen':'Start oefenen',"saraStart('oefenen')",'primary')}</section><section><h2>Oefentoets</h2><p>Werk zelfstandig. Je ziet aan het eind je resultaat.</p>${button('Start oefentoets',"saraStart('toets')",'primary')}</section>`,'saraMenu(ss)')}
 function saraPracticeKey(q){return q.graph||q.visual?JSON.stringify([q.q,q.graph||q.visual]):practicePromptKey(q)}
@@ -1768,7 +1785,52 @@ const saraResumeKey='sara-round-resume-v1';
 function saraResumeAll(){try{const all=JSON.parse(localStorage.getItem(saraResumeKey)||'{}');let changed=false;for(const [id,r] of Object.entries(all)){if(r.ss==='math'&&r.si===16&&r.items?.some(q=>/0,005|4,009|63\/1000|0,875|0,032/.test(q.q||''))){delete all[id];changed=true;}}if(changed)localStorage.setItem(saraResumeKey,JSON.stringify(all));return all}catch(e){return {}}}
 function saraResumeId(mode=smode){return ss+':'+si+':'+mode}
 function saraResumePut(remove=false){if(saraRoundContext&&(!saraRoundContext.mathRoute||saraRoundContext.routeMix))return;try{const all=saraResumeAll(),id=saraResumeId();if(remove)delete all[id];else all[id]={ss,si,mode:smode,items:sitems,pos:spos,right:sright,locked:slocked,passage:spassage,context:saraRoundContext};localStorage.setItem(saraResumeKey,JSON.stringify(all))}catch(e){}}
-function saraTileProgress(i){const h=Object.values(practiceHistory('sara:math:'+i)),a=saraResumeAll()['math:'+i+':oefenen'],g=saraGoalReport(i,saraRouteGoalRows());const label=g.done?'✓ Beheerst':a&&a.pos+Number(a.locked)>0?(a.pos+Number(a.locked))+'/'+a.items.length+' · Verder oefenen':g.total||h.length?'Geoefend · '+Math.max(g.total,h.length)+' vragen':'Nog niet geoefend';return '<small style="display:block;font-weight:400;font-size:11px">'+esc(label)+'</small>'}
+// Block overview: scores from saved rounds and linked household devices, not merely question counts.
+function saraBlockTopicStats(i,rows=saraRouteGoalRows(),resumes=saraResumeAll(),hist=practiceHistory('sara:math:'+i)){
+ const valid=r=>r&&Number.isInteger(r.total)&&r.total>0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.total;
+ const records=[];
+ for(const row of rows){
+  const mapped=row.goalTopic??saraSubjects.math.topics.findIndex(label=>row.label==='Rekenen – '+label);
+  const x=mapped===i&&valid(row)?row:row.januaryTask?.[i];
+  if(valid(x))records.push({correct:x.correct,total:x.total,mode:row.mode,partial:!!row.partial,at:row.timestamp||0});
+ }
+ const exercises=records.filter(r=>r.mode==='oefenen'), tests=records.filter(r=>r.mode==='toets');
+ const sum=arr=>arr.reduce((a,r)=>({correct:a.correct+r.correct,total:a.total+r.total}),{correct:0,total:0});
+ const practice=sum(exercises),test=sum(tests);
+ const finished=exercises.filter(r=>!r.partial);
+ const latest=finished.at(-1),recent=finished.filter(r=>r.total>=5).at(-1);
+ const pending=resumes['math:'+i+':oefenen'];
+ const progress=pending&&pending.items?.length?{done:pending.pos+Number(pending.locked),total:pending.items.length,correct:pending.right}:null;
+ // Do not add distinct-question history to round totals: those answers may already be included.
+ const unique=Object.values(hist||{}).filter(x=>typeof x?.wrong==='boolean');
+ const historical=unique.length?{total:unique.length,correct:unique.filter(x=>!x.wrong).length}:null;
+ const basis=recent|| (practice.total?practice:null);
+ let status='none',rate=null;
+ if(basis){rate=basis.correct/basis.total;status=basis.total<5?'little':rate>=.8?'good':rate>=.7?'more':'weak';}
+ else if(test.total||historical)status='unrated';
+ const g=saraGoalReport(i,rows);
+ return {status,rate,practice,test,latest,recent,progress,historical,goal:g,basis,tests,exercises};
+}
+const saraBlockStatusNames={good:'Goed geoefend',more:'Verder oefenen',weak:'Extra oefenen',little:'Nog weinig geoefend',none:'Nog niet geoefend',unrated:'Oefenscore nog onbekend'};
+function saraBlockSummary(stats){
+ const count=(...keys)=>stats.filter(x=>keys.includes(x.status)).length;
+ const buckets=[['good','goed',count('good')],['weak','extra oefenen',count('weak')],['more','verder oefenen',count('more','little')],['none','nog niet',count('none')],['unrated','score onbekend',count('unrated')]];
+ return '<div class="sara-block-summary" aria-label="Voortgang van dit blok">'+buckets.filter(x=>x[2]).map(([k,label,n])=>'<span class="sara-summary-'+k+'">'+n+' '+label+'</span>').join('')+'</div>';
+}
+function saraScoreText(r){return r.correct+'/'+r.total+' goed · '+(r.total-r.correct)+' fout';}
+function saraTileProgress(i,d=saraBlockTopicStats(i)){
+ const label=saraBlockStatusNames[d.status];
+ const score=d.basis?'<small class="sara-score">'+saraScoreText(d.basis)+' · '+Math.round(d.rate*100)+'%</small><span class="sara-score-track" aria-hidden="true"><i style="width:'+Math.round(d.rate*100)+'%"></i></span>':'';
+ const more=d.practice.total&&d.recent&&d.practice.total!==d.recent.total?'<small>'+d.practice.total+' oefenvragen totaal</small>':'';
+ const test=d.tests.length?'<small>Toets: '+d.tests.at(-1).correct+'/'+d.tests.at(-1).total+' goed</small>':'';
+ const fallback=!d.practice.total&&!d.test.total&&d.historical?'<small>'+d.historical.correct+'/'+d.historical.total+' vragen goed (oefenen/toets)</small>':'';
+ const resume=d.progress?.done?'<small>Bezig: '+d.progress.done+'/'+d.progress.total+' vragen</small>':'';
+ return '<small class="sara-status-label">'+esc(label)+'</small>'+score+more+test+fallback+resume+(d.goal.done?'<small>✓ Doelchecks behaald</small>':'');
+}
+function saraBlockTopicDetail(i){
+ const d=saraBlockTopicStats(i);
+ return '<section class="sara-detail-score sara-status-'+d.status+'"><h2>Mijn voortgang</h2>'+saraTileProgress(i,d)+(d.practice.total?'<p>Alle oefeningen: '+saraScoreText(d.practice)+'</p>':'')+(d.exercises.length?'<details><summary>Recente oefenrondes</summary>'+d.exercises.slice(-5).reverse().map(r=>'<p>'+esc(r.partial?'Lopende ronde':r.at?new Date(r.at).toLocaleDateString('nl-NL'):'Oefenronde')+' · '+saraScoreText(r)+'</p>').join('')+'</details>':'')+'</section>';
+}
 
 // Adaptive selection: repeat skills, not identical questions.
 function saraSkill(q){
