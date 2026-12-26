@@ -240,6 +240,68 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .via-play .via-main h2{margin:4px 0;color:#1b513a;font-size:clamp(28px,8vw,42px);white-space:nowrap}
 .via-steps{display:grid;gap:5px;margin:7px 0}.via-row{display:flex;flex-direction:column;gap:2px;border-radius:10px;padding:7px 10px;border:1px solid #d5e5dd;background:#fff}.via-row small{font-weight:650;font-size:13px;color:#234c37}.via-row strong{font-size:clamp(22px,6vw,29px);line-height:1.15;color:#183d31}.via-active{border:2px solid #43866a;background:#edf8ef}.via-done{background:#f4f8f5;padding:5px 9px}.via-done strong{font-size:20px}.via-summary{font-weight:bold;font-size:22px;color:#21543d}.via-play .garden-pad{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.via-play .garden-pad button{min-height:40px;padding:4px}.via-play .garden-pad button:nth-child(10){grid-column:auto}.via-play .garden-pad button:last-child{grid-column:1/-1;min-height:32px}.via-play .garden-board{grid-template-columns:repeat(10,minmax(0,1fr))}.via-play .garden-cell{min-height:25px;font-size:13px}.via-play .garden-cell:nth-child(5n){margin-right:3px}.via-play .garden-sum button{font-size:12px;padding:4px;min-height:34px}.via-help{width:100%}
 .math-game:has(#mathstep .active-step) .sumhero{position:sticky;top:0;z-index:2;background:#e2f2e7;color:#21543d}
+
+/* Super Julia: a small, self-contained green question companion. */
+#app > header:has(> .julia-bunny){min-height:77px;gap:6px}
+#app > header:has(> .julia-bunny)>small{flex:1;min-width:0;line-height:1.25}
+#app > header:has(> .julia-bunny)>button{flex:none}
+.julia-bunny{width:78px;height:77px;flex:0 0 78px;position:relative;display:grid;place-items:center;pointer-events:none;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 65%,#edfff0,#e5f8dc 70%);border:1px solid #d5efcb}
+.jb-shadow{position:absolute;width:37px;height:5px;border-radius:50%;background:#79ba7950;bottom:5px;left:20px}
+.jb-rabbit{position:absolute;left:16px;top:3px;width:46px;height:68px;transform-origin:50% 80%;filter:drop-shadow(0 1px 1px #326d3650)}
+.jb-ear{position:absolute;top:0;width:13px;height:30px;background:linear-gradient(90deg,#50b94c,#88df64);border:1.5px solid #2e9b46;border-radius:50% 50% 44% 44%;transform-origin:50% 90%}
+.jb-ear::after{content:'';position:absolute;inset:5px 3px 6px;border-radius:inherit;background:#f8bad1}
+.jb-ear.left{left:10px;transform:rotate(-13deg)}
+.jb-ear.right{right:10px;transform:rotate(13deg)}
+.jb-body{position:absolute;left:8px;top:40px;width:30px;height:24px;border-radius:47% 47% 42% 42%;background:#68c94f;border:1.5px solid #2e9b46}
+.jb-belly{position:absolute;width:16px;height:17px;border-radius:50%;left:5px;top:4px;background:#d8f6ae}
+.jb-tail{position:absolute;right:2px;top:47px;width:14px;height:14px;border:1px solid #77c95e;background:#b8ee99;border-radius:50%}
+.jb-foot{position:absolute;bottom:1px;width:19px;height:9px;border-radius:60% 60% 45% 45%;background:#65bd49;border:1px solid #2e9b46}
+.jb-foot.left{left:3px;transform:rotate(-8deg)}
+.jb-foot.right{right:3px;transform:rotate(8deg)}
+.jb-arm{position:absolute;top:43px;width:11px;height:18px;border:1px solid #2e9b46;background:#7ed75f;border-radius:48%;z-index:2;transform-origin:50% 20%}
+.jb-arm.left{left:5px;transform:rotate(20deg)}
+.jb-arm.right{right:5px;transform:rotate(-20deg)}
+.jb-head{position:absolute;left:2px;top:20px;width:42px;height:32px;border-radius:49% 49% 45% 45%;background:radial-gradient(ellipse at 35% 20%,#9ee879,#62c74d 75%);border:1.5px solid #2e9b46;z-index:3}
+.jb-eye{position:absolute;top:9px;width:5px;height:8px;background:#173d35;border-radius:50%}
+.jb-eye::after{content:'';position:absolute;width:2px;height:2px;background:white;border-radius:50%;top:1px;left:1px}
+.jb-eye.left{left:10px}.jb-eye.right{right:10px}
+.jb-cheek{position:absolute;top:18px;width:7px;height:4px;border-radius:50%;background:#f7b3b0;opacity:.85}
+.jb-cheek.left{left:5px}.jb-cheek.right{right:5px}
+.jb-muzzle{position:absolute;left:13px;top:17px;width:13px;height:11px;background:#dcf7b5;border-radius:50%}
+.jb-nose{position:absolute;left:4px;top:0;width:5px;height:4px;background:#b96182;border-radius:50% 50% 60% 60%}
+.jb-mouth{position:absolute;top:4px;left:3px;width:7px;height:4px;border-bottom:1.4px solid #327642;border-radius:0 0 50% 50%}
+.jb-prop{position:absolute;right:3px;bottom:7px;font:19px/1 system-ui;z-index:5;opacity:0}
+.julia-bunny[data-act="carrot"] .jb-prop,.julia-bunny[data-act="magic"] .jb-prop,.julia-bunny[data-act="cool"] .jb-prop{opacity:1}
+.julia-bunny[data-act="cool"] .jb-prop{right:auto;left:23px;top:30px;bottom:auto;font-size:23px}
+.julia-bunny[data-act="carrot"] .jb-prop{right:8px;bottom:12px}
+.julia-bunny.jb-animate .jb-rabbit{animation-duration:1.25s;animation-timing-function:ease-in-out;animation-fill-mode:none}
+.julia-bunny.jb-animate[data-act="jump"] .jb-rabbit{animation-name:jb-jump}
+.julia-bunny.jb-animate[data-act="dance"] .jb-rabbit{animation-name:jb-dance}
+.julia-bunny.jb-animate[data-act="roll"] .jb-rabbit{animation-name:jb-roll}
+.julia-bunny.jb-animate[data-act="peek"] .jb-rabbit{animation-name:jb-peek}
+.julia-bunny.jb-animate[data-act="magic"] .jb-rabbit{animation-name:jb-jump}
+.julia-bunny.jb-animate[data-act="cool"] .jb-rabbit{animation-name:jb-cool}
+.julia-bunny.jb-animate[data-act="wave"] .jb-arm.right{animation:jb-wave 1.2s ease-in-out}
+.julia-bunny.jb-animate[data-act="ears"] .jb-ear.left{animation:jb-ear 1.25s ease-in-out}
+.julia-bunny.jb-animate[data-act="ears"] .jb-ear.right{animation:jb-ear 1.25s ease-in-out reverse}
+.julia-bunny.jb-animate[data-act="carrot"] .jb-head{animation:jb-chew 1.25s ease-in-out}
+.julia-bunny.jb-animate[data-act="carrot"] .jb-prop{animation:jb-nibble 1.25s ease-in-out}
+.julia-bunny.jb-animate[data-act="magic"] .jb-prop{animation:jb-star 1.25s ease-in-out}
+.julia-bunny.jb-animate[data-act="cool"] .jb-prop{animation:jb-glasses 1.25s ease-in-out}
+@keyframes jb-jump{0%,100%{transform:none}18%{transform:translateY(3px) scale(1.12,.88)}42%{transform:translateY(-13px) scale(.93,1.05) rotate(-8deg)}65%{transform:translateY(0) scale(1.09,.92)}80%{transform:translateY(-5px)}}
+@keyframes jb-dance{0%,100%{transform:none}17%,60%{transform:rotate(-16deg) translateX(-6px)}38%,80%{transform:rotate(16deg) translateX(6px)}}
+@keyframes jb-roll{0%{transform:rotate(0)}45%{transform:translateY(-8px) rotate(190deg) scale(.8)}90%,100%{transform:rotate(360deg)}}
+@keyframes jb-peek{0%,100%{transform:none}30%{transform:translateY(40px)}55%{transform:translateY(43px) rotate(-13deg)}75%{transform:translateY(-5px)}}
+@keyframes jb-wave{0%,100%{transform:rotate(-20deg)}20%,60%{transform:rotate(-145deg)}40%,80%{transform:rotate(-110deg)}}
+@keyframes jb-ear{0%,100%{transform:rotate(-13deg)}25%,75%{transform:rotate(-45deg)}50%{transform:rotate(32deg)}}
+@keyframes jb-chew{0%,100%{transform:none}16%,48%,80%{transform:translateY(2px) scale(1.03,.96)}32%,64%{transform:translateY(-1px)}}
+@keyframes jb-nibble{0%,100%{transform:none}25%,50%,75%{transform:translate(-5px,-8px) rotate(-10deg)}}
+@keyframes jb-star{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.2) rotate(20deg);opacity:1}100%{transform:scale(.95);opacity:1}}
+@keyframes jb-glasses{0%{transform:translateY(-26px);opacity:0}55%,100%{transform:none;opacity:1}}
+@keyframes jb-cool{0%,100%{transform:none}45%{transform:rotate(-12deg)}75%{transform:rotate(7deg)}}
+@media(max-width:370px){.julia-bunny{flex-basis:68px;width:68px}.jb-rabbit{left:11px}.jb-shadow{left:15px}.julia-bunny[data-act="cool"] .jb-prop{left:18px}}
+@media(prefers-reduced-motion:reduce){.julia-bunny *{animation:none!important}}
+
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -332,7 +394,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.9</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.10</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -3794,4 +3856,57 @@ home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWit
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
 new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer'),pad=document.querySelector('.sz-pad');if(!pad)return;const hide=!el||el.hidden||el.style.display==='none'||!!el.closest('[hidden]')||(el.id==='mathinput'&&typeof locked!=='undefined'&&locked);if(pad.hidden!==hide)pad.hidden=hide;}).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});szMobilePad();
+
+// The mascot is decorative only. It never changes exercise state, answers or scoring.
+(function(){
+ const acts=['jump','dance','roll','wave','ears','carrot','peek','magic','cool'];
+ const names={jump:'Springt',dance:'Danst',roll:'Maakt een koprol',wave:'Zwaait',ears:'Wiebelt met zijn oren',carrot:'Knabbelt aan een wortel',peek:'Speelt kiekeboe',magic:'Tovert een ster',cool:'Zet een zonnebril op'};
+ const props={carrot:'🥕',magic:'⭐',cool:'🕶️'};
+ let bag=[], lastAct='', lastKey=null, currentAct='';
+ const markup='<span class="jb-shadow"></span><span class="jb-rabbit"><span class="jb-ear left"></span><span class="jb-ear right"></span><span class="jb-tail"></span><span class="jb-body"><span class="jb-belly"></span></span><span class="jb-foot left"></span><span class="jb-foot right"></span><span class="jb-arm left"></span><span class="jb-arm right"></span><span class="jb-head"><span class="jb-eye left"></span><span class="jb-eye right"></span><span class="jb-cheek left"></span><span class="jb-cheek right"></span><span class="jb-muzzle"><span class="jb-nose"></span><span class="jb-mouth"></span></span></span></span><span class="jb-prop"></span>';
+ function nextAct(){
+  if(!bag.length){bag=shuffle(acts);if(bag[0]===lastAct)[bag[0],bag[1]]=[bag[1],bag[0]];}
+  return lastAct=bag.shift();
+ }
+ function questionKey(title){
+  const one=sel=>app.querySelector(sel);
+  if(one('.garden-play,.jsch'))return ['garden',gardenRound.lesson,gardenRound.index].join('|');
+  if(one('.math-game'))return ['math',mt,mi].join('|');
+  if(one('#school-feedback'))return ['school',schoolRound.set.id,schoolRound.pos].join('|');
+  if(one('#readfeedback'))return ['reading',readText,readPos].join('|');
+  if(one('#julia-spelling-feedback'))return ['spelling',juliaSpellingRound.topic,juliaSpellingRound.pos].join('|');
+  if(one('#iep-exam-msg'))return ['iep',iepExam.subject,iepExam.pos].join('|');
+  if(one('#retry-msg'))return ['iep-retry',iepRetryIndex].join('|');
+  if(one('#tempo-clock'))return ['tempo',tempoRun.rows.length].join('|');
+  if(one('#tempo-retry'))return ['tempo-retry',tempoRetry.length,tempoRetry[0]?.prompt].join('|');
+  if(one('#task-feedback'))return ['task',taskPlaying.id,taskPlaying.index].join('|');
+  if(one('#opts')&&one('#feedback'))return ['language',t,pos].join('|');
+  if(one('#iep-demo-msg'))return 'iep-demo';
+  if(one('#sarafeedback'))return ['other',title,one('section small')?.textContent].join('|');
+  return null;
+ }
+ function mount(title){
+  if(activeProfile!=='julia'){lastKey=null;return;}
+  const key=questionKey(title), header=app.querySelector(':scope > header');
+  if(key===null||!header){lastKey=null;return;}
+  const fresh=key!==lastKey;
+  if(fresh){currentAct=nextAct();lastKey=key;}
+  const el=document.createElement('span');
+  el.className='julia-bunny'+(fresh?' jb-animate':'');
+  el.dataset.act=currentAct;
+  el.setAttribute('role','img');
+  el.setAttribute('aria-label','Groen konijntje: '+names[currentAct]);
+  el.innerHTML=markup;
+  el.querySelector('.jb-prop').textContent=props[currentAct]||'';
+  header.insertBefore(el,header.querySelector('button')||null);
+ }
+ const originalPage=page;
+ page=function(title,body,back){
+  const result=originalPage.apply(this,arguments);
+  // A cosmetic enhancement must never prevent an exercise from opening.
+  try{mount(title)}catch(e){console.warn('Julia mascot:',e);}
+  return result;
+ };
+})();
+
 </script></html>
