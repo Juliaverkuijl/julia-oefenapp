@@ -270,6 +270,27 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .nijn-dialog .nijn-actions button{margin:0;width:100%;min-height:46px}
 .nijn-dialog .nijn-status{font-size:14px;min-height:0;margin:0;color:#315b45}
 .nijn-dialog .nijn-status:empty{display:none}
+
+.julia-home .julia-subjects{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.julia-home .julia-subject{width:100%;height:100px;min-height:100px;margin:0;text-align:left;box-sizing:border-box}
+.julia-home .julia-subject strong{font-size:clamp(20px,5.6vw,27px);line-height:1.15;overflow-wrap:normal}
+.julia-home .julia-subject small{font-size:14px;line-height:1.2}
+.julia-home .subject-reading{background:linear-gradient(125deg,#943966,#a74477);color:white}
+.julia-home .subject-language{background:linear-gradient(125deg,#414b9f,#505db8);color:white}
+.julia-home .subject-spelling{background:linear-gradient(125deg,#9b531c,#a75f21);color:white}
+@media(max-width:350px){.julia-home .julia-subject{gap:8px;padding:10px}.julia-home .julia-subject .home-math-icon{width:40px}}
+
+.jr-rack{border:2px solid #bc9e7a;background:#fff9ee;border-radius:13px;padding:8px 10px;margin:6px 0;color:#3c3428}
+.jr-heading{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px}
+.jr-heading small{font-size:12px;color:#62513b}
+.jr-rail{position:relative;height:34px;background:linear-gradient(transparent 46%,#82766a 46%,#82766a 54%,transparent 54%);margin:3px 0}
+.jr-rail button.jr-bead{position:absolute;top:50%;transform:translateY(-50%);width:7%;aspect-ratio:1;min-width:0;min-height:0;height:auto;padding:0;margin:0;border:1px solid #806c5b;border-radius:50%;box-shadow:0 2px 2px #0002;touch-action:manipulation;transition:left .16s ease}
+.jr-rail button.jr-red{background:#d64a45;border-color:#a92d2e}.jr-rail button.jr-white{background:#fff;border-color:#9b8b7b}
+.jr-controls{display:grid;grid-template-columns:1fr 1fr 0.65fr;gap:6px;margin-top:3px}.jr-controls button{min-height:35px;padding:4px 8px;font-size:16px;background:#eee3d2;color:#3c3428}
+.jr-tip{margin:6px 0!important;padding:5px 8px!important}.jr-tip p{font-size:14px;line-height:1.35;margin:5px 0}
+.jr-play .garden-sum{margin-bottom:5px}.jr-play .garden-pad{gap:4px}.jr-play .garden-pad button{min-height:36px}
+.jr-play .garden-question-column{min-width:0}.jr-play .garden-answer-column{min-width:0}
+.jr-play #mathinput{margin-top:5px}.jr-play .sumhero{margin:6px 0}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -362,7 +383,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.11</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.13</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1065,41 +1086,87 @@ function gardenTenState(q){return gardenTenProgress[q.lesson]||{phase:1,streak:0
 function gardenTenRecord(q,r){
  const st={...gardenTenState(q)};
  if(r.missed){st.streak=0;if(st.phase>1)st.phase=1;}
- else if((st.phase===1&&r.tenStage===2)||(st.phase>1&&r.tenStage===null)){st.streak++;if(st.streak>=5&&st.phase<3){st.phase++;st.streak=0;}}
+ else if(!r.missed){st.streak++;if(st.streak>=5&&st.phase<3){st.phase++;st.streak=0;}}
  else st.streak=0;
  gardenTenProgress[q.lesson]=st;try{localStorage.setItem(gardenTenKey,JSON.stringify(gardenTenProgress))}catch{}
 }
-function gardenTenMarkup(q,r){
- const steps=gardenTenSteps(q);
- if(r.checked)return r.tenStage!==null?'<div class="via-summary">'+esc(steps[0][0].replace('?',steps[0][1])+' · '+steps[2][0].replace('?',steps[2][1]))+'</div>':'';
- if(r.tenStage===null)return gardenTenState(q).phase===3?'':button('💡 Stap voor stap','gardenTenHelp()','via-help');
- return '<div class="via-steps">'+steps.slice(0,r.tenStage+1).map(([sum,val,label],i)=>`<div class="via-row ${i===r.tenStage?'via-active':'via-done'}"><small>${i===r.tenStage?(i+1)+'. '+esc(label):'✓ '+(i+1)+'. '+esc(label)}</small><strong>${esc(i===r.tenStage?sum:sum.replace('?',val))}</strong></div>`).join('')+'</div>';
+function juliaRackStart(n){return [Math.min(10,n),Math.max(0,n-10)]}
+function juliaRackModel(q){
+ if(Number.isInteger(q.part)&&Number.isInteger(q.n))return {start:q.part,target:q.n,op:'?',amount:q.n-q.part};
+ if(Number.isInteger(q.frame))return {start:q.frame,target:10,op:'?',amount:10-q.frame};
+ const m=String(q.prompt||q.q||'').match(/^(\d+)\s*([+−-])\s*(\d+|\?)\s*=\s*(\d+|\?)$/);
+ if(!m)return null;
+ const a=+m[1],b=+m[3],op=m[2]==='+'?'+':'−';
+ if(m[3]==='?'&&Number.isInteger(+m[4]))return {start:a,target:+m[4],op:'?',amount:+m[4]-a};
+ if(!Number.isInteger(b))return null;
+ const target=op==='+'?a+b:a-b;
+ return {start:a,target,op,amount:b};
 }
-function gardenTenHelp(){const r=gardenRound;if(!r||r.checked)return;r.tenStage=0;r.answer='';gardenQuestion()}
+function juliaRackFits(m){return !!m&&m.start>=0&&m.start<=20&&m.target>=0&&m.target<=20&&m.amount>=0&&m.amount<=20}
+function juliaRackTip(m){
+ if(m.op==='?')return 'Begin met '+m.start+' kralen links. Schuif kralen erbij tot je '+m.target+' hebt. Hoeveel heb je erbij gedaan?';
+ if(m.op==='+')return 'Begin met '+m.start+' kralen. Schuif '+m.amount+' erbij. '+(m.start<10&&m.target>10?'Maak eerst de bovenste rij vol (10). Schuif de rest op de onderste rij. Tel alle kralen links.':'Tel daarna alle kralen links.');
+ return 'Begin met '+m.start+' kralen. Schuif '+m.amount+' terug naar rechts. '+(m.start>10&&m.target<10?'Maak eerst de onderste rij leeg. Haal de rest boven weg. Tel de kralen die links over zijn.':'Tel de kralen die links over zijn.');
+}
+function juliaRackRows(counts,mode){
+ return counts.map((n,r)=>`<div class="jr-rail" role="group" aria-label="Rij ${r+1}, ${n} kralen links">${Array.from({length:10},(_,i)=>`<button type="button" class="jr-bead ${i<5?'jr-red':'jr-white'}" style="left:${i*7.3+(i<n?0:26.5)}%" aria-label="Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}" onclick="juliaRackTap('${mode}',${r},${i})"></button>`).join('')}</div>`).join('');
+}
+function juliaRackMarkup(m,counts,mode){
+ return `<div class="jr-rack" aria-label="Rekenrek met twintig kralen"><div class="jr-heading"><strong>🧮 Rekenrek</strong><small>Tel links</small></div><div id="jr-rows">${juliaRackRows(counts,mode)}</div><div class="jr-controls"><button type="button" onclick="juliaRackMove('${mode}',-1)">− 1</button><button type="button" onclick="juliaRackMove('${mode}',1)">+ 1</button><button type="button" onclick="juliaRackMove('${mode}',0)">↺</button></div></div><details class="school-tip jr-tip" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>💡 Tip</summary><p>${esc(juliaRackTip(m))}</p></details>`;
+}
+function juliaRackContext(mode){
+ const owner=mode==='garden'?gardenRound:mq[mi],q=mode==='garden'?owner?.questions[owner.index]:owner;
+ if(!q||(mode==='garden'?owner.checked:locked))return null;
+ const model=juliaRackModel(q);
+ if(!juliaRackFits(model))return null;
+ owner.jrRows??=juliaRackStart(model.start);
+ return {owner,model,rows:owner.jrRows};
+}
+function juliaRackUpdate(mode,c){
+ document.getElementById('jr-rows').innerHTML=juliaRackRows(c.rows,mode);
+ if(mode==='garden')jStore(c.owner);else {markHelp();mathResumeSave();}
+}
+function juliaRackTap(mode,r,i){
+ const c=juliaRackContext(mode);if(!c)return;
+ c.rows[r]=i<c.rows[r]?i:i+1;
+ juliaRackUpdate(mode,c);
+}
+function juliaRackMove(mode,delta){
+ const c=juliaRackContext(mode);if(!c)return;
+ if(delta===0)c.rows.splice(0,2,...juliaRackStart(c.model.start));
+ else if(delta>0){const r=c.rows[0]<10?0:1;if(c.rows[r]<10)c.rows[r]++;}
+ else {const r=c.rows[1]>0?1:0;if(c.rows[r]>0)c.rows[r]--;}
+ juliaRackUpdate(mode,c);
+}
+function gardenTenMarkup(q,r){return ''}
+function gardenTenHelp(){document.querySelector('.jr-tip')?.setAttribute('open','')}
 function gardenQuestion(){if(gardenRound?.lesson>=4){jStore(gardenRound);return jShow();}
  const r=gardenRound;
  if(!r)return gardenHome();
  const q=r.questions[r.index];
  const ten=gardenTen(q,r);
- if(ten&&r.tenStage===undefined)r.tenStage=r.viaTen?1:(r.lesson===-3||gardenTenState(q).phase===1?0:null);
+ const rack=juliaRackModel(q),useRack=r.lesson!==-4&&juliaRackFits(rack);
+ if(ten&&r.tenStage!=null){if(!r.checked)r.answer='';r.tenStage=null;delete r.jrRows;}
+ if(ten)r.tenStage=null;
+ if(useRack&&!r.jrRows)r.jrRows=juliaRackStart(rack.start);
  jStore(r);
  const game=gardenGames[r.lesson];
  const card=r.source==='games'?gardenGameCards.find(([id])=>id===r.lesson):null;
  const back=jBack(r);
- page(card?card[2]+' '+card[1]:'🌿 Rekentuin',`<section class="garden-card garden-play ${ten?'via-play':''}">
+ page(card?card[2]+' '+card[1]:'🌿 Rekentuin',`<section class="garden-card garden-play ${useRack?'via-play jr-play':''}">
  <div class="garden-meta"><strong>${esc(game?.title||gardenLessons[q.lesson].title)}</strong><span>${r.index+1} / ${r.questions.length}</span></div>
  ${gardenRoundProgress(r)}
- <div class="garden-sum ${ten?'via-main':''}"><h2>${r.checked&&ten?q.prompt.replace('?',q.answer):q.prompt}</h2>${button('🔊 Lees', 'gardenReadQuestion()')}</div><div class="garden-question-column">
- ${ten?gardenTenMarkup(q,r):tipMarkup(szGardenSteps(r,q))}
+ <div class="garden-sum ${ten?'via-main':''}"><h2>${r.checked?q.prompt.replace('?',q.answer):q.prompt}</h2>${button('🔊 Lees', 'gardenReadQuestion()')}</div><div class="garden-question-column">
+ ${useRack?(r.checked?'':juliaRackMarkup(rack,r.jrRows,'garden')):tipMarkup(szGardenSteps(r,q))}
  ${r.lesson===-4?`<div class="garden-stepping" aria-label="Getallenrij"><span>${q.start}</span><span>${q.start+1}</span><span>${r.checked?q.answer:'?'}</span></div>`:''}
- ${q.lesson===0&&r.lesson!==-4?gardenSplitVisual(q,r.checked):q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
- ${(!ten||parentRekEnabled)&&!r.checked?`<details class="garden-help"><summary>${ten?'Extra hulp: telbord':'Telbord'}</summary><div id="garden-board">${gardenBoard(q.start,r.count,q.size,true)}</div><p id="garden-count" aria-live="polite">${r.count} op het bord</p>${button('Beginstand', 'gardenCount('+q.start+')')}${button('Leegmaken','gardenCount(0)')}</details>` : ''}</div>
+ ${useRack?'':q.lesson===0&&r.lesson!==-4?gardenSplitVisual(q,r.checked):q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
+ ${!useRack&&(!ten||parentRekEnabled)&&!r.checked?`<details class="garden-help"><summary>${ten?'Extra hulp: telbord':'Telbord'}</summary><div id="garden-board">${gardenBoard(q.start,r.count,q.size,true)}</div><p id="garden-count" aria-live="polite">${r.count} op het bord</p>${button('Beginstand', 'gardenCount('+q.start+')')}${button('Leegmaken','gardenCount(0)')}</details>` : ''}</div>
  <div class="garden-answer-column">${q.options
  ?`<div class="garden-game-options">${q.options.map(n=>`<button type="button" class="${r.checked?(n===q.answer?'garden-choice-correct':'garden-choice-complete'):''}" onclick="gardenPick(${n})" ${r.checked?'disabled':''}>${n}${r.checked&&n===q.answer?' ✓':''}</button>`).join('')}</div>`
  :`<form onsubmit="gardenCheck(event)">
- <input id="garden-answer" type="text" inputmode="none" autocomplete="off" maxlength="2" value="${r.answer}" aria-label="Jouw antwoord" placeholder="${ten&&r.tenStage!==null&&!r.checked?'Antwoord stap '+(r.tenStage+1):'Jouw antwoord'}" oninput="gardenInput(this)" ${r.checked?'disabled':''}>
+ <input id="garden-answer" type="text" inputmode="none" autocomplete="off" maxlength="2" value="${r.answer}" aria-label="Jouw antwoord" placeholder="Jouw antwoord" oninput="gardenInput(this)" ${r.checked?'disabled':''}>
  <div class="garden-pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>button(n,`gardenDigit('${n}')`)).join('')}${button('⌫ Wis','gardenDigit()')}</div>
- <button id="garden-check" class="primary" type="submit" ${r.checked?'hidden':''}>${ten&&r.tenStage!==null&&r.tenStage<2?'Controleer stap':'Nakijken ✓'}</button>
+ <button id="garden-check" class="primary" type="submit" ${r.checked?'hidden':''}>Nakijken ✓</button>
  </form>`}
  ${r.checked?`<div class="garden-celebrate" aria-hidden="true"><span>🐸</span><strong>✦</strong><span>🐞</span></div>`:''}
  <p id="garden-feedback" role="status">${r.checked?esc(r.lesson===-4?`Na ${q.start+1} komt ${q.answer}. Goed gevonden!`:gardenSolution(q)):(r.missed?'Probeer het rustig nog eens.':'')}</p>
@@ -1109,7 +1176,7 @@ function gardenQuestion(){if(gardenRound?.lesson>=4){jStore(gardenRound);return 
 }
 function gardenReadQuestion(){
  const r=gardenRound;
- if(r){const q=r.questions[r.index];gardenSpeak(q.spoken+(gardenTen(q,r)&&r.tenStage!==null&&!r.checked?'. '+gardenTenSteps(q)[r.tenStage][2]:''));}
+ if(r){const q=r.questions[r.index];gardenSpeak(q.spoken);}
 }
 function gardenInput(field){
  field.value=field.value.replace(/\D/g,'').slice(0,2);
@@ -1131,11 +1198,7 @@ function gardenCount(count){
  document.getElementById('garden-count').textContent=count+' op het bord';
  if(count>0)board.querySelectorAll('button')[count-1]?.focus({preventScroll:true});
 }
-function gardenSolution(q){
- if(q.lesson<=1)return `${q.start} + ${q.answer} = ${q.target}. Goed gevonden!`;
- const toTen=Math.abs(10-q.start), remaining=Math.abs(q.answer-10);
- return q.lesson===2?`Eerst ${toTen} erbij tot 10, daarna nog ${remaining}. Samen ${q.answer}!`:`Eerst ${toTen} eraf tot 10, daarna nog ${remaining} eraf. Er blijven ${q.answer} over!`;
-}
+function gardenSolution(q){return 'Goed gedaan! 🌟'}
 function gardenPick(number){
  const r=gardenRound;
  if(!r||r.checked)return;
@@ -1148,27 +1211,15 @@ function gardenCheck(event){
  if(!r||r.checked)return;
  const q=r.questions[r.index], feedback=document.getElementById('garden-feedback');
  if(!r.answer){feedback.textContent='Vul je antwoord in.';return;}
- const ten=gardenTen(q,r),steps=ten?gardenTenSteps(q):null,step=ten&&r.tenStage!==null?steps[r.tenStage]:null;
- const expected=step?step[1]:q.answer;
- const prompt=step?q.prompt+' · '+step[0]:q.prompt;
- if(Number(r.answer)!==expected){
-  if(!r.missed)parentLog(gardenLabel+' – '+(r.lesson===-4?'Stapstenen':gardenLessons[q.lesson].title),prompt,r.answer,expected,'oefenen');
+ const ten=gardenTen(q,r),rack=juliaRackModel(q);
+ if(Number(r.answer)!==q.answer){
+  if(!r.missed)parentLog(gardenLabel+' – '+(r.lesson===-4?'Stapstenen':gardenLessons[q.lesson].title),q.prompt,r.answer,q.answer,'oefenen');
   r.missed=true;r.answer='';jStore(r);
-  if(ten){
-   practiceMark('garden-ten:'+q.lesson,q,practicePromptKey,false);
-   if(r.tenStage===null){r.tenStage=0;gardenQuestion();return;}
-   feedback.textContent='Probeer deze stap nog eens. '+step[2];
-  }else{
-   const help=app.querySelector('.garden-help');if(help)help.open=true;
-   feedback.textContent='Probeer het nog eens. '+(r.lesson===-4?'Tel één verder vanaf de tweede steen.':gardenLessons[q.lesson].tip);
-  }
-  r.answer='';
-  const field=document.getElementById('garden-answer');
-  if(field)field.value='';
+  if(ten)practiceMark('garden-ten:'+q.lesson,q,practicePromptKey,false);
+  const help=app.querySelector('.jr-tip, .garden-help');if(help)help.open=true;
+  feedback.textContent='Probeer het rustig nog eens.'+(juliaRackFits(rack)?' Kijk bij de tip.':r.lesson===-4?' Tel één verder vanaf de tweede steen.':'');
+  const field=document.getElementById('garden-answer');if(field)field.value='';
   return;
- }
- if(ten&&r.tenStage!==null&&r.tenStage<2){
-  r.tenStage++;r.answer='';r.count=10;gardenQuestion();return;
  }
  if(ten){practiceMark('garden-ten:'+q.lesson,q,practicePromptKey,!r.missed);gardenTenRecord(q,r);}
  r.right+=Number(!r.missed);
@@ -1183,7 +1234,7 @@ function gardenNext(){
  if(!r?.checked)return;
  r.index++;
  if(r.index<r.questions.length){
-  Object.assign(r,{pick:null,inputs:null,note:'',answer:'',count:r.questions[r.index].start,missed:false,checked:false,viaTen:false,tenStage:undefined});
+  Object.assign(r,{pick:null,inputs:null,note:'',answer:'',count:r.questions[r.index].start,missed:false,checked:false,viaTen:false,tenStage:undefined,jrRows:undefined});
   gardenQuestion();
   return;
  }
@@ -1428,7 +1479,7 @@ function mathTenPrepare(q){
  const steps=tenSteps(a,op,b,T);q.steps=steps.map(([sum,val])=>[sum,val]);q.stepLabels=steps.map(x=>x[2]);q.splitFirst=steps[0][1];q.splitN=b;
 }
 function mathTenHelp(){if(locked||mm!=='oefenen')return;const q=mq[mi];q.viaGuide=true;markHelp();stage=0;mathTenPrepare(q);document.querySelector('#mathinput').value='';document.querySelector('#math-ten-help')?.remove();renderMathStep(q);mathResumeSave();}
-function mathQuestion(){pearlIntro=-1;questionHelp=false;locked=false;stage=0;picks=[];clockH=12;clockM=0;let q=mq[mi];if(mt===5){let m=q.q.match(/^(\d+) ([+−]) (\d+)/);q.groups=[+m[1],+m[3]];q.op=m[2];}if(q.groups){delete q.steps;if(mm==='oefenen')q.steps=placeSteps(q);}if(mt===6&&q.line){let [a,k,r]=q.line;delete q.steps;if(mm==='oefenen'){q.splitN=k+r;q.splitFirst=k;q.steps=[[`${a} + ? = ${a+k}`,k],[`Splits ${k+r}: ${k} + ? = ${k+r}`,r],[`${a+k} + ${r} = ?`,q.a]];}}guidedExtra(q);if(mm==='oefenen'&&q.steps){
+function mathQuestion(){pearlIntro=-1;questionHelp=false;locked=false;stage=0;picks=[];clockH=12;clockM=0;let q=mq[mi];if(mm==='oefenen'&&juliaRackFits(juliaRackModel(q)))return juliaSimpleMath(q);if(mt===5){let m=q.q.match(/^(\d+) ([+−]) (\d+)/);q.groups=[+m[1],+m[3]];q.op=m[2];}if(q.groups){delete q.steps;if(mm==='oefenen')q.steps=placeSteps(q);}if(mt===6&&q.line){let [a,k,r]=q.line;delete q.steps;if(mm==='oefenen'){q.splitN=k+r;q.splitFirst=k;q.steps=[[`${a} + ? = ${a+k}`,k],[`Splits ${k+r}: ${k} + ? = ${k+r}`,r],[`${a+k} + ${r} = ?`,q.a]];}}guidedExtra(q);if(mm==='oefenen'&&q.steps){
  const original=q.n!==undefined?`${q.part} + ? = ${q.n}`:q.q;
  if((mt===2||mt===3||mt===6)&&q.steps.length>=3&&!q.groups){q.steps=[q.steps[0],[original,q.a]];q.stepLabels=['Reken eerst naar het tiental','Reken de hele som uit'];}
  else if(q.n!==undefined||q.frame!==undefined){const a=q.part??q.frame,n=q.n??10;if(a<10&&n>10){q.steps=[[`${a} + ? = 10`,10-a],[`10 + ? = ${n}`,n-10],[original,q.a]];q.stepLabels=['Reken naar 10','Reken van 10 naar '+n,'Maak de hoofdsom af: tel beide sprongen op'];}else{delete q.steps;delete q.stepLabels;}}
@@ -1437,7 +1488,14 @@ function mathQuestion(){pearlIntro=-1;questionHelp=false;locked=false;stage=0;pi
  }if(mm==='oefenen'&&[0,1,2,3,6].includes(mt)&&!(mt===0&&q.n>10&&q.part<10)){delete q.steps;delete q.stepLabels;}
  if(mm==='oefenen'&&[2,3,6].includes(mt)&&(roundPhase<=2||q.viaGuide)){mathTenPrepare(q);}
  if(mm==='toets')delete q.steps;page(mm==='toets'?'Rekentoets':'Rekenen oefenen',`<section class="math-game"><div class="mathbar"><small>${mathTopicTitle(mt)}<br><b>Vraag ${mi+1} van ${mq.length}</b></small>${helpMarkup(q)}</div><div id="rekpanel" hidden></div>${practiceLabel(q)}<progress value="${mi}" max="${mq.length}"></progress><div class="sumhero"><span>✦</span><h2>${q.n!==undefined?escapeSplitQuestion(q):q.q}</h2><span>✦</span></div><p class="reading">${q.n!==undefined?`Hoeveel moet erbij om ${q.n} te krijgen?`:'Neem je tijd. Jij kunt dit!'}</p>${q.groups&&mm==='oefenen'?'<details class="school-tip"><summary>Bekijk de blokjes</summary>'+placePicture(q)+'</details>':''}${mm==='oefenen'&&q.frame!==undefined&&mt!==1?frame(q.frame):''}${mm==='oefenen'&&mt===9?visualAid(q):''}${q.clock?`<div id="clockface"></div><p style="text-align:center;font-size:14px">Sleep de wijzers</p><p id="clockval" style="text-align:center"></p><div class="grid">${button('Uur −','clockMove(0,-1)')}${button('Uur +','clockMove(0,1)')}${button('Minuten − 15','clockMove(1,-15)')}${button('Minuten + 15','clockMove(1,15)')}</div>`:q.cells?`<div class="puzzle">${q.cells.map((n,i)=>button(n,`puzzlePick(${i})`)).join('')}</div>`:`<div id="jumpvisual"></div><div id="completedsteps"></div><div id="mathstep"></div><div id="splitvisual"></div><input id="mathinput" type="number" inputmode="numeric" placeholder="Jouw antwoord" aria-label="Jouw antwoord">`}${mm==='oefenen'&&(q.clock||q.cells)?tipMarkup(q.clock?['Stap 1: Zet de lange wijzer op de juiste minuten.','Stap 2: Zet de korte wijzer bij het juiste uur.','Stap 3: Controleer beide wijzers.']:['Stap 1: Kies een rij van drie getallen.','Stap 2: Tel de drie getallen op.','Stap 3: Controleer of de som 20 is.']):''}${mm==='oefenen'&&[5,9].includes(mt)?tipMarkup(sumTip(q),' ontoggle="if(this.open)markHelp()"'):''}${mm==='oefenen'&&[2,3,6].includes(mt)?(!q.steps?'<div id="math-ten-help">'+button('💡 Stap voor stap','mathTenHelp()')+'</div>':''):mm==='oefenen'&&[0,1].includes(mt)?numberHelp17(q):''}<p id="mathfeedback" aria-live="polite"></p><div id="mathnext">${button('Controleer mijn antwoord','mathCheck()','primary')}</div></section>`,'mathMenu(mt)');rekReset();splitStage(q);if(q.clock)clockDraw();if(mm==='toets')delete q.steps;if(q.steps)renderMathStep(q);else if(pearlActive(q))pearlAttach(q);let inp=document.querySelector('#mathinput');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')mathCheck()})}
-function mathRetryHint(q){if(pearlActive(q))return stage===2?'Tel alleen de groene en gele kralen.':'Tel de nieuwe kralen. Hoeveel heb je erbij gedaan?';
+function juliaSimpleMath(q){
+ const model=juliaRackModel(q);delete q.steps;delete q.stepLabels;delete q.viaGuide;
+ q.jrRows??=juliaRackStart(model.start);
+ const sum=q.n!==undefined?escapeSplitQuestion(q):esc(q.q);
+ page('Rekenen oefenen',`<section class="math-game jr-play"><div class="mathbar"><small>${mathTopicTitle(mt)} · Vraag ${mi+1} van ${mq.length}</small></div><progress value="${mi}" max="${mq.length}"></progress><div class="sumhero"><h2>${sum}</h2></div>${juliaRackMarkup(model,q.jrRows,'math')}<div id="splitvisual" hidden></div><input id="mathinput" type="number" inputmode="numeric" placeholder="Jouw antwoord" aria-label="Jouw antwoord"><p id="mathfeedback" aria-live="polite"></p><div id="mathnext">${button('Nakijken ✓','mathCheck()','primary')}</div></section>`,'mathMenu(mt)');
+ document.querySelector('#mathinput')?.addEventListener('keydown',e=>{if(e.key==='Enter')mathCheck()});
+}
+function mathRetryHint(q){if(app.querySelector('.jr-play')){const tip=app.querySelector('.jr-tip');if(tip)tip.open=true;return 'Probeer het rustig nog eens. Kijk bij de tip.';}if(pearlActive(q))return stage===2?'Tel alleen de groene en gele kralen.':'Tel de nieuwe kralen. Hoeveel heb je erbij gedaan?';
  if(q.stepLabels)return 'Bekijk deze stap nog eens rustig. Reken uit wat op de plaats van het vraagteken hoort.';
  if(q.clock)return 'Kijk eerst waar de lange wijzer hoort. Controleer daarna de korte wijzer.';
  if(q.n!==undefined)return `Begin bij ${q.part} en tel door tot ${q.n}. Hoeveel tel je erbij?`;
@@ -1466,7 +1524,7 @@ let mathRetryOnly=false;function mathRetry(){mathRetryOnly=true;roundHelp=false;
 let reviewStore={};try{reviewStore=JSON.parse(localStorage.getItem('julia-review-v1')||'{}')}catch(e){}
 function reviewKey(q){return JSON.stringify([q.q,q.n,q.part,q.cells,q.correct,q.a])}
 function reviewBucket(scope){return reviewStore[scope]||(reviewStore[scope]={})}
-function cleanQuestion(q){let copy=JSON.parse(JSON.stringify(q));delete copy.practiceWithinRound;delete copy.hadError;delete copy.retryStage;delete copy.selfCorrected;delete copy.answer;return copy}
+function cleanQuestion(q){let copy=JSON.parse(JSON.stringify(q));delete copy.practiceWithinRound;delete copy.hadError;delete copy.retryStage;delete copy.selfCorrected;delete copy.jrRows;delete copy.answer;return copy}
 function recordReview(scope,q,ok,independent){if(!q.practiceWithinRound||!ok)practiceMark(scope,q,reviewKey,ok);let bucket=reviewBucket(scope),key=reviewKey(q),old=bucket[key]||{need:0};let bonus=ok&&independent&&old.need>0;old.q=cleanQuestion(q);old.attempts=(old.attempts||0)+1;if(!ok)old.errors=(old.errors||0)+1;old.need=ok?(independent?Math.max(0,old.need-1):old.need):3;old.last=Date.now();bucket[key]=old;if(bonus){rewards.stars++;subjectRewardAdd(subjectFromLabel(scope),1,0);saveRewards()}try{localStorage.setItem('julia-review-v1',JSON.stringify(reviewStore))}catch(e){}return bonus}
 const practiceHistoryKey='sz-practice-history-v1';
 function practiceHistory(scope){
@@ -1951,15 +2009,20 @@ function juliaMathEntry(){
 function juliaBaseMenu(i){const [name,ids]=adventureBaseGroups[i];const a=adventurePlan();if(ids.length===1)return adventureStart(ids[0]);page(name,`<section>${ids.map(id=>button(esc(a.gs[id].title)+jSummary([a.gs[id]]),`adventureStart(${id})`,'menu-item')).join('')}</section>`,'juliaMathEntry()');}
 
 function juliaMore(){
- page('Meer oefenen',`<div class="grid home-grid">${button('📋 Extra missies','taskHome()','tile tile1')}${button('📅 Vandaag oefenen','jToday()','tile tile1')}${button('🎯 IEP januari','jGoals()','tile tile1')}${missionTile(true)}${mixTile(true)}<button class="tile tile0" disabled>🔒 Staal Taal<small>Tijdelijk op slot</small></button><button class="tile tile0" disabled>🔒 Spelling<small>Tijdelijk op slot</small></button></div>`,'home()');
+ page('Meer oefenen',`<div class="grid home-grid">${button('📋 Extra missies','taskHome()','tile tile1')}${button('📅 Vandaag oefenen','jToday()','tile tile1')}${button('🎯 IEP januari','jGoals()','tile tile1')}${missionTile(true)}${mixTile(true)}</div>`,'home()');
 }
 function home(){
  const isSara=activeProfile==='sara';
  if(!isSara){
- const stars=familyTotal('julia','stars',rewards.stars);
+ const subjectCard=(icon,title,sub,action,tone)=>button(`<span class="home-math-icon" aria-hidden="true">${icon}</span><span><strong>${title}</strong><small>${sub}</small></span><span class="home-math-arrow" aria-hidden="true">›</span>`,action,`home-math julia-subject ${tone}`);
  page('Hoi Julia! 🌸',`<div class="home-screen julia-home" style="display:grid;gap:12px">
- ${button('<span class="home-math-icon">🔢</span><span><strong>Rekenen</strong><small>Mijn rekenmissie en zelf oefenen</small></span><span class="home-math-arrow">›</span>','juliaMathEntry()','home-math')}
- <div class="grid home-grid">${button('<span class="tileicon">📖</span><strong>Begrijpend lezen</strong>','readingHome()','tile tile4')}${button('<span class="tileicon">🏆</span><strong>Mijn prijzen</strong>','prizes()','tile tile2')}</div>
+ <nav class="julia-subjects" aria-label="Kies een vak">
+ ${subjectCard('🔢','Rekenen','Spelen met sommen','juliaMathEntry()','subject-math')}
+ ${subjectCard('📖','Begrijpend lezen','Verhalen en vragen','readingHome()','subject-reading')}
+ ${subjectCard('📚','Taal','Staal Taal ontdekken','languageHome()','subject-language')}
+ ${subjectCard('✏️','Spelling','Woorden oefenen','juliaSpellingHome()','subject-spelling')}
+ </nav>
+ ${button('🏆 Mijn prijzen','prizes()','home-progress')}
  ${button('🎮 Meer oefenen ›','juliaMore()','home-progress')}
  ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
  <div class="home-footer">${button('🔒 Voor ouders','parentOpen()')}</div></div>`,null);return;
@@ -1970,7 +2033,7 @@ function home(){
      ['📚','Staal Taal','languageHome()',0],['✏️','Spelling','juliaSpellingHome()',0],['🏆','Mijn prijzen','prizes()',2]];
  const extraMissions=button('<span class="tileicon" aria-hidden="true">📋</span><strong>Extra missies</strong>','taskHome()','tile tile1');
  const tiles=subjects.map(([icon,name,action,tone])=>{
-  if(!isSara&&['Staal Taal','Taal','Spelling'].includes(name))return `<button class="tile tile${tone}" disabled><span class="tileicon" aria-hidden="true">🔒</span><strong>${name}</strong><small>Tijdelijk op slot</small></button>`;
+
   return button(`<span class="tileicon" aria-hidden="true">${icon}</span><strong>${name}</strong>`,action,`tile tile${tone}`);
  });
  const stars=isSara?familyTotal('sara','stars',saraData.stars):familyTotal('julia','stars',rewards.stars);
@@ -2130,10 +2193,10 @@ function mathResumeOpen(key){
  mathRetryOnly=false;mt=x.mt;mathVariant=x.variant;mm=x.mode;mq=x.items;mi=x.pos;ms=x.score;mathWrong=x.wrong||[];roundPhase=x.phase;roundHelp=x.help;independentCorrect=x.ind;
  try{
   if(x.answered){locked=true;mathRestoring=false;mathNext();return}
-  mathQuestion();stage=x.stage||0;questionHelp=!!x.questionHelp;clockH=x.clockH||12;clockM=x.clockM||0;picks=x.picks||[];
+  const oldStep=!!mq[mi]?.steps&&x.stage!=null;mathQuestion();const simple=!!app.querySelector('.jr-play');stage=simple?0:x.stage||0;questionHelp=!!x.questionHelp;clockH=x.clockH||12;clockM=x.clockM||0;picks=x.picks||[];
   let q=mq[mi];if(q.steps){renderMathStep(q);splitStage(q)}
   if(q.clock)clockDraw();if(q.cells)document.querySelectorAll('.puzzle button').forEach((b,j)=>b.classList.toggle('chosen',picks.includes(j)));
-  let inp=document.querySelector('#mathinput');if(inp)inp.value=x.input||'';
+  let inp=document.querySelector('#mathinput');if(inp)inp.value=simple&&oldStep?'':x.input||'';
   if(q.retryStage===stage){
    const feedback=document.querySelector('#mathfeedback');
    feedback.className='feedback-bad';
@@ -3471,7 +3534,7 @@ let tempoRetry=[];function tempoRetryStart(){tempoRetry=iepRetryRows.slice();tem
 const taskStorage = 'sz-tasks-v1';
 const mixQuestionLimit = 25;
 const taskSubjects = {mix:'Mix & Match',mission:'Mijn missie',math:'Rekenen', reading:'Begrijpend lezen', language:'Taal', spelling:'Spelling', nature:'Natuur'};
-const lockedSubjects = new Set(['language','spelling']);
+const lockedSubjects = new Set();
 function lockedSubjectPage(){
  page('Tijdelijk op slot 🔒','<section><p>Taal en Spelling zijn tijdelijk op slot.</p></section>');
 }
