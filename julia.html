@@ -445,7 +445,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.25</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.26</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4421,11 +4421,14 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
     try{synth.cancel()}catch(e){}
    }
    try{
-    const voice=new SpeechSynthesisUtterance(line);
-    voice.lang='nl-NL';voice.rate=.94;voice.pitch=1.22;voice.volume=1;
-    const available=synth.getVoices();
-    const dutch=available.find(v=>v.lang.toLowerCase()==='nl-nl')||available.find(v=>v.lang.toLowerCase().startsWith('nl'));
-    if(dutch)voice.voice=dutch;
+    // A clear, lively little rabbit voice; leave the words themselves intact.
+    const phrase=/^(hoi|hallo|hey|hé|goed gedaan|joepie)(?: julia)?$/i.test(line.trim())?line.trim()+'!':line;
+    const voice=new SpeechSynthesisUtterance(phrase);
+    voice.lang='nl-NL';voice.rate=1.04;voice.pitch=1.5;voice.volume=1;
+    const available=synth.getVoices().filter(v=>String(v.lang).toLowerCase().startsWith('nl'));
+    const score=v=>{const name=String(v.name||'').toLowerCase(),lang=String(v.lang).toLowerCase();return (lang==='nl-nl'?40:0)+(/claire|flo\b|fleur|ellen|vrouw|female/.test(name)?24:0)+(/enhanced|premium|neural|natuurlijk|natural/.test(name)?8:0)+(/xander|frank|maarten|man\b|male/.test(name)&&!/female/.test(name)?-4:0);};
+    const dutch=available.slice().sort((a,b)=>score(b)-score(a))[0];
+    if(dutch){voice.voice=dutch;voice.lang=dutch.lang;}
     utterance=voice;
     voice.onstart=()=>{if(utterance===voice)anchor?.classList.add('jb-talking')};
     const finished=()=>{if(utterance===voice){utterance=null;anchor?.classList.remove('jb-talking')}};
