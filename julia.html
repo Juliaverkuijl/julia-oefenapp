@@ -404,7 +404,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.17</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.18</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -2117,21 +2117,38 @@ function jmPairPool(limit,op,level,strict20=false){
  }
  return pool;
 }
+function jmMixedPool(limit,op,level,cross){
+ const pool=[],cap=limit===10?10:level===0?16:20,maxB=limit===10?7:level===0?6:level===1?7:9;
+ for(let a=2;a<=cap;a++)for(let b=2;b<=maxB;b++){
+  const result=op==='+'?a+b:a-b,max=Math.max(a,result);
+  if(result<2||max>cap)continue;
+  if(limit===10){if(max<6)continue;}
+  else {
+   if(max<=10)continue;
+   const crosses=op==='+'?a<10&&result>10:a>10&&result<10;
+   if(crosses!==cross)continue;
+   if(!cross&&(op==='+'?a<10:result<10))continue;
+  }
+  pool.push({a,b,result});
+ }
+ return pool;
+}
 function jmMakeQuestion(m){
  const storyMix=m.mode==='storymix',fixed=m.mode!=='mix'&&!storyMix;
- // Warm up within ten, introduce easy sums above ten, and revisit easier sums throughout.
- const cycle=m.completed%4;
- let limit=fixed?(m.mode.endsWith('20')?20:10):m.level<1?10:storyMix?(m.level===1?(cycle===3?20:10):(cycle===0?10:20)):m.level<2?10:(cycle===0?10:20);
- const level=fixed?Math.min(m.level,2):limit===10?Math.min(m.level,1):Math.max(0,Math.min(m.level-1,2));
+ // Each five-question cycle starts with one confidence question and has four questions above ten.
+ // Two of the harder questions go across ten; the other two stay on the same side of ten.
+ const cycle=m.completed%5,cross=cycle===2||cycle===4;
+ let limit=fixed?(m.mode.endsWith('20')?20:10):cycle===0?10:20;
+ const level=Math.min(m.level,2);
  let op=fixed?(m.mode.startsWith('plus')?'+':'−'):(m.completed===0?'+':(Math.random()<.5?'+':'−'));
- if(!fixed&&m.lastWrongOp&&Math.random()<.65&&m.completed>0)op=m.lastWrongOp;
- if(storyMix){
-  // Balance the four skills without a long run of plus-only or minus-only stories.
-  const key=String(limit),last=m.storyOps?.[key];
+ if(!fixed){
+  const key=limit===10?'easy':cross?'cross':'above';
+  const last=m.mixedOps?.[key];
   if(last)op=last==='+'?'−':'+';
-  m.storyOps??={};m.storyOps[key]=op;
+  else if(m.lastWrongOp&&Math.random()<.65&&m.completed>0)op=m.lastWrongOp;
+  m.mixedOps??={};m.mixedOps[key]=op;
  }
- const pool=jmPairPool(limit,op,level,(fixed||storyMix)&&limit===20);
+ const pool=fixed?jmPairPool(limit,op,level,limit===20):jmMixedPool(limit,op,level,cross);
  const seen=m.used||[];
  let options=pool.filter(x=>!seen.includes(op+'|'+x.a+'|'+x.b));
  if(!options.length)options=pool;
@@ -2144,11 +2161,15 @@ function jmMakeQuestion(m){
  if(story){
   const templates=jmStories[op], last=m.lastStory?.[op], choices=templates.map((_,i)=>i).filter(i=>i!==last);
   const i=choices[rnd(0,choices.length-1)];m.lastStory??={};m.lastStory[op]=i;
-  icon=templates[i][0];prompt=templates[i][1](a,b);
+  icon=templates[i][0];prompt=jmStoryGrammar(templates[i][1](a,b));
  }
  const q={a,b,op,limit,result,answer:result,prompt,story,game,icon,q:`${a} ${op} ${b} = ?`,tries:0,draft:'',done:false,help:false,jrRows:juliaRackStart(a)};
  if(game){const distractors=shuffle(Array.from({length:limit+1},(_,n)=>n).filter(n=>n!==result&&Math.abs(n-result)<=4)).slice(0,2);q.options=shuffle([result,...distractors]);}
  return q;
+}
+function jmStoryGrammar(text){
+ const nouns={'zaadjes':'zaadje','ballonnen':'ballon','sokken':'sok','bloemetjes':'bloemetje','bloemen':'bloem','koekjes':'koekje','propjes':'propje','blokjes':'blokje','sterrenstickers':'sterrensticker','stickers':'sticker','badeendjes':'badeendje','speelmunten':'speelmunt','wortels':'wortel','feesthoedjes':'feesthoedje','speelsteentjes':'speelsteentje'};
+ return String(text).replace(/\b1 ([a-zé]+)\b/gi,(all,n)=>nouns[n]?'1 '+nouns[n]:all).replace(/\b1 knappen\b/g,'1 knapt');
 }
 function jmScope(q){return 'julia:nijn-mission:'+q.op+':'+q.limit}
 function jmQuestionKey(q){return q.q+'|'+q.prompt}
@@ -2182,7 +2203,7 @@ function jmTick(){
 function jmPause(){if(!jmState)return;jmTick();jmState.paused=true;jmSave();page('Even pauze 🌸',`<section class="jm-menu"><h2>Nijn wacht op je.</h2>${button('▶ Verder spelen','jmResume()','primary')}${button('Klaar voor vandaag','jmFinish()','menu-item')}</section>`,'juliaMathEntry()');}
 function jmRender(){
  const m=jmState;if(!m)return jmMenu();
- const q=m.current,model=juliaRackModel(q),stars=Math.min(5,m.completed%5|| (m.completed>0?5:0));
+ const q=m.current;if(q.story)q.prompt=jmStoryGrammar(q.prompt);const model=juliaRackModel(q),stars=Math.min(5,m.completed%5|| (m.completed>0?5:0));
  const title=m.mode==='mix'?'🐹 Koekies schattenjacht':'📖 '+jmModes[m.mode];
  const progress=`<div class="jm-progress"><span>${m.completed} schatten gevonden</span><span>${m.minutes} min</span></div><progress id="jm-timebar" value="${m.elapsed}" max="${m.minutes*60}" aria-label="Oefentijd"></progress><p id="jm-time-note" aria-live="polite">${m.elapsed>=m.minutes*60?'Tijd is om. Maak deze som rustig af of rond af.':''}</p><div class="jm-treasures" aria-label="${stars} van 5 sterren">${Array.from({length:5},(_,i)=>`<span class="${i<stars?'earned':''}">${i<stars?'⭐':'☆'}</span>`).join('')}</div>`;
  const answer=q.game?`<div class="jm-options">${q.options.map(n=>button(n,`jmPick(${n})`,String(n)===q.draft?'chosen':'')).join('')}</div><input id="jm-answer" type="hidden" value="${esc(q.draft)}">`:`<input id="jm-answer" type="text" inputmode="none" autocomplete="off" maxlength="2" value="${esc(q.draft)}" aria-label="Jouw antwoord" placeholder="Jouw antwoord" oninput="jmInput(this)"><div class="garden-pad jm-pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" onclick="jmDigit('${n}')">${n}</button>`).join('')}<button type="button" onclick="jmDigit()">⌫ Wis</button></div>`;
