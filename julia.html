@@ -449,7 +449,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
  .jv-settings{background:#f2f8f2;border:1px solid #d5e7d8;border-radius:14px;padding:12px;margin:12px 0}
  .jv-settings h3{margin:0 0 8px;font-size:1rem}.jv-settings p{font-size:.85rem;line-height:1.4;margin:8px 0}.jv-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;line-height:1.3;cursor:pointer;margin:0;color:#24563a}.jv-toggle input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#287c49;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;flex:0 0 22px}.jv-settings .jv-master{font-weight:750;border-bottom:1px solid #d5e7d8;padding-bottom:7px;margin-bottom:4px}.jv-row .jv-toggle{font-size:.86rem;margin-top:3px}.jv-row .jv-toggle:has(input:disabled){opacity:.55}
  </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.28</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.29</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4381,11 +4381,12 @@ const jvPhrases=[
 ];
 const jvCategories={open:'Begin van een vraag',correct:'Goed antwoord',retry:'Even opnieuw proberen',finish:'Ronde klaar',treasure:'Prijs gewonnen'};
 const jvSettingsKey='super-julia-own-voice-settings-v1';
-let jvSettings={enabled:true,categories:{},phrases:{}};
+let jvSettings={enabled:true,computerVoice:false,categories:{},phrases:{}};
 try{
  const saved=JSON.parse(localStorage.getItem(jvSettingsKey)||'null');
  if(saved&&typeof saved==='object'){
   jvSettings.enabled=saved.enabled!==false;
+  jvSettings.computerVoice=saved.computerVoice===true;
   for(const cat of Object.keys(jvCategories))if(saved.categories?.[cat]===false)jvSettings.categories[cat]=false;
   for(const [id] of jvPhrases)if(saved.phrases?.[id]===false)jvSettings.phrases[id]=false;
  }
@@ -4399,11 +4400,12 @@ function jvSettingsMarkup(){
  return '<section class="jv-settings"><h3>Wanneer gebruikt Nijn mijn stem?</h3>'+
  '<label class="jv-toggle jv-master"><input type="checkbox" data-jv-enabled> Eigen stem gebruiken</label>'+
  '<div id="jv-categories">'+Object.entries(jvCategories).map(([cat,label])=>`<label class="jv-toggle"><input type="checkbox" data-jv-category="${cat}"> ${label}</label>`).join('')+'</div>'+
- '<p id="jv-settings-info"></p><p>Uitgeschakeld? Dan gebruikt de app het gewone geluid of de gewone stem. Je opnames blijven bewaard.</p></section>';
+ '<p id="jv-settings-info"></p><label class="jv-toggle"><input type="checkbox" data-jv-computer> Computerstem van Nijn toestaan</label><p>Staat de computerstem uit? Dan blijft Nijn stil als er geen actief opgenomen zinnetje is. Voorlezen van lesstof en dictee blijft beschikbaar.</p></section>';
 }
 function jvRenderSettings(){
  if(!jvDialog?.open)return;
  jvDialog.querySelector('[data-jv-enabled]').checked=jvSettings.enabled;
+ jvDialog.querySelector('[data-jv-computer]').checked=jvSettings.computerVoice;
  for(const el of jvDialog.querySelectorAll('[data-jv-category]'))el.checked=jvSettings.categories[el.dataset.jvCategory]!==false;
  const count=jvPhrases.filter(([id,cat])=>jvCache.has(id)&&jvAllowed(id,cat)).length;
  jvDialog.querySelector('#jv-settings-info').textContent=jvSettings.enabled?`${count} opgenomen zinnetjes actief. Instellingen gelden op dit toestel.`:'Eigen stem staat uit. Je kunt de instellingen en opnames wel aanpassen.';
@@ -4518,6 +4520,7 @@ async function jvOpen(){
  d.addEventListener('change',e=>{
   const el=e.target;
   if(el.hasAttribute('data-jv-enabled'))jvSettings.enabled=el.checked;
+  else if(el.hasAttribute('data-jv-computer')){jvSettings.computerVoice=el.checked;if(!el.checked)window.speechSynthesis?.cancel();}
   else if(el.dataset.jvCategory)jvSettings.categories[el.dataset.jvCategory]=el.checked;
   else if(el.dataset.jvPhrase)jvSettings.phrases[el.dataset.jvPhrase]=el.checked;
   else return;
@@ -4590,7 +4593,7 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
   lastLine=line;
   const synth=window.speechSynthesis;
   if(document.hidden||!anchor?.isConnected)return false;
-  if(!synth&&!jvHas(category))return false;
+  if((!synth||!jvSettings.computerVoice)&&!jvHas(category))return false;
   clearTimeout(timer);
   const token=++request, started=Date.now();
   function attempt(){
@@ -4610,10 +4613,10 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
     // A clear, lively little rabbit voice; leave the words themselves intact.
     const phrase=/^(hoi|hallo|hey|hé|goed gedaan|joepie)(?: julia)?$/i.test(line.trim())?line.trim()+'!':line;
     if(!manual&&category&&jvHas(category)){
-     const speechFallback=()=>{if(token===request&&anchor?.isConnected&&synth&&window.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(phrase);juliaHappyVoice(u,true);utterance=u;synth.speak(u);}};
+     const speechFallback=()=>{if(jvSettings.computerVoice&&token===request&&anchor?.isConnected&&synth&&window.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(phrase);juliaHappyVoice(u,true);utterance=u;synth.speak(u);}};
      if(jvPlayCategory(category,speechFallback,()=>anchor?.classList.remove('jb-talking')))return;
     }
-    if(!synth||!window.SpeechSynthesisUtterance)return;
+    if(!jvSettings.computerVoice||!synth||!window.SpeechSynthesisUtterance)return;
     const voice=new SpeechSynthesisUtterance(phrase);
     juliaHappyVoice(voice, true);
     utterance=voice;
@@ -4639,6 +4642,24 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
   dialog.innerHTML='<div class="nijn-top"><img class="nijn-photo" alt="Nijn"><h2 id="nijn-title">Laat Nijn praten!</h2></div><label>Wat moet Nijn zeggen?<textarea id="nijn-own-text" maxlength="240" rows="3" placeholder="Hoi Julia!"></textarea></label><div class="nijn-actions"><button type="button" class="primary" data-nijn-say>🔊 Zeg het, Nijn!</button><button type="button" data-nijn-close>Sluiten</button></div><p class="nijn-status" role="status"></p>';
   dialog.querySelector('.nijn-photo').src=anchor.querySelector('.jb-rabbit').src;
   const field=dialog.querySelector('#nijn-own-text'),status=dialog.querySelector('.nijn-status'),say=dialog.querySelector('[data-nijn-say]');
+  if(!jvSettings.computerVoice){
+   const label=field.closest('label'),select=document.createElement('select');
+   select.setAttribute('aria-label','Kies een opgenomen zinnetje');
+   label.textContent='Kies een opgenomen zinnetje';
+   label.appendChild(select);say.disabled=true;
+   const refresh=()=>{
+    if(!dialog.isConnected)return;
+    const phrases=jvPhrases.filter(([id,cat])=>jvCache.has(id)&&jvAllowed(id,cat));
+    select.innerHTML=phrases.map(([id,cat,phrase])=>`<option value="${id}">${esc(phrase)}</option>`).join('');
+    say.disabled=!phrases.length;select.disabled=!phrases.length;
+    status.textContent=phrases.length?'':'Geen actieve opnames. Neem een zinnetje op of zet het aan bij Mijn eigen stem.';
+   };
+   jvReady.then(refresh);
+   say.addEventListener('click',()=>{
+    const phrase=jvPhrases.find(([id,cat])=>id===select.value&&jvAllowed(id,cat));
+    if(phrase)jvPlayId(phrase[0],()=>{status.textContent='Afspelen lukt niet.'});
+   });
+  }else{
   field.value=nijnText;
   say.disabled=!field.value.trim();
   field.addEventListener('input',()=>{nijnText=field.value;say.disabled=!nijnText.trim();status.textContent=''});
@@ -4649,6 +4670,7 @@ new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinpu
    field.blur();
    status.textContent=speak(words,true)?'':'Praten is op dit toestel niet beschikbaar.';
   });
+  }
   dialog.querySelector('[data-nijn-close]').addEventListener('click',closeNijn);
   dialog.addEventListener('close',()=>{if(nijnDialog===dialog)nijnDialog=null;dialog.remove();anchor?.focus()},{once:true});
   nijnDialog=dialog;
