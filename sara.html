@@ -234,6 +234,21 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .sara-product{display:grid;max-width:170px;margin:10px auto;padding:10px 16px;text-align:right;font:700 25px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums;background:#eff6ff;border:1px solid #c1d9f3;border-radius:12px}
 .sara-product-factor,.sara-product>strong{border-bottom:2px solid #375e89}.sara-product>strong{border-bottom:0;border-top:2px solid #375e89}
 .sara-product-factor i{float:left;font-style:normal}.sara-product-tens{color:#22623c}.sara-product-ones{color:#a73558}
+
+/* Sara: rustige, gelijkwaardige vaktegels zoals op Julia's startscherm. */
+body[data-profile="sara"] .sara-home{display:grid;gap:12px}
+.sara-home .sara-subjects{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.sara-home .sara-subject{width:100%;height:100px;min-height:100px;margin:0;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;border:0;border-radius:18px;color:#fff;box-sizing:border-box;box-shadow:none}
+.sara-home .sara-subject-math{background:linear-gradient(125deg,#176956,#237655)}
+.sara-home .sara-subject-reading{background:linear-gradient(125deg,#943966,#a74477)}
+.sara-home .sara-subject-icon{display:grid;place-items:center;width:48px;aspect-ratio:1;border-radius:13px;background:#ffffff29;font-size:30px}
+.sara-home .sara-subject strong{display:block;font-size:clamp(20px,5.6vw,27px);line-height:1.15;overflow-wrap:normal}
+.sara-home .sara-subject small{display:block;font-size:14px;line-height:1.2;color:inherit;margin-top:3px}
+.sara-home .sara-subject-arrow{font-size:24px}
+.sara-home .sara-home-links{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;width:100%;min-height:48px;border-radius:14px;padding:12px 14px;font-size:18px}
+.sara-home .sara-today-tile{width:100%;margin:0;text-align:left;border-radius:14px;padding:12px 14px}
+@media(max-width:350px){.sara-home .sara-subject{gap:8px;padding:10px}.sara-home .sara-subject-icon{width:40px;font-size:26px}}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -258,7 +273,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .task-status:empty{display:none}
 .jp{color:#193758;text-align:left}.jp section,.jpBox,.jpGroup{border:1px solid #d5e4ef;border-radius:16px;background:white;padding:13px;margin:10px 0;box-shadow:0 3px 6px #143b6a08}.jpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jpBox{margin:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between}.jp small{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:#415976}.jpLine{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.jp summary{cursor:pointer;font-weight:700;color:#205697;padding:5px 0}.jpGroup{border-left:5px solid var(--ink)}.jpGroup summary{color:var(--ink)}.jpGroup summary span{float:right}.jp progress{display:block;width:100%;height:8px;margin:9px 0 2px;accent-color:var(--ink,#198269)}.jp button{font-size:14px;width:100%;margin:7px 0 0;min-height:44px;padding:8px}.jp article{border-top:1px solid #dce5ef;padding:14px 0}.jp p{font-size:14px;margin:5px 0}.jp .jpTag{padding:3px 8px;border-radius:9px;background:#edf2f7}.jp .s0{background:#d9f6e8;color:#096242}.jp .s1{background:#fff1b6;color:#805400}.jp .s2{background:#ffe5e5;color:#a52a38}.jp .s4{background:#deeafe;color:#205297}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.20</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.21</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1913,6 +1928,23 @@ function saraRoundBack(fallback){return saraRoundContext?.mathRoute?'mathRouteHo
 function saraNext(){if(!slocked)return;slocked=false;spos++;if(spos<sitems.length){saraQuestion();saraResumePut();return}saraResumePut(true);if(saraRoundContext?.mathRoute&&!saraRoundContext.routeMix)localStorage.removeItem('sara-math-route-active');if(saraRoundContext?.planKind==null){saraData.rounds++;saraData.stars+=5;saraData.results.push({...saraRoundContext,goalTopic:ss==='math'&&!saraRoundContext?.speed?si:undefined,label:saraRoundContext?.speed?saraSpeedLabels[saraRoundContext.speed]:saraSubjects[ss].name+' – '+saraSubjects[ss].topics[si],mode:smode,correct:sright,total:sitems.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});saraSave()}page('Goed gedaan, Sara! 🌟',`<section class="rewardhero"><h2>${sright} van ${sitems.length} goed</h2><p>+5 sterren voor je inzet. ⭐ ${familyTotal('sara','stars',saraData.stars)} sterren totaal</p></section>${saraRoundReview()}<section>${saraRoundContext?.mathRoute?button('Verder met mijn rekenroute','mathRouteHome()','primary'):''}${ss==='reading'?button('Volgend verhaal','saraReadingRecommended()','primary'):''}${!saraRoundContext?.mathRoute&&saraRoundContext?.planKind==null&&sitems.some(q=>q.mistake)?button('Oefen mijn fouten opnieuw','saraRetryWrong()','primary'):''}${saraRoundContext?'':button('Nog een ronde','saraStart(smode)','primary')}${button('Terug naar overzicht',saraRoundBack('saraMenu(ss)'))}</section>`)}
 function home(){
  const isSara=activeProfile==='sara';
+ if(isSara){
+  const card=(icon,title,sub,action,tone)=>button(`<span class="sara-subject-icon" aria-hidden="true">${icon}</span><span><strong>${title}</strong><small>${sub}</small></span><span class="sara-subject-arrow" aria-hidden="true">›</span>`,action,`sara-subject sara-subject-${tone}`);
+  const stars=familyTotal('sara','stars',saraData.stars);
+  page('Hoi Sara! ⚡',`<div class="home-screen sara-home">
+   <nav class="sara-subjects" aria-label="Vakken">
+    ${card('🔢','Rekenen','Oefenen met sommen en getallen',"saraMenu('math')",'math')}
+    ${card('📖','Begrijpend lezen','Verhalen en vragen',"saraMenu('reading')",'reading')}
+   </nav>
+   <nav class="sara-home-links" aria-label="Oefenen en voortgang">
+    ${button('🏆 Mijn prijzen','prizes()','home-progress')}
+    ${button(janTile(),'saraJanuaryHome()','sara-today-tile')}
+    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
+   </nav>
+   <div class="home-footer"><small>⭐ ${stars} sterren</small>${button('🔒 Voor ouders','parentOpen()')}</div>
+  </div>`,null);return;
+ }
+
  const subjects=isSara
   ? [...Object.entries(saraSubjects).filter(([key])=>['math','reading'].includes(key)).map(([key,{icon,name}],index)=>[icon,name,`saraMenu('${key}')`,index]),['🏆','Mijn prijzen','prizes()',2]]
   : [['🔢','Rekenen','mathHome()',1],['📖','Begrijpend lezen','readingHome()',4],
