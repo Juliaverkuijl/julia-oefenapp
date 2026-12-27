@@ -341,6 +341,13 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 @keyframes jm-sticker-pop{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 .jm-sticker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.jm-sticker-card{min-width:0;display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 3px;border:1px solid #ebd5a5;border-radius:12px;background:#fff7e2;text-align:center}.jm-sticker-card span{font-size:31px}.jm-sticker-card b{font-size:12px;line-height:1.25;overflow-wrap:anywhere}.jm-sticker-card small{font-size:11px}
 @media(prefers-reduced-motion:reduce){.jm-fx{display:none}.jm-koekie-win,.jm-sticker-prize,.julia-bunny .jb-rabbit{animation:none!important}}
+
+.jr-guide{font-size:14px;line-height:1.35;font-weight:700;color:#20533f;background:#e8f4eb;border-radius:8px;padding:6px 8px;margin:3px 0 7px;text-align:left}
+.jr-guide-done{background:#e8f4eb;color:#235f40}
+.jr-rail button.jr-guide-target{outline:2px solid #138660;outline-offset:1px;z-index:2;box-shadow:0 0 0 4px #d4eee2}
+.jr-demo{display:block;width:100%;margin:7px 0 0!important;min-height:35px;font-size:14px!important;padding:5px 8px!important;background:#e6f1e9!important;color:#21553e!important;text-align:center;font-weight:650}
+.jr-demo-active .jr-rail button.jr-bead{transition:left .52s ease-in-out}
+@media(prefers-reduced-motion:reduce){.jr-demo-active .jr-rail button.jr-bead{transition:none}}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
@@ -433,7 +440,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.19</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.20</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1171,12 +1178,65 @@ function juliaRackTip(m){
  if(t<ten&&first<b&&b<10)return `${a} − ${first} = ${ten}. Haal er nog ${b-first} af. Wat blijft er over?`;
  return `Begin bij ${a}. Tel ${b} terug. Waar kom je uit?`;
 }
-function juliaRackRows(counts,mode){
- return counts.map((n,r)=>`<div class="jr-rail" role="group" aria-label="Rij ${r+1}, ${n} kralen links">${Array.from({length:10},(_,i)=>`<button type="button" class="jr-bead ${i<5?'jr-red':'jr-white'}" style="left:${juliaRackLeft(i,n)}%" aria-label="Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}" onpointerdown="juliaRackDrag(event,'${mode}',${r},${i})" onclick="if(event.detail===0&&!event.pointerType)juliaRackTap('${mode}',${r},${i})"></button>`).join('')}</div>`).join('');
+// Keep the familiar red/white rack. Highlight exactly the group to move next.
+function juliaRackPlan(m,counts){
+ const total=counts.reduce((sum,n)=>sum+n,0),diff=m.target-total;
+ if(!diff)return {done:true,total,row:-1,from:0,to:0,amount:0,delta:0,dir:''};
+ const plus=diff>0,row=plus?(counts[0]<10?0:1):(counts[1]>0?1:0),old=counts[row];
+ const amount=Math.min(Math.abs(diff),plus?10-old:old),next=old+(plus?amount:-amount);
+ return {done:false,total,row,from:Math.min(old,next),to:Math.max(old,next),amount,delta:plus?amount:-amount,dir:plus?'links':'rechts',remaining:Math.abs(diff)-amount};
+}
+function juliaRackGuideText(m,counts){
+ const step=juliaRackPlan(m,counts);
+ if(step.done)return m.op==='?'||m.op==='missingMinus'?'Klaar! Hoeveel kralen heb je in totaal verschoven?':'Klaar! Tel de kralen die links staan.';
+ const wrongWay=(m.target-m.start>0&&step.delta<0)||(m.target-m.start<0&&step.delta>0);
+ const moved=Math.abs(step.total-m.start);
+ const lead=wrongWay?'Schuif terug:':moved===0&&step.remaining?'Eerst:':moved>0&&!step.remaining?'Nog':'Schuif';
+ const noun=step.amount===1?'kraal':'kralen';
+ return `${lead} ${step.amount} ${noun} naar ${step.dir} ${step.dir==='links'?'←':'→'}`;
+}
+function juliaRackRows(counts,mode,model=null){
+ const guide=model?juliaRackPlan(model,counts):null;
+ return counts.map((n,r)=>`<div class="jr-rail" role="group" aria-label="Rij ${r+1}, ${n} kralen links">${Array.from({length:10},(_,i)=>`<button type="button" class="jr-bead ${i<5?'jr-red':'jr-white'}${guide&&!guide.done&&guide.row===r&&i>=guide.from&&i<guide.to?' jr-guide-target':''}" style="left:${juliaRackLeft(i,n)}%" aria-label="Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}" onpointerdown="juliaRackDrag(event,'${mode}',${r},${i})" onclick="if(event.detail===0&&!event.pointerType)juliaRackTap('${mode}',${r},${i})"></button>`).join('')}</div>`).join('');
 }
 function juliaRackLeft(i,n){return i*7.3+(i<n?0:26.5)}
+function juliaRackTask(m){
+ if(m.op==='?')return `${m.start} + ? = ${m.target}`;
+ if(m.op==='missingMinus')return `${m.start} − ? = ${m.target}`;
+ return `${m.start} ${m.op} ${m.amount} = ?`;
+}
 function juliaRackMarkup(m,counts,mode){
- return `<div class="jr-help"><details class="school-tip jr-tip" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>💡 Tip</summary><p>${esc(juliaRackTip(m))}</p></details><details class="school-tip jr-rekdetails" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>🧮 Rekenrek</summary><div class="jr-rack" aria-label="Rekenrek met twintig kralen"><div class="jr-heading"><strong>Schuif de kralen</strong><button type="button" class="jr-reset" aria-label="Rekenrek terug naar beginstand" onclick="juliaRackMove('${mode}',0)">↺ Opnieuw</button></div><div id="jr-rows">${juliaRackRows(counts,mode)}</div></div></details></div>`;
+ return `<div class="jr-help"><details class="school-tip jr-tip" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>💡 Tip</summary><p>${esc(juliaRackTip(m))}</p></details><details class="school-tip jr-rekdetails" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>🧮 Rekenrek</summary><div class="jr-rack" aria-label="Rekenrek met twintig kralen"><div class="jr-heading"><strong>${esc(juliaRackTask(m))}</strong><button type="button" class="jr-reset" aria-label="Rekenrek terug naar beginstand" onclick="juliaRackMove('${mode}',0)">↺ Opnieuw</button></div><div class="jr-guide" id="jr-guide" role="status">${esc(juliaRackGuideText(m,counts))}</div><div id="jr-rows">${juliaRackRows(counts,mode,m)}</div><button type="button" class="jr-demo" id="jr-demo" onclick="juliaRackDemo('${mode}')">▶ Doe voor</button></div></details></div>`;
+}
+let jrDemo=null;
+function juliaRackStopDemo(){
+ const d=jrDemo;if(!d)return;
+ jrDemo=null;clearTimeout(d.timer);
+ if(d.host.isConnected){d.host.classList.remove('jr-demo-active');const b=d.host.parentElement?.querySelector('#jr-demo');if(b)b.textContent='▶ Doe voor';}
+}
+function juliaRackPaintGuide(c,host){
+ const step=juliaRackPlan(c.model,c.rows),label=host.parentElement?.querySelector('#jr-guide');
+ if(label){label.textContent=juliaRackGuideText(c.model,c.rows);label.classList.toggle('jr-guide-done',step.done);}
+ host.querySelectorAll('.jr-rail').forEach((row,r)=>[...row.children].forEach((bead,i)=>bead.classList.toggle('jr-guide-target',!step.done&&step.row===r&&i>=step.from&&i<step.to)));
+}
+function juliaRackDemo(mode){
+ const c=juliaRackContext(mode),host=document.getElementById('jr-rows');
+ if(!c||!host)return;
+ if(jrDemo?.host===host){juliaRackStopDemo();return;}
+ juliaRackStopDemo();
+ c.rows.splice(0,2,...juliaRackStart(c.model.start));juliaRackUpdate(mode,c);
+ const d={host,owner:c.owner,mode,timer:null};jrDemo=d;host.classList.add('jr-demo-active');
+ const control=host.parentElement?.querySelector('#jr-demo');if(control)control.textContent='⏸ Stop';
+ function advance(){
+  if(jrDemo!==d)return;
+  if(!host.isConnected||!host.closest('.jr-rekdetails')?.open){juliaRackStopDemo();return;}
+  const now=juliaRackContext(mode);if(!now||now.owner!==d.owner){juliaRackStopDemo();return;}
+  const step=juliaRackPlan(now.model,now.rows);
+  if(step.done){juliaRackStopDemo();return;}
+  now.rows[step.row]+=step.delta;juliaRackUpdate(mode,now);
+  d.timer=setTimeout(advance,1000);
+ }
+ d.timer=setTimeout(advance,700);
 }
 function juliaRackContext(mode){
  const owner=mode==='mission'?jmState?.current:mode==='garden'?gardenRound:mode==='school'?schoolRound?.set.questions[schoolRound.pos]:mq[mi],q=mode==='garden'?owner?.questions[owner.index]:owner;
@@ -1189,7 +1249,7 @@ function juliaRackContext(mode){
 function juliaRackUpdate(mode,c){
  const host=document.getElementById('jr-rows');if(!host)return;
  const rails=host.querySelectorAll('.jr-rail');
- if(rails.length!==2){host.innerHTML=juliaRackRows(c.rows,mode);}
+ if(rails.length!==2){host.innerHTML=juliaRackRows(c.rows,mode,c.model);}
  else rails.forEach((row,r)=>{
   const n=c.rows[r];row.setAttribute('aria-label',`Rij ${r+1}, ${n} kralen links`);
   [...row.children].forEach((bead,i)=>{
@@ -1197,16 +1257,17 @@ function juliaRackUpdate(mode,c){
    bead.setAttribute('aria-label',`Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}`);
   });
  });
+ juliaRackPaintGuide(c,host);
  if(mode==='mission'){c.owner.help=true;jmSave();}else if(mode==='garden')jStore(c.owner);else if(mode==='school'){szHelp=true;szSaveSchool();}else {markHelp();mathResumeSave();}
 }
 function juliaRackTap(mode,r,i){
- const c=juliaRackContext(mode);if(!c)return;
+ juliaRackStopDemo();const c=juliaRackContext(mode);if(!c)return;
  c.rows[r]=i<c.rows[r]?i:i+1;
  juliaRackUpdate(mode,c);
 }
 function juliaRackDrag(e,mode,r,i){
  if(e.isPrimary===false||e.button!==0)return;
- const c=juliaRackContext(mode);if(!c)return;
+ juliaRackStopDemo();const c=juliaRackContext(mode);if(!c)return;
  e.preventDefault();
  const bead=e.currentTarget,row=bead.parentElement,start=e.clientX,old=c.rows[r],gap=row.getBoundingClientRect().width*.265;
  const parked=i>=old,group=[...row.children].filter((_,j)=>parked?j>=old&&j<=i:j>=i&&j<old);
@@ -1231,7 +1292,7 @@ function juliaRackDrag(e,mode,r,i){
  bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',end);bead.addEventListener('pointercancel',cancel);bead.addEventListener('lostpointercapture',cancel);
 }
 function juliaRackMove(mode,delta){
- const c=juliaRackContext(mode);if(!c||delta!==0)return;
+ juliaRackStopDemo();const c=juliaRackContext(mode);if(!c||delta!==0)return;
  c.rows.splice(0,2,...juliaRackStart(c.model.start));
  juliaRackUpdate(mode,c);
 }
