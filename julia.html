@@ -404,7 +404,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.16</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.17</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -2069,10 +2069,10 @@ function saraRoundReview(){
  </details></section>`;
 }
 function saraNext(){if(!slocked)return;spos++;if(spos<sitems.length){saraQuestion();return}saraData.rounds++;saraData.stars+=5;saraData.results.push({label:saraSubjects[ss].name+' – '+saraSubjects[ss].topics[si],mode:smode,correct:sright,total:sitems.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});saraSave();page('Goed gedaan, Sara! 🌟',`<section class="rewardhero"><h2>${sright} van ${sitems.length} goed</h2><p>+5 sterren voor je inzet. ⭐ ${familyTotal('sara','stars',saraData.stars)} sterren totaal</p></section>${saraRoundReview()}<section>${sitems.some(q=>q.mistake)?button('Oefen mijn fouten opnieuw','saraRetryWrong()','primary'):''}${button('Nog een ronde','saraStart(smode)','primary')}${button('Ander onderdeel','saraMenu(ss)')}</section>`)}
-const jmModes={mix:'Rekenmissie',plus10:'Optellen tot 10',min10:'Aftrekken tot 10',plus20:'Optellen tot 20',min20:'Aftrekken tot 20'};
+const jmModes={mix:'Rekenmissie',storymix:'Verhaalsommen',plus10:'Optellen tot 10',min10:'Aftrekken tot 10',plus20:'Optellen tot 20',min20:'Aftrekken tot 20'};
 const jmStoreKey='julia-nijn-mission-v1';
 let jmState=null,jmLast=Date.now();
-try{const saved=JSON.parse(localStorage.getItem(jmStoreKey)||'null');if(saved?.id&&jmModes[saved.mode]&&[5,10,15].includes(saved.minutes)&&saved.current&&!saved.finished)jmState=saved;}catch{}
+try{const saved=JSON.parse(localStorage.getItem(jmStoreKey)||'null');if(saved?.id&&jmModes[saved.mode]&&[5,10,15].includes(saved.minutes)&&saved.current&&!saved.finished){if(['plus10','min10','plus20','min20'].includes(saved.mode))saved.mode='storymix';jmState=saved;}}catch{}
 function jmSave(){try{localStorage.setItem(jmStoreKey,JSON.stringify(jmState))}catch{}}
 const jmStories={
  '+':[
@@ -2118,19 +2118,27 @@ function jmPairPool(limit,op,level,strict20=false){
  return pool;
 }
 function jmMakeQuestion(m){
- const fixed=m.mode!=='mix';
- let limit=fixed?(m.mode.endsWith('20')?20:10):m.level<2?10:20;
- const level=fixed?Math.min(m.level,2):m.level<2?m.level:m.level-2+1;
+ const storyMix=m.mode==='storymix',fixed=m.mode!=='mix'&&!storyMix;
+ // Warm up within ten, introduce easy sums above ten, and revisit easier sums throughout.
+ const cycle=m.completed%4;
+ let limit=fixed?(m.mode.endsWith('20')?20:10):m.level<1?10:storyMix?(m.level===1?(cycle===3?20:10):(cycle===0?10:20)):m.level<2?10:(cycle===0?10:20);
+ const level=fixed?Math.min(m.level,2):limit===10?Math.min(m.level,1):Math.max(0,Math.min(m.level-1,2));
  let op=fixed?(m.mode.startsWith('plus')?'+':'−'):(m.completed===0?'+':(Math.random()<.5?'+':'−'));
  if(!fixed&&m.lastWrongOp&&Math.random()<.65&&m.completed>0)op=m.lastWrongOp;
- const pool=jmPairPool(limit,op,level,fixed&&limit===20);
+ if(storyMix){
+  // Balance the four skills without a long run of plus-only or minus-only stories.
+  const key=String(limit),last=m.storyOps?.[key];
+  if(last)op=last==='+'?'−':'+';
+  m.storyOps??={};m.storyOps[key]=op;
+ }
+ const pool=jmPairPool(limit,op,level,(fixed||storyMix)&&limit===20);
  const seen=m.used||[];
  let options=pool.filter(x=>!seen.includes(op+'|'+x.a+'|'+x.b));
  if(!options.length)options=pool;
  const pick=options[rnd(0,options.length-1)],{a,b,result}=pick;
  const code=op+'|'+a+'|'+b;
  m.used=[...seen,code].slice(-150);
- const story=fixed||m.completed%3===1;
+ const story=fixed||storyMix||m.completed%3===1;
  const game=!story&&m.completed%3===2;
  let prompt=`${a} ${op} ${b} = ?`,icon='🐹';
  if(story){
@@ -2150,9 +2158,9 @@ function jmMenu(){
 }
 function jmTimeButtons(mode){return `<div class="jm-times">${[5,10,15].map(n=>button(n+' min',`jmStart('${mode}',${n})`,n===5?'primary':'')).join('')}</div>`;}
 function jmStoryMenu(){
- page('📖 Verhaalsommen',`<section class="jm-menu"><p>Met Julia, Sara, Koekie, Lynn, Fé, papa, mama, opa en oma!</p>${Object.keys(jmModes).filter(k=>k!=='mix').map(k=>button(esc(jmModes[k]),`jmStoryTime('${k}')`,'menu-item')).join('')}</section>`,'juliaMathEntry()');
+ page('📖 Verhaalsommen',`<section class="jm-menu"><h2>Een beetje van alles</h2><p>Kies hoe lang je wilt spelen.</p>${jmState?button('▶ Verder met mijn ronde','jmResume()','primary')+button('Rond mijn ronde af','jmFinish()','menu-item'):jmTimeButtons('storymix')}</section>`,'juliaMathEntry()');
 }
-function jmStoryTime(mode){if(!jmModes[mode]||mode==='mix')return jmStoryMenu();page(esc(jmModes[mode]),`<section class="jm-menu"><p>Kies hoe lang je wilt spelen.</p>${jmState?button('▶ Verder met mijn missie','jmResume()','primary')+button('Rond mijn missie af','jmFinish()','menu-item'):jmTimeButtons(mode)}</section>`,'jmStoryMenu()');}
+function jmStoryTime(){return jmStoryMenu()}
 function jmStart(mode,minutes){
  if(!jmModes[mode]||![5,10,15].includes(minutes))return;
  if(jmState)return jmResume();
@@ -2208,7 +2216,7 @@ function jmComplete(solved){
  const first=solved&&q.tries===0,skill=(q.op==='+'?'Optellen':'Aftrekken')+' tot '+q.limit;
  const row=m.stats[skill]??={total:0,correct:0,help:0};row.total++;row.correct+=Number(first);row.help=(row.help||0)+Number(q.help);
  m.completed++;m.right+=Number(first);
- if(first){m.streak++;m.misses=0;if(m.streak>=3){m.level=Math.min(m.mode==='mix'?3:2,m.level+1);m.streak=0;}}
+ if(first){m.streak++;m.misses=0;if(m.streak>=3){m.level=Math.min(m.mode==='mix'||m.mode==='storymix'?3:2,m.level+1);m.streak=0;}}
  else {m.streak=0;m.misses++;if(m.misses>=2){m.level=Math.max(0,m.level-1);m.misses=0;}}
  practiceMark(jmScope(q),q,jmQuestionKey,first);
  rewardAnswer(solved,'math');jmSave();jmRender();
@@ -2218,7 +2226,7 @@ function jmFinish(){
  const m=jmState;if(!m)return jmMenu();
  jmTick();
  if(m.current?.tries&&!m.current.done){const q=m.current,skill=(q.op==='+'?'Optellen':'Aftrekken')+' tot '+q.limit;const row=m.stats[skill]??={total:0,correct:0};row.total++;m.completed++;rewardAnswer(false,'math');}
- const n=m.completed,label='Rekenen – '+(m.mode==='mix'?'Nijns rekenmissie':'Verhaalsommen · '+jmModes[m.mode]);
+ const n=m.completed,label='Rekenen – '+(m.mode==='mix'?'Nijns rekenmissie':m.mode==='storymix'?'Verhaalsommen – gemengd':'Verhaalsommen · '+jmModes[m.mode]);
  const duration=Math.round(m.elapsed),id=m.id;
  jmState=null;jmSave();
  let prize='';
@@ -2228,7 +2236,7 @@ function jmFinish(){
   try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch{}
   familyQueue();prize=rewardRound(label,m.right,n,'math');
  }
- page('🌟 Goed gespeeld!',`<section class="jm-menu jm-finish"><div style="font-size:52px">🐹 ⭐ 🐰</div><h2>Koekie en Nijn zijn trots op jou!</h2><p>${n?`${n} ${n===1?'schat':'schatten'} gevonden. Je hebt goed doorgezet!`:'Ook even proberen is al goed.'}</p>${button('Klaar voor vandaag','home()','primary')}${button('Nog een keer spelen','jmMenu()','menu-item')}</section>${prize}`,'juliaMathEntry()');
+ page('🌟 Goed gespeeld!',`<section class="jm-menu jm-finish"><div style="font-size:52px">🐹 ⭐ 🐰</div><h2>Koekie en Nijn zijn trots op jou!</h2><p>${n?`${n} ${n===1?'schat':'schatten'} gevonden. Je hebt goed doorgezet!`:'Ook even proberen is al goed.'}</p>${button('Klaar voor vandaag','home()','primary')}${button('Nog een keer spelen',m.mode==='storymix'?'jmStoryMenu()':'jmMenu()','menu-item')}</section>${prize}`,'juliaMathEntry()');
 }
 function jmParentMarkup(){
  const rows=familyRows('julia','results',historyData).filter(r=>r.jmId);
