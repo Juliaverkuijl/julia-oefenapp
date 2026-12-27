@@ -446,8 +446,10 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
  .jv-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:20px;padding:18px;background:#fff;color:#20364a;box-shadow:0 12px 40px #18352744}
  .jv-dialog::backdrop{background:#152c4180}.jv-dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px}.jv-dialog h2{margin:0;font-size:1.3rem}.jv-dialog p{margin:10px 0}.jv-row{border-top:1px solid #dce8df;padding:12px 0}.jv-phrase{display:grid;gap:5px}.jv-phrase small{color:#527260}.jv-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jv-dialog button{width:auto;min-height:42px;padding:8px 11px;border:1px solid #a9d1b3;border-radius:12px;background:#edf8ef;color:#24563a;font-size:.86rem;font-weight:700}.jv-dialog button:disabled{opacity:.45}.jv-dialog button[data-jv-record]{background:#d7f0dc}.jv-dialog #jv-status{background:#f0f8e9;padding:9px;border-radius:9px;font-weight:600}
+ .jv-settings{background:#f2f8f2;border:1px solid #d5e7d8;border-radius:14px;padding:12px;margin:12px 0}
+ .jv-settings h3{margin:0 0 8px;font-size:1rem}.jv-settings p{font-size:.85rem;line-height:1.4;margin:8px 0}.jv-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;line-height:1.3;cursor:pointer;margin:0;color:#24563a}.jv-toggle input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#287c49;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;flex:0 0 22px}.jv-settings .jv-master{font-weight:750;border-bottom:1px solid #d5e7d8;padding-bottom:7px;margin-bottom:4px}.jv-row .jv-toggle{font-size:.86rem;margin-top:3px}.jv-row .jv-toggle:has(input:disabled){opacity:.55}
  </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.26</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.28</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4377,6 +4379,35 @@ const jvPhrases=[
  ['finish1','finish','Hoera! Goed gespeeld! Volgende keer kun je weer iets winnen!'],
  ['treasure1','treasure','Yes! Je hebt een nieuwe prijs gewonnen!']
 ];
+const jvCategories={open:'Begin van een vraag',correct:'Goed antwoord',retry:'Even opnieuw proberen',finish:'Ronde klaar',treasure:'Prijs gewonnen'};
+const jvSettingsKey='super-julia-own-voice-settings-v1';
+let jvSettings={enabled:true,categories:{},phrases:{}};
+try{
+ const saved=JSON.parse(localStorage.getItem(jvSettingsKey)||'null');
+ if(saved&&typeof saved==='object'){
+  jvSettings.enabled=saved.enabled!==false;
+  for(const cat of Object.keys(jvCategories))if(saved.categories?.[cat]===false)jvSettings.categories[cat]=false;
+  for(const [id] of jvPhrases)if(saved.phrases?.[id]===false)jvSettings.phrases[id]=false;
+ }
+}catch(e){}
+function jvAllowed(id,category){return jvSettings.enabled&&jvSettings.categories[category]!==false&&jvSettings.phrases[id]!==false}
+function jvSaveSettings(){
+ try{localStorage.setItem(jvSettingsKey,JSON.stringify(jvSettings));return true}
+ catch(e){return false}
+}
+function jvSettingsMarkup(){
+ return '<section class="jv-settings"><h3>Wanneer gebruikt Nijn mijn stem?</h3>'+
+ '<label class="jv-toggle jv-master"><input type="checkbox" data-jv-enabled> Eigen stem gebruiken</label>'+
+ '<div id="jv-categories">'+Object.entries(jvCategories).map(([cat,label])=>`<label class="jv-toggle"><input type="checkbox" data-jv-category="${cat}"> ${label}</label>`).join('')+'</div>'+
+ '<p id="jv-settings-info"></p><p>Uitgeschakeld? Dan gebruikt de app het gewone geluid of de gewone stem. Je opnames blijven bewaard.</p></section>';
+}
+function jvRenderSettings(){
+ if(!jvDialog?.open)return;
+ jvDialog.querySelector('[data-jv-enabled]').checked=jvSettings.enabled;
+ for(const el of jvDialog.querySelectorAll('[data-jv-category]'))el.checked=jvSettings.categories[el.dataset.jvCategory]!==false;
+ const count=jvPhrases.filter(([id,cat])=>jvCache.has(id)&&jvAllowed(id,cat)).length;
+ jvDialog.querySelector('#jv-settings-info').textContent=jvSettings.enabled?`${count} opgenomen zinnetjes actief. Instellingen gelden op dit toestel.`:'Eigen stem staat uit. Je kunt de instellingen en opnames wel aanpassen.';
+}
 const jvCache=new Map();
 let jvDialog=null,jvSession=null,jvAudio=null,jvLastCategory='',jvLastTime=0,jvLastId='',jvDbError=false;
 const jvDB=new Promise((resolve,reject)=>{
@@ -4402,7 +4433,7 @@ async function jvStore(id,blob){
  });
  if(blob)jvCache.set(id,blob);else jvCache.delete(id);
 }
-function jvHas(category){return jvPhrases.some(([id,cat])=>cat===category&&jvCache.has(id))}
+function jvHas(category){return jvPhrases.some(([id,cat])=>cat===category&&jvCache.has(id)&&jvAllowed(id,cat))}
 function jvStopAudio(){
  if(jvAudio){const old=jvAudio;jvAudio=null;old.pause();URL.revokeObjectURL(old.src);old.removeAttribute('src');}
 }
@@ -4417,7 +4448,7 @@ function jvPlayId(id,onError,onEnd){
  return true;
 }
 function jvPlayCategory(category,onError,onEnd){
- const choices=jvPhrases.filter(([id,cat])=>cat===category&&jvCache.has(id));
+ const choices=jvPhrases.filter(([id,cat])=>cat===category&&jvCache.has(id)&&jvAllowed(id,cat));
  if(!choices.length)return false;
  // The existing mascot and reward-sound hooks sometimes fire for the same answer.
  if(jvLastCategory===category&&Date.now()-jvLastTime<850)return true;
@@ -4430,9 +4461,10 @@ function jvPlayCategory(category,onError,onEnd){
 function jvRender(){
  if(!jvDialog?.open)return;
  const list=jvDialog.querySelector('#jv-list'),status=jvDialog.querySelector('#jv-status');
+ jvRenderSettings();
  list.innerHTML=jvPhrases.map(([id,cat,phrase])=>{
   const saved=jvCache.has(id),active=jvSession?.id===id,busy=!!jvSession;
-  return `<div class="jv-row"><div class="jv-phrase"><small>${({open:'Begin van een vraag',correct:'Goed antwoord',retry:'Even opnieuw proberen',finish:'Ronde klaar',treasure:'Prijs gewonnen'})[cat]} · ${saved?'✅ Opgenomen':'Nog niet opgenomen'}</small><strong>${esc(phrase)}</strong></div><div class="jv-actions">
+  return `<div class="jv-row"><div class="jv-phrase"><small>${jvCategories[cat]} · ${saved?'✅ Opgenomen':'Nog niet opgenomen'}</small><strong>${esc(phrase)}</strong></div><label class="jv-toggle"><input type="checkbox" data-jv-phrase="${id}" ${jvSettings.phrases[id]!==false?'checked':''} ${!saved?'disabled':''}> Dit zinnetje gebruiken${saved&&!jvAllowed(id,cat)?' (nu niet actief)':''}</label><div class="jv-actions">
   <button type="button" data-jv-record="${id}" ${busy&&!active||jvDbError?'disabled':''}>${active?(jvSession.rec?'⏹ Stop & bewaar':'Annuleren'):saved?'🎙 Opnieuw':'🎙 Opnemen'}</button>
   <button type="button" data-jv-play="${id}" ${!saved||busy?'disabled':''}>▶ Luister</button>
   <button type="button" data-jv-delete="${id}" ${!saved||busy?'disabled':''}>Verwijder</button></div></div>`;
@@ -4482,7 +4514,18 @@ async function jvRecord(id){
 async function jvOpen(){
  if(jvDialog?.open)return;
  const d=document.createElement('dialog');jvDialog=d;d.className='jv-dialog';d.setAttribute('aria-labelledby','jv-title');
- d.innerHTML='<header><h2 id="jv-title">🎙 Mijn eigen stem</h2><button type="button" data-jv-close>Sluiten</button></header><p>Lees een zinnetje vrolijk voor. Nijn gebruikt daarna jouw stem tijdens het oefenen!</p><p><small>Opnames blijven alleen op dit toestel. Je kunt ze altijd beluisteren, vervangen of verwijderen.</small></p><p id="jv-status" role="status">Opnames laden…</p><div id="jv-list"></div>';
+ d.innerHTML='<header><h2 id="jv-title">🎙 Mijn eigen stem</h2><button type="button" data-jv-close>Sluiten</button></header><p>Lees een zinnetje vrolijk voor. Kies hieronder wanneer Nijn jouw stem gebruikt.</p><p><small>Opnames blijven alleen op dit toestel. Je kunt ze altijd beluisteren, vervangen of verwijderen.</small></p><p id="jv-status" role="status">Opnames laden…</p>'+jvSettingsMarkup()+'<div id="jv-list"></div>';
+ d.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.hasAttribute('data-jv-enabled'))jvSettings.enabled=el.checked;
+  else if(el.dataset.jvCategory)jvSettings.categories[el.dataset.jvCategory]=el.checked;
+  else if(el.dataset.jvPhrase)jvSettings.phrases[el.dataset.jvPhrase]=el.checked;
+  else return;
+  jvStopAudio();jvLastTime=0;
+  const saved=jvSaveSettings();
+  jvRender();
+  if(!saved)jvMessage('Instellingen zijn aangepast, maar konden niet worden bewaard.');
+ });
  d.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-jv-close')){d.close();return;}
@@ -4493,7 +4536,7 @@ async function jvOpen(){
   }
  });
  d.addEventListener('close',()=>{jvCancel();jvStopAudio();d.remove();if(jvDialog===d)jvDialog=null;},{once:true});
- document.body.appendChild(d);d.showModal();await jvReady;jvRender();
+ document.body.appendChild(d);d.showModal();jvRenderSettings();await jvReady;jvRender();
 }
 window.addEventListener('pagehide',()=>{jvCancel();jvStopAudio()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){jvCancel();jvStopAudio();jvRender()}});
