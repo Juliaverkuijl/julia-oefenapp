@@ -280,15 +280,18 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .julia-home .subject-spelling{background:linear-gradient(125deg,#9b531c,#a75f21);color:white}
 @media(max-width:350px){.julia-home .julia-subject{gap:8px;padding:10px}.julia-home .julia-subject .home-math-icon{width:40px}}
 
-.jr-rack{border:2px solid #bc9e7a;background:#fff9ee;border-radius:13px;padding:8px 10px;margin:6px 0;color:#3c3428}
+.jr-rack{border:1px solid #c5d5cd;background:#fff;border-radius:12px;padding:8px 10px 6px;margin:6px 0;color:#254639}
 .jr-heading{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px}
-.jr-heading small{font-size:12px;color:#62513b}
-.jr-rail{position:relative;height:34px;background:linear-gradient(transparent 46%,#82766a 46%,#82766a 54%,transparent 54%);margin:3px 0}
-.jr-rail button.jr-bead{position:absolute;top:50%;transform:translateY(-50%);width:7%;aspect-ratio:1;min-width:0;min-height:0;height:auto;padding:0;margin:0;border:1px solid #806c5b;border-radius:50%;box-shadow:0 2px 2px #0002;touch-action:manipulation;transition:left .16s ease}
-.jr-rail button.jr-red{background:#d64a45;border-color:#a92d2e}.jr-rail button.jr-white{background:#fff;border-color:#9b8b7b}
-.jr-controls{display:grid;grid-template-columns:1fr 1fr 0.65fr;gap:6px;margin-top:3px}.jr-controls button{min-height:35px;padding:4px 8px;font-size:16px;background:#eee3d2;color:#3c3428}
-.jr-tip{margin:6px 0!important;padding:5px 8px!important}.jr-tip p{font-size:14px;line-height:1.35;margin:5px 0}
-.jr-play .garden-sum{margin-bottom:5px}.jr-play .garden-pad{gap:4px}.jr-play .garden-pad button{min-height:36px}
+.jr-heading .jr-reset{border:0;background:transparent;color:#486459;font-size:12px;font-weight:600;min-height:32px;padding:4px 2px;text-align:right}
+.jr-rail{position:relative;height:39px;background:linear-gradient(transparent 46%,#858780 46%,#858780 54%,transparent 54%);margin:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.jr-rail button.jr-bead{position:absolute;top:50%;transform:translateY(-50%);width:7.1%;aspect-ratio:1;min-width:0;min-height:0;height:auto;padding:0;margin:0;border:1.5px solid #837d72;border-radius:50%;box-shadow:0 1px 2px #0001;touch-action:none;cursor:grab;transition:left .15s ease;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.jr-rail button.jr-bead::after{content:"";position:absolute;inset:-8px 0}
+.jr-rail button.jr-bead:active{cursor:grabbing}
+.jr-rail button.jr-red{background:#d64a45;border-color:#a92d2e}.jr-rail button.jr-white{background:#fff;border-color:#88837b}
+.jr-tip{margin:4px 0!important;padding:2px 0!important}.jr-tip summary{font-size:15px;padding:6px 12px}.jr-tip p{font-size:14px;line-height:1.35;margin:5px 0}
+.jr-play .garden-sum{justify-content:center;text-align:center;margin:5px 0;background:#e6f3eb;border:1px solid #c1d9cb;border-radius:12px;padding:8px}
+.jr-play .garden-sum h2{margin:2px 0;font-size:clamp(30px,8vw,42px)}
+.jr-play .garden-pad{gap:4px}.jr-play .garden-pad button{min-height:36px}
 .jr-play .garden-question-column{min-width:0}.jr-play .garden-answer-column{min-width:0}
 .jr-play #mathinput{margin-top:5px}.jr-play .sumhero{margin:6px 0}
 </style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
@@ -383,7 +386,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #beadText{font-weight:700;font-size:15px;margin:9px 0}.pearlWarm{text-align:center}.pearlWarm h2{font-size:29px}
 .math-game .reading[hidden]{display:none!important}.math-game:has(.pearl) .split-step{padding:8px}.math-game:has(.pearl) .sumhero{margin:4px 0;padding:6px}
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.13</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.14</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1109,10 +1112,11 @@ function juliaRackTip(m){
  return 'Begin met '+m.start+' kralen. Schuif '+m.amount+' terug naar rechts. '+(m.start>10&&m.target<10?'Maak eerst de onderste rij leeg. Haal de rest boven weg. Tel de kralen die links over zijn.':'Tel de kralen die links over zijn.');
 }
 function juliaRackRows(counts,mode){
- return counts.map((n,r)=>`<div class="jr-rail" role="group" aria-label="Rij ${r+1}, ${n} kralen links">${Array.from({length:10},(_,i)=>`<button type="button" class="jr-bead ${i<5?'jr-red':'jr-white'}" style="left:${i*7.3+(i<n?0:26.5)}%" aria-label="Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}" onclick="juliaRackTap('${mode}',${r},${i})"></button>`).join('')}</div>`).join('');
+ return counts.map((n,r)=>`<div class="jr-rail" role="group" aria-label="Rij ${r+1}, ${n} kralen links">${Array.from({length:10},(_,i)=>`<button type="button" class="jr-bead ${i<5?'jr-red':'jr-white'}" style="left:${juliaRackLeft(i,n)}%" aria-label="Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}" onpointerdown="juliaRackDrag(event,'${mode}',${r},${i})" onclick="if(event.detail===0&&!event.pointerType)juliaRackTap('${mode}',${r},${i})"></button>`).join('')}</div>`).join('');
 }
+function juliaRackLeft(i,n){return i*7.3+(i<n?0:26.5)}
 function juliaRackMarkup(m,counts,mode){
- return `<div class="jr-rack" aria-label="Rekenrek met twintig kralen"><div class="jr-heading"><strong>🧮 Rekenrek</strong><small>Tel links</small></div><div id="jr-rows">${juliaRackRows(counts,mode)}</div><div class="jr-controls"><button type="button" onclick="juliaRackMove('${mode}',-1)">− 1</button><button type="button" onclick="juliaRackMove('${mode}',1)">+ 1</button><button type="button" onclick="juliaRackMove('${mode}',0)">↺</button></div></div><details class="school-tip jr-tip" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>💡 Tip</summary><p>${esc(juliaRackTip(m))}</p></details>`;
+ return `<div class="jr-rack" aria-label="Rekenrek met twintig kralen"><div class="jr-heading"><strong>Schuif de kralen</strong><button type="button" class="jr-reset" aria-label="Rekenrek terug naar beginstand" onclick="juliaRackMove('${mode}',0)">↺ Opnieuw</button></div><div id="jr-rows">${juliaRackRows(counts,mode)}</div></div><details class="school-tip jr-tip" ${mode==='math'?'ontoggle="if(this.open)markHelp()"':''}><summary>💡 Tip</summary><p>${esc(juliaRackTip(m))}</p></details>`;
 }
 function juliaRackContext(mode){
  const owner=mode==='garden'?gardenRound:mq[mi],q=mode==='garden'?owner?.questions[owner.index]:owner;
@@ -1123,7 +1127,16 @@ function juliaRackContext(mode){
  return {owner,model,rows:owner.jrRows};
 }
 function juliaRackUpdate(mode,c){
- document.getElementById('jr-rows').innerHTML=juliaRackRows(c.rows,mode);
+ const host=document.getElementById('jr-rows');if(!host)return;
+ const rails=host.querySelectorAll('.jr-rail');
+ if(rails.length!==2){host.innerHTML=juliaRackRows(c.rows,mode);}
+ else rails.forEach((row,r)=>{
+  const n=c.rows[r];row.setAttribute('aria-label',`Rij ${r+1}, ${n} kralen links`);
+  [...row.children].forEach((bead,i)=>{
+   bead.style.left=juliaRackLeft(i,n)+'%';
+   bead.setAttribute('aria-label',`Rij ${r+1}, kraal ${i+1}, schuif ${i<n?'terug':'naar links'}`);
+  });
+ });
  if(mode==='garden')jStore(c.owner);else {markHelp();mathResumeSave();}
 }
 function juliaRackTap(mode,r,i){
@@ -1131,11 +1144,35 @@ function juliaRackTap(mode,r,i){
  c.rows[r]=i<c.rows[r]?i:i+1;
  juliaRackUpdate(mode,c);
 }
-function juliaRackMove(mode,delta){
+function juliaRackDrag(e,mode,r,i){
+ if(e.isPrimary===false||e.button!==0)return;
  const c=juliaRackContext(mode);if(!c)return;
- if(delta===0)c.rows.splice(0,2,...juliaRackStart(c.model.start));
- else if(delta>0){const r=c.rows[0]<10?0:1;if(c.rows[r]<10)c.rows[r]++;}
- else {const r=c.rows[1]>0?1:0;if(c.rows[r]>0)c.rows[r]--;}
+ e.preventDefault();
+ const bead=e.currentTarget,row=bead.parentElement,start=e.clientX,old=c.rows[r],gap=row.getBoundingClientRect().width*.265;
+ const parked=i>=old,group=[...row.children].filter((_,j)=>parked?j>=old&&j<=i:j>=i&&j<old);
+ let delta=0,finished=false;
+ try{bead.setPointerCapture(e.pointerId)}catch{}
+ const move=ev=>{
+  if(ev.pointerId!==e.pointerId)return;
+  delta=ev.clientX-start;
+  const offset=parked?Math.max(-gap,Math.min(0,delta)):Math.min(gap,Math.max(0,delta));
+  group.forEach(b=>{b.style.transition='none';b.style.transform=`translate(${offset}px,-50%)`;});
+ };
+ const clean=()=>{
+  ['pointermove','pointerup','pointercancel','lostpointercapture'].forEach((type,k)=>bead.removeEventListener(type,[move,end,cancel,cancel][k]));
+  group.forEach(b=>{b.style.transition='';b.style.transform='';});
+ };
+ const end=ev=>{
+  if(finished||ev.pointerId!==e.pointerId)return;finished=true;
+  delta=ev.clientX-start;clean();
+  if(Math.abs(delta)<6||(parked&&delta<=-6)||(!parked&&delta>=6))juliaRackTap(mode,r,i);
+ };
+ const cancel=ev=>{if(finished||ev.pointerId!==e.pointerId)return;finished=true;clean();};
+ bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',end);bead.addEventListener('pointercancel',cancel);bead.addEventListener('lostpointercapture',cancel);
+}
+function juliaRackMove(mode,delta){
+ const c=juliaRackContext(mode);if(!c||delta!==0)return;
+ c.rows.splice(0,2,...juliaRackStart(c.model.start));
  juliaRackUpdate(mode,c);
 }
 function gardenTenMarkup(q,r){return ''}
@@ -1155,8 +1192,8 @@ function gardenQuestion(){if(gardenRound?.lesson>=4){jStore(gardenRound);return 
  const back=jBack(r);
  page(card?card[2]+' '+card[1]:'🌿 Rekentuin',`<section class="garden-card garden-play ${useRack?'via-play jr-play':''}">
  <div class="garden-meta"><strong>${esc(game?.title||gardenLessons[q.lesson].title)}</strong><span>${r.index+1} / ${r.questions.length}</span></div>
- ${gardenRoundProgress(r)}
- <div class="garden-sum ${ten?'via-main':''}"><h2>${r.checked?q.prompt.replace('?',q.answer):q.prompt}</h2>${button('🔊 Lees', 'gardenReadQuestion()')}</div><div class="garden-question-column">
+ ${useRack?'':gardenRoundProgress(r)}
+ <div class="garden-sum ${ten?'via-main':''}"><h2>${r.checked?q.prompt.replace('?',q.answer):q.prompt}</h2></div><div class="garden-question-column">
  ${useRack?(r.checked?'':juliaRackMarkup(rack,r.jrRows,'garden')):tipMarkup(szGardenSteps(r,q))}
  ${r.lesson===-4?`<div class="garden-stepping" aria-label="Getallenrij"><span>${q.start}</span><span>${q.start+1}</span><span>${r.checked?q.answer:'?'}</span></div>`:''}
  ${useRack?'':q.lesson===0&&r.lesson!==-4?gardenSplitVisual(q,r.checked):q.options?`<div class="garden-game-board">${gardenBoard(q.start,q.start,10)}</div>`:''}
