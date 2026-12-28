@@ -523,8 +523,44 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 @media(max-width:370px){.ja-card{padding:10px!important}.ja-pad{gap:5px}.ja-pad button{min-height:39px}.ja-question-head .ja-rabbit{width:41px;height:48px}.ja-speech{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ja-bounce,.ja-hug{animation:none!important}}
 
+
+/* V3.38 – korte, herkenbare leeskaarten en zichtbare prijzen. */
+.ja-goal{display:flex;gap:11px;align-items:center;padding:8px 10px;margin:9px 0 7px;background:#fff3ce;color:#183d3a;border:2px solid #ffd36b;border-radius:15px;text-align:left;box-shadow:0 2px 6px #0001}
+.ja-goal-icon{font-size:35px;line-height:1;flex-shrink:0}.ja-goal>div{display:grid;gap:2px}.ja-goal small{font-size:12px;color:#5a472b;font-weight:700}.ja-goal strong{font-size:16px;line-height:1.13;color:#23483f}.ja-goal div>span{font-size:14px;font-weight:850;color:#80520e}
+.ja-stations{gap:4px;align-items:center}.ja-stations span{font-size:clamp(20px,5.9vw,29px);position:relative;display:flex;align-items:center;justify-content:center;min-width:0;flex:1}
+.ja-stations span i{font-style:normal;position:absolute;right:0;bottom:-2px;font-size:12px;line-height:15px;width:15px;border-radius:50%;background:#c9f8c4;color:#195a31;text-align:center}
+.ja-prize-count{text-align:center;color:#e2f4e4;font-size:12px;margin:5px 0 1px}
+.ja-prize-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.ja-prize-tile{min-width:0;display:grid;align-content:center;justify-items:center;gap:4px;text-align:center;border-radius:13px;border:2px dashed #cbd6d1;background:#f2f5f2;padding:10px 6px;color:#385042}
+.ja-prize-tile>span{font-size:32px;line-height:1.2}.ja-prize-tile strong{font-size:14px;line-height:1.15;overflow-wrap:anywhere}.ja-prize-tile small{font-size:12px;color:#4f6559}
+.ja-prize-tile.locked>span{opacity:.55}.ja-prize-tile.earned{background:linear-gradient(145deg,#fff1ad,#e0f7d8);border:2px solid #dfa94c;box-shadow:0 0 8px #f4cf6855}
+.ja-story-label{margin:10px 0 0;padding:10px 12px;border:2px solid #a6c8b3;border-bottom:none;border-radius:13px 13px 0 0;background:#dceee0;color:#1c523d;display:grid;gap:4px}
+.ja-story-label>small{font-size:12px;font-weight:800}.ja-story-label>strong{font-size:19px;line-height:1.25;color:#194a37}.ja-story-label>span{font-size:13px;font-weight:700;color:#315b48}
+.ja-story-label+.ja-reading{margin-top:0;border-radius:0 0 13px 13px}.ja-reading{font-size:16px}.ja-reading summary{font-size:16px}.ja-reading p{line-height:1.55}.ja-earlier{margin-top:5px;padding:8px 10px}.ja-earlier summary{font-size:14px}.ja-earlier h3{margin:10px 0 0;font-size:15px;color:#28563f}.ja-earlier p{margin:3px 0 10px}
+.ja-show-center small{display:block;color:#ffdd9b;margin-top:8px;line-height:1.35}
+@media(min-width:530px){.ja-prize-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+.ja-trip{background:#eff7eb;color:#254d38;border:1px solid #b5cdae;border-radius:14px;padding:12px;margin:12px 0}
+.ja-trip summary{font-weight:850;font-size:16px;cursor:pointer}
+.ja-trip-day{margin-top:11px;padding-top:9px;border-top:1px solid #c8dcca}.ja-trip-day ul{padding-left:20px;margin:5px 0;font-size:14px;line-height:1.55}.ja-trip>p{font-size:13px;margin:10px 0 0}
+.ja-rack{border:2px solid #bdd8c7;border-radius:13px;background:#edf8ef;padding:9px 10px;margin:10px 0;color:#224c36}
+.ja-rack-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.ja-rack-head button{font-size:12px!important;font-weight:700;padding:5px 8px!important;min-height:29px!important;background:#fff;color:#245a47;border:1px solid #bad0bf;border-radius:9px}
+.ja-rack p{font-size:14px;line-height:1.3;margin:5px 0 4px}.ja-rack-row small{font-size:12px;font-weight:700}
+.ja-rack-rail{position:relative;height:34px;margin:2px 0 5px;background:linear-gradient(180deg,transparent 46%,#9f815c 46%,#9f815c 54%,transparent 54%);border-left:3px solid #856845;border-right:3px solid #856845}
+.ja-rack-bead{position:absolute!important;width:7.3%!important;min-width:0!important;height:27px!important;min-height:0!important;padding:0!important;margin:0!important;top:3px;border-radius:50%!important;box-shadow:inset 0 -3px 4px #0002,0 1px 2px #0002;transition:left .17s ease}
+.ja-rack-bead.ja-rack-red{background:#e55757!important;border:1px solid #a93c3c!important}.ja-rack-bead.ja-rack-white{background:#fffaf0!important;border:1px solid #b4a998!important}
+.ja-rack-note{display:block;color:#4c6b56;font-size:12px}
+.ja-mistake{padding:10px 12px;border:2px solid #edc680;background:#fff5da;border-radius:13px;color:#614515;margin:8px 0 10px;font-size:15px;line-height:1.42}
+.ja-mistake>strong{display:block;font-size:16px;color:#694311;overflow-wrap:anywhere}.ja-mistake p{margin:5px 0}
+.ja-retry-tip{border-radius:8px;background:#fffaf0;padding:7px 9px;margin:7px 0}.ja-retry-tip p{margin:3px 0}
+.ja-retry-count{font-weight:850;color:#485d34;font-size:15px}
+.ja-shell [data-ja-retry-lock]:disabled{opacity:.42;cursor:not-allowed;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ja-rack-bead{transition:none!important}}
+
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.37</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.39</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4676,7 +4712,7 @@ function subjectRewardTotal(k){let v=rewards.subjectRewards?.[k]||{};return fami
 function subjectRewardSummary(k){let v=subjectRewardTotal(k);return `<strong>⭐ ${v.stars} sterren · Niveau ${Math.floor(v.stars/50)+1}</strong><progress value="${v.stars%50}" max="50"></progress><small>${v.rounds} rondes afgerond</small>`}
 function subjectRewardTile(k){return `<section><h2>🏆 Mijn prijzen</h2>${subjectRewardSummary(k)}${button('Bekijk mijn prijzen',`subjectPrizes('${k}')`,'menu-item')}</section>`}
 function subjectPrizes(k){if(!subjectRewardNames[k])return prizes();let v=subjectRewardTotal(k);page(subjectRewardNames[k]+' · Prijzen',`<section class="rewardhero">${subjectRewardSummary(k)}</section>${k==='math'?jmTreasureShelf():''}${juliaPrizeRoom(v.stars,v.rounds)}`,({math:'juliaMathEntry()',reading:'readingHome()',language:'languageHome()',spelling:'juliaSpellingHome()'})[k])}
-function prizes(refresh=false){if(activeProfile==='sara')return legacyPrizes(refresh);let body=`<div id="shared-prizes">${Object.keys(subjectRewardNames).map(k=>`<section><h2>${subjectRewardNames[k]}</h2>${subjectRewardSummary(k)}${button('Bekijk prijzen',`subjectPrizes('${k}')`,'menu-item')}</section>`).join('')}${button('🎁 Alle verzamelde prijzen en stickers','legacyPrizes()','menu-item')}</div>`;if(refresh){let el=document.querySelector('#shared-prizes');if(el)el.outerHTML=body;}else page('Mijn prijzen 🏆',body)}
+function prizes(refresh=false){if(activeProfile==='sara')return legacyPrizes(refresh);let body=`<div id="shared-prizes">${Object.keys(subjectRewardNames).map(k=>`<section><h2>${subjectRewardNames[k]}</h2>${subjectRewardSummary(k)}${button('Bekijk prijzen',`subjectPrizes('${k}')`,'menu-item')}</section>`).join('')}${button('🎪 Mijn circusprijzen','jaCollection()','menu-item')}${button('🎁 Alle verzamelde prijzen en stickers','legacyPrizes()','menu-item')}</div>`;if(refresh){let el=document.querySelector('#shared-prizes');if(el)el.outerHTML=body;}else page('Mijn prijzen 🏆',body)}
 
 
 function szGardenSteps(r,q){
@@ -5100,10 +5136,188 @@ qs:[['Waar zijn papa en Julia naartoe onderweg?','Een uitkijkpunt','Een winkel',
 qs:[['Hoe laat is het eerst?','Half drie','Drie uur','Half twee','De kleine wijzer staat tussen twee en drie.'],['Wanneer gaan ze op pad?','Om drie uur','Om half drie','Om vier uur','Dat staat in de tekst.'],['Waarom kan Julia nog spelen?','Het is nog geen drie uur.','Ze hoeft niet meer mee.','Papa is al terug.','Er is nog tijd tot vertrek.'],['Wat doet Julia voordat ze naar de deur gaat?','Ze ruimt het speelgoed op.','Ze zet de klok stil.','Ze zoekt haar kaart in de tuin.','Ze legt het speelgoed terug.'],['Waar gaat deze tekst vooral over?','Spelen en op tijd klaarstaan.','De klok van een winkel kopen.','Een spel in het kasteel.','Julia gebruikt de tijd voordat ze moet vertrekken.']]}
 ];
 
+// Uitdaging midden/eind groep 4: begrijpend lezen, niet alleen informatie terugzoeken.
+// Bestaande hoofdstukken blijven bewaard voor avonturen die al gestart zijn.
+const jaLegacyChapters=jaBooks.map(b=>[...b.chapters]);
+const jaReadingEdition=3;
+const jaAdvanced=[
+{chapters:[
+'Als het gezin bij het huisje in Houyet aankomt, is het al bijna donker. Julia zet Nijn voor het raam. In de tuin knippert een lichtje tussen de struiken. Julia wil meteen naar buiten, maar mama vraagt haar eerst haar jas aan te doen. Samen vinden ze bij het licht een briefje: “Begin waar je water hoort.” Sara haalt de kaart uit haar tas. Op de kaart staat een blauwe lijn die langs het dorp loopt.',
+'De volgende ochtend is het mistig. Julia hoort onderweg water stromen, maar ze ziet de rivier nog niet. Bij een grote steen staat een bankje. Daar ligt een envelop met een nieuwe aanwijzing: “Zoek iets dat je gisteren voor het raam hebt gezet.” Sara kijkt naar de rivier. Julia draait zich juist om. Door een opening tussen de bomen ziet ze het huisje in de verte. Ze herkent iets bij het raam.',
+'Julia wijst naar het raam. “Daar zit Nijn!” roept ze. Nu begrijpt ze de bedoeling van de briefjes. De speurtocht bracht hen niet naar een geheime schat, maar naar een plek waar ze het huisje goed konden zien. Wanneer ze terug zijn, tekent Julia een eigen speurkaart. Op de kaart zet ze niet alleen de rivier, maar ook het bankje en het raam. Morgen mag Sara de raadsels oplossen.'
+],qs:[
+[0,2,'Waarom haalt Sara de kaart uit haar tas?','Ze wil een plek met water kunnen vinden.','Ze wil weten hoe donker het buiten wordt.','Ze zoekt waar Julia haar jas heeft gelegd.','De aanwijzing gaat over water. De blauwe lijn op de kaart helpt hen de rivier te vinden.'],
+[0,1,'Wat betekent “knippert” in het verhaal?','Het licht gaat steeds aan en uit.','Het licht wordt steeds groter.','Het licht blijft de hele tijd branden.','Een knipperend licht gaat afwisselend aan en uit.'],
+[1,3,'Waarom draait Julia zich om bij het bankje?','Ze denkt dat de nieuwe aanwijzing over het huisje gaat.','Ze denkt dat de rivier achter haar begint.','Ze wil weer naar het eerste briefje zoeken.','De envelop noemt iets bij het raam. Julia weet dat ze Nijn daar heeft gezet.'],
+[2,2,'Wat bedoelt de schrijver met “de bedoeling van de briefjes”?','Waar de speurtocht hen naartoe moest brengen.','Wie de briefjes onderweg heeft laten vallen.','Van welk papier de briefjes gemaakt zijn.','Julia ontdekt het doel achter de aanwijzingen.'],
+[2,4,'Welke zin vertelt het best waar het hele verhaal over gaat?','Julia volgt aanwijzingen en ontdekt zelf het doel van de speurtocht.','Julia zoekt een zoekgeraakt konijn bij de rivier.','Sara tekent een kaart om het dorp te verlaten.','De aanwijzingen vormen samen een speurtocht die Julia leert begrijpen.']
+]},
+{chapters:[
+'Op tafel ligt de kaart die papa morgen nodig heeft voor het kasteel. Julia helpt de tafel vrij te maken, omdat ze met Sara een spel wil doen. Ze legt de kaart onder een stapel folders. Terwijl de meisjes spelen, zet mama het raam open. Wanneer papa de kaart wil pakken, ligt die niet meer op tafel. Onder de kapstok zit Koekie met een hoekje papier naast zijn poot. Julia krijgt een vermoeden.',
+'“Koekie heeft de kaart gepakt!” zegt Julia. Sara bekijkt het stukje beter. Het is afgescheurd van een folder over een bakkerij. Mama merkt dat het raam nog openstaat. Achter de kapstok liggen papieren in allerlei maten. Eén folder zit zelfs tussen twee schoenen geklemd. Julia herinnert zich ineens waar ze de kaart eerder heeft neergelegd. Ze zoekt onder de folders.',
+'Helemaal onderaan ligt de kaart. Julia lacht opgelucht. Ze zet Koekie terug in zijn hok en zegt dat het haar spijt dat ze hem de schuld gaf. Papa vouwt de kaart op en stopt hem in de rugtas. “Dan kan de wind er niet meer bij,” zegt hij. Julia besluit voortaan eerst te zoeken naar aanwijzingen, voordat ze meteen zegt wie iets gedaan heeft.'
+],qs:[
+[0,2,'Waarom legt Julia de kaart onder de folders?','Ze maakt ruimte voor het spel.','Ze wil voorkomen dat papa de kaart gebruikt.','Ze wil de kaart morgen pas lezen.','Julia helpt de tafel vrij te maken voor het spel.'],
+[0,3,'Waarom denkt Julia dat Koekie de kaart heeft gepakt?','Bij Koekie ligt een stukje papier.','Ze zag Koekie de kaart verplaatsen.','De kaart lag eerst in het hok.','Het stukje papier lijkt een aanwijzing, maar Julia weet nog niet waar het bij hoort.'],
+[1,3,'Welke twee aanwijzingen passen het best bij het idee dat de wind de kaart heeft verplaatst?','Het open raam en de verspreide papieren.','De schoenen en het stukje van de bakkerij.','De kapstok en het spel op tafel.','Door het open raam kon de wind binnenkomen. De papieren zijn verspreid geraakt.'],
+[2,1,'Wat betekent “opgelucht” hier?','Blij dat het probleem voorbij is.','Bang dat de kaart weer weg zal raken.','Boos dat papa de kaart inpakt.','Julia hoeft zich geen zorgen meer te maken omdat de kaart terecht is.'],
+[2,4,'Wat heeft Julia vooral geleerd?','Onderzoek eerst wat er gebeurd kan zijn.','Bewaar alle folders onder de kapstok.','Laat nooit iemand een kaart gebruiken.','Julia ontdekt dat haar eerste vermoeden niet klopte.']
+]},
+{chapters:[
+'Na een nacht regen is de aarde naast het huisje zacht geworden. Julia ziet vanuit het raam een rij kleine afdrukken. De sporen beginnen bij het hek en verdwijnen onder een struik. “Nijn heeft vast een geheime wandeling gemaakt!” zegt ze. Sara wijst naar Nijn, die droog op de bank zit. Ook liggen er enkele gebroken lege dopjes bij de struik. Papa stelt voor om samen buiten te kijken.',
+'Bij de struik ziet Julia twee kleine pootafdrukken naast elkaar. Een eindje verder zitten opnieuw twee afdrukken. “Misschien heeft het dier gesprongen,” denkt Sara. Dan ritselen de blaadjes. Hoog in de boom zit een eekhoorn met een noot tussen zijn poten. Beneden liggen lege notendoppen. Papa legt uit dat dit goede aanwijzingen zijn, maar dat ze niet zeker weten of de eekhoorn alle sporen heeft gemaakt.',
+'Julia wil morgen verder speuren. Ze maakt een tekening waarop de afdrukken, de struik en de boom staan. Sara schrijft erbij waar ze de dopjes vonden. De volgende ochtend zijn er nieuwe sporen en ligt er weer een lege noot. Julia vergelijkt ze met haar tekening. Haar idee over Nijn was waarschijnlijk niet juist. Toch is ze blij, want nu heeft ze een echt raadsel uit de natuur ontdekt.'
+],qs:[
+[0,2,'Waarom zijn de afdrukken na de regen goed te zien?','De aarde is zacht geworden.','De struik is groter geworden.','Het raam staat helemaal open.','Een dier laat gemakkelijker een spoor achter in zachte aarde.'],
+[0,3,'Welke zin maakt het idee over Nijn minder waarschijnlijk?','Nijn zit droog op de bank.','De sporen beginnen bij het hek.','Papa wil samen buiten kijken.','Nijn is droog terwijl het buiten nat is. Dat past minder goed bij een wandeling in de regen.'],
+[1,1,'Wat betekent “ritselen” in deze tekst?','Een zacht, knisperend geluid maken.','Heel hard heen en weer springen.','Langzaam op de grond vallen.','De blaadjes bewegen en maken een zacht geluid.'],
+[2,2,'Waarom maakt Julia een tekening van de plek?','Ze kan nieuwe en oude sporen vergelijken.','Ze kan de eekhoorn morgen voeren.','Ze kan de weg naar de boom veranderen.','Met de tekening onthoudt Julia wat ze de eerste dag heeft gevonden.'],
+[2,4,'Welke zin past het best bij het hele verhaal?','Julia onderzoekt aanwijzingen en verandert haar eerste idee.','Julia leert Nijn om sporen in de modder te maken.','Julia helpt Sara bij het zoeken van een verdwenen noot.','Julia verzamelt bewijzen en ontdekt dat de sporen waarschijnlijk van een echt dier zijn.']
+]},
+{chapters:[
+'Na een frisse wandeling door de Ardennen komen Julia en Sara het huisje binnen. Op de keukentafel staan twee bekers chocolademelk. In de blauwe beker zit de melk van mama, die al een tijdje klaarstaat. De rode beker heeft papa net gevuld. Julia kiest de rode, omdat ze denkt dat die het lekkerst is. Ze wil meteen drinken, maar mama vraagt haar om even te wachten.',
+'Sara legt voorzichtig haar hand tegen de buitenkant van de blauwe beker. Die voelt warm, maar niet heet. De rode beker dampt nog flink. Julia vraagt waarom de twee bekers zo verschillend zijn. Papa vertelt dat een warme drank langzaam afkoelt als hij op tafel staat. Sara geeft Julia een idee: ze kunnen in de tussentijd het kaartspel van gisteren afmaken.',
+'Julia speelt een paar rondjes met Nijn en Sara. Af en toe kijkt ze naar de rode beker. Wanneer de melk voldoende is afgekoeld, geeft mama haar de beker. Julia neemt rustig een slok. Ze merkt dat ze helemaal niet meer op de tijd had gelet. “Wachten duurt korter als je iets leuks doet,” zegt ze. Daarna zet ze de lege beker bij de afwas.'
+],qs:[
+[0,2,'Wat weet je zeker over Julia’s keuze voor de rode beker?','Ze kiest hem voordat ze de melk heeft geproefd.','Ze weet dat papa er extra chocolade in deed.','Ze heeft eerst uit beide bekers gedronken.','Julia wil meteen drinken, maar heeft nog niet geproefd. De tekst zegt niet dat de melk anders smaakt.'],
+[0,3,'Welke zin legt het best uit waarom mama Julia laat wachten?','Papa heeft de rode beker net gevuld.','Julia en Sara komen het huisje binnen.','De blauwe beker is van mama.','Net ingeschonken warme melk is nog te heet om te drinken.'],
+[1,2,'Waarom voelt de blauwe beker minder warm?','De melk staat al langer en kon afkoelen.','De beker is blauw in plaats van rood.','Sara heeft er koude melk bij gedaan.','De blauwe beker stond eerder klaar en is langer aan het afkoelen.'],
+[2,1,'Wat bedoelt Julia met “Wachten duurt korter als je iets leuks doet”?','Het voelt alsof de tijd sneller voorbijgaat.','Door het spel koelt de melk ineens dubbel zo snel af.','Ze kan de tijd op de klok terugdraaien.','De tijd verandert niet echt, maar Julia let er minder op.'],
+[2,4,'Wat past het best bij het hele verhaal?','Julia bedenkt hoe ze rustig kan wachten tot haar melk afgekoeld is.','Julia en Sara zoeken een verdwenen kaartspel.','Julia probeert uit welke kleur beker het lekkerst smaakt.','Het probleem is de hete melk. Het spel helpt Julia om geduldig te zijn.']
+]},
+{chapters:[
+'Bij een oud kasteel krijgt Julia een speurkaart. Er staan drie tekens op: een toren, een deur en een ster. De kaart vermeldt dat de tekens in dezelfde volgorde ontdekt moeten worden. Bij de ingang hangt een plaatje van de toren. Julia zet een kruisje op haar kaart. Ze wil meteen naar de ster zoeken, maar Sara wijst naar de volgorde op het papier. Samen lopen ze de eerste zaal in.',
+'In de zaal ziet Julia een afbeelding van een deur naast een verhaal over het kasteel. Ze zet het tweede kruisje. Daarna zoekt ze onder een bank en achter een raamluik, maar ze ziet nergens de ster. Sara leest de laatste zin van het verhaal op het bord: “Voor het laatste teken hoef je niets aan te raken. Kijk verder dan je eigen hoogte.” Julia denkt even na en kijkt omhoog.',
+'Boven het bord zit een kleine ster in een steen gegrift. Julia zet het laatste kruisje op de speurkaart. Bij de uitgang mag ze de drie gevonden tekens laten zien. Ze krijgt geen doos vol goud, maar een kaartje met de tekst: “Goed gespeurd!” Julia vindt juist het oplossen van het raadsel het leukste. In het huisje laat ze aan Nijn zien welke aanwijzing haar het meest geholpen heeft.'
+],qs:[
+[0,1,'Wat betekent “in dezelfde volgorde” hier?','Eerst de toren, dan de deur en dan de ster zoeken.','Alle drie de tekens op dezelfde plek zoeken.','Beginnen bij het teken dat het mooiste lijkt.','De volgorde op de speurkaart bepaalt welk teken eerst en welk teken daarna komt.'],
+[0,2,'Waarom houdt Sara Julia even tegen als ze naar de ster wil zoeken?','Julia moet eerst nog het tweede teken vinden.','Julia moet de toren opnieuw bekijken.','Sara wil terug naar de ingang.','De deur is het tweede teken en de ster pas het derde.'],
+[1,3,'Welke aanwijzing zorgt ervoor dat Julia op een andere plek zoekt?','“Kijk verder dan je eigen hoogte.”','Ze zet het tweede kruisje.','Bij de ingang staat een toren.','De aanwijzing helpt haar begrijpen dat ze omhoog moet kijken.'],
+[2,1,'Wat betekent “gegrift” in “een ster in een steen gegrift”?','Als een vorm in de steen gemaakt.','Met papier op de steen geplakt.','Als een losse ster op de grond gelegd.','Het teken is in het oppervlak van de steen gemaakt.'],
+[2,4,'Waarom vindt Julia het kaartje bij de uitgang toch leuk?','Het herinnert haar aan het zelf oplossen van de speurtocht.','Ze kan het kaartje inruilen voor een kist met goud.','Het kaartje laat zien dat Sara alles voor haar deed.','Julia geniet vooral van het zoeken, nadenken en zelf vinden.']
+]},
+{chapters:[
+'Julia loopt met Sara, papa en mama door het bos. Onderweg vindt ze een geel blaadje dat ze in haar zak stopt. Na een tijdje komen ze bij een splitsing. Een bord wijst naar twee routes: links naar het dorp, rechts naar het uitzichtpunt. Julia wil naar het uitzichtpunt, want vanaf het pad ziet ze een opvallend hoge rots. Papa kijkt op zijn horloge. Hij wil vóór het donker bij het huisje zijn.',
+'Sara bekijkt de kaart. Het rechterpad loopt eerst omhoog naar de rots en buigt daarna terug naar het dorp. Dat duurt veel langer dan links gaan. Julia vindt het jammer dat ze de rots vandaag niet van dichtbij kan bekijken. Mama stelt voor om morgen vroeg te vertrekken, als ze meer tijd hebben. Julia begrijpt dat de rots niet verdwijnt en kiest samen met het gezin voor het linkerpad.',
+'Even later zien de meisjes de daken van het dorp. Julia herkent het huisje aan de groene deur. Ze legt het gele blaadje op de vensterbank en tekent op de kaart een cirkel om het uitzichtpunt. Zo weet ze wat ze morgen wil doen. Sara stelt voor om dan een boterham mee te nemen voor onderweg. Julia verheugt zich nu al op de volgende wandeling.'
+],qs:[
+[0,1,'Wat is een “splitsing” van een pad?','Een plek waar een pad in verschillende richtingen verdergaat.','Een plek waar een pad onder water staat.','Een plek waar het pad helemaal eindigt.','Op de splitsing kunnen ze links of rechts kiezen.'],
+[0,3,'Waarom kijkt papa op zijn horloge?','Hij wil weten of ze op tijd terug kunnen zijn.','Hij wil weten hoe hoog de rots is.','Hij wil zien welke route op de kaart staat.','Papa wil voor het donker terug zijn en moet daarom op de tijd letten.'],
+[1,2,'Waarom kiezen ze uiteindelijk het linkerpad?','Het brengt hen sneller terug naar het dorp.','Het uitzichtpunt ligt aan het linkerpad.','Sara ziet dat het rechterpad is afgesloten.','Het rechterpad is een langere omweg; het linkerpad past bij het plan om op tijd thuis te zijn.'],
+[2,3,'Waarom zet Julia een cirkel op de kaart?','Ze wil onthouden waar ze morgen heen wil.','Ze kan zo zien waar haar blaadje ligt.','Ze wil de gelopen route vandaag wegstrepen.','De cirkel markeert het uitzichtpunt voor de volgende dag.'],
+[2,4,'Wat vertelt het hele verhaal vooral?','Julia past haar plan aan en bewaart de rots voor morgen.','Julia raakt onderweg het huisje kwijt.','Julia ontdekt dat een uitzichtpunt altijd dichtbij ligt.','Julia wil naar de rots, kiest verstandig voor de kortere route en plant de volgende wandeling.']
+]}
+];
+jaBooks.forEach((b,i)=>Object.assign(b,jaAdvanced[i]));
+// Nieuwe editie met de gezinsplanning van 29 december t/m 1 januari.
+// De editie van een al gestarte ronde blijft beschikbaar voor dezelfde leesvragen.
+const jaMiddleChapters=jaBooks.map(b=>[...b.chapters]);
+const jaTripPlan=[
+ {day:'Dinsdag 29 december',icon:'🏰',title:'Kasteel & Celles',lines:['13.00 uur – aankomst en lunch in het huisje','14.00 uur – Kasteel Lavaux-Sainte-Anne (€31): torens, kelders en verkleden','15.45 uur – Celles: wandelen en iets drinken','17.00 uur – huisje, eten, jacuzzi en spelletjes']},
+ {day:'Woensdag 30 december',icon:'🚀',title:'De ruimte in!',lines:['11.00 uur – Euro Space Center (tickets gekocht)','15.00–16.00 uur – eventueel boekendorp Redu','17.00 uur – terug naar het huisje']},
+ {day:'Donderdag 31 december',icon:'🎷',title:'Dinant & oud en nieuw',lines:['10.00 uur – rustig ontbijten','12.00 uur – Dinant, lunchen of iets drinken','13.30 uur – eventueel de Citadel (€56), afhankelijk van het weer','15.00 uur – centrum, winkels, saxofoonmuseum en de Maas','17.30 uur – lichtjesspeurtocht','18.30–19.00 uur – huisje, lekker eten en samen het nieuwe jaar vieren']},
+ {day:'Vrijdag 1 januari',icon:'⛸️',title:'Nog even genieten',lines:['Ontbijten en uitchecken','Eventueel schaatsen in Ciney vanaf 11.00 uur (€34) of wandelen langs de Lesse','Daarna naar huis']}
+];
+const jaTripStories=[
+ {chapters:[
+ 'Op de laatste dag van het jaar wandelen Julia, Sara, mama en papa door Dinant. Langs de Maas hangen lichtjes. Julia heeft Nijn stevig onder haar arm. Bij een verlicht raam zien ze een plaatje van een saxofoon. Op hun speurkaart staat: “Zoek iets dat muziek kan maken.” Papa doet alsof hij op een saxofoon blaast. Hij maakt zo’n gek geluid dat Sara bijna omvalt van het lachen. Dan ziet Julia aan de overkant iets geheimzinnigs bewegen.',
+ 'Er verschijnt een enorme schaduw op een muur. Het lijkt wel een monster met lange oren. Julia schrikt en pakt mama’s hand. Sara kijkt naar de lamp naast een bankje en wijst naar Nijn. Zijn oren steken precies boven Julia’s arm uit. Wanneer Julia Nijn een stukje omhoog houdt, wordt het monster groter. Papa buigt diep en begroet het monster alsof het een koning is.',
+ 'Julia draait Nijn naar de lamp. Nu lijkt zijn schaduw op een vliegend konijn. Ze maakt een foto voor thuis. Daarna zoeken ze het volgende lichtje en vinden het laatste teken van hun verzonnen speurtocht. Bij het huisje doet papa nog één keer zijn gekke saxofoon na. Julia weet nu dat het monster niet echt was. Ze vindt de lichtjesspeurtocht nog leuker door het spannende moment.'
+ ],qs:[
+ [0,2,'Waarom maakt papa een gek geluid?','Hij doet alsof hij op een saxofoon speelt.','Hij wil de lampjes uitblazen.','Hij roept iemand aan de overkant.','Papa speelt voor de grap saxofoon.','Lees de zin direct na de aanwijzing over muziek. Wat doet papa?'],
+ [0,3,'Wat maakt Julia aan het einde van dit stukje nieuwsgierig?','Iets aan de overkant beweegt.','Sara is haar speurkaart kwijt.','Papa kan het laatste lichtje niet vinden.','Julia ziet iets bewegen en weet nog niet wat het is.','Kijk naar de laatste zin van dit deel.'],
+ [1,3,'Welke aanwijzing helpt Julia het monster te verklaren?','De schaduw verandert als ze Nijn omhoog houdt.','Mama pakt haar hand bij het bankje.','Papa doet net alsof het monster een koning is.','Het bewegen van Nijn verandert de schaduw.','Vergelijk wat Julia met Nijn doet en wat er daarna op de muur gebeurt.'],
+ [2,1,'Wat betekent “verzonnen” in “hun verzonnen speurtocht”?','Ze hebben het zelf bedacht.','Ze hebben het per ongeluk verloren.','Ze hebben het van een bord overgeschreven.','Verzonnen betekent bedacht, niet echt gebeurd.','Een verzonnen verhaal is niet echt gebeurd. Wat betekent dat voor de speurtocht?'],
+ [2,4,'Wat past het best bij het hele verhaal?','Een spannende schaduw blijkt iets grappigs te zijn.','Julia leert in Dinant echt saxofoon spelen.','Een onbekend monster zoekt de weg naar huis.','De schaduw lijkt eng maar blijkt Nijns schaduw te zijn.','Denk aan wat Julia eerst gelooft en wat ze later ontdekt.']
+ ]},
+ {chapters:[
+ 'Na het bezoek aan het kasteel wandelen ze door het dorpje Celles. Papa wil op de kaart kijken waar ze iets kunnen drinken. Maar de kaart is weg! Julia doorzoekt haar jas. Sara kijkt in haar tas. Koekie zit op Julia’s schoot in zijn kleine reiskooi, met een propje papier naast zijn poot. “Hij is een geheime papierdief!” fluistert Julia. Mama moet lachen, maar stelt voor eerst goed te kijken.',
+ 'Sara bekijkt het propje. Er staat een tekening van een croissant op. Dat hoort niet bij de kaart. Julia herinnert zich dat ze bij een bankje haar handschoenen heeft gepakt. Papa, mama en de meisjes lopen samen terug. Naast het bankje ligt een half uitgevouwen folder. Onder de folder steekt een hoekje van de kaart uit. Er waait een harde wind door de straat.',
+ 'Mama stopt de kaart in haar tas. Julia begrijpt dat hij waarschijnlijk tijdens het pakken van haar handschoenen is gevallen. Koekie is dus geen dief. Julia maakt van een lege folder een piepklein papieren kroontje en houdt het bij zijn kooi. “Koning Koekie, u bent onschuldig!” zegt ze. Papa doet alsof hij voor Koekie buigt. Even later drinken ze samen iets warms.'
+ ],qs:[
+ [0,3,'Waarom denkt Julia dat Koekie iets met de kaart te maken heeft?','Er ligt papier naast zijn poot.','Ze zag hem de kaart uit papa’s tas halen.','Papa heeft de kaart in zijn kooi gelegd.','Julia trekt haar conclusie uit het propje papier.','Zoek wat Julia bij Koekie ziet. Heeft ze hem iets zien doen?'],
+ [0,2,'Waarom stelt mama voor eerst goed te kijken?','Julia weet nog niet zeker wat er gebeurd is.','Mama wil voorkomen dat Koekie iets drinkt.','Mama wil de handschoenen van Julia tellen.','Een vermoeden is nog geen bewijs.','Heeft Julia de verdwenen kaart al gevonden?'],
+ [1,3,'Welke aanwijzing maakt het waarschijnlijk dat Koekie de kaart niet heeft?','Het propje komt uit een andere folder.','Koekie zit nog op Julia’s schoot.','Papa loopt terug naar het bankje.','Het plaatje van een croissant bewijst dat het propje geen deel van de kaart is.','Vergelijk het propje met wat ze werkelijk zoeken.'],
+ [2,1,'Wat bedoelt Julia met “u bent onschuldig”?','Koekie heeft niets verkeerd gedaan.','Koekie moet zijn etensbakje opruimen.','Koekie heeft de kaart verstopt voor een grap.','Onschuldig betekent dat Koekie geen schuld heeft.','Waarom buigt papa voor Koekie in plaats van boos op hem te worden?'],
+ [2,4,'Wat leert Julia van dit avontuur?','Kijk eerst naar aanwijzingen voor je iemand de schuld geeft.','Bewaar voortaan altijd de kaart in Koekies kooi.','Een papieren kroon helpt om de weg terug te vinden.','Julia ontdekt dat haar eerste vermoeden niet klopte.','Denk aan haar eerste idee en haar ontdekking bij het bankje.']
+ ]},
+ {chapters:[
+ 'In Kasteel Lavaux-Sainte-Anne mogen Julia en Sara zich verkleden. Julia kiest een mantel en Sara een grappige hoed. Papa doet alsof hij een ridder is, maar zijn denkbeeldige zwaard is een banaan. Wanneer ze samen met mama een kelder bekijken, horen ze plotseling drie bonken. Julia blijft staan. “Een geest met klompen!” fluistert Sara. Papa stopt zijn banaan meteen in zijn zak.',
+ 'De kelder is donkerder dan de zaal boven. Mama wijst naar een houten trap. Bovenaan komen andere bezoekers naar beneden. Bij iedere stap klinkt er een bonk die door de stenen ruimte weerkaatst. Julia klapt zachtjes in haar handen. Ze hoort het geluid nog een keer. “Dat is een echo!” zegt ze. Sara zet haar hoed scheef en roept heel zacht: “Ridder Banaan!”',
+ 'Papa buigt alsof hij een belangrijke ridder is. Julia en Sara lachen. Ze bedenken dat de bonken helemaal niet van een geest kwamen. Wanneer ze de kelder verlaten, telt Julia de treden naar boven. Buiten vertelt ze hoe ze het raadsel heeft opgelost. Papa zegt dat zij de echte speurneus van het kasteel is. Hij eet zijn banaan op en verklaart dat zijn zwaard spoorloos verdwenen is.'
+ ],qs:[
+ [0,3,'Waarom worden de meisjes ineens stil?','Ze horen onverwachte bonken in de kelder.','Papa heeft zijn banaan al opgegeten.','Julia heeft haar mantel verloren.','Het vreemde geluid maakt hen nieuwsgierig en een beetje bang.','Kijk wat er gebeurt nadat ze de kelder in gaan.'],
+ [0,1,'Wat bedoelt Sara met “een geest met klompen”?','Ze bedenkt een grappige verklaring voor het vreemde geluid.','Ze ziet echt iemand met klompen en een wit laken.','Ze zoekt een paar klompen om zich te verkleden.','Sara maakt een grappige, spannende gok.','Heeft Sara de geest gezien of hoort ze alleen iets?'],
+ [1,2,'Waarom klinken de stappen zo hard in de kelder?','Het geluid weerkaatst tegen de stenen.','De bezoekers stampen expres voor Julia.','Papa roept vanaf de toren naar beneden.','Het geluid van de trap klinkt terug in de stenen ruimte.','Lees wat er met het geluid gebeurt in de kelder.'],
+ [2,3,'Waarom zegt papa dat zijn zwaard spoorloos verdwenen is?','Hij heeft de banaan opgegeten.','Hij heeft een echt zwaard in de kelder verloren.','Sara heeft de banaan in haar hoed gestopt.','Het denkbeeldige zwaard was de banaan; papa eet die op.','Wat stelde zijn zwaard voor, en wat doet hij ermee?'],
+ [2,4,'Welke zin vertelt de kern van het verhaal?','Julia ontdekt wat het enge geluid in het kasteel veroorzaakt.','Sara zoekt verkleedkleren voor het oorspronkelijke kasteelspook.','Papa verstopt een echte schat in de trap.','Julia onderzoekt het bonken en ontdekt dat het gewone stappen en een echo zijn.','Wat is het raadsel aan het begin? Hoe wordt het opgelost?']
+ ]},
+ {chapters:[
+ 'Bij hun vakantiehuisje in Houyet kijkt Julia uit naar het zwembad en de jacuzzi. Na het zwemmen gaan ze zich afdrogen. Mama maakt warme chocolademelk, terwijl papa en Sara een spel klaarzetten. Dan horen ze vanuit de woonkamer een vreemd gebrom. Julia kijkt naar Nijn op de bank. “Hij snurkt!” fluistert ze. Sara legt haar oor tegen het konijn, maar daar is het stil.',
+ 'Het gebrom begint opnieuw. Julia kijkt onder de bank, terwijl papa bij de deur zoekt. Mama draait de kraan dicht. Het geluid houdt niet op. Dan ziet Julia dat papa’s telefoon onder een kussen trilt. Papa krijgt een berichtje. Julia duwt het kussen opzij en het gebrom klinkt ineens een stuk harder. “Nijn heeft een telefoon in zijn buik!” grapt Sara.',
+ 'Papa pakt de telefoon en zet het geluid zachter. Julia vindt het grappig dat ze eerst aan een snurkend konijn dacht. Ze wachten even tot de chocolademelk is afgekoeld en spelen een spelletje. Iedereen wil winnen, maar papa trekt steeds het verkeerde kaartje. Als mama het laatste punt haalt, doet papa alsof hij omvalt. Julia lacht zo hard dat ze bijna vergeet te drinken.'
+ ],qs:[
+ [0,3,'Waarom denkt Julia eerst dat Nijn snurkt?','Ze hoort gebrom bij de bank waar Nijn zit.','Ze ziet Nijn zijn ogen dichtdoen.','Papa heeft een opname van een konijn afgespeeld.','Het gebrom komt uit de buurt van Nijn.','Zoek wat Julia hoort en waar Nijn zit.'],
+ [0,2,'Waarom legt Sara haar oor tegen Nijn?','Ze wil controleren of het geluid echt van hem komt.','Ze wil Nijn wakker maken voor het zwemmen.','Ze wil horen wat papa aan haar vertelt.','Sara controleert Julia’s vermoeden.','Wat probeert Sara te ontdekken door dichtbij te luisteren?'],
+ [1,3,'Hoe ontdekt Julia waar het geluid vandaan komt?','Ze ziet een trillende telefoon onder een kussen.','Ze merkt dat mama de kraan dichtdraait.','Ze vindt Nijn onder de bank.','De telefoon trilt onder het kussen en klinkt harder als Julia het kussen weghaalt.','Welk voorwerp beweegt wanneer het geluid klinkt?'],
+ [2,1,'Wat betekent “afgekoeld” bij de chocolademelk?','Minder warm geworden.','Met iets kouds extra gevuld.','In de koelkast gezet tot hij bevriest.','Warme melk wordt minder warm als je even wacht.','Denk aan waarom ze wachten voordat ze drinken.'],
+ [2,4,'Waar gaat dit verhaal vooral over?','Een vreemd geluid blijkt iets gewoons te zijn en het gezin heeft plezier.','Julia probeert een nieuw spel in het zwembad.','Papa zoekt een telefoon die in de jacuzzi is gevallen.','Ze lossen het gebrom op en genieten samen van een grappige avond.','Denk aan het geluid en hoe het verhaal eindigt.']
+ ]},
+ {chapters:[
+ 'Op het kasteel Lavaux-Sainte-Anne verzinnen Julia, Sara, mama en papa een schattenjacht. Papa tekent drie tekens op een papiertje: een kroon, een deur en een ster. Julia moet ze in die volgorde zoeken in de plekken waar bezoekers mogen komen. Ze ziet de kroon op Sara’s verkleedkleren. “Majesteit!” zegt Julia. Sara buigt zó diep dat haar hoed bijna op de grond valt.',
+ 'In een andere zaal ontdekt Julia een bijzondere deur. Ze zet haar tweede kruisje. Nu moet ze de ster nog zoeken. Papa schrijft een raadsel op hun papiertje: “Ik sta niet op de grond, maar ook niet in de lucht. Je ziet mij als je hoger kijkt.” Julia kijkt achter een bank en dan omhoog. Op Sara’s verkleedhoed zit een ster. Sara loopt de hele tijd met de schat mee!',
+ 'Julia roept dat ze de ster heeft gevonden. Papa vertelt dat de verzonnen schat geen goud is, maar een geheime code. Met de drie tekens mogen de meisjes thuis een eigen kaartspel bedenken. Sara zet haar hoed op papa’s hoofd. Hij loopt als een deftige koning de zaal uit. Julia vindt het grappig dat ze overal naar de ster zocht, terwijl Sara hem al de hele tijd bij zich had.'
+ ],qs:[
+ [0,1,'Wat betekent “in die volgorde”?','Eerst de kroon, daarna de deur en dan de ster zoeken.','De drie tekens allemaal tegelijk zoeken.','De tekens zoeken die het makkelijkst zijn.','De volgorde bepaalt welk teken eerst en welk daarna komt.','Lees de drie tekens die papa noemt, van links naar rechts.'],
+ [0,2,'Waarom noemt Julia Sara “majesteit”?','Sara draagt verkleedkleren met een kroon.','Sara is de baas van het echte kasteel.','Sara heeft het papiertje van papa gestolen.','Majesteit past bij iemand die eruitziet als een koning of koningin.','Kijk welk teken Julia op Sara’s verkleedkleren ziet.'],
+ [1,3,'Welke aanwijzing brengt Julia op het idee omhoog te kijken?','“Je ziet mij als je hoger kijkt.”','De deur krijgt een tweede kruisje.','Sara heeft een hoed op.','De zin zegt dat Julia hoger moet kijken.','Welk deel van het raadsel vertelt waar je moet zoeken?'],
+ [2,3,'Waarom is het extra grappig dat Julia de ster vindt?','Sara droeg hem al die tijd bij zich.','Papa heeft een nieuwe ster in de kelder gemaakt.','Julia heeft de ster onder een bank gevonden.','Julia zocht overal, maar de ster zat op Sara’s hoed.','Vergelijk waar Julia eerst zocht met de echte vindplaats.'],
+ [2,4,'Wat past het best bij het verhaal?','Een speurtocht heeft een onverwachte, grappige uitkomst.','Sara verliest haar hoed tijdens een echte kroonplechtigheid.','Julia vindt een kist vol goud achter een deur.','De speurtocht draait om de grappige ontdekking van de ster.','Wat zijn de drie tekens, en waarom is vooral het laatste teken verrassend?']
+ ]},
+ {chapters:[
+ 'Op woensdag gaan Julia, Sara, papa en mama naar het Euro Space Center. Julia neemt Nijn mee als haar eigen ruimteheld. Ze doen alsof ze een raket moeten besturen. Papa maakt raketgeluiden, maar het klinkt vooral als een stofzuiger. Sara wijst naar een plattegrond. “Als we straks naar de volgende activiteit gaan, volgen we de pijlen.” Julia ziet een plaatje van een raket en zet in gedachten een stip bij deze plek.',
+ 'Even later doen ze een verzonnen ruimtemissie. Julia kijkt om zich heen en schrikt: Nijn zit niet meer onder haar arm! Mama blijft rustig en vraagt waar Julia hem het laatst heeft gezien. Julia denkt terug aan papa’s gekke raketgeluid. Op een bankje bij het raketplaatje had ze Nijn even naast mama gezet, zodat ze haar jas kon dichtritsen. Samen lopen ze terug.',
+ 'Mama haalt Nijn uit haar tas. Ze had hem meegenomen toen Julia met Sara naar de pijlen keek. “De astronaut is gered!” roept papa. Julia zet Nijn weer onder haar arm en zegt dat hij voortaan zijn ruimtepaspoort bij zich moet houden. Sara zegt dat het een denkbeeldige missie was, maar dat de plattegrond wel echt handig was. Bij het huisje vertelt Julia dat ze bijna een konijn naar de maan had gestuurd.'
+ ],qs:[
+ [0,2,'Waarom wijst Sara naar de plattegrond?','Daarmee kunnen ze later de volgende plek vinden.','Daarmee kunnen ze Nijn in een echte raket stoppen.','Ze wil daarop het huisje tekenen.','De pijlen op de plattegrond helpen bij het vinden van de route.','Lees wat Sara zegt over de volgende activiteit.'],
+ [0,1,'Wat betekent “in gedachten een stip zetten”?','De plek goed onthouden zonder echt te tekenen.','Een nieuwe stip met verf op de vloer zetten.','Een ster aan Nijns oor hangen.','Julia onthoudt het raketplaatje als herkenningspunt.','Heeft Julia hier echt een potlood en papier gebruikt?'],
+ [1,3,'Waarom denkt Julia terug aan het raketgeluid?','Het helpt haar onthouden waar ze Nijn voor het laatst had.','Ze denkt dat Nijn door het geluid is weggevlucht.','Ze wil papa opnieuw raketgeluiden laten maken.','Het gekke geluid herinnert haar aan de plek bij de raket.','Kijk wat Julia zich herinnert vlak na het denken aan papa’s geluid.'],
+ [2,2,'Waarom zit Nijn in mama’s tas?','Mama heeft hem meegenomen zodat hij niet achterbleef.','Nijn is zelf naar een raket gesprongen.','Papa heeft hem verstopt als onderdeel van een raadsel.','Mama nam Nijn mee terwijl de meisjes naar de pijlen keken.','Wie vertelt en laat zien waar Nijn is?'],
+ [2,4,'Wat past het best bij het avontuur?','Julia raakt Nijn bijna kwijt en lost het raadsel samen op.','Julia vliegt met Nijn echt naar de maan.','Papa tekent een eigen plattegrond van het vakantiehuis.','Julia denkt dat Nijn verdwenen is en ontdekt waar hij gebleven is.','Denk aan het probleem in het midden en de oplossing aan het eind.']
+ ]}
+];
+jaBooks.forEach((b,i)=>Object.assign(b,jaTripStories[i]));
+
+
 const jaDraftKey='julia-houyet-adventure-v1',jaMotionKey='julia-houyet-quiet-v1';
 const jaSkillNames=['Hoeveel moet erbij?','Aanvullen tot 10','Optellen via 10','Aftrekken via 10','Tientallen en eenheden','Rekenen tot 100','Getallenlijn','Klokkijken','Rekenpuzzels','Tafels'];
 const jaSubjects={math:'🔢 Rekenen',reading:'📖 Lezen',language:'📚 Taal',spelling:'✏️ Spelling'};
-const jaTickets=['🎠','🎡','🎪','🎈','🏆'];
+const jaPrizePlan=[
+ {at:3,icon:'🪄',name:'Magische lichtstaaf',action:'Laat het eerste lichtje oplichten'},
+ {at:6,icon:'🎠',name:'Gouden draaimolenpaard',action:'Open de draaimolen'},
+ {at:9,icon:'🎡',name:'Reuzenrad-ticket',action:'Laat het reuzenrad draaien'},
+ {at:12,icon:'🎈',name:'Regenboogballon',action:'Laat de ballonnen vliegen'},
+ {at:15,icon:'🐹',name:'Koekies confettikanon',action:'Laat de confetti kanonnen los'},
+ {at:18,icon:'🎩',name:'Nijns circushoed',action:'Maak Nijn circusdirecteur'},
+ {at:22,icon:'🏆',name:'Gouden megacircus-trofee',action:'Open het allergrootste lichtjescircus'}
+];
+const jaTickets=jaPrizePlan.map(p=>p.icon);
+function jaMilestones(total=22){return jaPrizePlan.map(p=>({...p,at:Math.ceil(p.at*total/22)}))}
+function jaPrizeTrack(n,total=22){
+ const prizes=jaMilestones(total),next=prizes.find(p=>p.at>n),earned=prizes.filter(p=>p.at<=n).length;
+ return '<div class="ja-goal">'+(next?'<span class="ja-goal-icon">'+next.icon+'</span><div><small>Je volgende prijs</small><strong>'+esc(next.name)+'</strong><span>Nog '+(next.at-n)+' '+(next.at-n===1?'opdracht':'opdrachten')+'!</span></div>':'<span class="ja-goal-icon">🏆</span><div><strong>Alle prijzen gewonnen!</strong></div>')+'</div><div class="ja-stations">'+prizes.map(p=>'<span class="'+(p.at<=n?'earned':'')+'" title="'+esc(p.name)+'">'+p.icon+(p.at<=n?'<i>✓</i>':'')+'</span>').join('')+'</div><div class="ja-prize-count">'+earned+' / '+prizes.length+' prijzen verzameld</div>';
+}
+function jaPrizeShelf(n,total=22){return '<div class="ja-prize-shelf">'+jaMilestones(total).map(p=>'<div class="ja-prize-tile '+(p.at<=n?'earned':'locked')+'"><span>'+p.icon+'</span><strong>'+esc(p.name)+'</strong><small>'+(p.at<=n?'✓ Gewonnen':p.at+' opdrachten')+'</small></div>').join('')+'</div>'}
+function jaCollection(back='prizes()'){
+ const d=jaLoad(),rows=familyRows('julia','results',historyData).filter(r=>r.jaId&&r.subject==='reading'),ids=new Set(rows.map(r=>r.jaId));
+ const completed=ids.size,n=d&&!d.finished?d.answers.length:completed?22:0,total=d?.questions?.length||22,earned=jaMilestones(total).filter(p=>p.at<=n).length;
+ const count=completed*jaPrizePlan.length+(d&&!d.finished?earned:0);
+ page('🎁 Julia’s circusprijzen','<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">'+jaNijn('ja-bounce')+'🎁</div><h2>'+count+' prijzen gewonnen!</h2><p>'+completed+' '+(completed===1?'circus':'circussen')+' geopend.</p></div><section><h2>'+(d&&!d.finished?'Dit avontuur':'Jouw circusverzameling')+'</h2>'+jaPrizeShelf(n,total)+'</section>'+button(d&&!d.finished?'▶ Verder spelen':'🚀 Nieuw avontuur','jaStart()','primary')+'</div>',back)
+}
+function jaShowFromMenu(){jaCollection('jaMenu()')}
+function jaTripMarkup(){return '<details class="ja-trip"><summary>🇧🇪 Onze echte vakantieplanning · 29 dec – 1 jan</summary>'+jaTripPlan.map(d=>'<div class="ja-trip-day"><strong>'+d.icon+' '+esc(d.day)+' – '+esc(d.title)+'</strong><ul>'+d.lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div>').join('')+'<p>Ook lekker zwemmen, bubbelen in de jacuzzi en spelen met papa en mama. De avonturen zijn verzonnen; de planning is echt, met de genoemde opties.</p></details>'}
+
+
 let jaRound=null,jaQuiet=false,jaChoice=null;try{jaQuiet=localStorage.getItem(jaMotionKey)==='1'}catch{}
 for(const b of jaBooks){b.text=b.chapters.join('\n\n');b.index=readingTexts.length;readingTexts.push({title:b.title,icon:b.icon,group:'Ardennen-avontuur',text:b.text,qs:b.qs.map(q=>q.slice(2))})}
 const jaRegularIds=jaRegular.map(b=>{const i=readingTexts.length;readingTexts.push({...b,group:'Groep 4 · extra'});return i});
@@ -5122,7 +5336,7 @@ function jaNijn(cls=''){return window.jaNijnImage?'<img class="ja-rabbit '+cls+'
 function jaHomeButton(){const d=jaLoad();return button('<span class="ja-home-icon">🐰🏰</span><span><strong>Nijns Ardennen-avontuur</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length:'Nieuwe avonturen · megacircus!')+'</small></span><span class="ja-home-arrow">›</span>','jaMenu()','houyet-ja-home')}
 function jaToggleMotion(){jaQuiet=!jaQuiet;try{localStorage.setItem(jaMotionKey,jaQuiet?'1':'0')}catch{};document.querySelector('.ja-celebration')?.classList.toggle('ja-still',jaQuiet);const b=document.querySelector('#ja-quiet');if(b)b.textContent=jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
 function jaMenu(){jaRound=jaLoad();const resume=jaRound&&!jaRound.finished,b=resume?jaBook():jaChooseBook();
- page('🐰 Op reis met Nijn!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>${b.icon}</span><span>🐹</span></div><h2>${esc(b.title)}</h2><p>Help Nijn en Koekie. Verzamel lichtjes en open het grote circus!</p><div class="ja-chips"><span>🚗 In de auto</span><span>± 15–20 min</span><span>4 vakken</span></div>${button(resume?'▶ Verder spelen':jaRound?.finished?'▶ Nieuw avontuur!':'▶ Start avontuur','jaStart()')}</div><section><h2>🎡 5 feesttickets</h2><div class="ja-stations ja-menu-stations">${jaTickets.map(x=>'<span class="earned">'+x+'</span>').join('')}</div><p>Geen haast. Ook van een foutje leer je!</p><button class="ja-pause" id="ja-quiet" onclick="jaToggleMotion()">${jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')
+ page('🐰 Op reis met Nijn!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>${b.icon}</span><span>🐹</span></div><h2>${esc(b.title)}</h2><p>Help Nijn en Koekie. Verzamel lichtjes en open het grote circus!</p><div class="ja-chips"><span>🚗 In de auto</span><span>± 15–20 min</span><span>4 vakken</span></div>${button(resume?'▶ Verder spelen':jaRound?.finished?'▶ Nieuw avontuur!':'▶ Start avontuur','jaStart()')}</div><section><h2>🎁 Verzamel zeven circusprijzen</h2>${jaPrizeShelf(resume?jaRound.answers.length:0,resume?jaRound.questions.length:22)}<p>Iedere paar opdrachten win je een digitale circusprijs!</p>${button('🎁 Mijn circusprijzen','jaShowFromMenu()','menu-item')}<button class="ja-pause" id="ja-quiet" onclick="jaToggleMotion()">${jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section>${jaTripMarkup()}</div>`,'home()')
 }
 function jaMathScope(i,v){return 'julia:houyet:rekenen:'+i+':'+v}
 function jaMathWeight(i,v=0){
@@ -5147,10 +5361,37 @@ function jaMathItem(i,v=0){
  else if(i===4){a=rnd(2,5);b=rnd(1,9);answer=a*10+b;q=a+' tientallen en '+b+' losse = ?';prompt='Voor het circus staan '+a+' doosjes met 10 lampjes en '+b+' losse lampjes. Hoeveel lampjes?';tip='Tel de doosjes als groepjes van 10. Tel daarna de losse erbij.';help=a+' × 10 = '+a*10+'. '+a*10+' + '+b+' = '+answer;}
  else if(i===5){a=rnd(23,59);b=rnd(1,3)*10;if(v){a=rnd(50,90);answer=a-b;q=a+' − '+b+' = ?';prompt='Papa rijdt nog '+a+' kilometer. Na '+b+' kilometer stopt hij even. Hoeveel kilometer moet hij daarna nog?';tip='Haal '+b/10+' groepjes van 10 weg.';}else{answer=a+b;q=a+' + '+b+' = ?';prompt='Ze rijden '+a+' kilometer en daarna nog '+b+' kilometer. Hoeveel kilometer samen?';tip='Tel '+b/10+' groepjes van 10 bij '+a+'.';}help=q.replace('?',answer);}
  else if(i===6){target=rnd(1,4)*10;a=target-rnd(1,5);k=target-a;b=rnd(k+1,9);answer=a+b;q=a+' + '+b+' = ?';prompt='Julia loopt op de getallenlijn. Ze start bij '+a+' en springt '+b+' verder. Waar komt ze uit?';tip='Spring eerst '+k+' naar '+target+'. Spring dan het laatste stukje.';help='Eerst naar '+target+', dan '+(b-k)+' verder: '+answer+'.';canonical={q,a:answer,line:[a,k,b-k],help};}
- else if(i===7){const h=rnd(1,12),half=rnd(0,1)===1,next=h%12+1,prev=(h+10)%12+1;clock={h,half};answer=half?'half '+next:h+' uur';q='Hoe laat is het?';prompt='Om deze tijd gaan we naar het huisje. Hoe laat is het?';options=shuffle([answer,half?'half '+h:'half '+next,half?h+' uur':next+' uur']);tip=half?'De grote wijzer staat op 6. Kijk waar de kleine wijzer naartoe gaat.':'De grote wijzer staat op 12. Kijk waar de kleine wijzer staat.';help=half?'De grote wijzer staat op 6. Het is half '+next+'.':'De grote wijzer staat op 12. Het is '+h+' uur.';canonical={q:'Zet de wijzers op '+answer,a:h*60+(half?30:0),clock:true,help};}
+ else if(i===7){
+ const h=rnd(1,12),minutes=v===1?[15,45]:[0,30],m=minutes[rnd(0,1)],next=h%12+1,prev=(h+10)%12+1;
+ clock={h,m};const say=(hour,min)=>min===0?hour+' uur':min===15?'kwart over '+hour:min===30?'half '+(hour%12+1):'kwart voor '+(hour%12+1);
+ answer=say(h,m);q='Hoe laat is het?';prompt='Julia kijkt op de klok tijdens het uitstapje. Hoe laat is het?';
+ const plausible=m===0?[say(h,30),say(next,0)]:m===30?[say(prev,30),say(h,0)]:m===15?[say(prev,45),say(next,15)]:[say(next,15),say(prev,45)];
+ options=shuffle([answer,...plausible]);
+ tip=m===0?'Grote wijzer op 12: heel uur. Kijk naar de kleine wijzer.':m===15?'Grote wijzer op 3: kwart over. Kijk welk uur de kleine wijzer voorbij is.':m===30?'Grote wijzer op 6: half. Naar welk cijfer gaat de kleine wijzer toe?':'Grote wijzer op 9: kwart voor. Naar welk cijfer gaat de kleine wijzer toe?';
+ help='De grote wijzer staat op '+(m===0?12:m/5)+'. De kleine wijzer wijst '+(m===0?'naar '+h:m===45?'bijna naar '+next:m===15?'net voorbij '+h:'tussen '+h+' en '+next)+'. Het is '+answer+'.';
+ canonical={q:'Zet de wijzers op '+answer,a:h*60+m,clock:true,help};
+ }
  else if(i===8){a=rnd(5,15);answer=a+' + '+(20-a);q='Kies samen 20';prompt='Nijn wil twee zakjes met samen 20 sterren. Welke twee passen?';options=shuffle([answer,a+' + '+(19-a),a+' + '+(21-a)]);tip='Tel de twee getallen bij elkaar. Welke zijn samen 20?';help=answer+' = 20';}
  else {a=rnd(2,5);b=[2,5,10][rnd(0,2)];answer=a*b;q=a+' × '+b+' = ?';prompt='In het circus zijn '+a+' rijtjes met '+b+' lampjes. Hoeveel lampjes zijn het samen?';tip='Tel steeds '+b+' erbij, '+a+' keer.';help=Array(a).fill(b).join(' + ')+' = '+answer;}
+ prompt=jaTripMathPrompt(i,v,{a,b,n,answer,clock,prompt});
  canonical??={q,a:answer,help};return {subject:'math',i,v,answer:String(answer),q,prompt,options,clock,tip,help,canonical,scope:jaMathScope(i,v),label:'Rekenen – '+mathTopics[i][1]}
+}
+function jaTripMathPrompt(i,v,d){
+ const {a,b,n,clock,prompt}=d;
+ const choose=x=>x[rnd(0,x.length-1)];
+ switch(i){
+ case 0:return choose(['Op de lichtjesspeurtocht in Dinant wil Julia '+n+' lichtjes vinden. Ze heeft er '+a+' geteld. Hoeveel nog?','Bij het huisje wil mama '+n+' kaartjes voor het spel. Papa heeft er '+a+'. Hoeveel moeten erbij?']);
+ case 1:return choose(['In het Euro Space Center wil Nijn 10 raketsterren sparen. Hij heeft er '+a+'. Hoeveel ontbreken?','In Celles zoekt Sara 10 mooie ramen. Ze heeft er '+a+' gezien. Hoeveel nog?']);
+ case 2:return choose(['Bij het zwembad hebben Julia en Sara '+a+' speelgoedsterretjes. Papa brengt er '+b+' bij. Hoeveel samen?','Bij Lavaux-Sainte-Anne telt Julia '+a+' kastelen op plaatjes. Sara telt er '+b+' bij. Hoeveel samen?','Bij de lichtjesspeurtocht in Dinant ziet Julia '+a+' gele en '+b+' blauwe lampjes. Hoeveel samen?']);
+ case 3:return choose(['Op de raketmissie in het Euro Space Center zijn '+a+' denkbeeldige ruimtekaarten. Nijn deelt er '+b+' uit. Hoeveel over?','Bij het huisje hebben ze '+a+' spelkaartjes. Mama legt er '+b+' opzij. Hoeveel blijven er over?','Bij het kasteel ziet Julia '+a+' raadseltjes. Ze lost er '+b+' op. Hoeveel moet ze nog oplossen?']);
+ case 4:return choose(['Voor de verzonnen ruimtemissie staan '+a+' doosjes met 10 sterren en '+b+' losse sterren klaar. Hoeveel sterren?','Voor de lichtjesspeurtocht in Dinant heeft papa '+a+' zakjes van 10 feestlichtjes en '+b+' losse. Hoeveel samen?']);
+ case 5:return v?choose(['Papa moet nog '+a+' kilometer naar Houyet. Na '+b+' kilometer stopt hij even. Hoeveel kilometer nog?','Op de terugreis rijdt mama eerst '+b+' van de '+a+' kilometer. Hoeveel blijven er over?']):choose(['Ze rijden '+a+' kilometer en daarna nog '+b+' kilometer. Hoeveel kilometer samen?','Bij een verzonnen ruimtemissie legt de raket eerst '+a+' en daarna '+b+' kilometer af. Hoeveel samen?']);
+ case 6:return choose(['In Celles loopt Nijn op een getallenlijn. Hij start bij '+a+' en springt '+b+' vooruit. Waar komt hij uit?','Bij het zwembad springt Nijn op een denkbeeldige getallenlijn: van '+a+' nog '+b+' verder. Waar komt hij uit?']);
+ case 7:return choose(['Voor de volgende activiteit bij het Euro Space Center kijkt Julia op een klok. Hoe laat is het?','Bij het huisje wil mama weten hoe laat het is. Kijk op de klok.','Tijdens het uitstapje naar Celles ziet Julia deze klok. Hoe laat is het?','Vlak voor een verzonnen lichtjesspeurtocht kijkt papa op zijn horloge. Hoe laat is het?','Stel dat we gaan zwemmen. Julia kijkt op deze klok. Hoe laat is het?']);
+ case 8:return choose(['Sara en Julia kiezen twee stapeltjes spelkaartjes met samen 20 kaarten. Welke twee passen?','Nijn wil twee zakjes met samen 20 raketsterren. Welke passen?']);
+ case 9:return choose(['In het Euro Space Center ziet Julia '+a+' denkbeeldige rijtjes van '+b+' raketjes. Hoeveel raketjes samen?','Voor oud en nieuw legt mama '+a+' rijtjes met '+b+' lichtjes klaar. Hoeveel lichtjes samen?']);
+ default:return prompt;
+ }
 }
 const jaLanguage=[
 ['Klein','Bij het kasteel is een piepkleine deur. Wat betekent piepklein?','Heel klein','Best groot','Heel zwaar','Piepklein betekent heel erg klein.'],
@@ -5178,14 +5419,14 @@ const jaSpelling=[
 ];
 function jaLanguageQ(r){const [theme,prompt,answer,a,b,help]=r;const canonical={q:prompt,correct:answer,answer,options:[answer,a,b],theme};return {subject:'language',theme,answer,prompt,options:shuffle([answer,a,b]),tip:'Lees de zin nog eens. Welk woord past bij wat er gebeurt?',help,canonical,baseScope:'taal:'+theme,scope:'julia:houyet:taal:'+theme,label:'Taal – '+theme}}
 function jaSpellQ(r){const [category,prompt,answer,a,b,help]=r,cat=juliaSpelling[category];const item=cat.items.find(x=>x[0]===answer)||[answer,prompt,''];return {subject:'spelling',category,answer,prompt,options:shuffle([answer,a,b]),tip:cat.rule,help,item,scope:'julia:spelling:'+category,label:'Spelling – '+cat.name}}
-function jaReadQ(b,r){const [chapter,skill,prompt,answer,a,c,help]=r;return {subject:'reading',chapter,skill,prompt,answer,options:shuffle([answer,a,c]),tip:'Lees het stukje tekst rustig nog een keer. Zoek de aanwijzing.',help,item:r.slice(2),scope:'julia:reading:'+b.title,label:'Begrijpend lezen – '+b.title}}
+function jaReadQ(b,r){const [chapter,skill,prompt,answer,a,c,help]=r;return {subject:'reading',chapter,skill,prompt,answer,options:shuffle([answer,a,c]),tip:r[7]||({0:'Zoek in de tekst waar dit wordt verteld.',1:'Lees de zin met dit woord en de zin eromheen. Wat past daar?',2:'Zoek wat er gebeurt en waarom. Welke twee dingen horen bij elkaar?',3:'Welke aanwijzingen krijg je in de tekst? Denk na wat daaruit volgt.',4:'Denk aan het begin, midden en einde. Waar draait het hele verhaal om?'})[skill]||'Lees het stukje rustig nog een keer.',help,item:r.slice(2),scope:'julia:reading:'+b.title,label:'Begrijpend lezen – '+b.title}}
 function jaFresh(list,make){return shuffle(list).map(make).sort((a,b)=>{const row=q=>{const hist=q.baseScope?{...practiceHistory(q.baseScope),...practiceHistory(q.scope)}:practiceHistory(q.scope);return hist[q.subject==='language'?reviewKey(q.canonical):practiceReadKey({item:q.item})]|| (q.subject==='spelling'?practiceHistory('julia:spelling:-1')[practiceReadKey({item:q.item})]:null)};const x=row(a),y=row(b);return Number(!!y?.wrong)-Number(!!x?.wrong)||Number(!!x)-Number(!!y)||(x?.at||0)-(y?.at||0)})[0]}
 function jaBuild(book){
  const variants=Array.from({length:10},(_,i)=>({i,v:i===0?(jaMathWeight(0,1)>jaMathWeight(0,0)?1:0):i===5?(jaMathWeight(5,1)>jaMathWeight(5,0)?1:0):0}));
  const scores=variants.map(t=>({...t,w:jaMathWeight(t.i,t.v)}));
- const priority=scores.slice().sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,2);
+ const priority=scores.slice().sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,1);
  const used=new Set();
- const math=[...variants,...priority].map(({i,v})=>{let q=jaMathItem(i,v),stamp=x=>x.q+'|'+x.answer+'|'+(x.clock?x.clock.h:'');for(let j=0;j<90&&(used.has(stamp(q))||practiceHistory(q.scope)[reviewKey(q.canonical)]||practiceHistory('rekenen:'+i+':'+v)[reviewKey(q.canonical)]);j++)q=jaMathItem(i,v);used.add(stamp(q));return q});
+ const math=[...variants,{i:7,v:1},...priority].map(({i,v})=>{let q=jaMathItem(i,v),stamp=x=>x.q+'|'+x.answer+'|'+(x.clock?x.clock.h:'');for(let j=0;j<90&&(used.has(stamp(q))||practiceHistory(q.scope)[reviewKey(q.canonical)]||practiceHistory('rekenen:'+i+':'+v)[reviewKey(q.canonical)]);j++)q=jaMathItem(i,v);used.add(stamp(q));return q});
  // Start with a confidence question. Gradually mix the more difficult and familiar skills.
  const language=['Klein','Nodig'].map(t=>jaFresh(jaLanguage.filter(r=>r[0]===t),jaLanguageQ));
  const spelling=[0,1,2].map(i=>jaFresh(jaSpelling.filter(r=>r[0]===i),jaSpellQ));
@@ -5194,45 +5435,107 @@ function jaBuild(book){
  const order=['m','r','m','s','m','r','m','l','m','r','m','s','m','m','r','m','l','m','s','m','r','m'];
  return order.map(k=>groups[k].shift()).filter(Boolean).concat(Object.values(groups).flat());
 }
-function jaStart(){const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
+function jaStart(){const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
 function jaPending(){if(jaRound.pending?.pos!==jaRound.pos)jaRound.pending={pos:jaRound.pos,tries:0,draft:'',help:false,firstGiven:null};return jaRound.pending}
-function jaClockMarkup(clock){const h=(clock.h%12+Number(clock.half)*.5)*30,m=clock.half?180:0;return '<div class="ja-clock" role="img" aria-label="Analoge klok">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return '<b style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%">'+(i+1)+'</b>'}).join('')+'<i class="ja-hand-hour" style="transform:translateX(-50%) rotate('+h+'deg)"></i><i class="ja-hand-minute" style="transform:translateX(-50%) rotate('+m+'deg)"></i><i class="ja-clock-center"></i></div>'}
-function jaReadDetails(q,first){const b=jaBook();return '<details class="ja-reading" open><summary>📖 Lees stukje '+(q.chapter+1)+'</summary><p>'+esc(b.chapters[q.chapter])+'</p></details>'+(q.chapter>0?'<details class="ja-reading"><summary>Lees eerdere stukjes</summary><p>'+esc(b.chapters.slice(0,q.chapter).join('\n\n'))+'</p></details>':'')}
+function jaClockMarkup(clock){const mins=Number.isInteger(clock.m)?clock.m:(clock.half?30:0),h=(clock.h%12+mins/60)*30,m=mins*6;return '<div class="ja-clock" role="img" aria-label="Analoge klok">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return '<b style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%">'+(i+1)+'</b>'}).join('')+'<i class="ja-hand-hour" style="transform:translateX(-50%) rotate('+h+'deg)"></i><i class="ja-hand-minute" style="transform:translateX(-50%) rotate('+m+'deg)"></i><i class="ja-clock-center"></i></div>'}
+function jaRackData(q){
+ if(q.subject!=='math'||q.clock)return null;
+ const mod=juliaRackModel(q.canonical||{q:q.q});
+ if(mod&&Math.max(mod.start,mod.target)>10){
+  const big=Math.max(mod.start,mod.target)>20;
+  const guide=mod.op==='?'?'Begin bij '+mod.start+'. Schuif tot '+mod.target+'. Hoeveel schuif je erbij?':mod.op==='+'?'Begin bij '+mod.start+'. Schuif '+mod.amount+' erbij.':'Begin bij '+mod.start+'. Schuif '+mod.amount+' terug.';
+  return {start:mod.start,big,guide};
+ }
+ if(q.i===4){const m=q.q.match(/^(\d+) tientallen en (\d+) losse/);if(m)return {start:Number(m[1])*10,big:true,guide:'Begin met de tientallen. Schuif de losse kralen erbij.'}}
+ if(q.i===8)return {start:0,big:false,guide:'Probeer twee getallen uit de keuzes. Komen ze samen op 20?'}
+ if(q.i===9&&Number(q.answer)>10){const m=q.q.match(/^(\d+) × (\d+)/);return {start:0,big:Number(q.answer)>20,guide:m?'Tel steeds '+m[2]+' erbij, '+m[1]+' keer.':'Schuif de kralen in groepjes.'}}
+ return null;
+}
+function jaRackStart(model){return model.big?[Math.floor(model.start/10),model.start%10]:[Math.min(10,model.start),Math.max(0,model.start-10)]}
+function jaRackMarkup(q,p){
+ const model=jaRackData(q);if(!model)return '';
+ const counts=Array.isArray(p.rack)&&p.rack.length===2&&p.rack.every(n=>Number.isInteger(n)&&n>=0&&n<=10)?p.rack:jaRackStart(model);
+ return '<div class="ja-rack"><div class="ja-rack-head"><strong>🧮 '+(model.big?'Tientallenrek':'Rekenrek')+'</strong><button type="button" data-ja-retry-lock onclick="jaRackReset()">↺ Opnieuw</button></div><p>'+esc(model.guide)+'</p>'+counts.map((n,r)=>'<div class="ja-rack-row"><small>'+(model.big?(r===0?'Tientallen (10)':'Losse (1)'):'Rij '+(r+1))+'</small><div class="ja-rack-rail" role="group" aria-label="'+(model.big?(r===0?'Tientallen':'Eenheden'):'Rij '+(r+1))+', '+n+' kralen links">'+Array.from({length:10},(_,i)=>'<button data-ja-retry-lock type="button" class="ja-rack-bead '+(i<5?'ja-rack-red':'ja-rack-white')+'" style="left:'+juliaRackLeft(i,n)+'%" aria-label="Kraal '+(i+1)+', schuif '+(i<n?'terug':'naar links')+'" onclick="jaRackTap('+r+','+i+')"></button>').join('')+'</div></div>').join('')+'<small class="ja-rack-note">Tik op de kralen om ze te verschuiven.'+(model.big?' 10 losse kralen zijn samen 1 tiental.':'')+'</small></div>';
+}
+function jaRackTap(r,i){
+ if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;
+ const q=jaRound.questions[jaRound.pos],p=jaPending(),m=jaRackData(q);
+ if(!m)return;
+ if(!p.rack)p.rack=jaRackStart(m);
+ p.rack[r]=i<p.rack[r]?i:i+1;p.rackUsed=true;jaSave();
+ const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);
+}
+function jaRackReset(){
+ if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;
+ const q=jaRound.questions[jaRound.pos],p=jaPending(),m=jaRackData(q);
+ if(!m)return;p.rack=jaRackStart(m);p.rackUsed=true;jaSave();
+ const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);
+}
+let jaRetryTimer=null;
+function jaRetryRemaining(){const p=jaRound?.pending;return p?.tries?Math.max(0,Math.ceil(((p.retryUntil||0)-Date.now())/1000)):0;}
+function jaRetryMarkup(q,p){
+ if(!p.tries)return '';
+ let extra='';
+ if(q.subject==='math'&&!q.clock&&!q.options){
+  const given=Number(p.firstGiven),expected=Number(q.answer),mod=juliaRackModel(q.canonical||{q:q.q});
+  if(mod?.op==='?'&&given===mod.target)extra='Je hebt het eindgetal gekozen. Gevraagd wordt hoeveel erbij moet.';
+  else if(given===10&&expected!==10&&(q.i===2||q.i===3||q.i===6))extra='Je bent bij het tiental gestopt. Er komt nog een stukje.';
+  else if(Number.isFinite(given)&&Number.isFinite(expected))extra=given>expected?'Je antwoord is te groot. Controleer het tellen.':'Je antwoord is te klein. Controleer het tellen.';
+ }
+ if(!extra)extra=q.subject==='reading'?'Dit antwoord past nog niet bij de aanwijzingen in het verhaal.':q.subject==='spelling'?'Kijk nog eens naar de letters en de spellingregel.':q.clock?'Kijk eerst naar de grote wijzer en dan naar de kleine wijzer.':'Kijk nog eens goed naar de vraag.';
+ return '<div class="ja-mistake" role="status"><strong>Bijna, Julia! Je koos: '+esc(p.firstGiven??'')+'</strong><p>'+esc(extra)+'</p><div class="ja-retry-tip"><b>💡 Tip van Nijn</b><p>'+esc(q.tip)+'</p></div><p id="ja-retry-count" class="ja-retry-count">'+(jaRetryRemaining()?'⏳ Nog '+jaRetryRemaining()+' sec nadenken':'✓ Nu mag je een nieuw antwoord kiezen')+'</p></div>';
+}
+function jaRetryRefresh(){
+ clearTimeout(jaRetryTimer);
+ const count=document.querySelector('#ja-retry-count');if(!count)return;
+ const left=jaRetryRemaining();count.textContent=left?'⏳ Nog '+left+' sec nadenken':'✓ Nu mag je een nieuw antwoord kiezen';
+ document.querySelectorAll('[data-ja-retry-lock]').forEach(x=>x.disabled=!!left);
+ if(left)jaRetryTimer=setTimeout(jaRetryRefresh,250);
+}
+function jaReadDetails(q){
+ const b=jaBook(),chapters=jaRound.readingEdition===jaReadingEdition?b.chapters:jaRound.readingEdition===2?jaMiddleChapters[jaBooks.indexOf(b)]:jaLegacyChapters[jaBooks.indexOf(b)];
+ const prior=jaRound.questions.slice(0,jaRound.pos).filter(x=>x.subject==='reading'),same=prior.some(x=>x.chapter===q.chapter),nr=prior.length+1,total=jaRound.questions.filter(x=>x.subject==='reading').length;
+ const state=same?'Zelfde stukje · terugkijken':nr===1?'Begin van dit verhaal':'Vervolg van hetzelfde verhaal';
+ const open=!same||jaPending().help||jaPending().tries;
+ return '<div class="ja-story-label"><small>📖 '+esc(state)+'</small><strong>'+esc(b.title)+'</strong><span>Deel '+(q.chapter+1)+' van '+chapters.length+' · vraag '+nr+' van '+total+'</span></div>'+
+ '<details class="ja-reading" '+(open?'open':'')+'><summary>'+(same?'📖 Eerder gelezen – open om terug te kijken':'📖 Lees deel '+(q.chapter+1))+'</summary><p>'+esc(chapters[q.chapter])+'</p></details>'+
+ (q.chapter>0?'<details class="ja-reading ja-earlier"><summary>↩ Eerdere delen van ditzelfde verhaal</summary>'+chapters.slice(0,q.chapter).map((part,i)=>'<h3>Deel '+(i+1)+'</h3><p>'+esc(part)+'</p>').join('')+'</details>':'');
+}
 function jaRender(){
  if(!jaRound||jaRound.finished)return jaMenu();if(jaRound.pos>=jaRound.questions.length)return jaFinish();
  const q=jaRound.questions[jaRound.pos],p=jaPending(),row=jaRound.answers[jaRound.pos],n=jaRound.answers.length,total=jaRound.questions.length;
  const shown=q.options||null;
- page('🐰 Nijns avontuur',`<div class="ja-shell"><div class="ja-top"><div class="ja-topline"><strong>${n} / ${total}</strong><span>✨ ${n*10} lichtjes</span></div><div class="ja-progress"><i style="width:${100*n/total}%"></i></div><div class="ja-stations">${jaTickets.map((x,i)=>'<span class="'+(n>=Math.ceil((i+1)*total/5)?'earned':'')+'">'+x+'</span>').join('')}</div></div><section class="ja-card"><div class="ja-question-head">${jaNijn()}<strong>${jaSubjects[q.subject]}</strong><span class="ja-speech">${row?'Knap gedaan!':p.tries?'Samen lukt het!':'Jij kunt dit!'}</span></div>${q.subject==='reading'?jaReadDetails(q):''}<h2>${esc(q.prompt)}</h2>${q.clock?jaClockMarkup(q.clock):q.subject==='math'&&q.i!==8?'<div class="ja-sum">'+esc(q.q)+'</div>':''}${row?`<div class="ja-feedback ${row.solved?'':'wrong'}"><strong>${row.solved?'⭐ Goed gedaan!':'⭐ Goed geprobeerd!'}</strong><p>${esc(q.help)}</p></div><button class="ja-main" onclick="jaNext()">${jaRound.pos+1===total?'🎪 Open het megacircus!':'Volgende →'}</button>`:`<div class="ja-answer-area">${shown?'<div class="ja-options">'+shown.map((x,i)=>'<button class="'+(x===p.draft?'chosen':'')+'" onclick="jaPick('+i+')">'+esc(x)+'</button>').join('')+'</div>':'<input id="ja-answer" class="ja-input" inputmode="none" readonly value="'+esc(p.draft)+'" placeholder="Jouw antwoord" aria-label="Jouw antwoord"><div class="ja-pad">'+[1,2,3,4,5,6,7,8,9,0].map(x=>'<button onclick="jaDigit('+x+')">'+x+'</button>').join('')+'<button onclick="jaDigit()">⌫ Wis</button></div>'}${p.help?'<div class="ja-tip"><strong>💡 Nijn helpt</strong><p>'+esc(q.tip)+'</p></div>':''}<p id="ja-feedback" role="status">${p.tries?'Bijna! Probeer nog één keer.':''}</p><button class="ja-main" onclick="jaCheck()">Klaar ✓</button>${!p.help?button('💡 Help mij','jaHint()','ja-help'):''}${p.tries?button('Samen oplossen','jaReveal()','ja-help'):''}</div>`}</section><button class="ja-pause" onclick="jaPause()">⏸ Pauze · later verder</button></div>`,null);
+ page('🐰 Nijns avontuur',`<div class="ja-shell"><div class="ja-top"><div class="ja-topline"><strong>${n} / ${total}</strong><span>✨ ${n*10} lichtjes</span></div><div class="ja-progress"><i style="width:${100*n/total}%"></i></div>${jaPrizeTrack(n,total)}</div><section class="ja-card"><div class="ja-question-head">${jaNijn()}<strong>${jaSubjects[q.subject]}</strong><span class="ja-speech">${row?'Knap gedaan!':p.tries?'Samen lukt het!':'Jij kunt dit!'}</span></div>${q.subject==='reading'?jaReadDetails(q):''}<h2>${esc(q.prompt)}</h2>${q.clock?jaClockMarkup(q.clock):q.subject==='math'&&q.i!==8?'<div class="ja-sum">'+esc(q.q)+'</div>':''}${row?`<div class="ja-feedback ${row.solved?'':'wrong'}"><strong>${row.solved?'⭐ Goed gedaan!':'⭐ Goed geprobeerd!'}</strong>${row.solved?'':'<p>Jouw antwoord: '+esc(row.given)+' · Goed antwoord: '+esc(q.answer)+'</p>'}<p>${esc(q.help)}</p></div><button class="ja-main" onclick="jaNext()">${jaRound.pos+1===total?'🎪 Open het megacircus!':'Volgende →'}</button>`:`<div class="ja-answer-area">${jaRetryMarkup(q,p)}<div id="ja-rack-holder">${jaRackMarkup(q,p)}</div>${shown?'<div class="ja-options">'+shown.map((x,i)=>'<button class="'+(x===p.draft?'chosen':'')+'" data-ja-retry-lock onclick="jaPick('+i+')">'+esc(x)+'</button>').join('')+'</div>':'<input id="ja-answer" class="ja-input" inputmode="none" readonly value="'+esc(p.draft)+'" placeholder="Jouw antwoord" aria-label="Jouw antwoord"><div class="ja-pad">'+[1,2,3,4,5,6,7,8,9,0].map(x=>'<button data-ja-retry-lock onclick="jaDigit('+x+')">'+x+'</button>').join('')+'<button data-ja-retry-lock onclick="jaDigit()">⌫ Wis</button></div>'}${p.help&&!p.tries?'<div class="ja-tip"><strong>💡 Nijn helpt</strong><p>'+esc(q.tip)+'</p></div>':''}<p id="ja-feedback" role="status"></p><button class="ja-main" data-ja-retry-lock onclick="jaCheck()">Klaar ✓</button>${!p.help?button('💡 Help mij','jaHint()','ja-help'):''}${p.tries?'<button class="ja-help" data-ja-retry-lock onclick="jaReveal()">Samen oplossen</button>':''}</div>`}</section><button class="ja-pause" onclick="jaPause()">⏸ Pauze · later verder</button></div>`,null);jaRetryRefresh();
 }
-function jaPick(i){const q=jaRound.questions[jaRound.pos],p=jaPending();if(jaRound.answers[jaRound.pos])return;p.draft=q.options[i];jaSave();document.querySelectorAll('.ja-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
-function jaDigit(n){const p=jaPending();if(jaRound.answers[jaRound.pos])return;p.draft=n===undefined?p.draft.slice(0,-1):(p.draft+n).slice(0,3);jaSave();const f=document.querySelector('#ja-answer');if(f)f.value=p.draft}
+function jaPick(i){const q=jaRound.questions[jaRound.pos],p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=q.options[i];jaSave();document.querySelectorAll('.ja-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
+function jaDigit(n){const p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=n===undefined?p.draft.slice(0,-1):(p.draft+n).slice(0,3);jaSave();const f=document.querySelector('#ja-answer');if(f)f.value=p.draft}
 function jaHint(){if(jaRound.answers[jaRound.pos])return;jaPending().help=true;jaSave();jaRender()}
-function jaPause(){jaSave();home()}
+function jaPause(){clearTimeout(jaRetryTimer);jaSave();home()}
 function jaMark(q,ok,independent){if(q.subject==='math'||q.subject==='language'){if(q.canonical)recordReview(q.scope,q.canonical,ok,independent)}else practiceMark(q.scope,{item:q.item},practiceReadKey,ok)}
 function jaLog(q,given){parentLog(q.label,q.prompt,given,q.answer,'oefenen','Ardennen-avontuur · eerste poging')}
 function jaCheck(){
- if(!jaRound||jaRound.answers[jaRound.pos])return;const p=jaPending(),q=jaRound.questions[jaRound.pos],given=p.draft;
+ if(!jaRound||jaRetryRemaining()||jaRound.answers[jaRound.pos])return;const p=jaPending(),q=jaRound.questions[jaRound.pos],given=p.draft;
  if(given===''){document.querySelector('#ja-feedback').textContent='Kies of vul je antwoord in.';return}
  const solved=q.options?given===q.answer:/^\d+$/.test(given)&&Number(given)===Number(q.answer);
- if(!solved&&p.tries===0){p.firstGiven=given;p.tries=1;p.help=true;p.draft='';if(!jaSave()){document.querySelector('#ja-feedback').textContent='Opslaan lukt niet. Probeer opnieuw.';return}jaLog(q,given);if(q.subject==='math'||q.subject==='language')practiceMark(q.scope,q.canonical,reviewKey,false);else practiceMark(q.scope,{item:q.item},practiceReadKey,false);jaRender();jaNijnMove('ja-hug');return}
+ if(!solved&&p.tries===0){p.firstGiven=given;p.tries=1;p.help=true;p.retryUntil=Date.now()+7000;p.draft='';if(!jaSave()){document.querySelector('#ja-feedback').textContent='Opslaan lukt niet. Probeer opnieuw.';return}jaLog(q,given);if(q.subject==='math'||q.subject==='language')practiceMark(q.scope,q.canonical,reviewKey,false);else practiceMark(q.scope,{item:q.item},practiceReadKey,false);jaRender();jaNijnMove('ja-hug');document.querySelector('.ja-mistake')?.scrollIntoView?.({block:'center',behavior:'smooth'});return}
  jaComplete(solved,given);
 }
-function jaReveal(){if(jaPending().tries&&!jaRound.answers[jaRound.pos])jaComplete(false,'Samen opgelost')}
+function jaReveal(){if(!jaRetryRemaining()&&jaPending().tries&&!jaRound.answers[jaRound.pos])jaComplete(false,'Samen opgelost')}
 function jaComplete(solved,given){
- const q=jaRound.questions[jaRound.pos],p=jaPending(),first=solved&&p.tries===0,independent=first&&!p.help;
- const row={given,firstGiven:p.firstGiven??given,solved,first,independent,help:p.help,tries:p.tries+1,date:Date.now()};
+ const q=jaRound.questions[jaRound.pos],p=jaPending(),first=solved&&p.tries===0,independent=first&&!p.help&&!p.rackUsed;
+ const row={given,firstGiven:p.firstGiven??given,solved,first,independent,help:!!(p.help||p.rackUsed),tries:p.tries+1,date:Date.now()};
  jaRound.answers[jaRound.pos]=row;
  if(!jaSave()){jaRound.answers.pop();document.querySelector('#ja-feedback').textContent='Opslaan lukt niet. Probeer opnieuw.';return}
  jaMark(q,first,independent);rewardAnswer(solved,q.subject);if(solved)praiseSoundPlay(false,q.clock?'clock':'general');jaRender();jaNijnMove('ja-bounce');jaBurst(solved?26:14);
 }
 function jaNijnMove(motion){const el=document.querySelector('.ja-question-head .ja-rabbit');if(el){el.classList.add(motion);setTimeout(()=>el.classList.remove(motion),1300)}}
-function jaNext(){if(!jaRound.answers[jaRound.pos])return;const last=jaRound.pos,p=jaRound.pending;jaRound.pos++;jaRound.pending=null;if(!jaSave()){jaRound.pos=last;jaRound.pending=p;return}const n=jaRound.pos,total=jaRound.questions.length;if(n>=total)return jaFinish();if([1,2,3,4].some(i=>Math.ceil(total*i/5)===n))return jaShow(false,()=>jaRender());jaRender()}
+function jaNext(){if(!jaRound.answers[jaRound.pos])return;const last=jaRound.pos,p=jaRound.pending;jaRound.pos++;jaRound.pending=null;if(!jaSave()){jaRound.pos=last;jaRound.pending=p;return}const n=jaRound.pos,total=jaRound.questions.length;if(n>=total)return jaFinish();if(jaMilestones(total).some(p=>p.at===n))return jaShow(false,()=>jaRender());jaRender()}
 function jaFinish(){
  if(!jaRound)return jaMenu();
  if(!jaRound.finished){
   const summary={};jaRound.questions.forEach((q,i)=>{const a=jaRound.answers[i];if(!a)return;const key=q.subject+'|'+q.label+'|'+(q.v??'');const x=summary[key]??={label:q.label,subject:q.subject,variant:q.v,total:0,correct:0,independent:0,assisted:0,improved:0};x.total++;x.correct+=Number(a.first);x.independent+=Number(a.independent);x.assisted+=Number(a.help);x.improved+=Number(a.solved&&!a.first)});
   const prior=familyRows('julia','results',historyData).some(r=>r.jaId===jaRound.id);
-  if(!prior){const stamp=jaRound.id;const rows=Object.values(summary).map(x=>({...x,mode:'oefenen',timestamp:stamp,date:new Date(stamp).toLocaleDateString('nl-NL'),jaId:stamp,jaEpisode:jaBook().title}));
+  if(!prior){const stamp=jaRound.id;const rows=Object.values(summary).map(x=>({...x,mode:'oefenen',timestamp:stamp,date:new Date(stamp).toLocaleDateString('nl-NL'),jaId:stamp,jaEpisode:jaBook().title,jaReadingEdition:jaRound.readingEdition||1}));
    historyData=familyUniqueRows([...familyRead('julia-results',[]),...historyData,...rows]);
    try{familyWrite('julia-results',historyData)}catch{return alert('De eindscore kon nog niet worden opgeslagen. Probeer opnieuw.')}
    rewards.stars+=30;rewards.rounds++;for(const k of Object.keys(jaSubjects))subjectRewardAdd(k,5,1);saveRewards();familyQueue()
@@ -5241,7 +5544,8 @@ function jaFinish(){
  }
  jaSummary();jaShow(true,()=>{});
 }
-function jaSummary(){page('🏆 Super Julia!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>🏆</span><span>🐹</span></div><h2>Het circus is open!</h2><p>Je hebt ${jaRound.answers.length} uitdagingen gedaan en ${jaRound.answers.length*10} lichtjes verdiend!</p><p>+30 extra sterren ⭐</p><button onclick="jaStart()">🚀 Nieuw avontuur!</button><button onclick="jaShow(true,()=>{})">🎆 Nog eens het megacircus!</button></div><section><h2>Alle vier de vakken gedaan</h2><div class="ja-chips">${Object.values(jaSubjects).map(s=>'<span>'+s+' ✓</span>').join('')}</div><p>Nijn en Koekie zijn trots op jou!</p></section></div>`,'home()')}
+function jaSummary(){page('🏆 Super Julia!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>🏆</span><span>🐹</span></div><h2>Het circus is open!</h2><p>Je hebt ${jaRound.answers.length} uitdagingen gedaan en ${jaRound.answers.length*10} lichtjes verdiend!</p><p>+30 extra sterren ⭐</p><button onclick="jaStart()">🚀 Nieuw avontuur!</button><button onclick="jaShow(true,()=>{})">🎆 Nog eens het megacircus!</button></div><section><h2>🎁 Al jouw prijzen!</h2>${jaPrizeShelf(jaRound.answers.length,jaRound.questions.length)}${button('Bekijk mijn circusverzameling','jaSummaryCollection()','menu-item')}</section><section><h2>Alle vier de vakken gedaan</h2><div class="ja-chips">${Object.values(jaSubjects).map(s=>'<span>'+s+' ✓</span>').join('')}</div><p>Nijn en Koekie zijn trots op jou!</p></section></div>`,'home()')}
+function jaSummaryCollection(){jaCollection('jaSummary()')}
 function jaParentMarkup(){
  const rows=familyRows('julia','results',historyData).filter(r=>r.jaId),rounds=new Map();for(const r of rows){const a=rounds.get(r.jaId)||[];a.push(r);rounds.set(r.jaId,a)}
  const merge=x=>x.reduce((a,r)=>({total:a.total+(r.total||0),correct:a.correct+(r.correct||0),independent:a.independent+(r.independent||0),help:a.help+(r.assisted||0),improved:a.improved+(r.improved||0)}),{total:0,correct:0,independent:0,help:0,improved:0});
@@ -5251,14 +5555,14 @@ function jaParentMarkup(){
 }
 function jaBurst(count){if(jaQuiet||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='ja-mini';box.setAttribute('aria-hidden','true');box.innerHTML=Array.from({length:count},(_,i)=>{const a=i/count*Math.PI*2,r=80+Math.random()*180;return '<span class="ja-spark" style="--x:50%;--y:56%;--size:'+rnd(16,31)+'px;--dx:'+Math.cos(a)*r+'px;--dy:'+Math.sin(a)*r+'px;--rot:'+rnd(-180,180)+'deg">'+['✨','🌟','🎊','💫','⭐'][i%5]+'</span>'}).join('');document.body.append(box);setTimeout(()=>box.remove(),1300)}
 function jaShow(final,done){
- document.querySelector('.ja-celebration')?.remove();const n=jaRound.answers.length,total=jaRound.questions.length,stage=Math.min(5,Math.round(5*n/total));
- const box=document.createElement('div');box.className='ja-celebration'+(jaQuiet?' ja-still':'');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',final?'Megacircus finale':'Feestticket');
+ document.querySelector('.ja-celebration')?.remove();const n=jaRound.answers.length,total=jaRound.questions.length,won=jaMilestones(total).filter(p=>p.at<=n),stage=won.length,prize=won.at(-1)||jaPrizePlan[0],next=jaMilestones(total).find(p=>p.at>n);
+ const box=document.createElement('div');box.className='ja-celebration'+(jaQuiet?' ja-still':'');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',final?'Megacircus finale':'Gewonnen circusprijs');
  const color=['#ffd05e','#70e7ff','#fa8bff','#7dffa0','#ff936c','#fff0a8'];
  const effects=Array.from({length:final?105:38},(_,i)=>'<span class="ja-confetti" style="--x:'+rnd(0,99)+'%;--size:'+rnd(13,28)+'px;--dur:'+rnd(5,12)+'s;--delay:-'+rnd(0,9)+'s;--drift:'+rnd(-100,100)+'px;--c:'+color[i%6]+'">'+['✦','●','★','◆','✿','🎊'][i%6]+'</span>').join('');
  const flies=Array.from({length:final?16:6},(_,i)=>'<span class="ja-fly" style="--y:'+rnd(4,88)+'%;--size:'+rnd(34,88)+'px;--dur:'+rnd(8,16)+'s;--delay:-'+rnd(0,15)+'s">'+(['🎠','🎪','🎡','🎈','🐹','🥳','🦄','🦋','🎆','🎉','🏰','🌟','🎟️','🎊','🪁','✨'][i])+'</span>').join('')+(final?'<span class="ja-fly ja-flying-nijn" style="--y:26%;--size:90px;--dur:11s;--delay:-2s">'+jaNijn()+'</span>':'');
  const bulbs=Array.from({length:32},(_,i)=>'<i class="ja-bulb" style="--a:'+i*360/32+'deg;--c:'+color[i%6]+'"></i>').join('');
- box.innerHTML='<div class="ja-show-back" aria-hidden="true"><div class="ja-rays"></div><div class="ja-wheel">'+bulbs+'</div>'+effects+flies+'</div><div class="ja-show-center"><div class="ja-show-kicker">'+(final?'NIJN & KOEKIE MEGASHOW':'FEESTTICKET '+stage+' VAN 5')+'</div><div class="ja-show-trophy">'+(final?jaNijn()+'🎪':jaTicketIcon(stage))+'</div><h2>'+(final?'JULIA’S MEGACIRCUS!':'HOERA! OPEN!')+'</h2><p>'+(final?'Alle attracties open! '+n*10+' lichtjes en 30 extra sterren!':n*10+' lichtjes verzameld!')+'</p><button id="ja-show-close">'+(final?'Bekijk mijn avontuur':'Verder spelen →')+'</button>'+(final?'<button id="ja-show-new">🚀 Nieuw avontuur</button>':'')+'<button class="ja-quiet" id="ja-quiet" onclick="jaToggleMotion()">'+(jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging')+'</button></div>';
- document.body.append(box);const close=document.querySelector('#ja-show-close');close.onclick=()=>{box.remove();done()};close.focus();const next=document.querySelector('#ja-show-new');if(next)next.onclick=()=>{box.remove();jaStart()};
+ box.innerHTML='<div class="ja-show-back" aria-hidden="true"><div class="ja-rays"></div><div class="ja-wheel">'+bulbs+'</div>'+effects+flies+'</div><div class="ja-show-center"><div class="ja-show-kicker">'+(final?'NIJN & KOEKIE MEGASHOW':'PRIJS '+stage+' VAN '+jaPrizePlan.length+' GEWONNEN!')+'</div><div class="ja-show-trophy">'+(final?jaNijn()+'🏆':prize.icon)+'</div><h2>'+(final?'JULIA’S MEGACIRCUS!':esc(prize.name)+'!')+'</h2><p>'+(final?'Alle zeven prijzen gewonnen! '+n*10+' lichtjes en 30 extra sterren!':esc(prize.action)+'! '+n*10+' lichtjes verzameld!'+(next?'<br><small>Nog '+(next.at-n)+' opdrachten tot '+next.icon+' '+esc(next.name)+'</small>':''))+'</p><button id="ja-show-close">'+(final?'Bekijk mijn avontuur':'Verder spelen →')+'</button>'+(final?'<button id="ja-show-new">🚀 Nieuw avontuur</button>':'')+'<button class="ja-quiet" id="ja-quiet" onclick="jaToggleMotion()">'+(jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging')+'</button></div>';
+ document.body.append(box);const close=document.querySelector('#ja-show-close');close.onclick=()=>{box.remove();done()};close.focus();const nextButton=document.querySelector('#ja-show-new');if(nextButton)nextButton.onclick=()=>{box.remove();jaStart()};
 }
 function jaTicketIcon(stage){return jaTickets[stage-1]||'🎡'}
 
