@@ -291,8 +291,12 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 @media(prefers-reduced-motion:reduce){.hy-celebration *,.hy-mini *{animation:none!important}.hy-confetti,.hy-fly,.hy-mini{display:none!important}.hy-progress i{transition:none}}
 .hy-chart{background:#f2f5fc;border-radius:12px;padding:12px;margin:12px 0}.hy-chart-row{display:grid;grid-template-columns:78px 1fr 30px;align-items:center;gap:7px;margin:9px 0;font-size:14px}.hy-chart-row>div{background:#e2e8f7;height:25px;border-radius:4px;overflow:hidden}.hy-chart-row i{display:block;height:100%;background:#4b6bb7;border-radius:4px}.hy-chart-row b{text-align:right}
 
+
+/* Breuken vrij invullen in de Ardennen-missie. */
+.hy-fraction-entry{margin:12px auto 4px;display:grid;justify-items:center;gap:8px}.hy-fraction-fields{width:min(185px,100%);display:grid;gap:5px;text-align:center}.hy-fraction-fields label{display:grid;gap:4px;color:#2f5e56;font-size:13px;font-weight:800}.hy-fraction-fields .hy-input{font-size:27px!important;text-align:center;width:100%;padding:8px!important;height:51px;line-height:1}.hy-fraction-line{height:3px;background:#31565a;border-radius:4px;margin:3px 0}.hy-fraction-entry p{margin:0;color:#526174;font-size:14px;text-align:center}
+
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.30</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.31</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4165,10 +4169,35 @@ const hyReadingIndex=saraPassages.length;
 const hyReadingRow=r=>r.slice(2);
 saraPassages.push({title:hyTitle,text:hyStory.join('\n\n'),qs:[...hyReadRows,...hyExtraRead].map(hyReadingRow)});
 saraSubjects.reading.topics.push(hyTitle);saraReadingTags.push([...hyReadRows,...hyExtraRead].map(r=>r[1]));
+
+function hyFractionGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+function hyFractionParts(s){const m=String(s).trim().match(/^(\d+)\s*\/\s*(\d+)$/);if(!m)return null;const n=Number(m[1]),d=Number(m[2]);return Number.isSafeInteger(n)&&Number.isSafeInteger(d)&&d>0?{n,d}:null}
+function hyFractionValue(n,d){const g=hyFractionGcd(n,d);return n/g+'/'+d/g}
+function hyFraction(q,n,d,why){
+ const correct=hyFractionValue(n,d),raw=n+'/'+d;
+ return {q,c:correct,options:[],numeric:false,fraction:true,why:why+' '+(raw===correct?'De breuk kan niet verder worden vereenvoudigd.':raw+' vereenvoudig je tot '+correct+'.')};
+}
+function hyPrepareFraction(q){
+ if(!q||q.subject!=='math'||q.fraction)return q;
+ if(q.i!==2&&q.i!==15)return q;
+ let raw=hyFractionParts(q.c);
+ if(!raw&&q.i===2){const m=q.q.match(/In het vakantiehuis is (\d+)\/(\d+) van een puzzel door Sara en (\d+)\/(\d+) door Julia gelegd/);if(m&&m[2]===m[4])raw={n:Number(m[1])+Number(m[3]),d:Number(m[2])}}
+ if(!raw)return q;
+ let prompt=q.q.replace(/\s*Schrijf het aantal stukjes van de \d+\.?$/,'');
+ if(!/vereenvoudig/i.test(prompt))prompt+=' Geef je antwoord als breuk, zo ver mogelijk vereenvoudigd.';
+ const v=hyFraction(prompt,raw.n,raw.d,'Tel de tellers op. De noemer blijft gelijk.');
+ const updated={...q,...v};delete updated.shown;return updated;
+}
+function hyFractionInput(q){
+ const value=hyFractionParts(hyRun.answers[hyRun.pos]?.given||q.fractionFirst||'');
+ return '<div class="hy-fraction-entry"><div class="hy-fraction-fields"><label><span>Teller</span><input id="hy-numerator" class="hy-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" aria-label="Teller" placeholder="?" value="'+(value?value.n:'')+'"></label><div class="hy-fraction-line"></div><label><span>Noemer</span><input id="hy-denominator" class="hy-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" aria-label="Noemer" placeholder="?" value="'+(value?value.d:'')+'"></label></div><p>Schrijf de breuk in de eenvoudigste vorm.</p></div>';
+}
+function hySimplifyPrompt(given){return 'De waarde van '+given+' klopt. De teller en noemer kunnen nog kleiner, terwijl de breuk even groot blijft. Deel ze door hetzelfde getal.'}
+
 const hyMathMake=[
 ()=>{let a=rnd(2,8)*100000+rnd(1,9)*10000+rnd(1,9)*1000;return saraNum('Op een informatiebord staat dat een natuurgebied '+a.toLocaleString('nl-NL')+' m² groot is. Rond af op tienduizendtallen.',Math.round(a/10000)*10000,'Kijk naar het duizendtal; vanaf 5 rond je omhoog.')},
 ()=>{let a=rnd(12,19),b=rnd(12,19);return saraNum('Bij een denkbeeldige kasteeldag zitten er '+a+' pakjes in elk van '+b+' dozen. Hoeveel pakjes zijn dat?',a*b,'Vermenigvuldig '+a+' × '+b+'. Splits bijvoorbeeld het tweede getal.')},
-()=>{let a=rnd(2,6),b=rnd(2,5),d=2*(a+b)+2;return saraNum('In het vakantiehuis is '+a+'/'+d+' van een puzzel door Sara en '+b+'/'+d+' door Julia gelegd. Welk deel samen? Schrijf het aantal stukjes van de '+d+'.',a+b,'De noemers zijn gelijk. Tel de tellers op: '+a+' + '+b+'.')},
+()=>{let a=rnd(2,6),b=rnd(2,5),d=2*(a+b)+2;return hyFraction('In het vakantiehuis is '+a+'/'+d+' van een puzzel door Sara en '+b+'/'+d+' door Julia gelegd. Welk deel samen? Geef je antwoord als breuk, zo ver mogelijk vereenvoudigd.',a+b,d,'De noemers zijn gelijk. Tel de tellers op: '+a+' + '+b+'.')},
 ()=>{let a=rnd(23,87),b=rnd(12,56);return saraNum('Een wandeling bij Houyet bestaat uit '+fmt(a/10)+' km en '+fmt(b/10)+' km. Hoeveel kilometer samen?',fmt((a+b)/10),'Zet de komma’s onder elkaar en tel op.')},
 ()=>{let a=rnd(3,8)*10;return saraNum('Stel: een gezinsuitje kost € '+a+'. Met 20% korting, hoeveel euro korting krijg je?',a/5,'20% is een vijfde. Deel '+a+' door 5.')},
 ()=>{let a=rnd(6,12),b=rnd(3,5);return saraNum('De rechthoekige tuin bij het huisje is '+a+' m lang en '+b+' m breed. Hoeveel vierkante meter is de tuin?',a*b,'Oppervlakte = lengte × breedte.')},
@@ -4181,7 +4210,7 @@ const hyMathMake=[
 ()=>{let a=rnd(12,26),b=rnd(28,44);return {...saraNum('Bekijk het staafdiagram met wandelaars bij een informatiepunt. Hoeveel meer komen er op zondag?',b-a,'Trek zaterdag van zondag af.'),hyChart:[['Zaterdag',a],['Zondag',b]]}} ,
 ()=>hyMathMake[0](),
 ()=>{let a=rnd(120,499),b=rnd(101,199);return saraNum('Stel: souvenirs kosten € '+fmt(a/100)+' en € '+fmt(b/100)+'. Wat betaal je samen?',fmt((a+b)/100),'Zet euro’s onder euro’s en centen onder centen.')},
-()=>{let a=rnd(2,4),b=rnd(1,3);return sq('Sara heeft '+a+'/8 van de chocoladereep, Julia '+b+'/8. Hoeveel is dat samen?',(a+b)+'/8',[(a+b)+'/16',a*b+'/8',(a+b+1)+'/8'].filter(x=>x!==(a+b)+'/8'),'Tel de tellers op; de noemer blijft 8.')},
+()=>{let a=rnd(2,4),b=rnd(1,3);return hyFraction('Sara heeft '+a+'/8 van de chocoladereep, Julia '+b+'/8. Hoeveel is dat samen? Geef je antwoord als breuk, zo ver mogelijk vereenvoudigd.',a+b,8,'Tel de tellers op; de noemer blijft 8.')},
 ()=>{let p=[25,50,75,20,40,60,80][rnd(0,6)];return saraNum('De route is voor '+p+'% voltooid. Schrijf dat deel als kommagetal.',fmt(p/100),'Procent betekent per honderd: deel '+p+' door 100.')},
 ()=>{let a=rnd(3,8),b=[100,200,500][rnd(0,2)];return saraNum('Op de plattegrond van de ruïne is een muur '+a+' cm. De schaal is 1 : '+b+'. Hoeveel meter lang is de muur echt?',a*b/100,'Vermenigvuldig met de schaal en deel door 100 om meters te krijgen.')},
 ()=>{let a=rnd(12,19),b=rnd(42,89);return saraNum('Voor een verzonnen lichtjestocht hangen er '+a+' slingers met elk '+b+' lampjes. Hoeveel lampjes zijn er in totaal?',a*b,'Splits '+a+' in tientallen en eenheden: '+Math.floor(a/10)*10+' × '+b+' + '+a%10+' × '+b+'.')},
@@ -4255,36 +4284,57 @@ const hyTicket=['🎠','🎡','🎪','🎈','🏆'];
 function hyRender(){
  if(!hyRun||hyRun.finished)return hyMenu();
  if(hyRun.pos>=hyRun.questions.length)return hyFinish();
- const q=hyRun.questions[hyRun.pos];hySelected=null;hyLocked=false;
+ let q=hyRun.questions[hyRun.pos];if(!hyRun.answers[hyRun.pos]){const changed=hyPrepareFraction(q);if(changed!==q){q=hyRun.questions[hyRun.pos]=changed;hyStore()}}hySelected=null;hyLocked=false;
  const n=hyRun.answers.length,total=hyRun.questions.length;
  const first=q.subject==='reading'&&!hyRun.questions.slice(0,hyRun.pos).some(x=>x.subject==='reading'&&x.chapter===q.chapter);
- if(!q.numeric&&!q.shown){q.shown=shuffle([q.c,...new Set(q.options.filter(x=>x!==q.c))]);hyStore()}
- page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>✨ ${n*10} lichtjes</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><div class="hy-stations">${hyTicket.map((x,i)=>'<span class="'+(n>=Math.ceil((i+1)*total/5)?'earned':'')+'">'+x+'</span>').join('')}</div></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.subject==='reading'?'<details class="hy-reading" '+(first?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc(srEpisodeChapters()[q.chapter])+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc(srEpisodeChapters().slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
+ if(!q.numeric&&!q.fraction&&!q.shown){q.shown=shuffle([q.c,...new Set(q.options.filter(x=>x!==q.c))]);hyStore()}
+ page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>✨ ${n*10} lichtjes</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><div class="hy-stations">${hyTicket.map((x,i)=>'<span class="'+(n>=Math.ceil((i+1)*total/5)?'earned':'')+'">'+x+'</span>').join('')}</div></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.subject==='reading'?'<details class="hy-reading" '+(first?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc(srEpisodeChapters()[q.chapter])+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc(srEpisodeChapters().slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.fraction?hyFractionInput(q):q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric&&!q.fraction?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
  document.querySelector('#hy-answer')?.addEventListener('keydown',e=>{if(e.key==='Enter')hyCheck()});
+ if(q.fraction){
+  document.querySelector('#hy-numerator')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#hy-denominator')?.focus()});
+  document.querySelector('#hy-denominator')?.addEventListener('keydown',e=>{if(e.key==='Enter')hyCheck()});
+  if(q.fractionFirst&&!hyRun.answers[hyRun.pos])document.querySelector('#hy-feedback').textContent=hySimplifyPrompt(q.fractionFirst);
+ }
  if(hyRun.answers[hyRun.pos])hyFeedback(hyRun.answers[hyRun.pos],false);
 }
 function hyChartMarkup(rows){const max=Math.max(...rows.map(r=>r[1]));return '<div class="hy-chart" role="img" aria-label="Staafdiagram: '+esc(rows.map(r=>r[0]+' '+r[1]).join(', '))+'">'+rows.map(([label,val])=>'<div class="hy-chart-row"><span>'+esc(label)+'</span><div><i style="width:'+100*val/max+'%"></i></div><b>'+val+'</b></div>').join('')+'</div>'}
 function hyChoose(i){if(hyLocked)return;hySelected=i;document.querySelectorAll('.hy-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function hyCheck(){
  if(hyLocked||!hyRun)return;
- const q=hyRun.questions[hyRun.pos],input=document.querySelector('#hy-answer');
- const given=q.numeric?input.value.trim():hySelected===null?'':q.shown[hySelected];
- if(given===''){document.querySelector('#hy-feedback').textContent='Kies of vul eerst een antwoord in.';return}
- const ok=q.numeric?/^[-+]?\d+(?:[,.]\d+)?$/.test(given)&&Number(given.replace(',','.'))===Number(q.c.replace(',','.')):given===q.c;
- const row={given,ok,date:Date.now()};hyRun.answers[hyRun.pos]=row;
- if(!hyStore()){hyRun.answers.pop();document.querySelector('#hy-feedback').textContent='Opslaan lukt niet. Probeer opnieuw.';return}
+ const q=hyRun.questions[hyRun.pos],input=document.querySelector('#hy-answer'),f=document.querySelector('#hy-feedback');
+ let given,solved=false,firstGiven=null;
+ if(q.fraction){
+  const n=document.querySelector('#hy-numerator')?.value.trim()||'',d=document.querySelector('#hy-denominator')?.value.trim()||'';
+  if(!n||!d){f.textContent='Vul de teller én de noemer in.';return}
+  const typed=hyFractionParts(n+'/'+d),expected=hyFractionParts(q.c);
+  if(!typed||!expected){f.textContent='Schrijf hele getallen. De noemer mag niet nul zijn.';return}
+  given=typed.n+'/'+typed.d;solved=typed.n*expected.d===expected.n*typed.d;
+  if(solved&&hyFractionGcd(typed.n,typed.d)!==1){
+   if(!q.fractionFirst)q.fractionFirst=given;
+   if(!hyStore()){f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
+   f.classList.remove('wrong');f.textContent=hySimplifyPrompt(given);return;
+  }
+  firstGiven=q.fractionFirst||null;
+ }else{
+  given=q.numeric?input.value.trim():hySelected===null?'':q.shown[hySelected];
+  if(given===''){f.textContent='Kies of vul eerst een antwoord in.';return}
+  solved=q.numeric?/^[-+]?\d+(?:[,.]\d+)?$/.test(given)&&Number(given.replace(',','.'))===Number(q.c.replace(',','.')):given===q.c;
+ }
+ const ok=solved&&!firstGiven;
+ const row={given,ok,date:Date.now(),...(firstGiven?{firstGiven,solved,improved:solved}: {})};hyRun.answers[hyRun.pos]=row;
+ if(!hyStore()){hyRun.answers.pop();f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
  const logged=q.hyChart?{...q,q:q.q+' ('+q.hyChart.map(r=>r.join(': ')).join(', ')+')'}:q;practiceMark('sara:'+q.subject+':'+q.i,logged,saraPracticeKey,ok);
- if(!ok)saraData.errors.push({topic:saraSubjects[q.subject].name+' – '+saraSubjects[q.subject].topics[q.i],question:logged.q,given,expected:q.c,kind:'oefenen',date:row.date,houyetId:hyRun.id});
- saraData.stars+=ok?2:1;saraSave();
+ if(!ok)saraData.errors.push({topic:saraSubjects[q.subject].name+' – '+saraSubjects[q.subject].topics[q.i],question:logged.q,given:firstGiven||given,expected:q.c,kind:'oefenen',date:row.date,houyetId:hyRun.id,...(firstGiven?{simplification:true,improved:solved}: {})});
+ saraData.stars+=solved?2:1;saraSave();
  hyFeedback(row,true);
 }
 function hyFeedback(row,animate){
- hyLocked=true;const q=hyRun.questions[hyRun.pos],defer=q.subject==='reading'&&q.hardReading;document.querySelector('#hy-answer')?.setAttribute('disabled','');
+ hyLocked=true;const q=hyRun.questions[hyRun.pos],defer=q.subject==='reading'&&q.hardReading;document.querySelector('#hy-answer')?.setAttribute('disabled','');document.querySelector('#hy-numerator')?.setAttribute('disabled','');document.querySelector('#hy-denominator')?.setAttribute('disabled','');
  document.querySelectorAll('.hy-options button').forEach((b,i)=>{b.disabled=true;if(defer){if(q.shown[i]===row.given)b.classList.add('chosen');return}if(q.shown[i]===q.c)b.classList.add('good');else if(q.shown[i]===row.given)b.classList.add('bad')});
- const f=document.querySelector('#hy-feedback');f.classList.toggle('wrong',!defer&&!row.ok);f.textContent=defer?'✨ Antwoord opgeslagen. Je ziet de uitleg na afloop. · +10 lichtjes!':(row.ok?'✨ Fantastisch! ':'🌟 Goed geprobeerd! Het antwoord is '+q.c+'. ')+q.why+' · +10 lichtjes!';
+ const f=document.querySelector('#hy-feedback');f.classList.toggle('wrong',!defer&&!row.ok&&!row.improved);f.textContent=defer?'✨ Antwoord opgeslagen. Je ziet de uitleg na afloop. · +10 lichtjes!':(row.improved?'✨ Goed vereenvoudigd! ':row.ok?'✨ Fantastisch! ':'🌟 Goed geprobeerd! Het antwoord is '+q.c+'. ')+q.why+' · +10 lichtjes!';
  const c=document.querySelector('#hy-check');c.textContent=hyRun.pos+1===hyRun.questions.length?'🎪 Open het megacircus!':'Volgende uitdaging →';c.onclick=hyNext;
  const n=hyRun.answers.length;document.querySelector('.hy-topline strong').textContent='🔍 '+n+'/'+hyRun.questions.length+' uitdagingen';document.querySelector('.hy-topline span').textContent='✨ '+n*10+' lichtjes';document.querySelector('.hy-progress i').style.width=100*n/hyRun.questions.length+'%';document.querySelectorAll('.hy-stations span').forEach((b,i)=>b.classList.toggle('earned',n>=Math.ceil((i+1)*hyRun.questions.length/5)));
- if(animate&&(row.ok||defer))hyBurst(30);
+ if(animate&&(row.ok||row.improved||defer))hyBurst(30);
 }
 function hyPause(){hyStore();home()}
 function hyNext(){
