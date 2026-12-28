@@ -282,7 +282,7 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 .sara-math-tile.sara-status-tested,.sara-detail-score.sara-status-tested{background:#e8effb;border-color:#c4d2ec;color:#294a83}
 .family-home-status{flex-basis:100%;font-size:12px;color:#52637c;text-align:right}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.26</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.27</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -963,7 +963,7 @@ let parentSaveFailed=false;
 function parentLog(topic,question,given,expected,kind,step=''){if(kind==='oefenen')praiseSoundPlay(false,'wrong');parentErrors.push({topic,question,given:String(given),expected:String(expected),kind,step,date:Date.now()});try{localStorage.setItem('julia-parent-errors-v1',JSON.stringify(parentErrors))}catch(e){parentSaveFailed=true}familyQueue()}
 let parentFilter='all',parentDays='7';
 let parentRekEnabled=false;try{parentRekEnabled=localStorage.getItem('julia-parent-rekenrek')==='1'}catch(e){}
-function parentSetRek(on){parentRekEnabled=on;try{localStorage.setItem('julia-parent-rekenrek',on?'1':'0')}catch(e){alert('Instelling kon niet blijvend worden opgeslagen.')}parentView()}
+function parentSetRek(on){familyWrite('julia-parent-rekenrek:syncUpdated',Date.now());familyQueue();parentRekEnabled=on;try{localStorage.setItem('julia-parent-rekenrek',on?'1':'0')}catch(e){alert('Instelling kon niet blijvend worden opgeslagen.')}parentView()}
 
 function parentOpen(){let pin=localStorage.getItem('julia-parent-pin');if(!pin){let a=prompt('Stel een oudercode in (4 tot 8 cijfers).');if(a===null)return;if(!/^\d{4,8}$/.test(a)){alert('Kies 4 tot 8 cijfers.');return}try{localStorage.setItem('julia-parent-pin',a)}catch(e){alert('Code opslaan lukt niet.');return}}else if(prompt('Voer je oudercode in')!==pin){return}parentFilter='all';parentDays='7';parentView()}
 function parentView(){let cutoff=parentDays==='all'?0:Date.now()-Number(parentDays)*86400000;let rows=familyRows('julia','errors',parentErrors).filter(x=>x.date>=cutoff&&(parentFilter==='all'||x.topic.startsWith(parentFilter)));let groups={};rows.forEach(x=>groups[x.topic]=(groups[x.topic]||0)+1);let opts=(values,current)=>values.map(([v,n])=>`<option value="${v}" ${v===current?'selected':''}>${n}</option>`).join('');let recent=rows.slice().reverse();let previous=Object.entries(reviewStore).flatMap(([scope,b])=>Object.values(b).filter(x=>x.errors>0).map(x=>({scope,...x}))).sort((a,b)=>b.errors-a.errors);
@@ -2560,14 +2560,83 @@ function familyMissionProgress(){
   if(!r?.id||r.finished||!Number.isFinite(r.completed)||!Number.isFinite(r.right))return null;
   return {id:r.id,minutes:r.minutes,elapsed:r.elapsed,completed:r.completed,right:r.right,stats:r.stats||{},formats:r.formats||{}};
 }
+function familyMergeSnapshot(old,now){
+ if(!old)return now;
+ const r={...old,...now};
+ const union=(a,b)=>familyUniqueRows([...(a||[]),...(b||[])]);
+ const timed=(a,b)=>{const o={...a};for(const [k,v] of Object.entries(b||{}))if(v&&(!o[k]||Number(v.updated||0)>=Number(o[k].updated||0)))o[k]=v;return o};
+ r.sounds=timed(old.sounds,now.sounds);r.ownVoice=timed(old.ownVoice,now.ownVoice);r.settings=timed(old.settings,now.settings);
+ r.schoolExercises=union(old.schoolExercises,now.schoolExercises);
+ r.practice={...old.practice};
+ for(const [scope,bucket] of Object.entries(now.practice||{})){const x={...r.practice[scope]};for(const [id,v] of Object.entries(bucket||{}))if(v&&(!x[id]||v.at>=x[id].at))x[id]=v;r.practice[scope]=x}
+ for(const name of ['julia','sara']){
+  const a=old[name]||{},b=now[name]||{},p=r[name]={...a,...b};
+  for(const k of ['results','errors','activity'])if(a[k]||b[k])p[k]=union(a[k],b[k]);
+  for(const k of ['stars','rounds'])p[k]=Math.max(a[k]||0,b[k]||0);
+  if(name==='julia'){
+   p.treasures=familyMergeTreasures(a.treasures,b.treasures);
+   p.stickers=(a.stickers||[]).length>(b.stickers||[]).length?a.stickers:b.stickers||[];
+   const x=a.missionProgress,y=b.missionProgress;
+   p.missionProgress=x&&(!y||x.id===y.id&&(x.completed>y.completed||x.completed===y.completed&&x.elapsed>y.elapsed))?x:y||null;
+   if(p.missionProgress&&p.results.some(z=>z.jmId===p.missionProgress.id))p.missionProgress=null;
+   p.subjectRewards={...a.subjectRewards,...b.subjectRewards};for(const [k,v] of Object.entries(a.subjectRewards||{})){const w=b.subjectRewards?.[k];if(w)p.subjectRewards[k]={...v,...w,stars:Math.max(v.stars||0,w.stars||0),rounds:Math.max(v.rounds||0,w.rounds||0)}}
+   p.schoolResume={...a.schoolResume,...b.schoolResume};
+  }else{
+   p.mathEvidence={...a.mathEvidence,...b.mathEvidence};for(const [k,v] of Object.entries(a.mathEvidence||{}))if(v.total>(b.mathEvidence?.[k]?.total||0))p.mathEvidence[k]=v;
+   if(!(b.mathPartial||[]).length&&(p.results||[]).length===(a.results||[]).length)p.mathPartial=a.mathPartial||[];
+  }
+ }
+ return r;
+}
+function familyMergeTreasures(a,b){const m=new Map();for(const x of [...(a||[]),...(b||[])])if(x&&typeof x.id==='string'&&Number.isInteger(x.sticker))m.set(x.id,x);return [...m.values()]}
+function familyRestoreCore(r){
+ const j=r.julia,s=r.sara;
+ const write=(k,v)=>{if(v!==undefined&&familyStable(familyRead(k,null))!==familyStable(v))familyWrite(k,v)};
+ write('sara-g7-v1',{...familyRead('sara-g7-v1',{}),results:s.results,errors:s.errors,stars:s.stars,rounds:s.rounds});Object.assign(saraData,familyRead('sara-g7-v1',{}));
+ write('julia-results',j.results);historyData=j.results;
+ write('julia-parent-errors-v1',j.errors);parentErrors=j.errors;
+ const jr={...familyRead('julia-rewards',rewards),stars:j.stars,rounds:j.rounds,stickers:j.stickers,subjectRewards:j.subjectRewards};write('julia-rewards',jr);Object.assign(rewards,jr);
+ write('sz-practice-history-v1',r.practice);
+  write('julia-activity-v1',j.activity);write('julia-school-resume-v1',j.schoolResume);write(schoolStorageKey,r.schoolExercises);
+  if(typeof szActivity!=='undefined'&&j.activity)szActivity=j.activity;
+  if(typeof szSchoolResume!=='undefined'&&j.schoolResume)szSchoolResume=j.schoolResume;
+ if(j.treasures){write('julia-koekie-treasures-v2',j.treasures);if(typeof jmTreasureBook!=='undefined')jmTreasureBook=j.treasures.slice()}
+}
+const familyExtraSettings=['julia-parent-rekenrek','super-julia-own-voice-settings-v1'];
+function familySettingsSnapshot(){const o={};for(const k of familyExtraSettings){const value=localStorage.getItem(k);if(value!==null)o[k]={value,updated:familyRead(k+':syncUpdated',0)}}return o}
+function familyApplySettings(records){
+ for(const k of familyExtraSettings){const v=records.map(r=>r?.settings?.[k]).filter(x=>x&&typeof x.value==='string').sort((a,b)=>b.updated-a.updated)[0];if(!v)continue;
+ if(localStorage.getItem(k)!==null&&familyRead(k+':syncUpdated',0)>=v.updated)continue;
+ localStorage.setItem(k,v.value);familyWrite(k+':syncUpdated',v.updated);
+ if(k==='julia-parent-rekenrek')parentRekEnabled=v.value==='1';if(k==='super-julia-own-voice-settings-v1'&&typeof jvSettings!=='undefined')try{Object.assign(jvSettings,JSON.parse(v.value))}catch{}
+ }
+}
+function familyVoiceDB(){return new Promise((ok,no)=>{const r=indexedDB.open('super-julia-own-voice-v1',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('recordings'))r.result.createObjectStore('recordings')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Stemopslag geblokkeerd'))})}
+async function familyVoiceSnapshot(){
+ const db=await familyVoiceDB();try{
+ const rows=await new Promise((ok,no)=>{const t=db.transaction('recordings','readonly'),out=[],c=t.objectStore('recordings').openCursor();c.onsuccess=()=>{const v=c.result;if(v){out.push([v.key,v.value]);v.continue()}};t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error)});
+ const o={};for(const [id,b] of rows)if(typeof id==='string'&&b instanceof Blob&&b.size)o[id]={type:b.type,data:familyBase64(new Uint8Array(await b.arrayBuffer())),updated:familyRead('super-julia-voice-stamp:'+id,0)};return o;
+ }finally{db.close()}
+}
+async function familyApplyVoice(records){
+ const all={};for(const x of records)for(const [id,r] of Object.entries(x?.ownVoice||{}))if(r&&(!all[id]||r.updated>all[id].updated))all[id]=r;
+ if(!Object.keys(all).length)return;
+ const db=await familyVoiceDB();try{for(const [id,r] of Object.entries(all)){
+ if(typeof r.data!=='string'||typeof r.type!=='string'||r.data.length>2000000)continue;
+ const old=await new Promise((ok,no)=>{const q=db.transaction('recordings','readonly').objectStore('recordings').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+ if(old&&familyRead('super-julia-voice-stamp:'+id,0)>=r.updated)continue;
+ const b=new Blob([familyDecode64(r.data)],{type:r.type});await new Promise((ok,no)=>{const t=db.transaction('recordings','readwrite');t.objectStore('recordings').put(b,id);t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)});familyWrite('super-julia-voice-stamp:'+id,r.updated);if(typeof jvCache!=='undefined')jvCache.set(id,b);
+ }}finally{db.close()}
+}
+
 function familyLocal(){
   const julia=familyRead('julia-rewards',rewards);
   const sara=familyRead('sara-g7-v1',saraData);
   const practice=familyPracticeLocal(),math=familyMathProgress(practice);
   return {
-    sounds:praiseSoundSnapshot(),
+    sounds:praiseSoundSnapshot(),settings:familySettingsSnapshot(),
     schoolExercises:familyRead(schoolStorageKey,[]),
-    julia:{missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
+    julia:{treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
     sara:{results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
     practice
   };
@@ -2688,12 +2757,7 @@ async function familyReadPackets(settings,key,packets){
     if(r.status!=='fulfilled'){failures++;if(id===settings.device)ownUnreadable=true;continue}
     if(id===settings.device){own=r.value;continue}
     const record={...r.value,_familyDevice:id},previous=known.get(id);
-    // Old app releases can omit fields. Preserve their last successfully read value.
-    if(previous){
-      for(const field of ['sounds','practice','schoolExercises'])if(!Object.hasOwn(record,field)&&Object.hasOwn(previous,field))record[field]=previous[field];
-      for(const [profile,fields] of [['sara',['mathPartial','mathEvidence']],['julia',['activity','schoolResume','subjectRewards','missionProgress']]])
-        for(const field of fields)if(!Object.hasOwn(record[profile],field)&&Object.hasOwn(previous[profile],field))record[profile][field]=previous[profile][field];
-    }
+    if(previous)Object.assign(record,familyMergeSnapshot(previous,record));
     known.set(id,record);
   }
   const remote=[...known.values()].sort((a,b)=>a._familyDevice.localeCompare(b._familyDevice));
@@ -2740,11 +2804,19 @@ async function familySyncCycle(settings,endpoint){
     refresh=received.updated;
     if(received.ownUnreadable)throw Error('Eigen online kopie is niet leesbaar; niets overschreven.');
     if(familyRecoverMissing(received.own))refresh=true;
-    const local=familyLocal();
-    // Keep details an older release did not understand, without treating remote device data as local.
-    if(received.own){
-      for(const field of ['sounds','practice','schoolExercises'])if(!Object.hasOwn(local,field)&&Object.hasOwn(received.own,field))local[field]=received.own[field];
-    }
+    const local=familyMergeSnapshot(received.own,familyLocal());
+    if(received.own){if(familyStable(local)!==familyStable(familyLocal()))refresh=true;familyRestoreCore(local);}
+    familyApplySettings([local,...familyRemotes()]);
+    let voiceWarning=false;
+    try{
+      const voice=await familyVoiceSnapshot();local.ownVoice=local.ownVoice||{};
+      for(const [id,row] of Object.entries(voice)){
+        if(local.ownVoice[id]&&local.ownVoice[id].updated>row.updated)continue;
+        const candidate={...local.ownVoice,[id]:row};
+        try{await familyPack({...local,ownVoice:candidate});local.ownVoice=candidate}catch{voiceWarning=true}
+      }
+    }catch{voiceWarning=true}
+    try{await familyApplyVoice([local,...familyRemotes()])}catch{voiceWarning=true}
     let final=received;
     if(!received.own||familyStable(local)!==familyStable(received.own)){
       const packed=await familyPack(local);
@@ -2758,6 +2830,7 @@ async function familySyncCycle(settings,endpoint){
       familyLastUpload=packed.snapshot;
     }
     familyMessage='Gesynchroniseerd om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+final.count+' gekoppeld'+(final.count===1?' toestel':'e toestellen');
+    if(voiceWarning)familyMessage+=' · Niet alle opnames online; lokaal bewaard.';
     if(final.failures)familyMessage+=' · Niet alle apparaatkopieën konden worden gelezen.';
     if(final.cachedOnly)familyMessage+=' · Eerdere apparaatresultaten lokaal bewaard.';
   }catch(e){
@@ -3606,7 +3679,7 @@ async function szFullBackup(b){b.disabled=true;try{szBackupStatus('Appbestanden 
  const assets=[appFile,'sw.js','data.js','sync-config.js','manifest.json','icon-sara-180.png','icon-180.png','icon-192.png','icon-512.png','audio/julia-goed-antwoord.m4a','audio/sara-goed-antwoord.m4a','audio/julia-klok.wav','audio/klok-tik.wav'];for(const name of assets){const path=name==='data.js'||name==='sync-config.js'?name+'?v=65':name;const r=await fetch(new URL(path,location.href),{cache:'no-store'});if(!r.ok)throw Error('Bestand ontbreekt: '+name);files.push(['app/'+name,new Uint8Array(await r.arrayBuffer())]);}
  const photos=await szBackupEncode(await szBackupPhotos());const created=new Date().toISOString();files.push(['gegevens.json',enc.encode(JSON.stringify({format:'super-zusjes-backup',schema:1,created,local,photos}))]);if(packets)files.push(['cloud-momentopname.json',enc.encode(JSON.stringify(packets))]);files.push(['LEESMIJ.txt',enc.encode('Super Sara v1.0\n'+created+'\n'+cloud+'\nPrivé bewaren. Pak ZIP uit. Publiceer uitsluitend de inhoud van app/ op GitHub. Herstel gegevens.json via Back-up herstellen op het oorspronkelijke toestel. Cloud-momentopname is een archief, geen automatische serverrestore. Andere toestellen kunnen eigen lokale fotos of opnames hebben. Cloudservercode en infrastructuur zijn niet inbegrepen.\n')]);const url=URL.createObjectURL(szZip(files));const a=document.createElement('a');a.href=url;a.download='Super-Sara-volledig-'+created.replace(/[:.]/g,'-')+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);szBackupStatus('ZIP aangeboden. '+cloud+'. Controleer je downloads.');}catch(e){szBackupStatus('Volledige back-up mislukt: '+e.message)}finally{b.disabled=false}}
 
-function szBackupKey(k){return /^(julia-|sara-|sz-|super-zusjes-|oefenapp-)/.test(k)}
+function szBackupKey(k){return /^(julia-|sara-|sz-|super-julia-|super-zusjes-|oefenapp-)/.test(k)}
 function szBackupLocal(){return Object.fromEntries(Object.keys(localStorage).filter(szBackupKey).map(k=>[k,localStorage.getItem(k)]))}
 function szBackupDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('sz-school-photo-drafts',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('drafts'))d.createObjectStore('drafts');if(!d.objectStoreNames.contains('uploads'))d.createObjectStore('uploads',{keyPath:'id'}).createIndex('child','child')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Foto-opslag geblokkeerd'))})}
 async function szBackupPhotos(){const db=await szBackupDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(['drafts','uploads'],'readonly'),out={};for(const name of ['drafts','uploads']){out[name]=[];const r=tx.objectStore(name).openCursor();r.onsuccess=()=>{const c=r.result;if(c){out[name].push([c.key,c.value]);c.continue()}}}tx.oncomplete=()=>resolve(out);tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
@@ -3984,7 +4057,7 @@ async function saraRefreshMathProgress(){
  await familySync();
  if(document.querySelector('.sara-math-menu')){saraMenu('math');if(opened)document.querySelector('.sara-math-menu details').open=true;}
 }
-window.addEventListener('storage',e=>{if(['sara-g7-v1',saraResumeKey,practiceHistoryKey,familyCacheKey].includes(e.key)&&document.querySelector('.sara-math-menu')){refreshSaraParentResults();saraMenu('math')}});
+window.addEventListener('storage',e=>{if(['sara-g7-v1',saraResumeKey,practiceHistoryKey,familyCacheKey].includes(e.key)&&document.querySelector('.sara-math-menu')){refreshSaraParentResults();familyRefreshUI()}});
 function saraVocabulary(){ss='language';si=0;saraTopic(0)}
 function saraIepHome(){
  page('🎯 IEP januari',`<div class="sara-extra-menu">
@@ -4018,7 +4091,7 @@ function saraAloudFinish(){
  page('Goed gelezen, Sara! 🌟',`<section class="rewardhero"><h2>Leesronde klaar!</h2><p>${saved?'Je leesronde is opgeslagen op dit apparaat.':'Je leesronde kon niet worden opgeslagen.'} Er is geen automatische beoordeling van uitspraak of leestempo.</p>${button('Nog een tekst','saraAloudHome()','primary')}${button('Naar home','home()')}</section>`,'saraAloudHome()')
 }
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.39',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.40',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
 new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer'),pad=document.querySelector('.sz-pad');if(!pad)return;const hide=!el||el.hidden||el.style.display==='none'||!!el.closest('[hidden]')||(el.id==='mathinput'&&typeof locked!=='undefined'&&locked);if(pad.hidden!==hide)pad.hidden=hide;}).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});szMobilePad();
