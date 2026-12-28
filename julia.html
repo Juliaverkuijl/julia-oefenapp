@@ -353,7 +353,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .jm-footer .jm-save{width:100%;margin:0;min-height:44px;background:#e5f1e7;color:#235740;text-align:center;font-size:15px}.jm-entry .jm-entry-desc{font-size:clamp(12px,3.8vw,16px);line-height:1.3;margin:7px 0 10px}.jm-entry .jm-saved-note{display:block;margin:7px 0 0;color:#365849}.jm-overview{display:grid;gap:12px}.jm-overview section{margin:0}.jm-summary .jm-stat{padding:9px 0;align-items:center}.jm-summary .jm-stat small{display:block}.jm-summary .jm-active-note{background:#e5f1e7;padding:10px;border-radius:10px;font-size:14px}.jm-summary h2{margin-top:0}.jm-overview details{margin:6px 0}
 
 .jm-finish{position:relative;overflow:hidden}.jm-finish-friends{display:flex;justify-content:center;align-items:center;gap:12px;font-size:43px;line-height:1.25}.jm-finish-friends span{display:inline-block;animation:jm-friend-celebrate .75s ease-in-out 2}.jm-finish-friends span:nth-child(2){animation-delay:.15s}.jm-finish-friends span:nth-child(3){animation-delay:.3s}@keyframes jm-friend-celebrate{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px) rotate(8deg)}}.jm-finish-sticker{border-radius:16px;background:#fff2cf;color:#654719;border:1px solid #edcd82;padding:12px;margin:10px 0;display:grid;justify-items:center;gap:4px}.jm-finish-sticker .jm-sticker-prize{font-size:54px}.jm-finish-sticker small{font-size:14px;color:inherit}.jm-next-time{padding:10px;background:#e6f4eb;color:#235740;border-radius:14px;margin:10px 0}.jm-next-time p{margin:4px 0;font-size:15px}@media(prefers-reduced-motion:reduce){.jm-finish-friends span{animation:none}}
-</style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
+.sz-new-round{border:2px solid #7cc59c;background:#eafaf1;color:#173c2c;margin:12px 0;padding:14px;border-radius:16px}.sz-new-round h2,.sz-reading-batch h2{margin:0 0 8px}.sz-new-round button{width:100%;margin-top:5px}.sz-reading-batch .reading-story{margin:8px 0;text-align:left;width:100%}.sz-reading-batch small{display:block;margin-top:3px}.sara-reading-text p{white-space:pre-line;line-height:1.75}</style><style>#mathstep{display:grid;gap:7px;margin:8px 0;padding:0;background:transparent}.all-step{padding:9px 12px;border-radius:12px;background:#f0ecfc;font-size:16px}.all-step small{display:block;font-size:12px}.waiting-step{background:#f5f5f8;color:#596174}.waiting-step .math-step-sum{font-size:18px}.active-step{border:1px solid #c9bdf1}.active-step #mathinput{margin:5px 0 0;width:100%;min-width:0}.math-game #jumpvisual svg{max-height:105px}.math-game .sumhero{padding:8px}.math-game .sumhero svg{max-height:95px}.math-game .completed-step{padding:6px 10px;margin:4px 0}.math-game .reading{margin:5px 0}@media(max-width:480px){.math-game{padding:12px}.all-step{padding:7px 9px}.math-game .math-step-sum{font-size:21px}}</style><style>.active-step #mathnext{margin-top:8px}.active-step #mathnext button{width:100%;text-align:center}.active-step #mathfeedback:empty{display:none}.active-step #mathinput{margin:8px 0}.active-step .school-tip{margin:6px 0}
 .split-step{min-width:0;padding:12px}
 .split-step h2{margin:4px 0;font-size:19px}
 .split-step .math-step-sum{font-size:clamp(23px,6vw,32px);text-align:center}
@@ -458,7 +458,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
  .jv-settings{background:#f2f8f2;border:1px solid #d5e7d8;border-radius:14px;padding:12px;margin:12px 0}
  .jv-settings h3{margin:0 0 8px;font-size:1rem}.jv-settings p{font-size:.85rem;line-height:1.4;margin:8px 0}.jv-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;line-height:1.3;cursor:pointer;margin:0;color:#24563a}.jv-toggle input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#287c49;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;flex:0 0 22px}.jv-settings .jv-master{font-weight:750;border-bottom:1px solid #d5e7d8;padding-bottom:7px;margin-bottom:4px}.jv-row .jv-toggle{font-size:.86rem;margin-top:3px}.jv-row .jv-toggle:has(input:disabled){opacity:.55}
  </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.33</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.34</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4803,6 +4803,118 @@ async function jvOpen(){
 window.addEventListener('pagehide',()=>{jvCancel();jvStopAudio()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){jvCancel();jvStopAudio();jvRender()}});
 
+
+// Nieuwe oefenrondes: alle bestaande gegevens en verhaal-ID's blijven behouden.
+const szReadingIsSara=activeProfile==='sara';
+const szReadingBank=szReadingIsSara?saraPassages:readingTexts;
+const szOldReadingCount=szReadingBank.length;
+const szReadingBatchScope='sz-reading-batches-v1:'+activeProfile;
+const szReadingOrder=(()=>{const old=Array.from({length:szOldReadingCount},(_,i)=>i).sort((a,b)=>Number(readingTexts[b].group==="Uit de klas")-Number(readingTexts[a].group==="Uit de klas"));return old.slice(0,5).concat(Array.from({length:10},(_,i)=>szOldReadingCount+i),old.slice(5))})();
+const szReadingBatches=Array.from({length:Math.ceil(szReadingOrder.length/5)},(_,n)=>szReadingOrder.slice(n*5,n*5+5));
+let szReadingReviewMode=false;
+function szReadingRows(){return familyRows(activeProfile,'results',szReadingIsSara?saraData.results:historyData).filter(validRound)}
+function szReadingResult(i,rows=szReadingRows()){
+ const label='Begrijpend lezen – '+szReadingBank[i].title;
+ return rows.filter(r=>r.label===label&&r.total>=szReadingBank[i].qs.length&&!r.partial).at(-1);
+}
+function szReadingBatchIndex(){
+ const marks=Object.keys(practiceHistory(szReadingBatchScope)).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<szReadingBatches.length);
+ return Math.max(0,...marks);
+}
+function szReadingCurrent(){
+ const rows=szReadingRows();
+ if(szReadingReviewMode)return szReadingOrder.filter(i=>szReadingResult(i,rows)).sort((a,b)=>{
+  const x=szReadingResult(a,rows),y=szReadingResult(b,rows);
+  return x.correct/x.total-y.correct/y.total||portfolioDate(x)-portfolioDate(y);
+ }).slice(0,5);
+ return szReadingBatches[szReadingBatchIndex()]||szReadingBatches[0];
+}
+function szReadingAdvance(){
+ const batch=szReadingBatchIndex(),rows=szReadingRows();
+ if(!szReadingBatches[batch].every(i=>szReadingResult(i,rows)))return szReadingPage();
+ if(batch+1>=szReadingBatches.length){szReadingReviewMode=true;return szReadingPage();}
+ practiceMark(szReadingBatchScope,{q:'Nieuwe leesronde '+(batch+1)},()=>String(batch+1),true);
+ if(szReadingBatchIndex()===batch){alert('De nieuwe ronde kon niet worden opgeslagen. Probeer het nog eens.');return;}
+ szReadingReviewMode=false;szReadingPage();
+}
+function szReadingOpen(){szReadingReviewMode=false;szReadingPage()}
+function szReadingPick(i){if(szReadingIsSara){ss='reading';saraTopic(i)}else readingMenu(i)}
+function szReadingRecommended(){
+ const rows=szReadingRows(),ids=szReadingCurrent();
+ if(szReadingIsSara){const pending=ids.find(i=>saraResumeAll()['reading:'+i+':oefenen']);if(pending!==undefined)return szReadingPick(pending)}
+ const fresh=ids.filter(i=>!szReadingResult(i,rows));
+ if(!fresh.length&&!szReadingReviewMode)return szReadingPage();
+ const choices=fresh.length?fresh:ids;
+ if(!choices.length)return szReadingPage();
+ if(szReadingIsSara){choices.sort((a,b)=>saraReadingWeight(b)-saraReadingWeight(a));}
+ szReadingPick(choices[0]);
+}
+function szReadingPage(){
+ if(szReadingIsSara)ss='reading';
+ const rows=szReadingRows(),ids=szReadingCurrent(),done=ids.filter(i=>szReadingResult(i,rows)).length;
+ const batch=szReadingBatchIndex(),all=ids.length>0&&done===ids.length;
+ const tiles=ids.map(i=>{const p=szReadingBank[i],r=szReadingResult(i,rows);
+ const saved=szReadingIsSara?saraResumeAll()['reading:'+i+':oefenen']:null;
+ const status=saved?'Verder lezen · '+saved.pos+'/'+saved.items.length:r?'✓ '+r.correct+'/'+r.total+' goed':'Nog te lezen';
+ return button('<strong>'+esc((p.icon||'📖')+' '+p.title)+'</strong><small style="display:block">'+status+'</small>','szReadingPick('+i+')','menu-item reading-story'+(szReadingIsSara?' sara-reading-tile':''));
+ }).join('');
+ const next=all&&!szReadingReviewMode?'<section class="sz-new-round"><h2>🎉 Alle '+ids.length+' verhalen afgerond!</h2>'+button(batch+1<szReadingBatches.length?'➕ Nieuwe verhalen toevoegen':'↻ Verhalen herhalen','szReadingAdvance()','primary')+'</section>':'';
+ page(szReadingIsSara?'📖 Begrijpend lezen':'Begrijpend lezen 📖','<section class="sz-reading-batch"><h2>'+(szReadingReviewMode?'Extra oefenen':'Verhalen · ronde '+(batch+1))+'</h2><p>'+done+' van '+ids.length+' verhalen afgerond</p><progress value="'+done+'" max="'+Math.max(1,ids.length)+'"></progress>'+(!all||szReadingReviewMode?button('📖 Kies een verhaal voor mij','szReadingRecommended()','primary'):'')+tiles+'</section>'+next+(szReadingReviewMode?button('Terug naar mijn verhalen','szReadingOpen()','menu-item'):'')+schoolButton('reading'),'home()');
+}
+function szRoundPanel(action){
+ const h=app.querySelector(':scope > h1');
+ if(!h||app.querySelector('.sz-new-subject'))return;
+ h.insertAdjacentHTML('afterend','<section class="sz-new-round sz-new-subject"><h2>🎉 Alle onderdelen geoefend!</h2>'+button('➕ Nieuwe oefenronde',action,'primary')+'</section>');
+}
+function szResultRows(profile){return familyRows(profile,'results',profile==='sara'?saraData.results:historyData).filter(r=>validRound(r)&&!r.partial)}
+readingTexts.push(...[{"title":"Het kompas van papa","icon":"🧭","group":"Nieuwe verhalen","text":"Papa en Julia wandelen in het bos. Bij een splitsing ziet Julia geen bord. Papa haalt een kompas uit zijn jas. Het wijst naar het noorden. Ze kijken op de kaart. Het huisje ligt aan een pad dat naar het zuiden gaat. Ze lopen de goede kant op. Bij het huisje drinkt Julia warme chocolademelk.","qs":[["Waar zijn Julia en papa?","In het bos","In een winkel","Op school","Dat staat in de eerste zin."],["Wat haalt papa uit zijn jas?","Een kompas","Een sleutel","Een appel","Hij wil de weg vinden."],["Waar ligt hun huisje?","Aan het pad naar het zuiden","Aan het pad naar het noorden","Boven in een boom","Ze lezen de kaart."],["Waarom gebruiken ze een kaart?","Om de weg te vinden","Om te tekenen","Om zich warm te houden","Er staat geen bord bij de splitsing."],["Wat drinkt Julia bij het huisje?","Warme chocolademelk","Water","Thee","Lees de laatste zin."]]},{"title":"De natte hockeytas","icon":"🏑","group":"Nieuwe verhalen","text":"Julia komt thuis na hockey. Haar tas staat in de gang. Sara merkt dat er water onder ligt. In de tas zit een fles met een losse dop. Julia draait de dop dicht. Samen halen ze de spullen uit de tas. Ze hangen de natte sokken te drogen. Morgen is de tas weer droog.","qs":[["Waar staat de tas?","In de gang","In de tuin","Op school","Lees zin twee."],["Waar komt het water vandaan?","Uit de fles","Van de regen","Uit de kraan","De dop zat los."],["Wat doet Julia met de dop?","Ze draait hem dicht","Ze gooit hem weg","Ze maakt hem los","Zo lekt de fles niet meer."],["Wat hangen ze te drogen?","De natte sokken","De jas van papa","Een theedoek","Dat staat aan het eind."],["Wat is het probleem in het verhaal?","De fles lekt in de tas","De hockeytas is kwijt","Sara heeft geen sokken","Water ligt onder de tas."]]},{"title":"Een vogel op bezoek","icon":"🐦","group":"Nieuwe verhalen","text":"Julia en mama hangen een voederhuisje op. Ze strooien er zaadjes in. Eerst komt er geen vogel. Julia blijft naast het huisje staan. Mama vraagt haar om wat verder weg te gaan. Vanuit het raam zien ze even later een mus. De mus pikt een zaadje op en vliegt weg. Julia zwaait naar de mus.","qs":[["Wat hangen ze op?","Een voederhuisje","Een klok","Een lamp","Lees de eerste zin."],["Wat leggen ze erin?","Zaadjes","Steentjes","Blaadjes","De vogel kan die eten."],["Waarom gaat Julia verder weg?","Dan durft de vogel te komen","Ze zoekt haar jas","Het huisje is stuk","Een vogel kan schrikken van mensen dichtbij."],["Welke vogel zien ze?","Een mus","Een uil","Een kip","Lees de zin over het raam."],["Wat doet de mus?","Hij pikt een zaadje op","Hij bouwt een nest","Hij gaat slapen","Dat gebeurt aan het einde."]]},{"title":"De kaart voor oma","icon":"💌","group":"Nieuwe verhalen","text":"Sara maakt een kaart voor oma. Julia wil een bloem tekenen. Ze kiest rood papier en een groene stift. Dan merkt ze dat de stift bijna leeg is. Sara leent haar een andere stift. Julia tekent de steel en drie blaadjes. Mama helpt met het adres op de envelop. Nu kan de kaart op de post.","qs":[["Voor wie is de kaart?","Voor oma","Voor de juf","Voor papa","Dat staat in de eerste zin."],["Wat wil Julia tekenen?","Een bloem","Een hond","Een huis","Lees de tweede zin."],["Wat is bijna leeg?","De groene stift","De envelop","Het potlood","Julia merkt het bij het tekenen."],["Wie leent Julia een stift?","Sara","Mama","Oma","Sara helpt Julia."],["Waarom schrijft mama het adres op?","Dan komt de kaart bij oma aan","Dan wordt de kaart groter","Dan kan Julia verder tekenen","De post heeft het adres nodig."]]},{"title":"Een brug van blokken","icon":"🧱","group":"Nieuwe verhalen","text":"Julia bouwt een brug voor haar speelgoedauto. De eerste brug zakt in als de auto erop rijdt. Papa vraagt of de brug sterker kan. Julia zet twee extra blokken onder de brug. Nu rijdt de auto veilig naar de overkant. Julia maakt er nog een weg bij. Sara bouwt een garage aan het einde van de weg.","qs":[["Voor welk speelgoed bouwt Julia een brug?","Een auto","Een pop","Een trein","Dat staat in zin één."],["Wat gebeurt er met de eerste brug?","Hij zakt in","Hij wordt groter","Hij drijft weg","De auto rijdt erop."],["Hoe maakt Julia de brug sterker?","Met twee extra blokken eronder","Met verf","Met een papiertje","De extra blokken dragen de brug."],["Wat bouwt Sara?","Een garage","Een school","Een boot","Lees de laatste zin."],["Wat leert Julia?","Extra steun maakt een brug sterker","Een auto moet altijd vliegen","Blokken horen nooit op elkaar","De tweede brug blijft staan."]]},{"title":"Het kaartje bij de kassa","icon":"🎟️","group":"Nieuwe verhalen","text":"Julia en Sara gaan met papa naar een museum. Papa koopt kaartjes. Bij de ingang geeft Julia haar kaartje aan een mevrouw. Ze maakt er een gaatje in. Julia wil het kaartje bewaren voor haar plakboek. Papa stopt het in zijn tas. Na het bezoek krijgt Julia het weer terug.","qs":[["Waar gaan ze heen?","Naar een museum","Naar het zwembad","Naar de markt","Lees de eerste zin."],["Wat maakt de mevrouw in het kaartje?","Een gaatje","Een tekening","Een vouw","Ze controleert het kaartje."],["Waarom wil Julia het kaartje bewaren?","Voor haar plakboek","Om te betalen","Om te eten","Julia zegt waarvoor."],["Waar stopt papa het kaartje?","In zijn tas","In zijn schoen","In een prullenbak","Papa bewaart het."],["Wanneer krijgt Julia het terug?","Na het bezoek","Voor het kopen","De volgende week","Lees de laatste zin."]]},{"title":"De vergeten lunch","icon":"🥪","group":"Nieuwe verhalen","text":"Op school wil Noor haar broodtrommel pakken. Ze vindt hem niet in haar tas. Ze vertelt het aan de juf. De juf belt haar vader. Hij ziet de trommel nog op tafel staan. Tijdens de pauze brengt hij hem naar school. Noor bedankt hem en gaat bij haar vrienden zitten.","qs":[["Wat kan Noor niet vinden?","Haar broodtrommel","Haar schrift","Haar jas","Lees de eerste twee zinnen."],["Wie belt de juf?","Noors vader","Noors oma","Noors vriendin","Lees het midden."],["Waar staat de trommel?","Op tafel","In de auto","In de klas","Vader ziet hem thuis."],["Wanneer brengt vader de trommel?","Tijdens de pauze","Midden in de nacht","Na het avondeten","Dat staat bijna aan het eind."],["Waarom bedankt Noor haar vader?","Hij heeft haar lunch gebracht","Hij heeft haar huiswerk gemaakt","Hij heeft een spel gekocht","Hij lost haar probleem op."]]},{"title":"Een schaduw op het plein","icon":"☀️","group":"Nieuwe verhalen","text":"Het is zonnig. Julia tekent met krijt een lijn om Sara's schaduw. Een uur later gaan ze terug naar het plein. Sara staat weer op dezelfde plek. Haar schaduw is nu korter. Julia tekent een tweede lijn. Mama legt uit dat de zon op een andere plek aan de hemel staat. De zusjes vergelijken de lijnen.","qs":[["Waarmee tekent Julia?","Met krijt","Met verf","Met een pen","Lees zin twee."],["Wat tekent ze om?","Sara's schaduw","Een boom","Een fiets","De zon maakt een schaduw."],["Wanneer komen ze terug?","Een uur later","Een dag later","Een week later","Lees zin drie."],["Wat is er veranderd?","De schaduw is korter","De schaduw is rood","Het krijt is weg","Sara staat op dezelfde plek."],["Waardoor verandert de schaduw?","De zon staat anders aan de hemel","Sara heeft andere schoenen","Het plein is groter","Mama legt dit uit."]]},{"title":"Het zachte nest","icon":"🐣","group":"Nieuwe verhalen","text":"Sara ziet een nestje in een struik. Er liggen drie kleine eitjes in. Julia wil dichterbij kijken. Sara vraagt haar om niet aan het nest te komen. Ze lopen rustig achteruit. Even later komt de moedervogel terug. Ze gaat op het nest zitten. Julia kijkt van een afstand en vertelt het aan mama.","qs":[["Waar ligt het nest?","In een struik","In huis","In het gras","Lees de eerste zin."],["Hoeveel eitjes liggen erin?","Drie","Twee","Vier","Tel wat er in de tekst staat."],["Waarom komen ze niet aan het nest?","Om de vogel niet te storen","Omdat het nest te zwaar is","Omdat ze geen eitjes lusten","Wilde dieren hebben rust nodig."],["Wie komt terug?","De moedervogel","Papa","Een kat","Ze gaat op het nest zitten."],["Hoe kijkt Julia aan het einde?","Van een afstand","Met haar ogen dicht","Vanuit de struik","Ze laat de vogel rustig zitten."]]},{"title":"De kleine ruilmarkt","icon":"🧸","group":"Nieuwe verhalen","text":"Op school is een ruilmarkt. Julia neemt een puzzel mee die ze al vaak heeft gemaakt. Noor heeft een boek met dieren. Ze bekijken elkaars spullen. Noor wil graag de puzzel en Julia kiest het boek. Ze spreken af te ruilen. Thuis leest Julia over een zeehond. Ze is blij met haar nieuwe boek.","qs":[["Wat neemt Julia mee?","Een puzzel","Een boek","Een bal","Lees zin twee."],["Wat neemt Noor mee?","Een dierenboek","Een fiets","Een pop","Lees zin drie."],["Wat betekent ruilen?","Jij geeft iets en krijgt iets anders","Je koopt alles met geld","Je gooit iets weg","Julia en Noor wisselen spullen."],["Over welk dier leest Julia thuis?","Een zeehond","Een olifant","Een paard","Lees de voorlaatste zin."],["Waarom is Julia blij?","Ze heeft een nieuw boek om te lezen","Ze heeft twee puzzels","Ze heeft geld gekregen","De ruil is gelukt."]]}]);
+readingHome=szReadingPage;
+const szJuliaRefresh=familyRefreshUI;
+familyRefreshUI=function(){if(!document.hidden&&app.querySelector('.sz-reading-batch')){const y=window.scrollY;szReadingPage();window.scrollTo(0,y)}else szJuliaRefresh()};
+const szJuliaMathEntry=juliaMathEntry;
+juliaMathEntry=function(){
+ szJuliaMathEntry();
+ const gs=jProgress(),ids=adventureBaseGroups.flatMap(x=>x[1]),school=builtinSchoolSets.filter(s=>/^Blok [45] /.test(s.title));
+ if(ids.every(i=>gs[i]?.count>0)&&school.every(s=>schoolGoalStatus(s).count>0))szRoundPanel("szJuliaNewRound('math')");
+};
+const szJuliaLanguageHome=languageHome;
+languageHome=function(){
+ szJuliaLanguageHome();
+ if(lockedSubjects.has('language'))return;
+ const rows=szResultRows('julia');
+ if(THEMES.every(t=>rows.some(r=>String(r.label||'').split(', ').includes(t.name))))szRoundPanel("szJuliaNewRound('language')");
+};
+const szJuliaOriginalSpellingItems=juliaSpelling.map(t=>t.items.slice());
+const szJuliaSpellingHome=juliaSpellingHome;
+juliaSpellingHome=function(){
+ szJuliaSpellingHome();
+ if(lockedSubjects.has('spelling'))return;
+ const rows=szResultRows('julia');
+ if(juliaSpelling.every((t,i)=>rows.some(r=>r.label==='Spelling – '+t.name)||szJuliaOriginalSpellingItems[i].every(item=>practiceHistory('julia:spelling:-1')[practiceReadKey({item})])))szRoundPanel("szJuliaNewRound('spelling')");
+};
+const szJuliaSpellingReserve=[[["eeuw","Honderd jaar is een … .","ee…"],["opnieuw","Ik probeer het … .","opnie…"],["zeeleeuw","De … zwemt in zee.","zeelee…"],["sneeuwpop","We bouwen een … .","snee…pop"],["schreeuwen","Niet zo hard … .","schree…en"],["meeuwen","De … vliegen boven het strand.","mee…en"]],[["bord","Mijn … is leeg.","bor…"],["mand","De hond slaapt in zijn … .","man…"],["blad","Het … valt van de boom.","bla…"],["krant","Oma leest de … .","kran…"],["boot","De … vaart op het water.","boo…"],["pet","Sara draagt een … .","pe…"],["veld","We spelen op het … .","vel…"],["strand","We wandelen op het … .","stran…"]],[["bewegen","Tijdens gym gaan we veel … .","…wegen"],["bedankt","Julia zegt … voor het cadeau.","…dankt"],["gebouw","Het hoge … heeft veel ramen.","…bouw"],["gelezen","Ik heb het boek … .","…lezen"],["verstoppen","We gaan ons … .","…stoppen"],["verhuizen","Onze buren gaan … .","…huizen"],["verdriet","Ze heeft veel … om haar kapotte knuffel.","…driet"],["beloven","Kun je dat …?","…loven"]]];
+function szJuliaNewRound(k){
+ if(k==='math')return jmStart('mix',10);
+ if(k==='language'){
+  if(lockedSubjects.has('language'))return lockedSubjectPage();
+  const pool=THEMES.flatMap((theme,i)=>theme.words.map(([w,d])=>({q:'Welk woord past bij: '+d,correct:w,options:shuffle([w,...shuffle(theme.words.filter(x=>x[0]!==w&&x[1]!==d)).slice(0,2).map(x=>x[0])]),theme:theme.name})));
+  const fresh=pool.filter(q=>!practiceHistory(languageScope(q))[reviewKey(q)]);
+  const missed=THEMES.flatMap((theme,i)=>Object.values(practiceHistory('taal:'+theme.name)).filter(x=>x.wrong&&x.q&&!x.q.picture).map(x=>({...x.q,practiceAgain:true})));
+  const selected=[...new Map([...shuffle(fresh).slice(0,8),...shuffle(missed).slice(0,3)].map(q=>[reviewKey(q),q])).values()];
+  const seen=new Set(selected.map(reviewKey));
+  for(const q of shuffle(pool))if(selected.length<12&&!seen.has(reviewKey(q))){selected.push(q);seen.add(reviewKey(q))}
+  mode='oefenen';languageRestart="szJuliaNewRound('language')";items=shuffle(selected);pos=0;answers=[];question();return;
+ }
+ if(k==='spelling'){
+  if(lockedSubjects.has('spelling'))return lockedSubjectPage();
+  const scope='julia:spelling:-1',hist=practiceHistory(scope);
+  const pool=juliaSpelling.flatMap((category,i)=>szJuliaSpellingReserve[i].map(item=>({item,category})));
+  const plan=practicePlan(scope,shuffle(pool),12,practiceReadKey);
+  juliaSpellingRound={topic:-1,items:plan,scope,pos:0,correct:0,locked:false};juliaSpellingQuestion();
+ }
+}
+// Voeg de nieuwe woorden ook aan de bestaande categorieën toe: oude woorden worden nooit vervangen.
+juliaSpelling.forEach((topic,i)=>topic.items.push(...szJuliaSpellingReserve[i]));
 
 home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.40',{updateViaCache:'none'}).catch(()=>{});
 
