@@ -386,7 +386,29 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 #parent-fouten .julia-error-details{padding:0;margin:6px 0;border:0;background:transparent;box-shadow:none}
 #parent-fouten .julia-error-details>summary{font-size:14px;padding:8px 0;color:#28578b}
 #parent-fouten>label select{padding:7px!important;margin:3px 0 5px!important}
-</style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><style>.jhub{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#213452}.jhub h2{margin:5px 0;font-size:19px}.jhub p{margin:5px 0 11px}.jhub section,.jhub .jgoalBtn{margin:0;padding:14px;border-radius:17px}.jhub .jhero{background:linear-gradient(115deg,#fff,#fff1d2);border:2px solid #efb64d}.jhero h2{font-size:23px;margin-top:8px}.jhero small{font-weight:800;color:#754114}.jhub button{min-height:44px;touch-action:manipulation}.jhub .primary{background:#275dbe;color:white}.jhub .jrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:left;gap:10px;padding:12px;background:white;color:#1b3050;border:1px solid #d5deeb;border-radius:16px;box-shadow:0 2px 3px #2538730c;margin:0}.jhub .jrow strong{font-size:16px}.jhub .jrow small,.jcount small{display:block;color:#495c74;font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.jrow b{color:#2455ad;font-size:14px}.jcicon{display:grid;place-items:center;background:#edf3ff;border-radius:12px;height:38px;font-size:21px}.jhub .jfocus{border:2px solid #3476cf;background:#f3f8ff}.jhub .jgreen{border:1px solid #6ac4a3;background:#effdf6}.jgreen .jcicon{background:#14765d;color:white}.jhub .jgreen small,.jhub .jgreen b,.jhub .jgreen p{color:#116449;font-weight:700}.jhub details{padding:0 10px 9px;font-size:14px;line-height:1.55}.jhub summary{padding:12px 0;font-weight:700;cursor:pointer}.jcount progress{width:100%;accent-color:#14765d}.jg .jpass{background:#effdf6;border:1px solid #6ac4a3}
+</style>
+<style>
+.compact-math{display:grid;gap:10px;min-width:0;color:#25344f}
+.compact-math .jcm-group{display:grid;gap:6px;min-width:0}
+.compact-math .jcm-group h2{font-size:17px;line-height:1.2;margin:0 0 1px;color:#25344f}
+.compact-math .jcm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.compact-math button.jcmt{display:flex;align-items:center;gap:7px;text-align:left;background:#fff;color:#233450;border:1px solid #e6d7e2;border-radius:12px;padding:8px;min-height:51px;height:auto;width:100%;margin:0;box-shadow:0 1px 3px #71465d0b;font-size:clamp(14px,3.8vw,16px);line-height:1.15;overflow-wrap:anywhere;white-space:normal}
+.compact-math button.jcmt strong{min-width:0;font-weight:700;font-size:inherit;line-height:inherit;color:inherit}
+.compact-math .jcmt-icon{display:grid;place-items:center;flex:0 0 25px;height:29px;font-size:20px}
+.compact-math .jcm-mission{margin:0;background:linear-gradient(115deg,#fffdfa,#fff1d2);border:1.5px solid #edba58;border-radius:14px;padding:10px;box-shadow:none}
+.compact-math .jcm-mission h2{font-size:18px;margin:0 0 8px;line-height:1.2}
+.compact-math .jm-times{gap:6px}
+.compact-math .jm-times button,.compact-math .jcm-full{margin:0;min-height:44px;font-size:15px;text-align:center;padding:8px;border-radius:10px;font-weight:700;width:100%}
+.compact-math .jcm-fold{padding:0;margin:0;background:#fff;border:1px solid #e6d7e2;border-radius:12px;box-shadow:none;min-width:0}
+.compact-math .jcm-fold summary{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:45px;padding:9px 11px;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;list-style:none;color:#25344f}
+.compact-math .jcm-fold summary::-webkit-details-marker{display:none}
+.compact-math .jcm-fold summary::after{content:'⌄';font-size:17px;color:#80526c;flex-shrink:0}
+.compact-math .jcm-fold[open] summary::after{transform:rotate(180deg)}
+.compact-math .jcm-fold .jcm-grid{padding:0 8px 8px}
+.compact-math .jcm-rewards button.jcmt{background:#fff8fc;min-height:44px;font-size:14px;box-shadow:none}
+@media(min-width:650px){.compact-math .jcm-group>.jcm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><style>.jhub{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#213452}.jhub h2{margin:5px 0;font-size:19px}.jhub p{margin:5px 0 11px}.jhub section,.jhub .jgoalBtn{margin:0;padding:14px;border-radius:17px}.jhub .jhero{background:linear-gradient(115deg,#fff,#fff1d2);border:2px solid #efb64d}.jhero h2{font-size:23px;margin-top:8px}.jhero small{font-weight:800;color:#754114}.jhub button{min-height:44px;touch-action:manipulation}.jhub .primary{background:#275dbe;color:white}.jhub .jrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:left;gap:10px;padding:12px;background:white;color:#1b3050;border:1px solid #d5deeb;border-radius:16px;box-shadow:0 2px 3px #2538730c;margin:0}.jhub .jrow strong{font-size:16px}.jhub .jrow small,.jcount small{display:block;color:#495c74;font-size:13px;font-weight:500;line-height:1.35;margin-top:4px}.jrow b{color:#2455ad;font-size:14px}.jcicon{display:grid;place-items:center;background:#edf3ff;border-radius:12px;height:38px;font-size:21px}.jhub .jfocus{border:2px solid #3476cf;background:#f3f8ff}.jhub .jgreen{border:1px solid #6ac4a3;background:#effdf6}.jgreen .jcicon{background:#14765d;color:white}.jhub .jgreen small,.jhub .jgreen b,.jhub .jgreen p{color:#116449;font-weight:700}.jhub details{padding:0 10px 9px;font-size:14px;line-height:1.55}.jhub summary{padding:12px 0;font-weight:700;cursor:pointer}.jcount progress{width:100%;accent-color:#14765d}.jg .jpass{background:#effdf6;border:1px solid #6ac4a3}
 
 
 .home-math {
@@ -458,7 +480,7 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
  .jv-settings{background:#f2f8f2;border:1px solid #d5e7d8;border-radius:14px;padding:12px;margin:12px 0}
  .jv-settings h3{margin:0 0 8px;font-size:1rem}.jv-settings p{font-size:.85rem;line-height:1.4;margin:8px 0}.jv-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;line-height:1.3;cursor:pointer;margin:0;color:#24563a}.jv-toggle input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;accent-color:#287c49;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;flex:0 0 22px}.jv-settings .jv-master{font-weight:750;border-bottom:1px solid #d5e7d8;padding-bottom:7px;margin-bottom:4px}.jv-row .jv-toggle{font-size:.86rem;margin-top:3px}.jv-row .jv-toggle:has(input:disabled){opacity:.55}
  </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu)body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.34</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.35</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -624,7 +646,7 @@ function legacyPrizes(refresh=false){
  if(refresh)document.querySelector('#shared-prizes').outerHTML=body;
  else page('Mijn prijzen 🏆',body);
 }
-function languageHome(){if(lockedSubjects.has("language"))return lockedSubjectPage();page('Staal Taal',`${schoolButton('language')}<section><h2>Staal Taal</h2><p>Herhaal Klein of ontdek Nodig.</p><div class="grid">${THEMES.map((x,i)=>button(`${`<span class="tileicon">${themeIcons[i]}</span><strong>${i+1}. ${x.name}</strong><span class="tiledesc">${themeDesc[i]}</span>`}${i===2?'<br><small>Net gehad</small>':i===3?'<br><small>Volgend thema</small>':''}`,`theme(${i})`,`tile tile${i}`)).join('')}</div></section><section class="stack">${button('📝 Gemengde oefentoets','startMixed()','primary')}${button('📊 Mijn voortgang','results()')}</section><small>Eigen oefenmateriaal, geen officiële Staal-toetsen. Andere vakken volgen.</small>`)}function theme(i){t=i;const item=(name,desc,fn)=>button(`<strong>${name}</strong><span class="menu-desc">${desc}</span>`,fn,'menu-item');page(themeIcons[i]+" Thema "+(i+1)+" – "+THEMES[i].name,`<p>${themeDesc[i]}</p><section class="step step-learn"><h2>📖 1. Leren</h2><p>Kijk hoe het werkt.</p>${item('🖼️ Woorden met plaatjes','Bekijk, lees en luister naar de woorden.','learn()')}</section><section class="step step-practice"><h2>✏️ 2. Oefenen</h2><p>Probeer het zelf. Hulp mag!</p>${item('🧩 Plaatjesspel','Kies het juiste plaatje.','pictureGame()')}${item('🎯 Taal oefenen','Beantwoord vragen en krijg uitleg.','start(false,0)')}${item('✏️ Schrijfopdracht','Oefen met woorden en zinnen.','writing()')}</section><section class="step step-test"><h2>🏆 3. Oefentoets</h2><p>Laat zien wat je kunt!</p>${item('📝 Oefentoets A','Test je kennis en krijg na elk antwoord uitleg.','start(true,0)')}${item('📝 Oefentoets B','Test je kennis met andere vragen.','start(true,1)')}</section>`)}const pictures=[['📋','🙋','🎲','🤼','🤝','🚻','🏆','🙈'],['🗺️','🏠','📍','🚦','🚶','↪️','➡️','🚸'],['🥯','🏡','🐜','🔍','🐞','🧂','🧵','🧩','🧙','🔬'],['🎒','💧','📦','📢','✅','🐘','🧸','🤲'],['😋','🧀','🍋','🥨','📖','🥚','😊','🍰'],['😴','💤','👻','⏰','🛋️','🌙','🥱','💭'],['🦄','🙃','😂','❓','🎵','🌈','👀','🖼️'],['👗','🧵','👕','👜','🧥','📣','💃','🏷️']];function speak(i){if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(THEMES[t].words[i].join('. '));juliaHappyVoice(u);speechSynthesis.cancel();speechSynthesis.speak(u)}}function pictureGame(){mode='oefenen';languageRestart='pictureGame()';let ids=[[2,5,6,0],[0,1,3,7],[0,1,3,4,5,8],[0,2,6,3],[1,2,3,6,7],[0,2,3,4,5],[0,2,3,5,7],[0,1,2,3,7]][t];items=shuffle(ids.map(i=>({q:'Welk plaatje past bij '+THEMES[t].words[i][0]+'?',correct:THEMES[t].words[i][0],options:shuffle([i,...shuffle(ids.filter(j=>j!==i)).slice(0,3)]).map(j=>THEMES[t].words[j][0]),picture:true,theme:THEMES[t].name,themeIndex:t})));items=reviewPlan(languageScope(items[0]),items,items.length);pos=0;answers=[];question()}function learn(){page('Woorden ontdekken 🌈',`<section><p>Bekijk de plaatjes en luister naar de woorden.</p>${THEMES[t].words.map(([w,d],i)=>`<div class="wordcard"><div class="pic" aria-hidden="true">${pictures[t][i]}</div><div><b>${esc(w)}</b><p>${esc(d)}</p>${button('🔊 Luister',`speak(${i})`)}</div></div>`).join('')}${button('🎮 Speel het plaatjesspel','pictureGame()','primary')}</section>`, `theme(${t})`)}function writing(){let k='julia-writing-'+t;page('Schrijfopdracht',`<section><p>${esc(THEMES[t].task)}</p><textarea id="draft" rows="7" placeholder="Schrijf hier je antwoord"></textarea><p><small>Laat je antwoord aan papa of mama lezen. Deze opdracht krijgt geen automatisch cijfer.</small></p>${button('Bewaar mijn tekst','saveWriting()','primary')}<p id="saved"></p></section>`,`theme(${t})`);try{document.querySelector('#draft').value=localStorage.getItem(k)||''}catch(e){}}function saveWriting(){try{localStorage.setItem('julia-writing-'+t,document.querySelector('#draft').value);document.querySelector('#saved').textContent='Bewaard!'}catch(e){document.querySelector('#saved').textContent='Opslaan lukt niet in deze browser.'}}function bank(i){let x=THEMES[i];let words=x.words.map(([w,d])=>({q:'Wat betekent '+w+'?',correct:d,options:shuffle([d,...shuffle(x.words.filter(y=>y[0]!==w&&y[1]!==d)).slice(0,2).map(y=>y[1])]),theme:x.name}));let skills=x.questions.map(([q,c,a,b,e])=>({q,correct:c,options:shuffle([c,a,b]),theme:x.name,why:{[a]:e[0],[b]:e[1]}}));return {words,skills}}let languageRestart='start(false,0)';
+function languageHome(){if(lockedSubjects.has("language"))return lockedSubjectPage();page('Staal Taal',`${schoolButton('language')}<section><h2>Staal Taal</h2><p>Herhaal Klein of ontdek Nodig.</p><div class="grid">${THEMES.map((x,i)=>button(`${`<span class="tileicon">${themeIcons[i]}</span><strong>${i+1}. ${x.name}</strong><span class="tiledesc">${themeDesc[i]}</span>`}${i===2?'<br><small>Net gehad</small>':i===3?'<br><small>Volgend thema</small>':''}`,`theme(${i})`,`tile tile${i}`)).join('')}</div></section><section class="stack">${button('📝 Gemengde oefentoets','startMixed()','primary')}</section><small>Eigen oefenmateriaal, geen officiële Staal-toetsen. Andere vakken volgen.</small>`)}function theme(i){t=i;const item=(name,desc,fn)=>button(`<strong>${name}</strong><span class="menu-desc">${desc}</span>`,fn,'menu-item');page(themeIcons[i]+" Thema "+(i+1)+" – "+THEMES[i].name,`<p>${themeDesc[i]}</p><section class="step step-learn"><h2>📖 1. Leren</h2><p>Kijk hoe het werkt.</p>${item('🖼️ Woorden met plaatjes','Bekijk, lees en luister naar de woorden.','learn()')}</section><section class="step step-practice"><h2>✏️ 2. Oefenen</h2><p>Probeer het zelf. Hulp mag!</p>${item('🧩 Plaatjesspel','Kies het juiste plaatje.','pictureGame()')}${item('🎯 Taal oefenen','Beantwoord vragen en krijg uitleg.','start(false,0)')}${item('✏️ Schrijfopdracht','Oefen met woorden en zinnen.','writing()')}</section><section class="step step-test"><h2>🏆 3. Oefentoets</h2><p>Laat zien wat je kunt!</p>${item('📝 Oefentoets A','Test je kennis en krijg na elk antwoord uitleg.','start(true,0)')}${item('📝 Oefentoets B','Test je kennis met andere vragen.','start(true,1)')}</section>`)}const pictures=[['📋','🙋','🎲','🤼','🤝','🚻','🏆','🙈'],['🗺️','🏠','📍','🚦','🚶','↪️','➡️','🚸'],['🥯','🏡','🐜','🔍','🐞','🧂','🧵','🧩','🧙','🔬'],['🎒','💧','📦','📢','✅','🐘','🧸','🤲'],['😋','🧀','🍋','🥨','📖','🥚','😊','🍰'],['😴','💤','👻','⏰','🛋️','🌙','🥱','💭'],['🦄','🙃','😂','❓','🎵','🌈','👀','🖼️'],['👗','🧵','👕','👜','🧥','📣','💃','🏷️']];function speak(i){if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(THEMES[t].words[i].join('. '));juliaHappyVoice(u);speechSynthesis.cancel();speechSynthesis.speak(u)}}function pictureGame(){mode='oefenen';languageRestart='pictureGame()';let ids=[[2,5,6,0],[0,1,3,7],[0,1,3,4,5,8],[0,2,6,3],[1,2,3,6,7],[0,2,3,4,5],[0,2,3,5,7],[0,1,2,3,7]][t];items=shuffle(ids.map(i=>({q:'Welk plaatje past bij '+THEMES[t].words[i][0]+'?',correct:THEMES[t].words[i][0],options:shuffle([i,...shuffle(ids.filter(j=>j!==i)).slice(0,3)]).map(j=>THEMES[t].words[j][0]),picture:true,theme:THEMES[t].name,themeIndex:t})));items=reviewPlan(languageScope(items[0]),items,items.length);pos=0;answers=[];question()}function learn(){page('Woorden ontdekken 🌈',`<section><p>Bekijk de plaatjes en luister naar de woorden.</p>${THEMES[t].words.map(([w,d],i)=>`<div class="wordcard"><div class="pic" aria-hidden="true">${pictures[t][i]}</div><div><b>${esc(w)}</b><p>${esc(d)}</p>${button('🔊 Luister',`speak(${i})`)}</div></div>`).join('')}${button('🎮 Speel het plaatjesspel','pictureGame()','primary')}</section>`, `theme(${t})`)}function writing(){let k='julia-writing-'+t;page('Schrijfopdracht',`<section><p>${esc(THEMES[t].task)}</p><textarea id="draft" rows="7" placeholder="Schrijf hier je antwoord"></textarea><p><small>Laat je antwoord aan papa of mama lezen. Deze opdracht krijgt geen automatisch cijfer.</small></p>${button('Bewaar mijn tekst','saveWriting()','primary')}<p id="saved"></p></section>`,`theme(${t})`);try{document.querySelector('#draft').value=localStorage.getItem(k)||''}catch(e){}}function saveWriting(){try{localStorage.setItem('julia-writing-'+t,document.querySelector('#draft').value);document.querySelector('#saved').textContent='Bewaard!'}catch(e){document.querySelector('#saved').textContent='Opslaan lukt niet in deze browser.'}}function bank(i){let x=THEMES[i];let words=x.words.map(([w,d])=>({q:'Wat betekent '+w+'?',correct:d,options:shuffle([d,...shuffle(x.words.filter(y=>y[0]!==w&&y[1]!==d)).slice(0,2).map(y=>y[1])]),theme:x.name}));let skills=x.questions.map(([q,c,a,b,e])=>({q,correct:c,options:shuffle([c,a,b]),theme:x.name,why:{[a]:e[0],[b]:e[1]}}));return {words,skills}}let languageRestart='start(false,0)';
 function start(test,variant){if(lockedSubjects.has("language"))return lockedSubjectPage();
  const b=bank(t);
  mode=test?'toets':'oefenen';
@@ -972,7 +994,7 @@ function jToday(){
  '<section><h2>🔢 Rekenen '+(math?'✓':'')+'</h2>'+(math?'<p>'+esc(math.title)+' · klaar voor vandaag</p>':'<p>'+esc(g.title)+'</p>'+button(jOpen[g.i]?'Ga verder':'Oefen 5 keer','gardenStart('+g.i+',&quot;today&quot;)','primary'))+button('🎯 Leerdoelen','jGoals(1)')+'</section>'+
  '<section><h2>📖 Lezen '+(read?'✓':'')+'</h2>'+(read?'<p>'+esc(read.label.split(' – ').slice(1).join(' – '))+' · klaar voor vandaag</p>':'<p>'+esc(readingTexts[index].title)+'</p>'+button('Lees en oefen','readingMenu('+index+')','primary'))+'</section></div>')
 }
-function jBack(r){return r.source==='adventure'?'adventureHome()':r.source==='school'?'schoolLessonProgress()':r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
+function jBack(r){return r.source==='compact'?'juliaMathEntry()':r.source==='adventure'?'adventureHome()':r.source==='school'?'schoolLessonProgress()':r.source==='today'?'jToday()':r.source==='goal1'?'jGoals(1)':r.source==='goal0'?'jGoals()':r.source==='games'?'gardenGamesHome()':'gardenHome()'}
 
 function gardenHistory(){
  return familyRows('julia','results',historyData).filter(row=>row.garden&&Number.isInteger(row.garden.lesson));
@@ -1136,7 +1158,7 @@ function gardenStart(lesson,source='route'){
   :lesson===-3?shuffle([2,2,3,3,rnd(2,3)])
   :Array(5).fill(lesson);
  const pools=gardenLessons.map((_,i)=>{const pool=shuffle(gardenPool(i));if(i!==2&&i!==3)return pool;const plan=practicePlan('garden-ten:'+i,pool,order.filter(n=>n===i).length,practicePromptKey);return [...pool.filter(q=>!plan.some(p=>practicePromptKey(p)===practicePromptKey(q))),...plan.reverse()]});
- if(source==='adventure'&&lesson===0){const prev=jProgress()[0].last;const limit=!prev||prev.correct<4?5:10;pools[0]=shuffle(gardenPool(0).filter(q=>q.target<=limit));}
+ if(['adventure','compact'].includes(source)&&lesson===0){const prev=jProgress()[0].last;const limit=!prev||prev.correct<4?5:10;pools[0]=shuffle(gardenPool(0).filter(q=>q.target<=limit));}
  const questions=order.map(i=>{
   const q=pools[i].pop();
   if(lesson===-4){
@@ -1424,7 +1446,7 @@ function gardenNext(){
  jStore(r,true);
  const label=gardenLabel+' – '+(gardenGames[r.lesson]?.title||[...gardenLessons,...jSchool][r.lesson].title);
  const timestamp=Date.now();
- historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson,...(r.source==='adventure'&&r.lesson===0?{basicLimit:Math.max(...r.questions.map(q=>q.target))}:{})},...(r.source==='adventure'?{adventure:missionDate()}: {})});
+ historyData.push({label,mode:'oefenen',correct:r.right,total:r.questions.length,timestamp,date:new Date(timestamp).toLocaleDateString('nl-NL'),garden:{lesson:r.lesson,...(['adventure','compact'].includes(r.source)&&r.lesson===0?{basicLimit:Math.max(...r.questions.map(q=>q.target))}:{})},...(['adventure','compact'].includes(r.source)?{adventure:missionDate()}: {})});
  try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch{}
  familyQueue();
  const back=jBack(r);
@@ -2485,17 +2507,51 @@ function juliaMathProgress(){
  const row=(title,g)=>`<div class="portfolio-row"><div><strong>${esc(title)}</strong><small>${status(g)}</small></div>${g.last?`<b>${g.last.correct}/${g.last.total} goed</b>`:''}</div>`;
  const base=adventureBaseGroups.map(([name,ids])=>`<details><summary>${esc(name)} · ${ids.filter(i=>a.gs[i].done).length}/${ids.length} beheerst</summary>${ids.map(i=>row(a.gs[i].title,a.gs[i])).join('')}</details>`).join('');
  const school=[4,5].map(b=>{const sets=builtinSchoolSets.filter(s=>s.title.startsWith('Blok '+b+' '));return `<details><summary>Blok ${b} · ${sets.filter(s=>schoolGoalStatus(s).done).length}/${sets.length} beheerst</summary>${sets.map(s=>row(s.title.split(' – ')[1]||s.title,schoolGoalStatus(s))).join('')}</details>`}).join('');
- page('📈 Mijn rekenvoortgang',`<div class="jm-overview">${jmProgressMarkup()}<section><h2>Rekenbasis</h2>${base}</section><section><h2>Schoolrekenen</h2>${school}</section>${button('Alle rekendoelen en niveaus','jGoals()','menu-item')}${button('Voortgang alle vakken','learningProgress()','menu-item')}</div>`,'juliaMathEntry()');
+ page('📈 Mijn rekenvoortgang',`<div class="jm-overview">${jmProgressMarkup()}<section><h2>Rekenbasis</h2>${base}</section><section><h2>Schoolrekenen</h2>${school}</section>${button('Alle rekendoelen en niveaus','jGoals()','menu-item')}${button('Voortgang alle vakken','learningProgress()','menu-item')}</div>`,'parentOpen()');
 }
 setInterval(jmTick,1000);
 document.addEventListener('visibilitychange',()=>{jmLast=Date.now();jmSave();});
 window.addEventListener('pagehide',jmSave);
 
 function juliaMathEntry(){
- const a=adventurePlan(),remote=jmProgressData().otherActive.sort((a,b)=>b.completed-a.completed)[0];
- const row=(icon,title,sub,action)=>button(`<span class="jcicon">${icon}</span><span><strong>${title}</strong>${sub?`<div>${sub}</div>`:''}</span><b>›</b>`,action,'jrow');
- const base=adventureBaseGroups.map(([name,ids],i)=>row(['🧩','🔟','➕','➖'][i],name,jSummary(ids.map(id=>a.gs[id])),`juliaBaseMenu(${i})`)).join('');
- page('🔢 Rekenen',`<div class="jhub"><section class="jhero jm-entry"><h2>🐹 Koekies rekenmissie</h2><p class="jm-entry-desc">Sommen, grappige verhalen en spelletjes.</p>${jmState?button('▶ Verdergaan · '+jmState.minutes+' min','jmResume()','primary')+`<small class="jm-saved-note">${jmState.completed} sommen afgerond · ${jmDuration(jmState.elapsed)} geoefend</small>`:(remote?'<small class="jm-saved-note">'+remote.completed+' sommen afgerond · '+jmDuration(remote.elapsed)+' geoefend op ander toestel</small>':'')+jmTimeButtons('mix')}</section> ${row('📈','Mijn rekenvoortgang','','juliaMathProgress()')}${row('🎁','Mijn schatten',jmAllTreasures().length?jmAllTreasures().length+' stickers':'','jmTreasurePage()')}<h2>Rekenbasis</h2>${base}<h2>Schoolrekenen</h2>${row('🎲','Blok 4 – Extra oefenen',schoolBlockSummary(4),'schoolBlock(4)')}${row('✈️','Blok 5 – Extra oefenen',schoolBlockSummary(5),'schoolBlock(5)')}<details><summary>Meer rekenen</summary>${button('Oude rekenavontuur','adventureHome()','menu-item')}${button('Alle rekenonderdelen','mathHome()','menu-item')}${button('Alle schoolbladen',"schoolMenu('math')",'menu-item')}</details></div>`,'home()');
+ mathResumeSave();mathScreen=false;
+ const open=new Set([...app.querySelectorAll('.compact-math details[open]')].map(e=>e.id));
+ const tile=(icon,title,action,style='')=>button(`<span class="jcmt-icon" aria-hidden="true">${icon}</span><strong>${esc(title)}</strong>`,action,'jcmt '+style);
+ const base=[
+  ['🧩','Splitsen tot 10',7],['🌱','Hoeveel moet erbij?',0],
+  ['🔟','Aanvullen tot 10',1],['🕒','Klokkijken',8],
+  ['➕','Plussommen tot 20',11],['➖','Minsommen tot 20',12],
+  ['➕','Optellen via 10',2],['➖','Aftrekken via 10',3]
+ ].map(([icon,title,id])=>tile(icon,title,`gardenStart(${id},&quot;compact&quot;)`)).join('');
+ const blocks=[4,5].map(b=>{
+  const id='jcm-blok-'+b,sets=builtinSchoolSets.filter(r=>r.child==='julia'&&r.subject==='math'&&r.title.startsWith('Blok '+b+' '));
+  return `<details class="jcm-fold" id="${id}" ${open.has(id)?'open':''}><summary><span>${b===4?'🎲':'✈️'} Blok ${b} – Extra oefenen</span></summary><div class="jcm-grid">${sets.map(r=>tile('🎯',r.title.split(' – ')[1]||r.title,`schoolStart('math','${r.id}',true)`)).join('')}</div></details>`;
+ }).join('');
+ const extra=[
+  ['🎯','Doortellen naar tiental','gardenStart(13,&quot;compact&quot;)'],
+  ['📏','Getallenlijn','mathMenu(6)'],
+  ['📦','Tientallen en eenheden','mathMenu(4)'],
+  ['🔢','Rekenen tot 100','mathMenu(5)'],
+  ['✖️','Tafels','mathMenu(9)'],
+  ['🎲','Rekenpuzzels','mathMenu(8)'],
+  ['🕒','Meer klokkijken','mathMenu(7)'],
+  ['⏱️','Temporekenen','tempoMenu()'],
+  ['📝','Verhaalsommen', "iepStart('math')"],
+  ['🌿','Rekentuin','gardenHome()'],
+  ['🧩','Alle sommen','mathHome()'],
+  ['🚀','Rekenavontuur','adventureHome()'],
+  ['📄','Schoolbladen',"schoolMenu('math')"]
+ ];
+ const gs=jProgress(),ids=adventureBaseGroups.flatMap(x=>x[1]),school=builtinSchoolSets.filter(r=>/^Blok [45] /.test(r.title));
+ const newRound=ids.every(i=>gs[i]?.count>0)&&school.every(r=>schoolGoalStatus(r).count>0)?button('➕ Nieuwe oefenronde', "szJuliaNewRound('math')",'jcm-full'):'';
+ page('🔢 Rekenen',`<div class="compact-math">
+  <section class="jm-entry jcm-mission"><h2>🐹 Koekies rekenmissie</h2>${jmState?button('▶ Verder oefenen · '+jmState.minutes+' min','jmResume()','primary jcm-full'):jmTimeButtons('mix')}</section>
+  <div class="jcm-group"><h2>Rekenbasis</h2><div class="jcm-grid">${base}</div></div>
+  <div class="jcm-group"><h2>Schoolrekenen</h2>${blocks}</div>
+  <details class="jcm-fold" id="jcm-extra" ${open.has('jcm-extra')?'open':''}><summary>Andere rekenonderdelen</summary><div class="jcm-grid">${extra.map(([icon,title,action])=>tile(icon,title,action)).join('')}</div></details>
+  ${newRound}
+  <div class="jcm-grid jcm-rewards">${tile('🎁','Mijn schatten','jmTreasurePage()')}${tile('🏆','Mijn prijzen',"subjectPrizes('math')")}</div>
+ </div>`,'home()');
 }
 function juliaBaseMenu(i){const [name,ids]=adventureBaseGroups[i];const a=adventurePlan();if(ids.length===1)return adventureStart(ids[0]);page(name,`<section>${ids.map(id=>button(esc(a.gs[id].title)+jSummary([a.gs[id]]),`adventureStart(${id})`,'menu-item')).join('')}</section>`,'juliaMathEntry()');}
 
@@ -2514,8 +2570,6 @@ function home(){
  ${subjectCard('✏️','Spelling','Woorden oefenen','juliaSpellingHome()','subject-spelling')}
  </nav>
  ${button('🏆 Mijn prijzen','prizes()','home-progress')}
- ${button('🎮 Meer oefenen ›','juliaMore()','home-progress')}
- ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
  <div class="home-footer">${familyHomeStatus()}${button('🔒 Voor ouders','parentOpen()')}</div></div>`,null);return;
  }
  const subjects=isSara
@@ -2561,7 +2615,7 @@ parentView=function(){
   const name=isSara?'Sara':'Julia';
   page('🔒 Ouderoverzicht · '+name,`<div class="parent-dashboard" data-profile="${parentProfile}">
     ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
-    ${button('🎯 Leerdoelen · voortgang','jGoals(2)','jgoalBtn')}${portfolioMarkup()}
+    ${button('🎯 Leerdoelen · voortgang','jGoals(2)','jgoalBtn')}${!isSara?`<details class="parent-panel" id="parent-progress-extra"><summary>Voortgang en extra oefeningen</summary><div class="stack">${button('📈 Rekenvoortgang','juliaMathProgress()')}${button('📊 Voortgang alle vakken','learningProgress()')}${button('🎮 Meer oefenen','juliaMore()')}</div></details>`:''}${portfolioMarkup()}
     ${isSara?saraParentView():juliaParentView()}
     ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()+adventureParentMarkup()+jmParentMarkup()}
     <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. De missie en mix oefenen de basis. De oefentoets bevat ook vragen uit de klas. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Leerdoelen</b> · Getallenlijn, splitsen, rekenen tot 20, tientallen, groepjes, wegen en tijd. Elke ronde telt alleen mee bij het gekozen doel. Vrij oefenen bevat ook extra stof.</p><p><b>Uit de weekberichten</b> · Luchtwoord, plankwoord (geen g tussen n en k), aai, ooi en oei (je hoort j en schrijft i), klankgroepenwoord en het thema Klein. De woordenlijst is nog niet meegeleverd.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
@@ -2729,7 +2783,16 @@ if(typeof window.addEventListener==='function'){window.addEventListener('pagehid
 // Portfolio reuses the stored, completed round results for each child.
 let portfolioFilters={julia:{days:'all',subject:'all',mode:'all'},sara:{days:'all',subject:'all',mode:'all'}};
 function portfolioDate(row){if(!row)return 0;if(Number.isFinite(row.timestamp))return row.timestamp;let m=String(row.date||'').match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0}
-function portfolioSubject(row){let prefix=String(row.label||'').split(' – ')[0];return ['Rekenen','Taal','Spelling','Begrijpend lezen','Natuur'].includes(prefix)?prefix:'Taal'}
+function portfolioSubject(row){
+ const label=String(row.label||'').trim();
+ if(row.garden||row.jmId||row.jmSkills||/^Rekenen(?:$|\s*[·–—:-])/i.test(label)||/^Rekentuin(?:$|\s*[·–—:-])/i.test(label)||/^School\s*[·–—:-]\s*Blok [45](?:\b|$)/i.test(label)||/^IEP-oefentoets\s*[·–—:-]\s*Rekenen/i.test(label))return 'Rekenen';
+ if(/^IEP-oefentoets\s*[·–—:-]\s*Begrijpend lezen/i.test(label))return 'Begrijpend lezen';
+ if(/^IEP-oefentoets\s*[·–—:-]\s*Spelling/i.test(label))return 'Spelling';
+ if(/^Mix & Match$|^Mijn missie(?:$|\s*[·–—:-])/i.test(label))return 'Gemengd';
+ const prefix=label.split(/\s+[·–—]\s+/)[0];
+ return ['Rekenen','Taal','Spelling','Begrijpend lezen','Natuur'].includes(prefix)?prefix:'Taal';
+}
+function juliaPortfolioTopic(row){const label=String(row.label||'Oefening'),subject=portfolioSubject(row);if(subject==='Rekenen'&&/^Rekenen\s*·\s*Rekentuin/i.test(label))return label.replace(/^Rekenen\s*·\s*/i,'');return label.replace(new RegExp('^'+subject+'\\s*[·–—:-]\\s*','i'),'');}
 function portfolioLevel(row,profile=parentProfile){if(portfolioSubject(row)!=='Rekenen'||profile!=='julia')return '';let name=String(row.label||'').split(' – ')[1],i=mathTopics.findIndex(t=>t[1]===name);if(![0,2,3,5].includes(i))return '';if(!Number.isInteger(row.variant))return 'Niveau niet vastgelegd';return i===0?['Tot 10','Tot 20'][row.variant]||'':i===5?['Optellen tot 100','Aftrekken tot 100'][row.variant]||'':['Via 10','Via 20','Via 30–90'][row.variant]||''}
 function portfolioMode(row){return row.mode==='toets'?'Oefentoets':row.mode==='oefenen'?'Oefenen':String(row.mode||'Onbekend')}
 function portfolioPct(row){return Math.round(100*row.correct/row.total)}
@@ -2778,11 +2841,11 @@ function learningProgress(){
  const isSara=activeProfile==='sara';
  const subjects=isSara
   ? Object.values(saraSubjects).map(({name,icon})=>[name,icon])
-  : [['Rekenen','🔢'],['Taal','📚'],['Begrijpend lezen','📖'],['Spelling','✏️']];
+  : [['Rekenen','🔢'],['Taal','📚'],['Begrijpend lezen','📖'],['Spelling','✏️'],['Gemengd','🎲']];
  const rows=familyRows(activeProfile,'results',isSara?saraData.results:historyData).filter(validRound);
  const cards=subjects.map(([subject,icon])=>{
   const rounds=rows.filter(row=>portfolioSubject(row)===subject);
-  const title=subject==='Taal'&&!isSara?'Staal Taal':subject;
+  const title=subject==='Taal'&&!isSara?'Staal Taal':subject;if(subject==='Gemengd'&&!rounds.length)return '';
   if(!rounds.length)return `<section class="learning-progress"><h2>${icon} ${title}</h2><p>Nog geen ronde afgerond.</p></section>`;
 
   const byExercise=new Map();
@@ -2800,7 +2863,7 @@ function learningProgress(){
    <details>
     <summary>Bekijk per onderdeel (${rounds.length} ${rounds.length===1?'ronde':'rondes'})</summary>
     ${scores.map(({latest,previous,level})=>{
-     const topic=String(latest.label||'Oefening').replace(subject+' – ','');
+     const topic=juliaPortfolioTopic(latest);
      return `<div class="portfolio-row">
       <div><strong>${esc(topic)}</strong><small>${esc(portfolioMode(latest))}${level?' · '+esc(level):''}<br>${esc(portfolioDateLabel(latest))}</small></div>
       <div class="portfolio-score"><b>${latest.correct}/${latest.total} goed</b>
@@ -2811,7 +2874,7 @@ function learningProgress(){
   </section>`;
  }).join('');
  const name=isSara?'Sara':'Julia';
- page('Mijn voortgang 📈',`<div id="learning-progress" aria-label="Oefenresultaten van ${name}">${button('📚 Blokstof en lessen','schoolLessonProgress()','primary')}${cards}</div>`);
+ page('Mijn voortgang 📈',`<div id="learning-progress" aria-label="Oefenresultaten van ${name}">${button('📚 Blokstof en lessen','schoolLessonProgress()','primary')}${cards}</div>`,activeProfile==='julia'?'parentOpen()':'home()');
 }
 function portfolioMarkup(){
  const f=portfolioFilters[parentProfile], source=familyRows(parentProfile,'results',parentProfile==='sara'?saraData.results:historyData);
@@ -2830,7 +2893,7 @@ function portfolioMarkup(){
    const latestGroup=groups[0], latest=latestGroup[latestGroup.length-1];
    const count=groups.reduce((total,group)=>total+group.length,0);
    const tests=groups.reduce((total,group)=>total+(group[0].mode==='toets'?group.length:0),0);
-   const topics=groups.map(group=>{let last=group[group.length-1],first=group[0],delta=portfolioPct(last)-portfolioPct(first),label=delta>0?'+'+delta:delta<0?'−'+Math.abs(delta):'0',level=portfolioLevel(last);return `<details class="portfolio-group"><summary><span><b>${esc((last.label||'Oefening').replace(subject+' – ',''))}</b><small>${esc(portfolioMode(last))}${level?' · '+esc(level):''} · ${group.length} ronde${group.length===1?'':'s'}</small></span><span class="portfolio-score"><b>${portfolioPct(last)}%</b><small>${group.length>1?label+' pp':'Laatste score'}</small></span></summary>${portfolioChart(group)}<p class="portfolio-muted">${group.length>1?'Eerste '+portfolioPct(first)+'% → laatste '+portfolioPct(last)+'% · '+label+' procentpunt':'Laatste score: '+last.correct+' van '+last.total+' goed'}${level==='Niveau niet vastgelegd'?'. Historische resultaten kunnen verschillende niveaus bevatten.':''}</p></details>`}).join('');
+   const topics=groups.map(group=>{let last=group[group.length-1],first=group[0],delta=portfolioPct(last)-portfolioPct(first),label=delta>0?'+'+delta:delta<0?'−'+Math.abs(delta):'0',level=portfolioLevel(last);return `<details class="portfolio-group"><summary><span><b>${esc(juliaPortfolioTopic(last))}</b><small>${esc(portfolioMode(last))}${level?' · '+esc(level):''} · ${group.length} ronde${group.length===1?'':'s'}</small></span><span class="portfolio-score"><b>${portfolioPct(last)}%</b><small>${group.length>1?label+' pp':'Laatste score'}</small></span></summary>${portfolioChart(group)}<p class="portfolio-muted">${group.length>1?'Eerste '+portfolioPct(first)+'% → laatste '+portfolioPct(last)+'% · '+label+' procentpunt':'Laatste score: '+last.correct+' van '+last.total+' goed'}${level==='Niveau niet vastgelegd'?'. Historische resultaten kunnen verschillende niveaus bevatten.':''}</p></details>`}).join('');
    return `<details class="portfolio-subject" ${f.subject===subject?'open':''}>
      <summary><span><b>${esc(subject)}</b><small>${count} ronde${count===1?'':'s'} · ${tests} oefentoets${tests===1?'':'en'}</small></span><span class="portfolio-score"><b>${portfolioPct(latest)}%</b><small>Laatste score</small></span></summary>
      <div class="portfolio-subject-topics">${topics}</div>
@@ -3816,7 +3879,7 @@ function schoolButton(subject){
 }
 function schoolBack(subject){
  if(activeProfile==='sara')return `saraMenu('${subject}')`;
- return {math:'mathHome()',language:'languageHome()',reading:'readingHome()',spelling:'juliaSpellingHome()'}[subject];
+ return {math:'juliaMathEntry()',language:'languageHome()',reading:'readingHome()',spelling:'juliaSpellingHome()'}[subject];
 }
 function schoolMenu(subject){if(lockedSubjects.has(subject))return lockedSubjectPage();
  const sets=schoolRecords().filter(set=>set.child===activeProfile&&set.subject===subject);
@@ -4019,7 +4082,7 @@ function schoolQuestion(){
 
  ${rack?juliaRackMarkup(model,q.jrRows,'school'):set.subject==='math'&&set.child==='julia'?tipMarkup(szSchoolSteps(set,q)):set.contextMath&&q.tip?tipMarkup(q.tip):''}
  <p id="school-feedback" role="status"></p><button class="primary" id="school-check">Controleer mijn antwoord</button>
- </form></section>`,schoolRound.adventure?'adventureHome()':schoolBack(set.subject));
+ </form></section>`,schoolRound.adventure?'juliaMathEntry()':schoolBack(set.subject));
 }
 function schoolCheck(event){
  event.preventDefault();
@@ -4066,7 +4129,7 @@ function schoolNext(){
  }
  familyQueue();
  const prize=set.child==='julia'?rewardRound(label,correct,set.questions.length,set.subject):'';
- page('Resultaat',`${prize}<section><h2>${correct} van ${set.questions.length} goed</h2>${round.adventure?button('Verder met mijn rekenavontuur','adventureHome()','primary'):button('Nieuwe ronde',round.restart,'primary')}</section>`,round.adventure?'adventureHome()':schoolBack(set.subject));
+ page('Resultaat',`${prize}<section><h2>${correct} van ${set.questions.length} goed</h2>${round.adventure?button('Verder rekenen','juliaMathEntry()','primary'):button('Nieuwe ronde',round.restart,'primary')}</section>`,round.adventure?'juliaMathEntry()':schoolBack(set.subject));
 }
 
 const juliaSpelling=[
@@ -4529,7 +4592,7 @@ function adventureSchoolSets(){return schoolRecords().filter(s=>s.child===active
 const adventureBaseGroups=[['Splitsen tot 10',[0,7]],['Aanvullen tot 10',[1]],['Plussommen tot 20',[11,2]],['Minsommen tot 20',[12,3]]];
 function adventurePlan(){
  const gs=jProgress(),day=missionDate(),rows=gardenHistory().filter(r=>r.adventure===day),done=rows.length+historyData.filter(r=>r.adventureSchool===day).length;
- const open=Object.values(jOpen).filter(r=>r&&r.source==='adventure'&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
+ const open=Object.values(jOpen).filter(r=>r&&['adventure','compact'].includes(r.source)&&r.questions?.[r.index]).sort((a,b)=>b.at-a.at)[0];
  const ids=adventureBaseGroups.flatMap(x=>x[1]);
  const next=open?.lesson??ids.slice().sort((i,j)=>{const x=gs[i],y=gs[j];return (portfolioDate(x.last)-portfolioDate(y.last))||Number(x.done)-Number(y.done)})[0];
  return {gs,rows,done,next,open};
@@ -4871,12 +4934,6 @@ readingTexts.push(...[{"title":"Het kompas van papa","icon":"🧭","group":"Nieu
 readingHome=szReadingPage;
 const szJuliaRefresh=familyRefreshUI;
 familyRefreshUI=function(){if(!document.hidden&&app.querySelector('.sz-reading-batch')){const y=window.scrollY;szReadingPage();window.scrollTo(0,y)}else szJuliaRefresh()};
-const szJuliaMathEntry=juliaMathEntry;
-juliaMathEntry=function(){
- szJuliaMathEntry();
- const gs=jProgress(),ids=adventureBaseGroups.flatMap(x=>x[1]),school=builtinSchoolSets.filter(s=>/^Blok [45] /.test(s.title));
- if(ids.every(i=>gs[i]?.count>0)&&school.every(s=>schoolGoalStatus(s).count>0))szRoundPanel("szJuliaNewRound('math')");
-};
 const szJuliaLanguageHome=languageHome;
 languageHome=function(){
  szJuliaLanguageHome();
@@ -4916,7 +4973,7 @@ function szJuliaNewRound(k){
 // Voeg de nieuwe woorden ook aan de bestaande categorieën toe: oude woorden worden nooit vervangen.
 juliaSpelling.forEach((topic,i)=>topic.items.push(...szJuliaSpellingReserve[i]));
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.40',{updateViaCache:'none'}).catch(()=>{});
+home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.41',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
 new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer'),pad=document.querySelector('.sz-pad');if(!pad)return;const hide=!el||el.hidden||el.style.display==='none'||!!el.closest('[hidden]')||(el.id==='mathinput'&&typeof locked!=='undefined'&&locked);if(pad.hidden!==hide)pad.hidden=hide;}).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});szMobilePad();
