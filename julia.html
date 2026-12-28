@@ -559,8 +559,43 @@ body[data-profile] .home-progress{background:var(--profile-soft);color:var(--pro
 .ja-shell [data-ja-retry-lock]:disabled{opacity:.42;cursor:not-allowed;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.ja-rack-bead{transition:none!important}}
 
+
+.ja-shop-open{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:42px;width:100%;margin:7px 0 2px;padding:8px 11px!important;border-radius:12px!important;background:#fff0aa!important;border:2px solid #ffcc69!important;font-size:15px!important;color:#4c3a21!important;text-align:left!important}
+.ja-shop-open strong{font-size:16px!important;color:#3e381d!important;white-space:nowrap}.ja-top .ja-shop-open{margin-top:9px}
+.ja-shop-wallet{display:flex;align-items:center;justify-content:center;gap:15px;padding:16px;border:2px solid #f6d05d;background:linear-gradient(145deg,#fff1ad,#d1f6cf);border-radius:18px;color:#23483f;margin:10px 0 14px;text-align:left}
+.ja-shop-wallet>span{font-size:45px}.ja-shop-wallet>div{display:grid;gap:2px}.ja-shop-wallet strong{font-size:41px;line-height:1}.ja-shop-wallet small{font-size:13px;font-weight:700}
+.ja-fun-list>p{font-size:14px;line-height:1.45;color:#496252}
+.ja-fun-item{display:flex;align-items:center;gap:10px;border:1px solid #d5e0d7;border-radius:14px;padding:10px 8px;margin:9px 0;background:#f4faf3}
+.ja-fun-icon{font-size:34px;flex-shrink:0}.ja-fun-item>div{flex:1;min-width:0;display:grid;gap:3px}.ja-fun-item>div strong{color:#224b3a;font-size:16px;line-height:1.2}.ja-fun-item>div small{font-size:12px;color:#52745a}
+.ja-fun-item>button{display:grid;gap:2px;min-width:77px;min-height:46px;padding:7px!important;text-align:center;background:#ffdd7d!important;color:#513614!important;border:1px solid #dfa94c;font-weight:800;font-size:18px;line-height:1.05}.ja-fun-item>button small{font-size:12px;color:inherit}.ja-fun-item>button:disabled{opacity:.55;background:#e6e9df!important;border-color:#cdd7c8!important;color:#627065!important}
+.ja-return{background:#5740b6;color:#fff;text-align:center;width:100%;font-weight:850}
+.ja-fun-overlay{position:fixed;inset:0;z-index:10010;background:radial-gradient(ellipse at 50% 25%,#563780,#18112e 72%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:max(15px,env(safe-area-inset-top)) 12px;color:#fff}
+.ja-fun-panel{width:min(440px,100%);max-height:92dvh;overflow:auto;text-align:center;padding:18px 13px;border:2px solid #ffdb7b;border-radius:25px;background:#1a153be8;box-shadow:0 0 26px #ffc75677,0 0 75px #ec54cc44}.ja-fun-panel>small{font-size:12px;color:#ffdd91;font-weight:800}.ja-fun-panel h2{color:#fff3bd;font-size:clamp(25px,6.6vw,36px);line-height:1.1;margin:7px 0}.ja-fun-panel p{color:#f8eaca;font-weight:800;margin:10px 0}
+.ja-fun-stage{height:clamp(160px,35vh,240px);position:relative;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse,#4c3988,#29203e);border:1px solid #ffd78777}
+.ja-fun-visual{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:1;font-size:clamp(46px,15vw,80px);filter:drop-shadow(0 0 8px #f7dd7b99)}
+.ja-fun-visual .ja-rabbit{width:110px;height:130px}.ja-fun-particles{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.ja-fun-particles span{position:absolute;left:50%;top:50%;color:var(--c);font-size:22px;animation:ja-fun-blast 1.15s var(--delay) ease-out both}
+@keyframes ja-fun-blast{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot))}}
+.ja-fun-hop{animation:ja-hop .9s ease-in-out}.ja-fun-spin .ja-fun-wheel{display:block;animation:ja-fun-turn 1.7s ease-in-out}
+@keyframes ja-fun-turn{to{transform:rotate(360deg)}}
+.ja-fun-panel>button{display:block;width:100%;font-weight:850;text-align:center;background:#ffe17f;color:#241741;margin:8px 0;min-height:46px}.ja-fun-panel>button:disabled{opacity:.65}.ja-fun-panel>.ja-fun-close{background:#39335a;color:#fff;font-size:15px}
+.ja-bubble-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;justify-content:center;padding:9px}.ja-bubble-grid button{font-size:40px;padding:0!important;min-width:47px;min-height:47px;border:1px solid #b5eff999;background:#345a8a99;color:#fff;border-radius:50%;text-align:center}.ja-bubble-grid button:disabled{opacity:.5}
+.ja-fun-quiet .ja-fun-particles span,.ja-fun-quiet .ja-fun-hop,.ja-fun-quiet .ja-fun-spin .ja-fun-wheel{animation:none!important}.ja-fun-quiet .ja-fun-particles span{display:none}
+@media(prefers-reduced-motion:reduce){.ja-fun-overlay *{animation:none!important}.ja-fun-particles span{display:none}}
+@media(max-width:350px){.ja-fun-item{gap:6px}.ja-fun-icon{font-size:26px}.ja-bubble-grid{gap:5px}.ja-bubble-grid button{min-width:39px;min-height:39px;font-size:30px}}
+
+
+.ja-tip-first{margin:8px 0!important;text-align:left!important}
+button.ja-tip-first{width:100%;padding:10px 12px!important;font-weight:800;font-size:15px!important;background:#f2f7e9!important;color:#305745!important;border:1px solid #bfd4b9!important;border-radius:12px!important}
+.ja-via-steps{display:grid;gap:7px;margin:9px 0 2px;color:#213e34}
+.ja-via-steps>div{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;background:#fffdf1;border:1px solid #eadca9}
+.ja-via-steps>div>span{display:grid;place-items:center;flex-shrink:0;width:27px;height:27px;border-radius:50%;background:#c9e6d1;color:#1f5436;font-size:15px;font-weight:850}
+.ja-via-steps>div>section{display:grid!important;flex:1;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;gap:2px;text-align:left}
+.ja-via-steps small{font-size:12px;font-weight:750;color:#49624e}.ja-via-steps strong{font-size:clamp(20px,5.6vw,27px);line-height:1.15;font-weight:900;color:#20583c}.ja-via-steps>p{font-size:13px;font-weight:700;margin:3px 0 0}
+.ja-rack-toggle{width:100%;background:#eef5e5!important;border:1px solid #c6d6bc!important;color:#36553a!important;font-size:14px!important;font-weight:750;text-align:center;padding:9px!important;border-radius:11px!important;margin:6px 0}
+
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.39</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.40</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -3323,7 +3358,7 @@ function familyLocal(){
   return {
     sounds:praiseSoundSnapshot(),settings:familySettingsSnapshot(),
     schoolExercises:familyRead(schoolStorageKey,[]),
-    julia:{treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
+    julia:{circusLightPurchases:familyRead('julia-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('julia-houyet-adventure-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
     sara:{results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
     practice
   };
@@ -3418,7 +3453,8 @@ function familySameConnection(settings){
 function familyRefreshUI(){
   if(document.hidden)return;
   const scrollY=window.scrollY;
-  if(document.querySelector('#shared-prizes'))prizes(true);
+  if(document.querySelector('.ja-shop-wallet')&&!document.querySelector('.ja-fun-overlay'))jaShopRender();
+  else if(document.querySelector('#shared-prizes'))prizes(true);
   else if(document.querySelector('.home-screen'))home();
   else if(document.querySelector('.jm-overview'))juliaMathProgress();
   else if(document.querySelector('.jm-entry'))juliaMathEntry();
@@ -5212,12 +5248,6 @@ jaBooks.forEach((b,i)=>Object.assign(b,jaAdvanced[i]));
 // Nieuwe editie met de gezinsplanning van 29 december t/m 1 januari.
 // De editie van een al gestarte ronde blijft beschikbaar voor dezelfde leesvragen.
 const jaMiddleChapters=jaBooks.map(b=>[...b.chapters]);
-const jaTripPlan=[
- {day:'Dinsdag 29 december',icon:'🏰',title:'Kasteel & Celles',lines:['13.00 uur – aankomst en lunch in het huisje','14.00 uur – Kasteel Lavaux-Sainte-Anne (€31): torens, kelders en verkleden','15.45 uur – Celles: wandelen en iets drinken','17.00 uur – huisje, eten, jacuzzi en spelletjes']},
- {day:'Woensdag 30 december',icon:'🚀',title:'De ruimte in!',lines:['11.00 uur – Euro Space Center (tickets gekocht)','15.00–16.00 uur – eventueel boekendorp Redu','17.00 uur – terug naar het huisje']},
- {day:'Donderdag 31 december',icon:'🎷',title:'Dinant & oud en nieuw',lines:['10.00 uur – rustig ontbijten','12.00 uur – Dinant, lunchen of iets drinken','13.30 uur – eventueel de Citadel (€56), afhankelijk van het weer','15.00 uur – centrum, winkels, saxofoonmuseum en de Maas','17.30 uur – lichtjesspeurtocht','18.30–19.00 uur – huisje, lekker eten en samen het nieuwe jaar vieren']},
- {day:'Vrijdag 1 januari',icon:'⛸️',title:'Nog even genieten',lines:['Ontbijten en uitchecken','Eventueel schaatsen in Ciney vanaf 11.00 uur (€34) of wandelen langs de Lesse','Daarna naar huis']}
-];
 const jaTripStories=[
  {chapters:[
  'Op de laatste dag van het jaar wandelen Julia, Sara, mama en papa door Dinant. Langs de Maas hangen lichtjes. Julia heeft Nijn stevig onder haar arm. Bij een verlicht raam zien ze een plaatje van een saxofoon. Op hun speurkaart staat: “Zoek iets dat muziek kan maken.” Papa doet alsof hij op een saxofoon blaast. Hij maakt zo’n gek geluid dat Sara bijna omvalt van het lachen. Dan ziet Julia aan de overkant iets geheimzinnigs bewegen.',
@@ -5312,10 +5342,10 @@ function jaCollection(back='prizes()'){
  const d=jaLoad(),rows=familyRows('julia','results',historyData).filter(r=>r.jaId&&r.subject==='reading'),ids=new Set(rows.map(r=>r.jaId));
  const completed=ids.size,n=d&&!d.finished?d.answers.length:completed?22:0,total=d?.questions?.length||22,earned=jaMilestones(total).filter(p=>p.at<=n).length;
  const count=completed*jaPrizePlan.length+(d&&!d.finished?earned:0);
- page('🎁 Julia’s circusprijzen','<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">'+jaNijn('ja-bounce')+'🎁</div><h2>'+count+' prijzen gewonnen!</h2><p>'+completed+' '+(completed===1?'circus':'circussen')+' geopend.</p></div><section><h2>'+(d&&!d.finished?'Dit avontuur':'Jouw circusverzameling')+'</h2>'+jaPrizeShelf(n,total)+'</section>'+button(d&&!d.finished?'▶ Verder spelen':'🚀 Nieuw avontuur','jaStart()','primary')+'</div>',back)
+ page('🎁 Julia’s circusprijzen','<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">'+jaNijn('ja-bounce')+'🎁</div><h2>'+count+' prijzen gewonnen!</h2><p>'+completed+' '+(completed===1?'circus':'circussen')+' geopend.</p></div><section><h2>'+(d&&!d.finished?'Dit avontuur':'Jouw circusverzameling')+'</h2>'+jaPrizeShelf(n,total)+jaShopBtn('jaCollection()')+'</section>'+button(d&&!d.finished?'▶ Verder spelen':'🚀 Nieuw avontuur','jaStart()','primary')+'</div>',back)
 }
 function jaShowFromMenu(){jaCollection('jaMenu()')}
-function jaTripMarkup(){return '<details class="ja-trip"><summary>🇧🇪 Onze echte vakantieplanning · 29 dec – 1 jan</summary>'+jaTripPlan.map(d=>'<div class="ja-trip-day"><strong>'+d.icon+' '+esc(d.day)+' – '+esc(d.title)+'</strong><ul>'+d.lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div>').join('')+'<p>Ook lekker zwemmen, bubbelen in de jacuzzi en spelen met papa en mama. De avonturen zijn verzonnen; de planning is echt, met de genoemde opties.</p></details>'}
+
 
 
 let jaRound=null,jaQuiet=false,jaChoice=null;try{jaQuiet=localStorage.getItem(jaMotionKey)==='1'}catch{}
@@ -5323,6 +5353,102 @@ for(const b of jaBooks){b.text=b.chapters.join('\n\n');b.index=readingTexts.leng
 const jaRegularIds=jaRegular.map(b=>{const i=readingTexts.length;readingTexts.push({...b,group:'Groep 4 · extra'});return i});
 szReadingBatches.push(jaRegularIds);szReadingOrder.push(...jaRegularIds);
 function jaNewReading(){const rows=szReadingRows();page('📖 Nieuwe leesteksten',`<section><h2>Vijf nieuwe verhalen</h2>${jaRegularIds.map(i=>{const p=readingTexts[i],r=szReadingResult(i,rows);return button('<strong>'+esc(p.icon+' '+p.title)+'</strong><small style="display:block">'+(r?r.correct+'/'+r.total+' goed':'Nog te lezen')+'</small>','readingMenu('+i+')','menu-item reading-story')}).join('')}</section>`,'readingHome()')}
+// Uitgeven van digitale lichtjes: alle bedragen zijn fictieve, verdiende speelpunten.
+const jaLightPurchaseKey='julia-circus-light-purchases-v1';
+const jaFunItems=[
+ {name:'Nijns gekke sprongen',icon:'🐰',cost:10,kind:'rabbit',button:'Laat Nijn springen!',moves:3,done:'Nijn heeft drie gekke sprongen gemaakt!'},
+ {name:'Koekies confettikanon',icon:'🎉',cost:20,kind:'confetti',button:'Schiet confetti!',moves:3,done:'Koekie heeft het circus met confetti gevuld!'},
+ {name:'Een rit in het reuzenrad',icon:'🎡',cost:30,kind:'wheel',button:'Laat het reuzenrad draaien!',moves:3,done:'De rit in het reuzenrad is afgelopen!'},
+ {name:'Jacuzzi-bubbelfeest',icon:'🫧',cost:40,kind:'bubble',button:'Prik een bubbel!',moves:8,done:'Alle acht bubbels zijn geprikt!'},
+ {name:'Julia’s vuurwerkshow',icon:'🎆',cost:50,kind:'firework',button:'Lanceer een raket!',moves:3,done:'Jouw eigen vuurwerkshow is klaar!'}
+];
+function jaPurchasesOwn(){const raw=familyRead(jaLightPurchaseKey,[]);return Array.isArray(raw)?raw:[]}
+function jaPurchaseRows(){
+ const out=new Map();
+ for(const r of [...jaPurchasesOwn(),...familyRemotes().flatMap(d=>Array.isArray(d.julia?.circusLightPurchases)?d.julia.circusLightPurchases:[])]){
+  if(typeof r?.id==='string'&&jaFunItems.some(x=>x.kind===r.kind&&x.cost===r.cost)&&!out.has(r.id))out.set(r.id,r);
+ }
+ return [...out.values()];
+}
+function jaLightWallet(){
+ const rounds=new Map(),parts=new Map();
+ for(const row of familyRows('julia','results',historyData)){
+  if(!row.jaId||!Number.isInteger(row.total)||row.total<1||row.total>22)continue;
+  const id=String(row.jaId),key=id+'|'+row.label+'|'+(row.variant??'');
+  parts.set(key,{id,n:Math.max(parts.get(key)?.n||0,row.total)});
+ }
+ for(const r of parts.values())rounds.set(r.id,(rounds.get(r.id)||0)+r.n);
+ for(const d of [jaLoad(),...familyRemotes().map(d=>d.julia?.circusLightDraft)]){
+  if(!d?.id)continue;
+  const count=Array.isArray(d.answers)?d.answers.length:Number(d.count)||0;
+  if(count>=0&&count<=22){const id=String(d.id);rounds.set(id,Math.max(rounds.get(id)||0,count))}
+ }
+ const earned=[...rounds.values()].reduce((sum,n)=>sum+Math.min(22,n)*10,0),rows=jaPurchaseRows(),spent=rows.reduce((sum,r)=>sum+r.cost,0);
+ return {earned,spent,available:Math.max(0,earned-spent),purchases:rows};
+}
+function jaShopBtn(back){
+ const w=jaLightWallet();
+ return '<button class="ja-shop-open" data-ja-retry-lock onclick="jaOpenShop('+JSON.stringify(back).replace(/"/g,'&quot;')+')"><span>🎟️ Lichtjes gebruiken</span><strong>✨ '+w.available+'</strong></button>';
+}
+let jaShopBack='jaMenu()',jaFunSession=null;
+function jaOpenShop(back='jaMenu()'){
+ if(back==='jaRender()'&&jaRetryRemaining())return;
+ if(!['jaMenu()','jaRender()','jaSummary()','jaCollection()'].includes(back))back='jaMenu()';
+ jaShopBack=back;
+ if(jaRound&&!jaRound.finished)jaSave();
+ jaShopRender();
+}
+function jaShopReturn(){
+ const back=jaShopBack;
+ if(back==='jaRender()'&&jaLoad()&&!jaLoad().finished){jaRound=jaLoad();jaRender()}
+ else if(back==='jaSummary()'&&jaLoad()?.finished){jaRound=jaLoad();jaSummary()}
+ else if(back==='jaCollection()')jaCollection();
+ else jaMenu();
+}
+function jaShopRender(){
+ const w=jaLightWallet();
+ page('🎡 Julia’s lichtjeskermis','<div class="ja-shell"><div class="ja-shop-wallet"><span>✨</span><div><small>Jouw lichtjes om te gebruiken</small><strong>'+w.available+'</strong><small>'+w.earned+' verdiend · '+w.spent+' gebruikt</small></div></div><section class="ja-fun-list"><h2>Kies wat je wilt doen!</h2><p>Je krijgt 10 lichtjes bij elke afgeronde opdracht. Spelen mag tussendoor; je zeven prijzen blijven gewoon van jou.</p>'+jaFunItems.map((f,i)=>'<div class="ja-fun-item"><span class="ja-fun-icon">'+f.icon+'</span><div><strong>'+esc(f.name)+'</strong><small>'+(w.available>=f.cost?'Klaar om te spelen!':'Nog '+(f.cost-w.available)+' lichtjes nodig')+'</small></div><button '+(w.available<f.cost?'disabled':'')+' onclick="jaBuyFun('+i+')">✨ '+f.cost+'<small>Spelen</small></button></div>').join('')+'</section><button class="ja-main ja-return" onclick="jaShopReturn()">← Terug naar mijn avontuur</button></div>','jaShopReturn()')
+}
+function jaBuyFun(index){
+ const f=jaFunItems[index];if(!f||jaFunSession)return;
+ if(jaLightWallet().available<f.cost)return jaShopRender();
+ const own=jaPurchasesOwn(),id=(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+ try{familyWrite(jaLightPurchaseKey,[...own,{id,kind:f.kind,cost:f.cost,date:Date.now()}])}
+ catch(e){alert('Je lichtjes zijn niet uitgegeven. Probeer het nog een keer.');return}
+ familyQueue();jaShopRender();jaPlayFun(f);
+}
+function jaPlayFun(f){
+ const box=document.createElement('div');box.className='ja-fun-overlay'+(jaQuiet?' ja-fun-quiet':'');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',f.name);
+ const visual=f.kind==='rabbit'?jaNijn()+'<span>💃</span>':f.kind==='confetti'?'<span>🐹</span><span>🎉</span>':f.kind==='wheel'?'<span class="ja-fun-wheel">🎡</span>':f.kind==='bubble'?'<div class="ja-bubble-grid">'+Array.from({length:8},(_,i)=>'<button aria-label="Prik bubbel '+(i+1)+'" onclick="jaFunPop('+i+',this)">🫧</button>').join('')+'</div>':'<span>🎆</span><span>🚀</span>';
+ box.innerHTML='<div class="ja-fun-panel"><small>JOUW EIGEN SPEELTIJD</small><h2>'+esc(f.name)+'</h2><div class="ja-fun-stage" id="ja-fun-stage"><div class="ja-fun-visual" id="ja-fun-visual">'+visual+'</div><div class="ja-fun-particles" id="ja-fun-particles" aria-hidden="true"></div></div><p id="ja-fun-status" role="status">0 van '+f.moves+' · '+esc(f.kind==='bubble'?'Tik op de bubbels!':'Tik op de knop!')+'</p>'+(f.kind==='bubble'?'':'<button id="ja-fun-action" onclick="jaFunMove()">'+esc(f.button)+'</button>')+'<button class="ja-fun-close" onclick="jaFunClose()">Terug naar de kermis</button><small>✨ '+jaLightWallet().available+' lichtjes over</small></div>';
+ jaFunSession={f,count:0,box,used:[]};document.body.append(box);
+ document.querySelector('#ja-fun-action')?.focus(); 
+}
+function jaFunParticles(kind){
+ const el=document.querySelector('#ja-fun-particles');if(!el)return;
+ const symbols=kind==='firework'?['✦','🎆','★','💫']:kind==='confetti'?['🎊','●','✿','⭐']:kind==='bubble'?['💧','✨','🫧']:['💚','✨','🌟'];
+ el.innerHTML=Array.from({length:kind==='firework'?52:kind==='confetti'?40:18},(_,i)=>'<span style="--dx:'+rnd(-160,160)+'px;--dy:'+rnd(-120,115)+'px;--rot:'+rnd(-200,200)+'deg;--delay:'+rnd(0,220)+'ms;--c:'+['#ffbb43','#ff74c7','#70e7ff','#baff9d'][i%4]+'">'+symbols[i%symbols.length]+'</span>').join('');
+}
+function jaFunProgress(){
+ const s=jaFunSession;if(!s)return;const f=s.f,done=s.count>=f.moves;
+ const el=document.querySelector('#ja-fun-status');if(el)el.textContent=done?'🏆 '+f.done:s.count+' van '+f.moves+'!';
+ const act=document.querySelector('#ja-fun-action');if(act&&done){act.disabled=true;act.textContent='Gelukt!'}
+ const vis=document.querySelector('#ja-fun-visual');if(vis){vis.classList.remove('ja-fun-hop','ja-fun-spin');void vis.offsetWidth;vis.classList.add(f.kind==='wheel'?'ja-fun-spin':'ja-fun-hop')}
+ jaFunParticles(f.kind);if(done)jaBurst(30);
+}
+function jaFunMove(){
+ const s=jaFunSession;if(!s||s.f.kind==='bubble'||s.count>=s.f.moves)return;
+ s.count++;jaFunProgress();
+}
+function jaFunPop(i,btn){
+ const s=jaFunSession;if(!s||s.f.kind!=='bubble'||!Number.isInteger(i)||i<0||i>=8||s.used.includes(i))return;
+ s.used.push(i);s.count++;btn.textContent='✨';btn.disabled=true;jaFunProgress();
+}
+function jaFunClose(){
+ if(!jaFunSession)return;
+ jaFunSession.box.remove();jaFunSession=null;jaShopRender();
+}
+
 function jaLoad(){try{const r=JSON.parse(localStorage.getItem(jaDraftKey)||'null');return r?.v===1&&Array.isArray(r.questions)&&Array.isArray(r.answers)&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<=r.questions.length&&jaBooks.some(b=>b.index===r.episode)?r:null}catch{return null}}
 function jaSave(){try{localStorage.setItem(jaDraftKey,JSON.stringify(jaRound));return true}catch{return false}}
 function jaBook(){return jaBooks.find(b=>b.index===jaRound?.episode)||jaBooks[0]}
@@ -5336,7 +5462,7 @@ function jaNijn(cls=''){return window.jaNijnImage?'<img class="ja-rabbit '+cls+'
 function jaHomeButton(){const d=jaLoad();return button('<span class="ja-home-icon">🐰🏰</span><span><strong>Nijns Ardennen-avontuur</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length:'Nieuwe avonturen · megacircus!')+'</small></span><span class="ja-home-arrow">›</span>','jaMenu()','houyet-ja-home')}
 function jaToggleMotion(){jaQuiet=!jaQuiet;try{localStorage.setItem(jaMotionKey,jaQuiet?'1':'0')}catch{};document.querySelector('.ja-celebration')?.classList.toggle('ja-still',jaQuiet);const b=document.querySelector('#ja-quiet');if(b)b.textContent=jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
 function jaMenu(){jaRound=jaLoad();const resume=jaRound&&!jaRound.finished,b=resume?jaBook():jaChooseBook();
- page('🐰 Op reis met Nijn!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>${b.icon}</span><span>🐹</span></div><h2>${esc(b.title)}</h2><p>Help Nijn en Koekie. Verzamel lichtjes en open het grote circus!</p><div class="ja-chips"><span>🚗 In de auto</span><span>± 15–20 min</span><span>4 vakken</span></div>${button(resume?'▶ Verder spelen':jaRound?.finished?'▶ Nieuw avontuur!':'▶ Start avontuur','jaStart()')}</div><section><h2>🎁 Verzamel zeven circusprijzen</h2>${jaPrizeShelf(resume?jaRound.answers.length:0,resume?jaRound.questions.length:22)}<p>Iedere paar opdrachten win je een digitale circusprijs!</p>${button('🎁 Mijn circusprijzen','jaShowFromMenu()','menu-item')}<button class="ja-pause" id="ja-quiet" onclick="jaToggleMotion()">${jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section>${jaTripMarkup()}</div>`,'home()')
+ page('🐰 Op reis met Nijn!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>${b.icon}</span><span>🐹</span></div><h2>${esc(b.title)}</h2><p>Help Nijn en Koekie. Verzamel lichtjes en open het grote circus!</p><div class="ja-chips"><span>🚗 In de auto</span><span>± 15–20 min</span><span>4 vakken</span></div>${button(resume?'▶ Verder spelen':jaRound?.finished?'▶ Nieuw avontuur!':'▶ Start avontuur','jaStart()')}</div><section><h2>🎁 Verzamel zeven circusprijzen</h2>${jaPrizeShelf(resume?jaRound.answers.length:0,resume?jaRound.questions.length:22)}<p>Iedere paar opdrachten win je een digitale circusprijs!</p>${button('🎁 Mijn circusprijzen','jaShowFromMenu()','menu-item')}${jaShopBtn('jaMenu()')}<button class="ja-pause" id="ja-quiet" onclick="jaToggleMotion()">${jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')
 }
 function jaMathScope(i,v){return 'julia:houyet:rekenen:'+i+':'+v}
 function jaMathWeight(i,v=0){
@@ -5438,6 +5564,45 @@ function jaBuild(book){
 function jaStart(){const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
 function jaPending(){if(jaRound.pending?.pos!==jaRound.pos)jaRound.pending={pos:jaRound.pos,tries:0,draft:'',help:false,firstGiven:null};return jaRound.pending}
 function jaClockMarkup(clock){const mins=Number.isInteger(clock.m)?clock.m:(clock.half?30:0),h=(clock.h%12+mins/60)*30,m=mins*6;return '<div class="ja-clock" role="img" aria-label="Analoge klok">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return '<b style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%">'+(i+1)+'</b>'}).join('')+'<i class="ja-hand-hour" style="transform:translateX(-50%) rotate('+h+'deg)"></i><i class="ja-hand-minute" style="transform:translateX(-50%) rotate('+m+'deg)"></i><i class="ja-clock-center"></i></div>'}
+function jaViaModel(q){
+ if(q.subject!=='math'||q.clock||q.options)return null;
+ const mod=juliaRackModel(q.canonical||{q:q.q});if(!mod)return null;
+ const a=mod.start,t=mod.target,b=mod.amount,op=mod.op;
+ if(op==='+'||op==='?'){
+  const ten=Math.ceil((a+1)/10)*10;
+  if(a<ten&&t>ten)return {a,b,t,ten,first:ten-a,rest:t-ten,op};
+ }
+ if(op==='−'||op==='missingMinus'){
+  const ten=Math.floor((a-1)/10)*10;
+  if(a>ten&&t<ten)return {a,b,t,ten,first:a-ten,rest:ten-t,op};
+ }
+ return null;
+}
+function jaViaSteps(q){
+ const v=jaViaModel(q);if(!v)return '';
+ const {a,b,t,ten,first,rest,op}=v,minus=op==='−'||op==='missingMinus',missing=op==='?'||op==='missingMinus';
+ const firstSum=a+' '+(minus?'−':'+')+' '+first+' = '+ten;
+ const second=missing?(minus?ten+' − '+rest+' = '+t:ten+' + '+rest+' = '+t):b+' − '+first+' = '+rest;
+ const final=missing?first+' + '+rest+' = ?':ten+' '+(minus?'−':'+')+' '+rest+' = ?';
+ return '<div class="ja-via-steps"><div><span>1</span><section><small>Eerst naar '+ten+'</small><strong>'+esc(firstSum)+'</strong></section></div><div><span>2</span><section><small>'+(missing?'Dan naar '+t:'Splits de '+b)+'</small><strong>'+esc(second)+'</strong></section></div><div><span>3</span><section><small>'+(missing?'Hoeveel in totaal verschoven?':'Reken het restje '+(minus?'eraf':'erbij'))+'</small><strong>'+esc(final)+'</strong></section></div><p>Vul nu zelf het antwoord op de hoofdsom in.</p></div>';
+}
+function jaHelpMarkup(q,p){
+ if(p.tries)return '';
+ const v=jaViaModel(q);
+ if(!p.help)return '<button class="ja-help ja-tip-first" onclick="jaHint()">💡 '+(v?'Tip: eerst naar '+v.ten+', dan de rest':'Help mij')+'</button>';
+ return '<div class="ja-tip ja-tip-first"><strong>💡 '+(v?'Reken via '+v.ten:'Nijn helpt')+'</strong>'+(v?jaViaSteps(q):'<p>'+esc(q.tip)+'</p>')+'</div>';
+}
+function jaRackPanel(q,p){
+ const m=jaRackData(q);if(!m)return '';
+ if(p.rackOpen||p.rackUsed)return '<div id="ja-rack-holder">'+jaRackMarkup(q,p)+'</div>';
+ if(!p.help&&!p.tries)return '';
+ return '<div id="ja-rack-holder"><button class="ja-rack-toggle" data-ja-retry-lock onclick="jaOpenRack()">🧮 Nog moeilijk? Open het rekenrek</button></div>';
+}
+function jaOpenRack(){
+ if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;
+ const q=jaRound.questions[jaRound.pos],p=jaPending();if(!jaRackData(q))return;
+ p.help=true;p.rackOpen=true;jaSave();const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);else jaRender();
+}
 function jaRackData(q){
  if(q.subject!=='math'||q.clock)return null;
  const mod=juliaRackModel(q.canonical||{q:q.q});
@@ -5483,7 +5648,7 @@ function jaRetryMarkup(q,p){
   else if(Number.isFinite(given)&&Number.isFinite(expected))extra=given>expected?'Je antwoord is te groot. Controleer het tellen.':'Je antwoord is te klein. Controleer het tellen.';
  }
  if(!extra)extra=q.subject==='reading'?'Dit antwoord past nog niet bij de aanwijzingen in het verhaal.':q.subject==='spelling'?'Kijk nog eens naar de letters en de spellingregel.':q.clock?'Kijk eerst naar de grote wijzer en dan naar de kleine wijzer.':'Kijk nog eens goed naar de vraag.';
- return '<div class="ja-mistake" role="status"><strong>Bijna, Julia! Je koos: '+esc(p.firstGiven??'')+'</strong><p>'+esc(extra)+'</p><div class="ja-retry-tip"><b>💡 Tip van Nijn</b><p>'+esc(q.tip)+'</p></div><p id="ja-retry-count" class="ja-retry-count">'+(jaRetryRemaining()?'⏳ Nog '+jaRetryRemaining()+' sec nadenken':'✓ Nu mag je een nieuw antwoord kiezen')+'</p></div>';
+ return '<div class="ja-mistake" role="status"><strong>Bijna, Julia! Je koos: '+esc(p.firstGiven??'')+'</strong><p>'+esc(extra)+'</p><div class="ja-retry-tip"><b>💡 Tip van Nijn</b>'+(jaViaModel(q)?jaViaSteps(q):'<p>'+esc(q.tip)+'</p>')+'</div><p id="ja-retry-count" class="ja-retry-count">'+(jaRetryRemaining()?'⏳ Nog '+jaRetryRemaining()+' sec nadenken':'✓ Nu mag je een nieuw antwoord kiezen')+'</p></div>';
 }
 function jaRetryRefresh(){
  clearTimeout(jaRetryTimer);
@@ -5505,7 +5670,7 @@ function jaRender(){
  if(!jaRound||jaRound.finished)return jaMenu();if(jaRound.pos>=jaRound.questions.length)return jaFinish();
  const q=jaRound.questions[jaRound.pos],p=jaPending(),row=jaRound.answers[jaRound.pos],n=jaRound.answers.length,total=jaRound.questions.length;
  const shown=q.options||null;
- page('🐰 Nijns avontuur',`<div class="ja-shell"><div class="ja-top"><div class="ja-topline"><strong>${n} / ${total}</strong><span>✨ ${n*10} lichtjes</span></div><div class="ja-progress"><i style="width:${100*n/total}%"></i></div>${jaPrizeTrack(n,total)}</div><section class="ja-card"><div class="ja-question-head">${jaNijn()}<strong>${jaSubjects[q.subject]}</strong><span class="ja-speech">${row?'Knap gedaan!':p.tries?'Samen lukt het!':'Jij kunt dit!'}</span></div>${q.subject==='reading'?jaReadDetails(q):''}<h2>${esc(q.prompt)}</h2>${q.clock?jaClockMarkup(q.clock):q.subject==='math'&&q.i!==8?'<div class="ja-sum">'+esc(q.q)+'</div>':''}${row?`<div class="ja-feedback ${row.solved?'':'wrong'}"><strong>${row.solved?'⭐ Goed gedaan!':'⭐ Goed geprobeerd!'}</strong>${row.solved?'':'<p>Jouw antwoord: '+esc(row.given)+' · Goed antwoord: '+esc(q.answer)+'</p>'}<p>${esc(q.help)}</p></div><button class="ja-main" onclick="jaNext()">${jaRound.pos+1===total?'🎪 Open het megacircus!':'Volgende →'}</button>`:`<div class="ja-answer-area">${jaRetryMarkup(q,p)}<div id="ja-rack-holder">${jaRackMarkup(q,p)}</div>${shown?'<div class="ja-options">'+shown.map((x,i)=>'<button class="'+(x===p.draft?'chosen':'')+'" data-ja-retry-lock onclick="jaPick('+i+')">'+esc(x)+'</button>').join('')+'</div>':'<input id="ja-answer" class="ja-input" inputmode="none" readonly value="'+esc(p.draft)+'" placeholder="Jouw antwoord" aria-label="Jouw antwoord"><div class="ja-pad">'+[1,2,3,4,5,6,7,8,9,0].map(x=>'<button data-ja-retry-lock onclick="jaDigit('+x+')">'+x+'</button>').join('')+'<button data-ja-retry-lock onclick="jaDigit()">⌫ Wis</button></div>'}${p.help&&!p.tries?'<div class="ja-tip"><strong>💡 Nijn helpt</strong><p>'+esc(q.tip)+'</p></div>':''}<p id="ja-feedback" role="status"></p><button class="ja-main" data-ja-retry-lock onclick="jaCheck()">Klaar ✓</button>${!p.help?button('💡 Help mij','jaHint()','ja-help'):''}${p.tries?'<button class="ja-help" data-ja-retry-lock onclick="jaReveal()">Samen oplossen</button>':''}</div>`}</section><button class="ja-pause" onclick="jaPause()">⏸ Pauze · later verder</button></div>`,null);jaRetryRefresh();
+ page('🐰 Nijns avontuur',`<div class="ja-shell"><div class="ja-top"><div class="ja-topline"><strong>${n} / ${total}</strong><span>✨ ${n*10} verdiend</span></div><div class="ja-progress"><i style="width:${100*n/total}%"></i></div>${jaPrizeTrack(n,total)}${jaShopBtn('jaRender()')}</div><section class="ja-card"><div class="ja-question-head">${jaNijn()}<strong>${jaSubjects[q.subject]}</strong><span class="ja-speech">${row?'Knap gedaan!':p.tries?'Samen lukt het!':'Jij kunt dit!'}</span></div>${q.subject==='reading'?jaReadDetails(q):''}<h2>${esc(q.prompt)}</h2>${q.clock?jaClockMarkup(q.clock):q.subject==='math'&&q.i!==8?'<div class="ja-sum">'+esc(q.q)+'</div>':''}${row?`<div class="ja-feedback ${row.solved?'':'wrong'}"><strong>${row.solved?'⭐ Goed gedaan!':'⭐ Goed geprobeerd!'}</strong>${row.solved?'':'<p>Jouw antwoord: '+esc(row.given)+' · Goed antwoord: '+esc(q.answer)+'</p>'}<p>${esc(q.help)}</p></div><button class="ja-main" onclick="jaNext()">${jaRound.pos+1===total?'🎪 Open het megacircus!':'Volgende →'}</button>`:`<div class="ja-answer-area">${jaRetryMarkup(q,p)}${jaHelpMarkup(q,p)}${jaRackPanel(q,p)}${shown?'<div class="ja-options">'+shown.map((x,i)=>'<button class="'+(x===p.draft?'chosen':'')+'" data-ja-retry-lock onclick="jaPick('+i+')">'+esc(x)+'</button>').join('')+'</div>':'<input id="ja-answer" class="ja-input" inputmode="none" readonly value="'+esc(p.draft)+'" placeholder="Jouw antwoord" aria-label="Jouw antwoord"><div class="ja-pad">'+[1,2,3,4,5,6,7,8,9,0].map(x=>'<button data-ja-retry-lock onclick="jaDigit('+x+')">'+x+'</button>').join('')+'<button data-ja-retry-lock onclick="jaDigit()">⌫ Wis</button></div>'}<p id="ja-feedback" role="status"></p><button class="ja-main" data-ja-retry-lock onclick="jaCheck()">Klaar ✓</button>${p.tries?'<button class="ja-help" data-ja-retry-lock onclick="jaReveal()">Samen oplossen</button>':''}</div>`}</section><button class="ja-pause" onclick="jaPause()">⏸ Pauze · later verder</button></div>`,null);jaRetryRefresh();
 }
 function jaPick(i){const q=jaRound.questions[jaRound.pos],p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=q.options[i];jaSave();document.querySelectorAll('.ja-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function jaDigit(n){const p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=n===undefined?p.draft.slice(0,-1):(p.draft+n).slice(0,3);jaSave();const f=document.querySelector('#ja-answer');if(f)f.value=p.draft}
@@ -5544,7 +5709,7 @@ function jaFinish(){
  }
  jaSummary();jaShow(true,()=>{});
 }
-function jaSummary(){page('🏆 Super Julia!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>🏆</span><span>🐹</span></div><h2>Het circus is open!</h2><p>Je hebt ${jaRound.answers.length} uitdagingen gedaan en ${jaRound.answers.length*10} lichtjes verdiend!</p><p>+30 extra sterren ⭐</p><button onclick="jaStart()">🚀 Nieuw avontuur!</button><button onclick="jaShow(true,()=>{})">🎆 Nog eens het megacircus!</button></div><section><h2>🎁 Al jouw prijzen!</h2>${jaPrizeShelf(jaRound.answers.length,jaRound.questions.length)}${button('Bekijk mijn circusverzameling','jaSummaryCollection()','menu-item')}</section><section><h2>Alle vier de vakken gedaan</h2><div class="ja-chips">${Object.values(jaSubjects).map(s=>'<span>'+s+' ✓</span>').join('')}</div><p>Nijn en Koekie zijn trots op jou!</p></section></div>`,'home()')}
+function jaSummary(){page('🏆 Super Julia!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>🏆</span><span>🐹</span></div><h2>Het circus is open!</h2><p>Je hebt ${jaRound.answers.length} uitdagingen gedaan en ${jaRound.answers.length*10} lichtjes verdiend!</p><p>+30 extra sterren ⭐</p>${jaShopBtn('jaSummary()')}<button onclick="jaStart()">🚀 Nieuw avontuur!</button><button onclick="jaShow(true,()=>{})">🎆 Nog eens het megacircus!</button></div><section><h2>🎁 Al jouw prijzen!</h2>${jaPrizeShelf(jaRound.answers.length,jaRound.questions.length)}${button('Bekijk mijn circusverzameling','jaSummaryCollection()','menu-item')}</section><section><h2>Alle vier de vakken gedaan</h2><div class="ja-chips">${Object.values(jaSubjects).map(s=>'<span>'+s+' ✓</span>').join('')}</div><p>Nijn en Koekie zijn trots op jou!</p></section></div>`,'home()')}
 function jaSummaryCollection(){jaCollection('jaSummary()')}
 function jaParentMarkup(){
  const rows=familyRows('julia','results',historyData).filter(r=>r.jaId),rounds=new Map();for(const r of rows){const a=rounds.get(r.jaId)||[];a.push(r);rounds.set(r.jaId,a)}
@@ -5561,8 +5726,8 @@ function jaShow(final,done){
  const effects=Array.from({length:final?105:38},(_,i)=>'<span class="ja-confetti" style="--x:'+rnd(0,99)+'%;--size:'+rnd(13,28)+'px;--dur:'+rnd(5,12)+'s;--delay:-'+rnd(0,9)+'s;--drift:'+rnd(-100,100)+'px;--c:'+color[i%6]+'">'+['✦','●','★','◆','✿','🎊'][i%6]+'</span>').join('');
  const flies=Array.from({length:final?16:6},(_,i)=>'<span class="ja-fly" style="--y:'+rnd(4,88)+'%;--size:'+rnd(34,88)+'px;--dur:'+rnd(8,16)+'s;--delay:-'+rnd(0,15)+'s">'+(['🎠','🎪','🎡','🎈','🐹','🥳','🦄','🦋','🎆','🎉','🏰','🌟','🎟️','🎊','🪁','✨'][i])+'</span>').join('')+(final?'<span class="ja-fly ja-flying-nijn" style="--y:26%;--size:90px;--dur:11s;--delay:-2s">'+jaNijn()+'</span>':'');
  const bulbs=Array.from({length:32},(_,i)=>'<i class="ja-bulb" style="--a:'+i*360/32+'deg;--c:'+color[i%6]+'"></i>').join('');
- box.innerHTML='<div class="ja-show-back" aria-hidden="true"><div class="ja-rays"></div><div class="ja-wheel">'+bulbs+'</div>'+effects+flies+'</div><div class="ja-show-center"><div class="ja-show-kicker">'+(final?'NIJN & KOEKIE MEGASHOW':'PRIJS '+stage+' VAN '+jaPrizePlan.length+' GEWONNEN!')+'</div><div class="ja-show-trophy">'+(final?jaNijn()+'🏆':prize.icon)+'</div><h2>'+(final?'JULIA’S MEGACIRCUS!':esc(prize.name)+'!')+'</h2><p>'+(final?'Alle zeven prijzen gewonnen! '+n*10+' lichtjes en 30 extra sterren!':esc(prize.action)+'! '+n*10+' lichtjes verzameld!'+(next?'<br><small>Nog '+(next.at-n)+' opdrachten tot '+next.icon+' '+esc(next.name)+'</small>':''))+'</p><button id="ja-show-close">'+(final?'Bekijk mijn avontuur':'Verder spelen →')+'</button>'+(final?'<button id="ja-show-new">🚀 Nieuw avontuur</button>':'')+'<button class="ja-quiet" id="ja-quiet" onclick="jaToggleMotion()">'+(jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging')+'</button></div>';
- document.body.append(box);const close=document.querySelector('#ja-show-close');close.onclick=()=>{box.remove();done()};close.focus();const nextButton=document.querySelector('#ja-show-new');if(nextButton)nextButton.onclick=()=>{box.remove();jaStart()};
+ box.innerHTML='<div class="ja-show-back" aria-hidden="true"><div class="ja-rays"></div><div class="ja-wheel">'+bulbs+'</div>'+effects+flies+'</div><div class="ja-show-center"><div class="ja-show-kicker">'+(final?'NIJN & KOEKIE MEGASHOW':'PRIJS '+stage+' VAN '+jaPrizePlan.length+' GEWONNEN!')+'</div><div class="ja-show-trophy">'+(final?jaNijn()+'🏆':prize.icon)+'</div><h2>'+(final?'JULIA’S MEGACIRCUS!':esc(prize.name)+'!')+'</h2><p>'+(final?'Alle zeven prijzen gewonnen! '+n*10+' lichtjes en 30 extra sterren!':esc(prize.action)+'! '+n*10+' lichtjes verzameld!'+(next?'<br><small>Nog '+(next.at-n)+' opdrachten tot '+next.icon+' '+esc(next.name)+'</small>':''))+'</p><button id="ja-show-close">'+(final?'Bekijk mijn avontuur':'Verder spelen →')+'</button>'+(final?'<button id="ja-show-new">🚀 Nieuw avontuur</button>':'')+'<button id="ja-show-shop">🎟️ Lichtjes gebruiken · '+jaLightWallet().available+' ✨</button><button class="ja-quiet" id="ja-quiet" onclick="jaToggleMotion()">'+(jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging')+'</button></div>';
+ document.body.append(box);const close=document.querySelector('#ja-show-close');close.onclick=()=>{box.remove();done()};close.focus();const nextButton=document.querySelector('#ja-show-new');if(nextButton)nextButton.onclick=()=>{box.remove();jaStart()};const shop=document.querySelector('#ja-show-shop');if(shop)shop.onclick=()=>{box.remove();jaOpenShop(final?'jaSummary()':'jaRender()')};
 }
 function jaTicketIcon(stage){return jaTickets[stage-1]||'🎡'}
 
