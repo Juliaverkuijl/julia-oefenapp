@@ -280,8 +280,9 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 .task-status:empty{display:none}
 .jp{color:#193758;text-align:left}.jp section,.jpBox,.jpGroup{border:1px solid #d5e4ef;border-radius:16px;background:white;padding:13px;margin:10px 0;box-shadow:0 3px 6px #143b6a08}.jpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jpBox{margin:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between}.jp small{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:#415976}.jpLine{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.jp summary{cursor:pointer;font-weight:700;color:#205697;padding:5px 0}.jpGroup{border-left:5px solid var(--ink)}.jpGroup summary{color:var(--ink)}.jpGroup summary span{float:right}.jp progress{display:block;width:100%;height:8px;margin:9px 0 2px;accent-color:var(--ink,#198269)}.jp button{font-size:14px;width:100%;margin:7px 0 0;min-height:44px;padding:8px}.jp article{border-top:1px solid #dce5ef;padding:14px 0}.jp p{font-size:14px;margin:5px 0}.jp .jpTag{padding:3px 8px;border-radius:9px;background:#edf2f7}.jp .s0{background:#d9f6e8;color:#096242}.jp .s1{background:#fff1b6;color:#805400}.jp .s2{background:#ffe5e5;color:#a52a38}.jp .s4{background:#deeafe;color:#205297}
 .sara-math-tile.sara-status-tested,.sara-detail-score.sara-status-tested{background:#e8effb;border-color:#c4d2ec;color:#294a83}
+.family-home-status{flex-basis:100%;font-size:12px;color:#52637c;text-align:right}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.25</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.26</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1040,7 +1041,7 @@ function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReadin
 const activeProfile='sara';
 let saraData={stars:0,rounds:0,results:[],errors:[]};try{Object.assign(saraData,JSON.parse(localStorage.getItem('sara-g7-v1')||'{}'))}catch(e){}
 let saraSaveFailed=false;
-function saraSave(){try{localStorage.setItem('sara-g7-v1',JSON.stringify(saraData));saraSaveFailed=false}catch(e){saraSaveFailed=true}familyQueue()}
+function saraSave(){try{const prior=familyRead('sara-g7-v1',{});saraData.results=familyUniqueRows([...(prior.results||[]),...saraData.results]);saraData.errors=familyUniqueRows([...(prior.errors||[]),...saraData.errors]);saraData.stars=Math.max(prior.stars||0,saraData.stars||0);saraData.rounds=Math.max(prior.rounds||0,saraData.rounds||0);localStorage.setItem('sara-g7-v1',JSON.stringify(saraData));saraSaveFailed=false}catch(e){saraSaveFailed=true}familyQueue()}
 const saraSubjects={
  math:{name:'Rekenen',icon:'🔢',topics:['Grote getallen','Vermenigvuldigen en delen','Breuken','Kommagetallen','Procenten en verhoudingen','Meten en meetkunde','Redactiesommen','Vermenigvuldigen en delen met een kleine som','Cijferend rekenen','Omtrek en oppervlakte','Getallen tot 1 miljoen schrijven','Helen uit breuken halen','Staafdiagrammen lezen','Grote getallen en getallenlijnen','Cijferen met kommagetallen','Breuken optellen en aftrekken','Breuken en kommagetallen omzetten','Schaal en lengtes','Grote keersommen onder elkaar','Deel en geheel','Lijn- en beelddiagrammen','Slim vermenigvuldigen','Cijferend vermenigvuldigen','Omtrek en oppervlakte van figuren','Rekenen met de kleine som','Cijferend optellen, aftrekken en vermenigvuldigen','Helen halen en breuken vergelijken','Breuk, procent en kommagetal']},
  language:{name:'Taal',icon:'📚',topics:['Woordenschat','Zinsdelen','Woordsoorten']},
@@ -2002,7 +2003,7 @@ function home(){
     ${button('🎮 Meer oefenen ›','saraExtraHome()','home-progress')}
     ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
    </nav>
-   <div class="home-footer"><small>⭐ ${stars} sterren</small>${button('🔒 Voor ouders','parentOpen()')}</div>
+   <div class="home-footer">${familyHomeStatus()}<small>⭐ ${stars} sterren</small>${button('🔒 Voor ouders','parentOpen()')}</div>
   </div>`,null);return;
  }
 
@@ -2023,7 +2024,7 @@ function home(){
    ${isSara?tiles.slice(0,2).join('')+button(janTile(),'saraJanuaryHome()','sara-today-tile')+tiles.slice(2).join(''):[tiles[0],extraMissions,...tiles.slice(1)].join('')}
    ${button('📈 Mijn voortgang','learningProgress()','home-progress')}
   </nav>
-  <div class="home-footer">
+  <div class="home-footer">${familyHomeStatus()}
    <small>${reward}</small>
    ${button('🔒 Voor ouders','parentOpen()')}
   </div>
@@ -2506,11 +2507,12 @@ function familyDecode64(value){return Uint8Array.from(atob(value),char=>char.cha
 function familySettings(){return familyRead(familySettingsKey,null)}
 function familyEndpoint(){return typeof familySyncEndpoint==='string'?familySyncEndpoint.trim().replace(/\/$/,''):''}
 function juliaBadgeData(){
+  const local=familyRead('julia-rewards',rewards),skills=familyRead('julia-independence',independence);
   return {
-    started:rewards.tries>0,
-    topics:Object.keys(rewards.topics),
-    head:Boolean(rewards.earnedHead||Object.values(independence).some(skill=>skill.best>=10)),
-    independent:Boolean(rewards.earnedIndependent||Object.values(independence).some(skill=>skill.phase>=4))
+    started:local.tries>0,
+    topics:Object.keys(local.topics||{}),
+    head:Boolean(local.earnedHead||Object.values(skills||{}).some(skill=>skill.best>=10)),
+    independent:Boolean(local.earnedIndependent||Object.values(skills||{}).some(skill=>skill.phase>=4))
   };
 }
 // Shared storage snapshot: identical in Sara and Julia, without copying remote rows into local storage.
@@ -2553,6 +2555,11 @@ function familyMathProgress(practice){
   }
   return {partial,evidence};
 }
+function familyMissionProgress(){
+  const r=familyRead('julia-nijn-mission-v2',null);
+  if(!r?.id||r.finished||!Number.isFinite(r.completed)||!Number.isFinite(r.right))return null;
+  return {id:r.id,minutes:r.minutes,elapsed:r.elapsed,completed:r.completed,right:r.right,stats:r.stats||{},formats:r.formats||{}};
+}
 function familyLocal(){
   const julia=familyRead('julia-rewards',rewards);
   const sara=familyRead('sara-g7-v1',saraData);
@@ -2560,7 +2567,7 @@ function familyLocal(){
   return {
     sounds:praiseSoundSnapshot(),
     schoolExercises:familyRead(schoolStorageKey,[]),
-    julia:{activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
+    julia:{missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
     sara:{results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
     practice
   };
@@ -2581,7 +2588,7 @@ function saraCanonical(v){if(Array.isArray(v))return '['+v.map(saraCanonical).jo
 function saraUniqueRows(rows){const seen=new Set();return rows.filter(r=>{const key=saraCanonical(r);if(seen.has(key))return false;seen.add(key);return true})}
 function familyRows(profile,kind,own){
   let combined=familyOwnRows(profile,kind,own).concat(familyRemotes().flatMap(device=>Array.isArray(device[profile]?.[kind])?device[profile][kind]:[]));
-  if(profile==='sara')combined=saraUniqueRows(combined);
+  combined=familyUniqueRows(combined);
   return combined.sort((a,b)=>{
     const date=row=>kind==='errors'?Number(row.date)||0:portfolioDate(row);
     return date(a)-date(b)||JSON.stringify(a).localeCompare(JSON.stringify(b));
@@ -2605,100 +2612,176 @@ async function familySecrets(code){
 }
 async function familyEncrypt(key,device,plain){
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:familyEncoder.encode(device)},key,familyEncoder.encode(plain));
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:familyEncoder.encode(device)},key,typeof plain==='string'?familyEncoder.encode(plain):plain);
   return {iv:familyBase64(iv),data:familyBase64(new Uint8Array(cipher))};
 }
 async function familyDecrypt(key,packet){
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:familyDecode64(packet.iv),additionalData:familyEncoder.encode(packet.id)},key,familyDecode64(packet.data));
-  const record=JSON.parse(familyDecoder.decode(plain));
+  let bytes=new Uint8Array(plain);
+  if(bytes[0]===31&&bytes[1]===139){
+    if(typeof DecompressionStream!=='function')throw Error('Deze app kan gecomprimeerde voortgang niet lezen.');
+    const inflated=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes=new Uint8Array(await new Response(inflated).arrayBuffer());
+  }
+  const record=JSON.parse(familyDecoder.decode(bytes));
   if(!familyValid(record.julia)||!familyValid(record.sara)||!Array.isArray(record.julia.stickers))throw Error('Ongeldige voortgang');
   return record;
 }
 function familyStatus(){
-  const node=document.querySelector('#family-sync-status');
-  if(node)node.textContent=familyMessage;
+  document.querySelectorAll('#family-sync-status,[data-family-status]').forEach(node=>{node.textContent=familyStatusText()});
 }
-async function familySync(){
-  const settings=familySettings(),endpoint=familyEndpoint();
-  if(!settings||!endpoint||!crypto.subtle){familyMessage=!settings?'Geen gezinskoppeling op dit toestel.':!endpoint?'Online opslag is niet bereikbaar geconfigureerd.':'Veilige synchronisatie is hier niet beschikbaar.';familyStatus();return;}
-  if(familyInFlight){familyPending=true;return}
-  familyInFlight=true;
+function familyStatusText(){
+  if(!familySettings())return 'Niet gekoppeld · Voor ouders';
+  if(!familyEndpoint())return 'Online opslag niet ingesteld';
+  return familyMessage||'Automatische synchronisatie · ophalen…';
+}
+function familyHomeStatus(){return '<small class="family-home-status" data-family-status role="status">'+esc(familyStatusText())+'</small>'}
+function familyStable(v){
+  if(Array.isArray(v))return '['+v.map(x=>familyStable(x)??'null').join(',')+']';
+  if(v&&typeof v==='object')return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+familyStable(v[k])).join(',')+'}';
+  return JSON.stringify(v);
+}
+function familyUniqueRows(rows){const seen=new Set();return rows.filter(r=>{const key=familyStable(r);if(seen.has(key))return false;seen.add(key);return true})}
+async function familyPack(local){
+  const snapshot=JSON.stringify(local),raw=familyEncoder.encode(snapshot);
+  if(raw.length<=374950)return {snapshot,bytes:raw};
+  // Keep the entire snapshot, including scores, recordings and question history, whenever gzip can fit it.
+  if(typeof CompressionStream==='function'){
+    const stream=new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+    if(bytes.length<=374950)return {snapshot,bytes};
+  }
+  throw Error('Gegevens te groot voor online opslag. Alles blijft lokaal bewaard; ontvangen resultaten blijven zichtbaar.');
+}
+function familySameConnection(settings){
+  const current=familySettings();return current?.code===settings.code&&current?.device===settings.device;
+}
+function familyRefreshUI(){
+  if(document.hidden)return;
+  const scrollY=window.scrollY;
+  if(document.querySelector('#shared-prizes'))prizes(true);
+  else if(document.querySelector('.home-screen'))home();
+  else if(document.querySelector('.sara-math-menu')){const opened=[...document.querySelectorAll('.sara-math-menu details')].map(d=>d.open);saraMenu('math');document.querySelectorAll('.sara-math-menu details').forEach((d,i)=>d.open=opened[i]||false);}
+  else if(document.querySelector('.sara-reading-tile'))saraMenu('reading');
+  else if(document.querySelector('.sara-detail-score'))saraTopic(si);
+  else if(document.querySelector('.learning-progress'))learningProgress();
+  else if(document.querySelector('.portfolio')&&!document.activeElement?.matches('input,select,textarea')&&!document.querySelector('#parent-school[open]'))parentView();
+  if(Math.abs(window.scrollY-scrollY)>1)window.scrollTo(0,scrollY);
+}
+async function familyRequest(endpoint,headers,body){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{
-    const local=familyLocal();
-    let snapshot=JSON.stringify(local);
-    let practicePayloadLimited=false;
-    if(familyEncoder.encode(snapshot).length>374950){
-      // First compact optional per-question detail, retaining individual outcomes and dates.
-      local.practice=Object.fromEntries(Object.entries(local.practice).map(([scope,bucket])=>[scope,Object.fromEntries(Object.entries(bucket||{}).filter(([,r])=>r&&typeof r.wrong==='boolean').map(([id,r])=>[id,{at:r.at,wrong:r.wrong,...(r.wrong&&r.q?{q:r.q}:{})}]))]));
-      snapshot=JSON.stringify(local);
+    const response=await fetch(endpoint+'/sync',{method:body?'PUT':'GET',headers,body,cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error('Sync '+response.status);
+    const result=await response.json();
+    if(!Array.isArray(result.devices))throw Error('Ongeldig antwoord van synchronisatie.');
+    return result.devices;
+  }finally{clearTimeout(timeout)}
+}
+async function familyReadPackets(settings,key,packets){
+  const old=familyRemotes(),decoded=await Promise.allSettled(packets.map(p=>familyDecrypt(key,p)));
+  if(!familySameConnection(settings))return {cancelled:true};
+  const known=new Map(old.filter(d=>d._familyDevice&&d._familyDevice!==settings.device).map(d=>[d._familyDevice,d]));
+  let own=null,ownUnreadable=false,failures=0;
+  for(let i=0;i<packets.length;i++){
+    const id=packets[i].id,r=decoded[i];
+    if(r.status!=='fulfilled'){failures++;if(id===settings.device)ownUnreadable=true;continue}
+    if(id===settings.device){own=r.value;continue}
+    const record={...r.value,_familyDevice:id},previous=known.get(id);
+    // Old app releases can omit fields. Preserve their last successfully read value.
+    if(previous){
+      for(const field of ['sounds','practice','schoolExercises'])if(!Object.hasOwn(record,field)&&Object.hasOwn(previous,field))record[field]=previous[field];
+      for(const [profile,fields] of [['sara',['mathPartial','mathEvidence']],['julia',['activity','schoolResume','subjectRewards','missionProgress']]])
+        for(const field of fields)if(!Object.hasOwn(record[profile],field)&&Object.hasOwn(previous[profile],field))record[profile][field]=previous[profile][field];
     }
-    if(familyEncoder.encode(snapshot).length>374950){
-      delete local.practice;practicePayloadLimited=true;snapshot=JSON.stringify(local);
-    }
-    const soundPayloadTooLarge=familyEncoder.encode(snapshot).length>374950&&Object.keys(local.sounds).length>0;
-    if(soundPayloadTooLarge){
-      delete local.sounds;
-      snapshot=JSON.stringify(local);
-    }
-    if(familyEncoder.encode(snapshot).length>374950)throw Error('Gegevens te groot voor online opslag; alle lokale voortgang is behouden.');
+    known.set(id,record);
+  }
+  const remote=[...known.values()].sort((a,b)=>a._familyDevice.localeCompare(b._familyDevice));
+  const updated=familyStable(remote)!==familyStable(old);
+  if(updated)familyWrite(familyCacheKey,{code:settings.code,devices:remote});
+  return {own,ownUnreadable,failures,updated,count:new Set(packets.map(p=>p.id)).size,cachedOnly:remote.filter(d=>!packets.some(p=>p.id===d._familyDevice)).length};
+}
+function familyRecoverMissing(own){
+  // A new/cleared storage area must not overwrite its own encrypted server record with an empty snapshot.
+  // Deliberate resets write an empty value, so only restore entirely absent keys.
+  if(!own)return false;
+  let changed=false;
+  const recover=(key,value,onRestore)=>{
+    if(localStorage.getItem(key)!==null||value===undefined)return;
+    familyWrite(key,value);changed=true;if(onRestore)onRestore(value);
+  };
+  recover('sara-g7-v1',{results:own.sara.results,errors:own.sara.errors,stars:own.sara.stars,rounds:own.sara.rounds},v=>Object.assign(saraData,v));
+  recover('julia-results',own.julia.results,v=>{historyData=v});
+  recover('julia-parent-errors-v1',own.julia.errors,v=>{parentErrors=v});
+  recover('julia-rewards',{...rewards,stars:own.julia.stars,rounds:own.julia.rounds,subjectRewards:own.julia.subjectRewards||{},stickers:own.julia.stickers},v=>Object.assign(rewards,v));
+  recover('sz-practice-history-v1',own.practice);
+  recover('julia-activity-v1',own.julia.activity);
+  recover('julia-school-resume-v1',own.julia.schoolResume);
+  recover(schoolStorageKey,own.schoolExercises);
+  for(const slot of praiseSlots){
+    const record=own.sounds?.[slot],key=praiseSoundKey(slot);
+    if(!record||localStorage.getItem(key)!==null||localStorage.getItem(key+':updated')!==null)continue;
+    if(typeof record.source!=='string'||!Number.isFinite(record.updated))continue;
+    if(record.source)localStorage.setItem(key,record.source);
+    familyWrite(key+':updated',record.updated);changed=true;
+  }
+  return changed;
+}
+async function familySyncCycle(settings,endpoint){
+  if(!familySameConnection(settings))return;
+  let refresh=false;
+  try{
     const {key,bearer}=await familySecrets(settings.code);
     const headers={Authorization:'Bearer '+bearer};
-    const upload=snapshot!==familyLastUpload;
-    let body;
-    if(upload){
-      headers['Content-Type']='application/json';
-      headers['X-Device']=settings.device;
-      body=JSON.stringify(await familyEncrypt(key,settings.device,snapshot));
+    // Download first: even an oversized or failed upload cannot hide the other children's/device results.
+    const packets=await familyRequest(endpoint,headers);
+    const received=await familyReadPackets(settings,key,packets);
+    if(received.cancelled)return;
+    refresh=received.updated;
+    if(received.ownUnreadable)throw Error('Eigen online kopie is niet leesbaar; niets overschreven.');
+    if(familyRecoverMissing(received.own))refresh=true;
+    const local=familyLocal();
+    // Keep details an older release did not understand, without treating remote device data as local.
+    if(received.own){
+      for(const field of ['sounds','practice','schoolExercises'])if(!Object.hasOwn(local,field)&&Object.hasOwn(received.own,field))local[field]=received.own[field];
     }
-    const response=await fetch(endpoint+'/sync',{method:upload?'PUT':'GET',headers,body,cache:'no-store',signal:AbortSignal.timeout(12000)});
-    if(!response.ok)throw Error('Sync '+response.status);
-    const {devices}=await response.json();
-    if(!Array.isArray(devices))throw Error('Ongeldig antwoord van synchronisatie.');
-    const previous=familyRemotes(),packets=devices.filter(d=>d.id!==settings.device);
-    const decoded=await Promise.allSettled(packets.map(d=>familyDecrypt(key,d)));
-    const remote=decoded.flatMap((r,i)=>{
-      const id=packets[i].id,old=previous.find(d=>d._familyDevice===id);
-      if(r.status!=='fulfilled')return old?[old]:[];
-      const record={...r.value,_familyDevice:id};
-      // Older versions omit entire optional fields. That is not a deletion.
-      if(old){
-        if(!Object.hasOwn(record,'sounds')&&old.sounds)record.sounds=old.sounds;
-        if(!Object.hasOwn(record,'practice')&&old.practice)record.practice=old.practice;
-        for(const [profile,fields] of [['sara',['mathPartial','mathEvidence']],['julia',['activity','schoolResume','subjectRewards']]])
-          for(const field of fields)if(!Object.hasOwn(record[profile],field)&&Object.hasOwn(old[profile],field))record[profile][field]=old[profile][field];
-      }
-      return [record];
-    });
-    if(decoded.some(r=>r.status!=='fulfilled')&&!remote.length&&previous.length)throw Error('Bewaar de eerder opgehaalde voortgang; online gegevens konden niet worden gelezen.');
-    if(familySettings()?.code!==settings.code)return;
-    const updated=JSON.stringify(remote)!==JSON.stringify(familyRemotes());
-    familyWrite(familyCacheKey,{code:settings.code,devices:remote});
-    familyLastUpload=snapshot;
-    familyMessage='Gesynchroniseerd om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+' · '+(remote.length+1)+' gekoppelde apparaten.';
-    if(practicePayloadLimited)familyMessage+=' Details per vraag zijn lokaal bewaard; rondes en blokscores worden gedeeld.';
-    if(decoded.some(r=>r.status!=='fulfilled'))familyMessage+=' Niet alle apparaten konden worden gelezen.';
-    if(soundPayloadTooLarge)familyMessage+=' De opnames passen niet samen met de resultaten in deze synchronisatie.';
-    if(updated){
-      if(document.querySelector('#shared-prizes'))prizes(true);
-      else if(document.querySelector('.home-screen'))home();
-      else if(document.querySelector('.sara-math-menu')){const opened=document.querySelector('.sara-math-menu details')?.open;saraMenu('math');if(opened)document.querySelector('.sara-math-menu details').open=true;}
-      else if(document.querySelector('.sara-reading-tile'))saraMenu('reading');
-      else if(document.querySelector('.sara-detail-score'))saraTopic(si);
-      else if(document.querySelector('.learning-progress'))learningProgress();
-      else if(document.querySelector('.portfolio')&&!document.activeElement?.matches('input,select,textarea')&&!document.querySelector('#parent-school[open]'))parentView();
+    let final=received;
+    if(!received.own||familyStable(local)!==familyStable(received.own)){
+      const packed=await familyPack(local);
+      if(!familySameConnection(settings))return;
+      const body=JSON.stringify(await familyEncrypt(key,settings.device,packed.bytes));
+      const saved=await familyRequest(endpoint,{...headers,'Content-Type':'application/json','X-Device':settings.device},body);
+      final=await familyReadPackets(settings,key,saved);
+      if(final.cancelled)return;
+      if(final.ownUnreadable)throw Error('Online kopie kon niet worden gecontroleerd.');
+      refresh=refresh||final.updated;
+      familyLastUpload=packed.snapshot;
     }
+    familyMessage='Gesynchroniseerd om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+final.count+' gekoppeld'+(final.count===1?' toestel':'e toestellen');
+    if(final.failures)familyMessage+=' · Niet alle apparaatkopieën konden worden gelezen.';
+    if(final.cachedOnly)familyMessage+=' · Eerdere apparaatresultaten lokaal bewaard.';
   }catch(e){
-    familyMessage='Synchronisatie lukt nu niet. De voortgang blijft op dit toestel.'+(String(e?.message||'').startsWith('Gegevens te groot')?' '+e.message:/^Sync \d+$/.test(String(e?.message||''))?' ('+e.message+')':'');
-  }finally{
-    familyInFlight=false;
-    familyStatus();
-    if(familyPending){familyPending=false;familyQueue()}
-  }
+    familyMessage='Synchronisatie tijdelijk niet gelukt; lokaal bewaard. '+(String(e?.message||'').startsWith('Gegevens te groot')||String(e?.message||'').startsWith('Eigen online')?e.message:/^Sync \d+$/.test(String(e?.message||''))?'('+e.message+')':'Automatische nieuwe poging volgt.');
+  }finally{if(refresh&&familySameConnection(settings))familyRefreshUI();familyStatus()}
+}
+let familyCurrentRun=null;
+async function familySync(){
+  const settings=familySettings(),endpoint=familyEndpoint();
+  if(!settings||!endpoint||!crypto.subtle){familyStatus();return}
+  if(navigator.onLine===false){familyMessage='Offline · voortgang lokaal bewaard';familyStatus();return}
+  if(familyCurrentRun){familyPending=true;return familyCurrentRun}
+  clearTimeout(familyTimer);familyTimer=null;familyInFlight=true;
+  const task=()=>familySyncCycle(settings,endpoint);
+  // Sara en Julia can be open in separate tabs on the same origin. Serialize their cloud writes.
+  const runner=navigator.locks?.request?()=>navigator.locks.request('super-zusjes-sync:'+settings.device,task):task;
+  familyCurrentRun=Promise.resolve().then(runner).catch(()=>{familyMessage='Synchronisatie tijdelijk niet gelukt; nieuwe poging volgt.';familyStatus()});
+  try{await familyCurrentRun}finally{familyCurrentRun=null;familyInFlight=false;if(familyPending){familyPending=false;familyQueue()}}
 }
 function familyQueue(){
-  if(!familySettings()||!familyEndpoint())return;
-  clearTimeout(familyTimer);
-  familyTimer=setTimeout(familySync,600);
+  if(!familySettings()||!familyEndpoint()){familyStatus();return}
+  // Do not let a series of rapid answers postpone the upload indefinitely.
+  if(familyTimer)return;
+  familyTimer=setTimeout(()=>{familyTimer=null;familySync()},350);
 }
 function familyConnect(create){
   if(!familyEndpoint())return;
@@ -2733,7 +2816,7 @@ function familyMarkup(){
   const settings=familySettings();
   const content=!familyEndpoint()?'<p>De online opslag moet nog worden geactiveerd.</p>':settings?
     `<p id="family-sync-status" role="status">${esc(familyMessage||'Gekoppeld aan je gezinsportfolio.')}</p>
-    <details><summary>Gezinscode voor het andere toestel</summary><p>Kopieer de code en deel hem privé met Marit.</p><input readonly aria-label="Gezinscode" value="${esc(settings.code)}" style="width:100%" onclick="this.select()">
+    <details><summary>Gezinscode voor het andere toestel</summary><p>Gebruik dezelfde code één keer op elk toestel. Daarna worden de voortgang van Julia en Sara automatisch opgehaald en verstuurd zolang de app geopend is. Deel de code alleen privé.</p><input readonly aria-label="Gezinscode" value="${esc(settings.code)}" style="width:100%" onclick="this.select()">
     ${button('Kopieer code','familyCopyCode()','primary')}</details>
     ${button('Nu synchroniseren','familySync()','primary')} ${button('Dit toestel loskoppelen','familyDisconnect()')}`:
     `<p>Maak op één toestel een gezinscode. Gebruik die op het andere toestel om scores, fouten, beloningen en korte opnames te delen.</p>
@@ -2743,13 +2826,17 @@ function familyMarkup(){
   return `<details class="family-settings parent-panel" id="parent-family"><summary>Gezinsportfolio delen</summary>${content}</details>`;
 }
 if(typeof window.addEventListener==='function'){
-  window.addEventListener('online',familyQueue);
-  window.addEventListener('pageshow',familyQueue);
+  window.addEventListener('online',()=>familySync());
+  window.addEventListener('offline',()=>{familyMessage='Offline · voortgang lokaal bewaard';familyStatus()});
+  window.addEventListener('pageshow',()=>familySync());
+  window.addEventListener('focus',()=>familyQueue());
   window.addEventListener('storage',event=>{
+    if(event.key===familyCacheKey){familyRefreshUI();familyStatus();return}
+    if(event.key===familySettingsKey){familyMessage='';familyLastUpload='';familyQueue();return}
     if(event.key&&(/^(?:julia-|sara-|sz-practice-history-v1|super-zusjes-praise-sound-v1:)/.test(event.key)||event.key===schoolStorageKey))familyQueue();
   });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)familyQueue()});
-  setInterval(()=>{if(!document.hidden)familyQueue()},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)familySync();else if(familyTimer)familySync()});
+  setInterval(()=>{if(!document.hidden)familySync()},15000);
 }
 
 const schoolSubjects={
@@ -3567,14 +3654,14 @@ async function saraMergeBackup(input){
   if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het over enkele seconden opnieuw.');
   const local=szBackupLocal(),plan=saraMergePlan(local,p.local);
   if(!confirm('Sara: '+plan.added+' extra opgeslagen rondes gevonden. Bestaande resultaten blijven behouden. '+(plan.conflicts?plan.conflicts+' lopende ronde(s) op dit toestel blijven ongewijzigd. ':'')+'Samenvoegen?'))return;
-  clearTimeout(familyTimer);const written=[];
+  clearTimeout(familyTimer);familyTimer=null;const written=[];
   try{for(const [k,v] of Object.entries(plan.changes)){localStorage.setItem(k,v);written.push(k)}}catch(e){for(const k of written){if(Object.hasOwn(local,k))localStorage.setItem(k,local[k]);else localStorage.removeItem(k)}throw e}
   refreshSaraParentResults();
   familyLastUpload='';familyQueue();
   szBackupStatus('Samengevoegd: '+plan.added+' extra rondes. Bestaande scores en instellingen behouden.'+(plan.conflicts?' Conflicterende lopende rondes op dit toestel behouden.':''));
  }catch(e){szBackupStatus('Samenvoegen mislukt: '+e.message)}
 }
-async function szBackupRestore(input){const f=input.files[0];input.value='';if(!f)return;let old=null;try{const p=JSON.parse(await f.text());if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local)||!p.photos||Object.entries(p.local).some(([k,v])=>!szBackupKey(k)||typeof v!=='string'))throw Error('Geen geldig Super Zusjes-back-upbestand');const photos=szBackupDecode(p.photos);const current=familySettings();const incoming=JSON.parse(p.local[familySettingsKey]||'null');if(current&&incoming&&(current.device!==incoming.device||current.code!==incoming.code))throw Error('Deze back-up hoort bij een ander gekoppeld toestel. Herstel op het oorspronkelijke toestel om dubbele resultaten te voorkomen.');if(!confirm('Back-up van '+p.created+' herstellen? Dit vervangt de lokale gegevens van beide kinderen. Maak eerst een actuele back-up als je die wilt bewaren.'))return;if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het zo opnieuw.');clearTimeout(familyTimer);old=szBackupLocal();for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(p.local))localStorage.setItem(k,v);await szBackupWritePhotos(photos);location.reload()}catch(e){if(old){try{for(const k of Object.keys(szBackupLocal()))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v)}catch{alert('Lokale opslag kon niet volledig worden teruggezet.')}familyQueue()}szBackupStatus('Herstellen mislukt: '+e.message)}}
+async function szBackupRestore(input){const f=input.files[0];input.value='';if(!f)return;let old=null;try{const p=JSON.parse(await f.text());if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local)||!p.photos||Object.entries(p.local).some(([k,v])=>!szBackupKey(k)||typeof v!=='string'))throw Error('Geen geldig Super Zusjes-back-upbestand');const photos=szBackupDecode(p.photos);const current=familySettings();const incoming=JSON.parse(p.local[familySettingsKey]||'null');if(current&&incoming&&(current.device!==incoming.device||current.code!==incoming.code))throw Error('Deze back-up hoort bij een ander gekoppeld toestel. Herstel op het oorspronkelijke toestel om dubbele resultaten te voorkomen.');if(!confirm('Back-up van '+p.created+' herstellen? Dit vervangt de lokale gegevens van beide kinderen. Maak eerst een actuele back-up als je die wilt bewaren.'))return;if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het zo opnieuw.');clearTimeout(familyTimer);familyTimer=null;old=szBackupLocal();for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(p.local))localStorage.setItem(k,v);await szBackupWritePhotos(photos);location.reload()}catch(e){if(old){try{for(const k of Object.keys(szBackupLocal()))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v)}catch{alert('Lokale opslag kon niet volledig worden teruggezet.')}familyQueue()}szBackupStatus('Herstellen mislukt: '+e.message)}}
 
 
 function saraRetryWrong(){const wrong=sitems.filter(q=>q.mistake).map(q=>{const c=cleanQuestion(q);delete c.mistake;delete c.shown;return c});if(!wrong.length)return;if(saraRoundContext?.routeSubject)saraRoundContext={review:true};else if(saraRoundContext?.january)saraRoundContext={januaryPractice:true};sitems=wrong;smode='oefenen';spos=0;sright=0;saraQuestion()}
