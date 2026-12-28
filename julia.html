@@ -594,8 +594,75 @@ button.ja-tip-first{width:100%;padding:10px 12px!important;font-weight:800;font-
 .ja-via-steps small{font-size:12px;font-weight:750;color:#49624e}.ja-via-steps strong{font-size:clamp(20px,5.6vw,27px);line-height:1.15;font-weight:900;color:#20583c}.ja-via-steps>p{font-size:13px;font-weight:700;margin:3px 0 0}
 .ja-rack-toggle{width:100%;background:#eef5e5!important;border:1px solid #c6d6bc!important;color:#36553a!important;font-size:14px!important;font-weight:750;text-align:center;padding:9px!important;border-radius:11px!important;margin:6px 0}
 
+/* A miniature night carnival: real interactive attractions, safe continuous motion. */
+.ja-arcade{color:#fff}.ja-arc-hero{position:relative;overflow:hidden;text-align:center;border-radius:25px;padding:24px 12px 17px;margin:10px 0 16px;background:radial-gradient(ellipse at 50% 25%,#773e9d,#2e225d 52%,#121b3c 100%);border:3px solid #ffd361;box-shadow:0 10px 24px #754b8c55,0 0 15px #fbc86f4a;color:#fff;isolation:isolate}
+.ja-arc-hero::before{content:"";position:absolute;inset:-40%;z-index:-1;background:repeating-conic-gradient(from 6deg,#fff1ad12 0deg 9deg,transparent 9deg 30deg,#e973fc13 30deg 38deg,transparent 38deg 60deg);animation:ja-arc-rotate 27s linear infinite}
+.ja-arc-fairline{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}.ja-arc-fairline i{background:#ffdf72;border-radius:50%;width:7px;height:7px;box-shadow:0 0 9px 2px #ffc261}.ja-arc-fairline i:nth-child(3n){background:#81f5ff;box-shadow:0 0 9px 2px #81f5ff}.ja-arc-fairline i:nth-child(3n+1){background:#ffa3e8;box-shadow:0 0 9px 2px #ff82dc}
+.ja-arc-hero-art{display:flex;align-items:center;justify-content:center;gap:6px;min-height:80px;font-size:clamp(35px,10vw,61px);filter:drop-shadow(0 0 12px #ffd87966)}.ja-arc-hero-art .ja-rabbit{width:76px;height:87px;animation:ja-arc-float 3s ease-in-out infinite}.ja-arc-hero-art>span:nth-child(3){animation:ja-arc-float 4s ease-in-out infinite reverse}.ja-arc-hero h2{color:#fff0aa!important;font-weight:950;font-size:clamp(28px,7vw,39px);line-height:1.04;letter-spacing:-.7px;margin:4px 0 10px;text-shadow:0 3px 0 #a058a7,0 0 10px #ffc966}
+.ja-arc-balance{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 13px;border:2px solid #ffda7e;border-radius:18px;background:linear-gradient(135deg,#fff0aa,#ffd46c);color:#4d2e23;width:fit-content;margin:6px auto;box-shadow:0 0 20px #ffcd6980}.ja-arc-balance>span{font-size:17px;font-weight:900}.ja-arc-balance>span:first-child{font-size:29px}.ja-arc-balance strong{font-size:36px;font-weight:950;line-height:1;color:#3e2e2f}.ja-arc-hero>small{font-size:12px;color:#ffe9ba;font-weight:750}.ja-arc-hero p{font-size:14px;color:#fff5da;margin:7px 0 0;font-weight:750}
+.ja-arc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 12px}
+.ja-arc-card{display:flex;flex-direction:column;min-width:0;background:#171d42;border:2px solid #e6b958;border-radius:18px;overflow:hidden;box-shadow:0 5px 12px #312c5d35;color:white}
+.ja-arc-card.rabbit{border-color:#80edb9}.ja-arc-card.confetti{border-color:#ff9cd9}.ja-arc-card.wheel{border-color:#ffcf77}.ja-arc-card.bubble{border-color:#84e8f4}.ja-arc-card.firework{border-color:#ffa16e;grid-column:span 2}
+.ja-arc-card-art{height:clamp(100px,29vw,146px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#308b78,#12434b 80%);display:flex;align-items:center;justify-content:center;gap:3px;font-size:42px}
+.ja-arc-card-art.confetti{background:radial-gradient(ellipse at 45% 45%,#cd69a8,#5a306c 75%)}.ja-arc-card-art.wheel{background:radial-gradient(ellipse at 50% 50%,#b87842,#3d2c68 80%)}.ja-arc-card-art.bubble{background:radial-gradient(ellipse at 50% 55%,#4bb7d5,#1e547e 80%)}.ja-arc-card-art.firework{background:radial-gradient(ellipse at 48% 50%,#8d4a9d,#301d64 80%);height:112px}
+.ja-arc-art-rays{position:absolute;inset:-45%;z-index:-1;background:repeating-conic-gradient(#ffffff15 0deg 8deg,transparent 8deg 36deg);animation:ja-arc-rotate 20s linear infinite}
+.ja-arc-card-art>.ja-rabbit{width:78px;height:91px;filter:drop-shadow(0 0 10px #ffd67d88);animation:ja-arc-float 2.8s ease-in-out infinite}
+.ja-arc-mascot,.ja-arc-wheel-art{font-size:clamp(54px,16vw,86px);z-index:1;filter:drop-shadow(0 0 9px #fff3ae88)}.ja-arc-wheel-art{animation:ja-arc-float 4s ease-in-out infinite}
+.ja-arc-star-sprite{font-size:29px;position:absolute;top:8%;right:9%;filter:drop-shadow(0 0 7px #ffe2a3);animation:ja-arc-float 3.2s ease-in-out infinite}.ja-arc-float{font-size:27px;position:absolute;top:14%;left:10%;animation:ja-arc-float 3.6s ease-in-out infinite reverse}.ja-arc-lane-deco{font-size:22px;position:absolute;bottom:9%;right:8%;opacity:.9}.ja-arc-card-art.firework .ja-arc-float{left:18%;font-size:46px}.ja-arc-card-art.firework .ja-arc-star-sprite{right:18%;font-size:40px}
+.ja-arc-card-info{display:flex;flex:1;flex-direction:column;gap:5px;padding:9px 9px 10px;min-width:0}.ja-arc-card-info>strong{font-size:clamp(15px,4.2vw,20px);line-height:1.12;color:#fff5cb;font-weight:900}.ja-arc-card-info>span{font-size:12px;line-height:1.25;color:#efe9ff;min-height:31px}.ja-arc-card-info>small{font-size:11px;line-height:1.25;color:#ffdd83;font-weight:750}
+.ja-arc-card-info>button{margin-top:auto!important;background:linear-gradient(145deg,#fff3aa,#ffc957)!important;color:#3d2c1a!important;border:1px solid #ffefb9;border-radius:11px!important;text-align:center;font-size:14px!important;font-weight:900;min-height:43px;padding:7px 4px!important;white-space:normal}.ja-arc-card-info>button:disabled{background:#454765!important;color:#e3def5!important;border-color:#62627a!important;opacity:.8}.ja-arc-card.firework .ja-arc-card-info{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px}.ja-arc-card.firework .ja-arc-card-info>strong{grid-column:1}.ja-arc-card.firework .ja-arc-card-info>span{grid-column:1;min-height:0}.ja-arc-card.firework .ja-arc-card-info>small{grid-column:1}.ja-arc-card.firework .ja-arc-card-info>button{grid-column:2;grid-row:1/4;padding:9px!important;min-width:112px}
+.ja-arc-motion{margin:5px 0 8px;display:block;width:100%;text-align:center;background:#e8e4f4;color:#58446b;font-size:13px;font-weight:750}
+@keyframes ja-arc-rotate{to{transform:rotate(360deg)}}@keyframes ja-arc-float{50%{transform:translateY(-7px) rotate(4deg)}}@keyframes ja-arc-glow{50%{box-shadow:0 0 27px #ffe08477}}
+/* Full-screen arcade surfaces. */
+.ja-arcade-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;overflow:auto;background:radial-gradient(ellipse at 50% 25%,#593283,#131935 65%,#0b1026);padding:max(9px,env(safe-area-inset-top)) 9px max(10px,env(safe-area-inset-bottom));isolation:isolate}
+.ja-arc-panel{width:min(510px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;border-radius:23px;border:2px solid #ffcf69;background:linear-gradient(160deg,#2c2557,#101a38);box-shadow:0 0 32px #ffa76844;color:#fff;padding:10px 10px 12px;text-align:center;scrollbar-width:thin}
+.ja-arc-panel.rabbit{border-color:#88edb9}.ja-arc-panel.confetti{border-color:#ff91d4}.ja-arc-panel.bubble{border-color:#83e5fa}
+.ja-arc-topline{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;font-weight:850;letter-spacing:.03em;color:#e6d9fc;min-height:32px}.ja-arc-topline .ja-arc-exit{background:#ffffff19;color:#fff;padding:7px 9px!important;border:1px solid #ffffff47;font-size:13px!important;font-weight:750;border-radius:10px}.ja-arc-topline strong{color:#ffdc81;font-size:14px}
+.ja-arc-heading{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 0 5px}.ja-arc-heading>span{font-size:30px}.ja-arc-heading h2{color:#fff4bb!important;font-weight:950;font-size:clamp(23px,6.5vw,36px);line-height:1.03;margin:0;text-shadow:0 2px 6px #b15a90}
+.ja-arc-hud{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;border-radius:12px;background:#ffffff16;margin:9px 0 6px;color:#fff4ca;font-size:14px}.ja-arc-hud strong{font-size:20px;font-weight:900;color:#ffec96}.ja-arc-hud span{font-size:14px;font-weight:750}
+.ja-arc-meter{height:6px;background:#ffffff22;border-radius:10px;overflow:hidden;margin:5px 0 9px}.ja-arc-meter i{display:block;height:100%;background:linear-gradient(90deg,#ffdf71,#ff80d7,#80f4cb);width:0;transition:width .2s;border-radius:9px;box-shadow:0 0 10px #ffdc7f}
+.ja-arc-arena{height:clamp(260px,44dvh,390px);position:relative;border-radius:16px;overflow:hidden;border:2px solid #ffffff42;box-shadow:inset 0 0 25px #0005;background:radial-gradient(ellipse at 50% 40%,#50348c,#151e3f 80%);isolation:isolate}
+.ja-arc-arena.rabbit{background:radial-gradient(ellipse at 50% 25%,#2d8e72,#133e48 78%)}.ja-arc-arena.confetti{background:radial-gradient(ellipse,#a43c91,#36275e 72%)}.ja-arc-arena.bubble{background:radial-gradient(ellipse,#2392bd,#173b6d 75%)}.ja-arc-arena.firework{background:radial-gradient(ellipse at 50% 25%,#654a9e,#141a3b 80%)}
+.ja-arc-stage{position:absolute;inset:0;touch-action:manipulation;overflow:hidden}.ja-arc-effects{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}.ja-arc-burst{position:absolute;inset:0;pointer-events:none}.ja-arc-burst i{position:absolute;top:var(--y);left:var(--x);font-size:23px;font-style:normal;color:var(--c);animation:ja-arc-spark 1.35s var(--delay) ease-out both;filter:drop-shadow(0 0 5px var(--c))}
+@keyframes ja-arc-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot))}}
+.ja-arc-status{font-size:16px;font-weight:750;color:#fff3d4!important;min-height:43px;line-height:1.25;margin:9px 0 7px!important;text-align:center}
+.ja-arc-controls{display:flex;gap:9px}.ja-arc-controls>button{flex:1;background:linear-gradient(145deg,#fff4a8,#ffca61)!important;color:#332626!important;font-weight:900;font-size:17px!important;text-align:center;border:1px solid #ffe6aa;min-height:53px;padding:8px!important}
+.ja-arc-panel>.ja-arc-motion{background:#ffffff13;color:#e8defc;border:1px solid #ffffff30;margin:8px 0 0;font-size:12px;padding:6px!important}
+.ja-arc-result{position:absolute;inset:0;z-index:10;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 12px;background:radial-gradient(ellipse,#713e8eee,#1a183dee 80%);color:white}.ja-arc-result[hidden]{display:none!important}.ja-arc-result>div{display:flex;align-items:center;justify-content:center;gap:7px;font-size:43px}.ja-arc-result>.ja-rabbit,.ja-arc-result>div .ja-rabbit{height:66px;width:60px}.ja-arc-result h3{margin:0;color:#ffed9d;font-size:clamp(21px,5.8vw,33px);font-weight:950;text-shadow:0 3px 0 #b75f9e;line-height:1.07}.ja-arc-result strong{font-size:24px;color:#fff0c4}.ja-arc-result p{font-size:13px;line-height:1.25;margin:0;color:#fff}.ja-arc-result button{min-height:38px;display:block;width:min(290px,100%);background:#ffdc7c;color:#35283d;font-weight:850;text-align:center;padding:7px!important;margin:1px 0}.ja-arc-result button:last-child{background:#4b406d;color:#fff}
+/* Star catch running lanes. */
+.ja-run-track{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,#ffffff06 1%,transparent 1%,transparent 32.8%,#c2ffdd66 32.8%,#c2ffdd66 33.3%,transparent 33.3%,transparent 66.3%,#c2ffdd66 66.3%,#c2ffdd66 66.9%,transparent 66.9%);touch-action:none}
+.ja-run-track>i{position:absolute;top:0;bottom:0;width:33.333%;border:1px solid #bbf6bd18;background:repeating-linear-gradient(0deg,#f3f5b50d 0 2px,transparent 2px 45px);animation:ja-run-lane 1.6s linear infinite}.ja-run-track>i:nth-child(2){left:33.333%}.ja-run-track>i:nth-child(3){left:66.666%}
+@keyframes ja-run-lane{to{background-position:0 45px}}
+#ja-run-objects{position:absolute;inset:0;pointer-events:none}.ja-run-star{position:absolute;transform:translate(-50%,-50%);font-size:38px;filter:drop-shadow(0 0 10px #ffe67b)}
+.ja-run-player{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:65px;height:76px;display:grid;place-items:center;transition:left .16s ease;filter:drop-shadow(0 0 9px #e8ffa7)}.ja-run-player .ja-rabbit{width:64px;height:74px}
+/* Balloon booth with moving targets. */
+.ja-balloon-booth{position:absolute;inset:0;background:repeating-linear-gradient(95deg,#f8a5d719 0 18px,#351d6d19 18px 36px);border:8px solid #ffd46766;border-radius:10px}
+.ja-balloon-mascot{position:absolute;left:50%;bottom:-1%;font-size:48px;transform:translateX(-50%);opacity:.5;pointer-events:none}
+.ja-balloon-target{position:absolute!important;width:clamp(48px,16vw,67px)!important;height:clamp(61px,19vw,84px)!important;border-radius:50% 50% 48% 48%!important;transform:translate(-50%,-50%);border:2px solid #fff9dca0!important;box-shadow:inset 8px 6px 15px #ffffff55,0 0 12px #ffc3ec66!important;animation:ja-balloon-bob var(--dur) ease-in-out infinite alternate;background:radial-gradient(circle at 30% 25%,#ffbdf1,#df398a)!important;padding:0!important;min-height:0!important}
+.ja-balloon-target.gold{background:radial-gradient(circle at 30% 25%,#fff5b4,#e69b24)!important}.ja-balloon-target.mint{background:radial-gradient(circle at 30% 25%,#d1ffe1,#31b688)!important}.ja-balloon-target.blue{background:radial-gradient(circle at 30% 25%,#b9eeff,#3383dc)!important}
+.ja-balloon-target i{position:absolute;bottom:-13px;left:50%;height:13px;width:2px;background:#fff2cf;transform:rotate(8deg)}@keyframes ja-balloon-bob{to{transform:translate(calc(-50% + 9px),calc(-50% - 9px)) rotate(7deg)}}
+/* Memory on twelve original circus tickets. */
+.ja-memory-grid{height:100%;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px;padding:10px}
+.ja-memory-card{min-height:0!important;padding:0!important;display:grid;place-items:center;font-size:31px!important;font-weight:950;color:#fff1b7!important;background:repeating-linear-gradient(135deg,#7b438f 0 12px,#604196 12px 24px)!important;border:2px solid #e9c779!important;border-radius:12px!important;box-shadow:inset 0 0 11px #efd2ff26;transition:transform .15s,background .15s}
+.ja-memory-card.face{background:linear-gradient(145deg,#fff7cc,#e1f7e1)!important;color:#2d3e53!important}.ja-memory-card.matched{background:linear-gradient(145deg,#b2ffd0,#74cba4)!important;border-color:#8fffbd!important;opacity:1!important;box-shadow:0 0 9px #90ffae44}
+/* Bubble treasures, shape + color cues. */
+.ja-bubble-target-sign{background:#143454bd;border:1px solid #9deafa;border-radius:13px;width:fit-content;padding:6px 16px;margin:9px auto 3px;color:#fff4ad;font-weight:950;font-size:18px}
+.ja-bubble-arena{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:calc(100% - 55px);align-items:center;justify-items:center;padding:8px}
+.ja-bubble-game{aspect-ratio:1;width:min(100%,74px);display:grid;place-items:center;padding:0!important;min-height:0!important;border-radius:50%!important;font-size:clamp(24px,7.8vw,40px)!important;border:2px solid #e9f9ff!important;background:radial-gradient(circle at 30% 25%,#ffffffcc,#224e9288 58%,#92e8fc88)!important;box-shadow:inset 0 0 12px #d5faff99,0 0 10px #b2ebfb80;animation:ja-arc-float 3s ease-in-out infinite alternate}
+.ja-bubble-game.gold{background:radial-gradient(circle at 30% 25%,#fff8d9,#e7bd5588 60%,#ffefa599)!important}.ja-bubble-game.mint{background:radial-gradient(circle at 30% 25%,#e0ffed,#45ba9588 60%,#acffdb99)!important}.ja-bubble-game.pink{background:radial-gradient(circle at 30% 25%,#ffe8fc,#ef72b188 60%,#ffcbe799)!important}.ja-bubble-game:nth-child(2n){animation-direction:alternate-reverse;animation-duration:3.5s}
+/* Fireworks sequence puzzle. */
+.ja-firework-sky{height:29%;display:grid;place-items:center;font-size:43px;filter:drop-shadow(0 0 13px #ffda85)}.ja-firework-sky span{font-size:clamp(31px,8.5vw,49px)}
+.ja-lantern-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;padding:10px 12px 13px;height:71%}
+.ja-lantern{display:grid;place-items:center;min-height:0!important;font-size:46px!important;font-weight:900;text-align:center;color:#fff;padding:0!important;border-radius:20px!important;border:2px solid #fff7cf99!important;background:#987729!important;box-shadow:inset 0 0 17px #ffffff25,0 2px 10px #0004;transition:box-shadow .3s,transform .3s,background .3s}.ja-lantern.pink{background:#a13b87!important}.ja-lantern.blue{background:#375da6!important}.ja-lantern.mint{background:#287b66!important}.ja-lantern.lit{background:#ffdd82!important;box-shadow:0 0 25px #fff3a7,inset 0 0 15px #fff;transform:scale(1.05);border-color:#fff!important}
+.ja-rack-subtle{background:transparent!important;color:#4a745a!important;text-align:left!important;font-size:13px!important;font-weight:650;padding:4px 7px!important;border:0!important;border-radius:6px!important;min-height:29px;display:block;margin:0 0 4px auto;line-height:1.2}
+.ja-arcade-quiet *,.ja-arcade-quiet *::before,.ja-arcade-quiet *::after{animation:none!important;transition:none!important}.ja-arcade-quiet .ja-arc-burst{display:none!important}
+@media(min-width:550px){.ja-arc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ja-arc-card.firework{grid-column:span 2}.ja-arc-card-art.firework{height:146px}}
+@media(max-width:350px){.ja-arc-grid{gap:7px}.ja-arc-card-info{padding:7px}.ja-arc-card-info>strong{font-size:14px}.ja-arc-card-info>button{font-size:12px!important}.ja-arc-card-art{height:98px}.ja-arc-panel{padding:8px}.ja-arc-heading h2{font-size:22px}}
+@media(max-height:520px) and (orientation:landscape){.ja-arcade-overlay{align-items:flex-start}.ja-arc-panel{max-height:none}.ja-arc-arena{height:270px}}
+@media(prefers-reduced-motion:reduce){.ja-arcade *,.ja-arcade *::before,.ja-arcade-overlay *,.ja-arcade-overlay *::before{animation:none!important;transition:none!important}.ja-arc-burst{display:none!important}}
+
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.40</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.42</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -3358,7 +3425,7 @@ function familyLocal(){
   return {
     sounds:praiseSoundSnapshot(),settings:familySettingsSnapshot(),
     schoolExercises:familyRead(schoolStorageKey,[]),
-    julia:{circusLightPurchases:familyRead('julia-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('julia-houyet-adventure-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
+    julia:{circusArcadeRecords:familyRead('julia-circus-arcade-records-v1',{}),circusLightPurchases:familyRead('julia-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('julia-houyet-adventure-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
     sara:{results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
     practice
   };
@@ -3453,7 +3520,7 @@ function familySameConnection(settings){
 function familyRefreshUI(){
   if(document.hidden)return;
   const scrollY=window.scrollY;
-  if(document.querySelector('.ja-shop-wallet')&&!document.querySelector('.ja-fun-overlay'))jaShopRender();
+  if(document.querySelector('.ja-arcade')&&!document.querySelector('.ja-arcade-overlay'))jaShopRender();
   else if(document.querySelector('#shared-prizes'))prizes(true);
   else if(document.querySelector('.home-screen'))home();
   else if(document.querySelector('.jm-overview'))juliaMathProgress();
@@ -5356,11 +5423,11 @@ function jaNewReading(){const rows=szReadingRows();page('📖 Nieuwe leesteksten
 // Uitgeven van digitale lichtjes: alle bedragen zijn fictieve, verdiende speelpunten.
 const jaLightPurchaseKey='julia-circus-light-purchases-v1';
 const jaFunItems=[
- {name:'Nijns gekke sprongen',icon:'🐰',cost:10,kind:'rabbit',button:'Laat Nijn springen!',moves:3,done:'Nijn heeft drie gekke sprongen gemaakt!'},
- {name:'Koekies confettikanon',icon:'🎉',cost:20,kind:'confetti',button:'Schiet confetti!',moves:3,done:'Koekie heeft het circus met confetti gevuld!'},
- {name:'Een rit in het reuzenrad',icon:'🎡',cost:30,kind:'wheel',button:'Laat het reuzenrad draaien!',moves:3,done:'De rit in het reuzenrad is afgelopen!'},
- {name:'Jacuzzi-bubbelfeest',icon:'🫧',cost:40,kind:'bubble',button:'Prik een bubbel!',moves:8,done:'Alle acht bubbels zijn geprikt!'},
- {name:'Julia’s vuurwerkshow',icon:'🎆',cost:50,kind:'firework',button:'Lanceer een raket!',moves:3,done:'Jouw eigen vuurwerkshow is klaar!'}
+ {name:'Nijns sterrenrace',icon:'🐰',cost:10,kind:'rabbit',desc:'Help Nijn 12 sterren vangen!',unit:'sterren',goal:12},
+ {name:'Koekies ballonnenkanon',icon:'🎉',cost:20,kind:'confetti',desc:'Raak 12 bewegende ballonnen.',unit:'ballonnen',goal:12},
+ {name:'Reuzenrad-memory',icon:'🎡',cost:30,kind:'wheel',desc:'Draai de kaartjes om en vind de paren.',unit:'paren',goal:6},
+ {name:'Jacuzzi-bubbeljacht',icon:'🫧',cost:40,kind:'bubble',desc:'Vind 10 schatbubbels met het juiste teken.',unit:'bubbels',goal:10},
+ {name:'Vuurwerkmissie',icon:'🎆',cost:50,kind:'firework',desc:'Onthoud vier vuurwerkcodes en start de show!',unit:'codes',goal:4}
 ];
 function jaPurchasesOwn(){const raw=familyRead(jaLightPurchaseKey,[]);return Array.isArray(raw)?raw:[]}
 function jaPurchaseRows(){
@@ -5405,9 +5472,30 @@ function jaShopReturn(){
  else if(back==='jaCollection()')jaCollection();
  else jaMenu();
 }
+// Original light carnival mini-games. All lights are earned play points, never real money.
+const jaArcadeRecordsKey='julia-circus-arcade-records-v1';
+function jaArcadeBest(kind){
+ const own=familyRead(jaArcadeRecordsKey,{})||{};
+ return Math.max(Number(own[kind])||0,...familyRemotes().map(d=>Number(d.julia?.circusArcadeRecords?.[kind])||0));
+}
+function jaArcadeSaveBest(kind,score){
+ if(score<=jaArcadeBest(kind))return false;
+ try{const own=familyRead(jaArcadeRecordsKey,{})||{};familyWrite(jaArcadeRecordsKey,{...own,[kind]:score});familyQueue()}catch{}
+ return true;
+}
+function jaArcadeArt(f){
+ const art={
+ rabbit:jaNijn()+'<span class="ja-arc-star-sprite">⭐</span><span class="ja-arc-float">✨</span><span class="ja-arc-lane-deco">🏁</span>',
+ confetti:'<span class="ja-arc-mascot">🐹</span><span class="ja-arc-star-sprite">🎈</span><span class="ja-arc-float">🎊</span><span class="ja-arc-lane-deco">🎯</span>',
+ wheel:'<span class="ja-arc-wheel-art">🎡</span><span class="ja-arc-float">🎟️</span><span class="ja-arc-star-sprite">⭐</span>',
+ bubble:'<span class="ja-arc-mascot">🫧</span><span class="ja-arc-float">💎</span><span class="ja-arc-star-sprite">🫧</span><span class="ja-arc-lane-deco">🌈</span>',
+ firework:'<span class="ja-arc-mascot">🎆</span><span class="ja-arc-float">🚀</span><span class="ja-arc-star-sprite">🌟</span>'
+ }[f.kind]||f.icon;
+ return '<div class="ja-arc-card-art '+f.kind+'"><div class="ja-arc-art-rays"></div>'+art+'</div>';
+}
 function jaShopRender(){
  const w=jaLightWallet();
- page('🎡 Julia’s lichtjeskermis','<div class="ja-shell"><div class="ja-shop-wallet"><span>✨</span><div><small>Jouw lichtjes om te gebruiken</small><strong>'+w.available+'</strong><small>'+w.earned+' verdiend · '+w.spent+' gebruikt</small></div></div><section class="ja-fun-list"><h2>Kies wat je wilt doen!</h2><p>Je krijgt 10 lichtjes bij elke afgeronde opdracht. Spelen mag tussendoor; je zeven prijzen blijven gewoon van jou.</p>'+jaFunItems.map((f,i)=>'<div class="ja-fun-item"><span class="ja-fun-icon">'+f.icon+'</span><div><strong>'+esc(f.name)+'</strong><small>'+(w.available>=f.cost?'Klaar om te spelen!':'Nog '+(f.cost-w.available)+' lichtjes nodig')+'</small></div><button '+(w.available<f.cost?'disabled':'')+' onclick="jaBuyFun('+i+')">✨ '+f.cost+'<small>Spelen</small></button></div>').join('')+'</section><button class="ja-main ja-return" onclick="jaShopReturn()">← Terug naar mijn avontuur</button></div>','jaShopReturn()')
+ page('🎡 Julia’s lichtjeskermis','<div class="ja-shell ja-arcade'+(jaArcQuiet()?' ja-arcade-quiet':'')+'"><div class="ja-arc-hero"><div class="ja-arc-fairline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ja-arc-hero-art">'+jaNijn('ja-arc-hero-rabbit')+'<span>🎡</span><span>🎪</span><span>🎈</span></div><h2>De Lichtjeskermis</h2><div class="ja-arc-balance"><span>✨</span><strong>'+w.available+'</strong><span>lichtjes</span></div><small>'+w.earned+' verdiend · '+w.spent+' gebruikt</small><p>Vijf attracties, vijf echte spelletjes!</p></div><div class="ja-arc-grid">'+jaFunItems.map((f,i)=>'<article class="ja-arc-card '+f.kind+'">'+jaArcadeArt(f)+'<div class="ja-arc-card-info"><strong>'+esc(f.name)+'</strong><span>'+esc(f.desc)+'</span>'+(jaArcadeBest(f.kind)?'<small>🏆 Record: '+jaArcadeBest(f.kind)+' '+esc(f.unit)+'</small>':'')+'<button '+(w.available<f.cost?'disabled':'')+' onclick="jaBuyFun('+i+')">'+(w.available>=f.cost?'▶ Speel · ✨ '+f.cost:'Nog ✨ '+(f.cost-w.available))+'</button></div></article>').join('')+'</div><button class="ja-arc-motion" id="ja-quiet" onclick="jaToggleMotion()">'+(jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging')+'</button><button class="ja-main ja-return" onclick="jaShopReturn()">← Terug naar mijn avontuur</button></div>','jaShopReturn()')
 }
 function jaBuyFun(index){
  const f=jaFunItems[index];if(!f||jaFunSession)return;
@@ -5415,38 +5503,169 @@ function jaBuyFun(index){
  const own=jaPurchasesOwn(),id=(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
  try{familyWrite(jaLightPurchaseKey,[...own,{id,kind:f.kind,cost:f.cost,date:Date.now()}])}
  catch(e){alert('Je lichtjes zijn niet uitgegeven. Probeer het nog een keer.');return}
- familyQueue();jaShopRender();jaPlayFun(f);
+ try{jaShopRender();jaPlayFun(f);familyQueue()}
+ catch(e){jaFunSession?.box?.remove();jaFunSession=null;try{familyWrite(jaLightPurchaseKey,jaPurchasesOwn().filter(r=>r.id!==id));familyQueue()}catch{}alert('Het spel kon niet starten. Probeer het opnieuw.');jaShopRender()}
+}
+function jaArcNode(sel){return document.querySelector(sel)}
+function jaArcHtml(sel,html){const e=jaArcNode(sel);if(e)e.innerHTML=html}
+function jaArcText(sel,t){const e=jaArcNode(sel);if(e)e.textContent=t}
+function jaArcClear(s){
+ if(!s)return;s.run=(s.run||0)+1;
+ for(const id of s.timers||[])clearTimeout(id);
+ s.timers=[];if(s.raf!=null)window.cancelAnimationFrame?.(s.raf);s.raf=null;
+}
+function jaArcLater(ms,fn){
+ const s=jaFunSession;if(!s)return;const token=s.run;
+ const id=setTimeout(()=>{if(jaFunSession===s&&s.run===token&&!s.ended)fn()},ms);s.timers.push(id);
+}
+function jaArcQuiet(){return jaQuiet||matchMedia('(prefers-reduced-motion: reduce)').matches}
+function jaArcSetScore(){
+ const s=jaFunSession;if(!s)return;
+ jaArcText('#ja-arc-score',s.score+' '+s.f.unit);
+ const goal=s.f.goal||12;const bar=jaArcNode('#ja-arc-meter');if(bar)bar.style.width=Math.min(100,s.score/goal*100)+'%';
+}
+function jaArcBurst(n=25,x=50,y=50){
+ if(jaArcQuiet())return;
+ const host=jaArcNode('#ja-arc-effects');if(!host)return;
+ const e=document.createElement('div');e.className='ja-arc-burst';e.setAttribute('aria-hidden','true');
+ e.innerHTML=Array.from({length:n},(_,i)=>'<i style="--x:'+x+'%;--y:'+y+'%;--dx:'+rnd(-180,180)+'px;--dy:'+rnd(-180,180)+'px;--rot:'+rnd(-360,360)+'deg;--delay:'+rnd(0,200)+'ms;--c:'+['#ffde70','#74f5ff','#ff7bde','#a2ffb5','#ffeef8'][i%5]+'">'+['✦','★','●','✿','✨','🎊'][i%6]+'</i>').join('');
+ host.append(e);setTimeout(()=>e.remove(),1800);
 }
 function jaPlayFun(f){
- const box=document.createElement('div');box.className='ja-fun-overlay'+(jaQuiet?' ja-fun-quiet':'');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',f.name);
- const visual=f.kind==='rabbit'?jaNijn()+'<span>💃</span>':f.kind==='confetti'?'<span>🐹</span><span>🎉</span>':f.kind==='wheel'?'<span class="ja-fun-wheel">🎡</span>':f.kind==='bubble'?'<div class="ja-bubble-grid">'+Array.from({length:8},(_,i)=>'<button aria-label="Prik bubbel '+(i+1)+'" onclick="jaFunPop('+i+',this)">🫧</button>').join('')+'</div>':'<span>🎆</span><span>🚀</span>';
- box.innerHTML='<div class="ja-fun-panel"><small>JOUW EIGEN SPEELTIJD</small><h2>'+esc(f.name)+'</h2><div class="ja-fun-stage" id="ja-fun-stage"><div class="ja-fun-visual" id="ja-fun-visual">'+visual+'</div><div class="ja-fun-particles" id="ja-fun-particles" aria-hidden="true"></div></div><p id="ja-fun-status" role="status">0 van '+f.moves+' · '+esc(f.kind==='bubble'?'Tik op de bubbels!':'Tik op de knop!')+'</p>'+(f.kind==='bubble'?'':'<button id="ja-fun-action" onclick="jaFunMove()">'+esc(f.button)+'</button>')+'<button class="ja-fun-close" onclick="jaFunClose()">Terug naar de kermis</button><small>✨ '+jaLightWallet().available+' lichtjes over</small></div>';
- jaFunSession={f,count:0,box,used:[]};document.body.append(box);
- document.querySelector('#ja-fun-action')?.focus(); 
+ const box=document.createElement('div');box.className='ja-arcade-overlay'+(jaArcQuiet()?' ja-arcade-quiet':'');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',f.name);
+ box.innerHTML='<div class="ja-arc-panel '+f.kind+'"><div class="ja-arc-topline"><button class="ja-arc-exit" onclick="jaFunClose()">‹ Kermis</button><span>JULIA’S ARCADE</span><strong>✨ '+jaLightWallet().available+'</strong></div><div class="ja-arc-heading"><span>'+f.icon+'</span><h2>'+esc(f.name)+'</h2></div><div class="ja-arc-hud"><strong id="ja-arc-score">0</strong><span id="ja-arc-extra"></span></div><div class="ja-arc-meter"><i id="ja-arc-meter"></i></div><div class="ja-arc-arena '+f.kind+'" id="ja-arc-arena"><div id="ja-arc-stage" class="ja-arc-stage"></div><div id="ja-arc-effects" class="ja-arc-effects" aria-hidden="true"></div><div id="ja-arc-result" class="ja-arc-result" hidden></div></div><p class="ja-arc-status" id="ja-arc-status" role="status"></p><div class="ja-arc-controls" id="ja-arc-controls"></div><button class="ja-arc-motion" id="ja-arc-motion" onclick="jaArcMotion()">🌙 '+(jaArcQuiet()?'Minder beweging aan':'Minder beweging')+'</button></div>';
+ jaFunSession={f,box,score:0,run:0,timers:[],ended:false};document.body.append(box);jaArcStart();
 }
-function jaFunParticles(kind){
- const el=document.querySelector('#ja-fun-particles');if(!el)return;
- const symbols=kind==='firework'?['✦','🎆','★','💫']:kind==='confetti'?['🎊','●','✿','⭐']:kind==='bubble'?['💧','✨','🫧']:['💚','✨','🌟'];
- el.innerHTML=Array.from({length:kind==='firework'?52:kind==='confetti'?40:18},(_,i)=>'<span style="--dx:'+rnd(-160,160)+'px;--dy:'+rnd(-120,115)+'px;--rot:'+rnd(-200,200)+'deg;--delay:'+rnd(0,220)+'ms;--c:'+['#ffbb43','#ff74c7','#70e7ff','#baff9d'][i%4]+'">'+symbols[i%symbols.length]+'</span>').join('');
+function jaArcMotion(){
+ jaQuiet=!jaQuiet;try{localStorage.setItem(jaMotionKey,jaQuiet?'1':'0')}catch{}
+ const s=jaFunSession;if(!s)return;s.box.classList.toggle('ja-arcade-quiet',jaArcQuiet());jaArcText('#ja-arc-motion',jaArcQuiet()?'🌟 Beweging aan':'🌙 Minder beweging');
+ if(s.f.kind==='rabbit'&&!s.ended){jaArcClear(s);s.state.quiet=jaArcQuiet();s.state.items=[];s.state.last=null;s.state.next=0;if(s.state.quiet)jaRunnerTarget();else s.raf=requestAnimationFrame(jaRunnerFrame)}
 }
-function jaFunProgress(){
- const s=jaFunSession;if(!s)return;const f=s.f,done=s.count>=f.moves;
- const el=document.querySelector('#ja-fun-status');if(el)el.textContent=done?'🏆 '+f.done:s.count+' van '+f.moves+'!';
- const act=document.querySelector('#ja-fun-action');if(act&&done){act.disabled=true;act.textContent='Gelukt!'}
- const vis=document.querySelector('#ja-fun-visual');if(vis){vis.classList.remove('ja-fun-hop','ja-fun-spin');void vis.offsetWidth;vis.classList.add(f.kind==='wheel'?'ja-fun-spin':'ja-fun-hop')}
- jaFunParticles(f.kind);if(done)jaBurst(30);
+function jaArcStart(){
+ const s=jaFunSession;if(!s)return;jaArcClear(s);s.score=0;s.ended=false;s.state={};
+ const result=jaArcNode('#ja-arc-result');if(result){result.hidden=true;result.innerHTML=''}
+ const stage=jaArcNode('#ja-arc-stage');if(stage){stage.onpointerdown=null;stage.innerHTML=''}
+ jaArcHtml('#ja-arc-controls','');jaArcText('#ja-arc-extra','');jaArcText('#ja-arc-status',s.f.desc);jaArcSetScore();
+ if(s.f.kind==='rabbit')jaRunnerStart();
+ else if(s.f.kind==='confetti')jaBalloonStart();
+ else if(s.f.kind==='wheel')jaMemoryStart();
+ else if(s.f.kind==='bubble')jaBubblesStart();
+ else jaFireworksStart();
 }
-function jaFunMove(){
- const s=jaFunSession;if(!s||s.f.kind==='bubble'||s.count>=s.f.moves)return;
- s.count++;jaFunProgress();
-}
-function jaFunPop(i,btn){
- const s=jaFunSession;if(!s||s.f.kind!=='bubble'||!Number.isInteger(i)||i<0||i>=8||s.used.includes(i))return;
- s.used.push(i);s.count++;btn.textContent='✨';btn.disabled=true;jaFunProgress();
+function jaArcFinish(msg){
+ const s=jaFunSession;if(!s||s.ended)return;s.ended=true;jaArcClear(s);
+ const record=jaArcadeSaveBest(s.f.kind,s.score);jaArcSetScore();jaArcText('#ja-arc-status',msg);
+ jaArcBurst(84,50,45);jaBurst(45);
+ const el=jaArcNode('#ja-arc-result');if(el){el.hidden=false;el.innerHTML='<div>'+jaNijn('ja-bounce')+'<span>🏆</span></div><h3>'+esc(record?'NIEUW RECORD!':'SUPERSPEL!')+'</h3><strong>'+s.score+' '+esc(s.f.unit)+'</strong><p>'+esc(msg)+'</p><button onclick="jaArcStart()">🔁 Nog eens (gratis)</button><button onclick="jaFunClose()">🎟️ Naar de kermis</button>'}
+ jaArcHtml('#ja-arc-controls','');
 }
 function jaFunClose(){
- if(!jaFunSession)return;
- jaFunSession.box.remove();jaFunSession=null;jaShopRender();
+ if(!jaFunSession)return;const s=jaFunSession;jaArcClear(s);s.box.remove();jaFunSession=null;jaShopRender();
+}
+// Game 1: a three-lane star catcher. Tap any lane or use the arrow buttons.
+function jaRunnerStart(){
+ const s=jaFunSession;s.state={lane:1,items:[],last:null,elapsed:0,next:0,serial:0,quiet:jaArcQuiet(),target:1};
+ jaArcHtml('#ja-arc-stage','<div class="ja-run-track"><i></i><i></i><i></i><div id="ja-run-objects"></div><div id="ja-run-player" class="ja-run-player">'+jaNijn()+'</div></div>');
+ jaArcHtml('#ja-arc-controls','<button onclick="jaRunnerMove(-1)" aria-label="Nijn naar links">◀ Links</button><button onclick="jaRunnerMove(1)" aria-label="Nijn naar rechts">Rechts ▶</button>');
+ jaArcText('#ja-arc-status','Vang de sterren met Nijn. Tik op een baan of gebruik de pijlen.');
+ const stage=jaArcNode('#ja-arc-stage');if(stage)stage.onpointerdown=e=>{const r=stage.getBoundingClientRect();const lane=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3)));jaRunnerLane(lane)};
+ jaRunnerPaint();if(s.state.quiet){jaRunnerTarget();return}
+ s.raf=requestAnimationFrame(jaRunnerFrame);
+}
+function jaRunnerPaint(){
+ const s=jaFunSession;if(!s)return;const x=jaArcNode('#ja-run-player');if(x)x.style.left=(s.state.lane*100/3+100/6)+'%';
+ const host=jaArcNode('#ja-run-objects');if(host)host.innerHTML=s.state.items.map(o=>'<span class="ja-run-star" style="left:'+(o.lane*100/3+100/6)+'%;top:'+(o.y*100)+'%">'+o.icon+'</span>').join('');
+}
+function jaRunnerTarget(){
+ const s=jaFunSession;if(!s||s.ended)return;s.state.target=rnd(0,2);s.state.items=[{lane:s.state.target,y:.55,icon:'⭐'}];jaRunnerPaint();jaArcText('#ja-arc-extra','Vang 12 sterren');
+}
+function jaRunnerLane(lane){
+ const s=jaFunSession;if(!s||s.f.kind!=='rabbit'||s.ended)return;s.state.lane=Math.max(0,Math.min(2,lane));jaRunnerPaint();
+ if(s.state.quiet&&s.state.lane===s.state.target){s.score++;jaArcSetScore();jaArcBurst(18,50,75);if(s.score>=12)jaArcFinish('Nijn heeft alle sterren gevangen!');else jaRunnerTarget()}
+}
+function jaRunnerMove(delta){const s=jaFunSession;if(s?.state)jaRunnerLane(s.state.lane+delta)}
+function jaRunnerSpawn(s){
+ const lane=rnd(0,2),gold=Math.random()<.17;s.state.items.push({id:++s.state.serial,lane,y:-.09,icon:gold?'🌟':'⭐',points:gold?2:1,hit:false});
+}
+function jaRunnerFrame(now){
+ const s=jaFunSession;if(!s||s.ended||s.f.kind!=='rabbit')return;
+ const g=s.state,dt=g.last==null?0:Math.min(.07,(now-g.last)/1000);g.last=now;g.elapsed+=dt;g.next-=dt;
+ if(g.next<=0){jaRunnerSpawn(s);g.next=.72}
+ for(const o of g.items){o.y+=dt*.48;if(!o.hit&&o.y>=.70&&o.y<=.94&&o.lane===g.lane){o.hit=true;s.score+=o.points;jaArcSetScore();jaArcBurst(14,o.lane*100/3+100/6,78)}}
+ g.items=g.items.filter(o=>!o.hit&&o.y<1.13);jaRunnerPaint();jaArcText('#ja-arc-extra',Math.max(0,Math.ceil(24-g.elapsed))+' sec');
+ if(s.score>=12||g.elapsed>=24){jaArcFinish(s.score>=12?'Nijn heeft zijn sterren gevangen!':'Nijn heeft '+s.score+' sterren gevangen!');return}
+ s.raf=requestAnimationFrame(jaRunnerFrame);
+}
+// Game 2: aim at balloon targets that bob in their booths.
+const jaBalloonSlots=[[16,23],[50,23],[84,23],[16,52],[50,52],[84,52],[16,81],[50,81],[84,81]];
+function jaBalloonStart(){const s=jaFunSession;s.state={targets:[],serial:0};for(let k=0;k<5;k++)jaBalloonAdd();jaBalloonPaint();jaArcText('#ja-arc-status','Tik op 12 bewegende ballonnen. Koekie knalt ze in confetti!')}
+function jaBalloonAdd(){
+ const s=jaFunSession,g=s.state,available=jaBalloonSlots.map((_,i)=>i).filter(i=>!g.targets.some(t=>t.slot===i));if(!available.length)return;
+ g.targets.push({id:++g.serial,slot:available[rnd(0,available.length-1)],color:['pink','gold','mint','blue'][rnd(0,3)]});
+}
+function jaBalloonPaint(){
+ const s=jaFunSession;jaArcHtml('#ja-arc-stage','<div class="ja-balloon-booth"><span class="ja-balloon-mascot">🐹</span>'+s.state.targets.map(t=>{const [x,y]=jaBalloonSlots[t.slot];return '<button class="ja-balloon-target '+t.color+'" style="left:'+x+'%;top:'+y+'%;--dur:'+(2+t.id%4*.25)+'s" aria-label="Raak ballon" onclick="jaBalloonPop('+t.id+')"><i></i></button>'}).join('')+'</div>');
+}
+function jaBalloonPop(id){
+ const s=jaFunSession;if(!s||s.ended||s.f.kind!=='confetti')return;const t=s.state.targets.find(x=>x.id===id);if(!t)return;
+ const [x,y]=jaBalloonSlots[t.slot];s.state.targets=s.state.targets.filter(v=>v.id!==id);s.score++;jaArcSetScore();jaArcBurst(32,x,y);
+ if(s.score===12){jaArcFinish('Koekie heeft alle ballonnen geraakt!');return}jaBalloonAdd();jaBalloonPaint();
+}
+// Game 3: match the twelve hidden circus tickets.
+function jaMemoryStart(){
+ const s=jaFunSession;const icons=['🎡','🎪','🎈','🚀','🐹','🏰'];s.state={cards:shuffle([...icons,...icons]),picked:[],matched:[],busy:false};jaMemoryPaint();jaArcText('#ja-arc-status','Draai twee kaartjes om. Vind alle zes dezelfde paren.');
+}
+function jaMemoryPaint(){
+ const s=jaFunSession,g=s.state;jaArcHtml('#ja-arc-stage','<div class="ja-memory-grid">'+g.cards.map((v,i)=>{const shown=g.picked.includes(i)||g.matched.includes(i);return '<button class="ja-memory-card '+(shown?'face ':'')+(g.matched.includes(i)?'matched':'')+'" '+(g.matched.includes(i)?'disabled':'')+' aria-label="'+(shown?esc(v):'Gesloten kaart '+(i+1))+'" onclick="jaMemoryPick('+i+')">'+(shown?v:'✦')+'</button>'}).join('')+'</div>');
+}
+function jaMemoryPick(i){
+ const s=jaFunSession;if(!s||s.ended||s.f.kind!=='wheel')return;const g=s.state;if(g.busy||g.matched.includes(i)||g.picked.includes(i)||i<0||i>=12)return;
+ g.picked.push(i);jaMemoryPaint();
+ if(g.picked.length<2)return;const [a,b]=g.picked;
+ if(g.cards[a]===g.cards[b]){g.matched.push(a,b);g.picked=[];s.score++;jaArcSetScore();jaArcBurst(25);jaMemoryPaint();jaArcText('#ja-arc-status','Een paar gevonden!');if(s.score===6)jaArcFinish('Alle zes paren gevonden!');return}
+ g.busy=true;jaArcText('#ja-arc-status','Kijk goed en onthoud de twee kaartjes…');jaArcLater(850,()=>{g.picked=[];g.busy=false;jaMemoryPaint();jaArcText('#ja-arc-status','Probeer twee andere kaartjes.')});
+}
+// Game 4: a shifting bubble hunt with distinctive shapes, not just colors.
+const jaBubbleKinds=[{icon:'⭐',name:'ster',cls:'gold'},{icon:'🌙',name:'maan',cls:'blue'},{icon:'💎',name:'diamant',cls:'mint'},{icon:'💗',name:'hart',cls:'pink'}];
+function jaBubblesStart(){const s=jaFunSession;s.state={target:0,cells:[]};jaBubblesRound()}
+function jaBubblesRound(){
+ const s=jaFunSession,g=s.state;g.target=rnd(0,3);g.cells=shuffle([g.target,g.target,...Array.from({length:6},()=>rnd(0,3))]);jaBubblePaint();jaArcText('#ja-arc-status','Prik een bubbel met een '+jaBubbleKinds[g.target].name+' '+jaBubbleKinds[g.target].icon+'!');
+}
+function jaBubblePaint(){
+ const g=jaFunSession.state;jaArcHtml('#ja-arc-stage','<div class="ja-bubble-target-sign">ZOEK '+jaBubbleKinds[g.target].icon+'</div><div class="ja-bubble-arena">'+g.cells.map((v,i)=>'<button class="ja-bubble-game '+jaBubbleKinds[v].cls+'" aria-label="Bubbel met '+jaBubbleKinds[v].name+'" onclick="jaBubblePick('+i+')">'+jaBubbleKinds[v].icon+'</button>').join('')+'</div>');
+}
+function jaBubblePick(i){
+ const s=jaFunSession;if(!s||s.ended||s.f.kind!=='bubble')return;const g=s.state;if(g.cells[i]!==g.target){jaArcText('#ja-arc-status','Zoek een '+jaBubbleKinds[g.target].name+' '+jaBubbleKinds[g.target].icon+'. Probeer nog eens!');return}
+ s.score++;jaArcSetScore();jaArcBurst(26,(i%4)*25+12.5,i<4?43:75);if(s.score===10){jaArcFinish('Tien schatbubbels gevonden!');return}jaBubblesRound();
+}
+// Game 5: learn a growing sequence of lantern symbols and launch a show.
+const jaLanterns=[{icon:'⭐',name:'geel',cls:'gold'},{icon:'💗',name:'roze',cls:'pink'},{icon:'💎',name:'blauw',cls:'blue'},{icon:'🍀',name:'groen',cls:'mint'}];
+function jaFireworksStart(){
+ const s=jaFunSession;s.state={seq:[rnd(0,3),rnd(0,3)],step:0,phase:'show'};jaFireworksPaint();jaFireworksShow();
+}
+function jaFireworksPaint(){
+ jaArcHtml('#ja-arc-stage','<div class="ja-firework-sky" id="ja-firework-display"><span>🌟</span></div><div class="ja-lantern-grid">'+jaLanterns.map((v,i)=>'<button class="ja-lantern '+v.cls+'" id="ja-lantern-'+i+'" aria-label="'+v.name+' '+v.icon+'" onclick="jaFireworkTap('+i+')">'+v.icon+'</button>').join('')+'</div>');
+}
+function jaFireworksShow(){
+ const s=jaFunSession,g=s.state;g.phase='show';g.step=0;jaArcText('#ja-arc-status','Kijk goed naar de '+g.seq.length+' tekens in de juiste volgorde.');
+ const off=()=>{for(let i=0;i<4;i++)jaArcNode('#ja-lantern-'+i)?.classList.remove('lit')};
+ if(jaArcQuiet()){
+  jaArcHtml('#ja-firework-display','<span>'+g.seq.map(i=>jaLanterns[i].icon).join(' ')+'</span>');
+  jaArcLater(2200,()=>{jaArcHtml('#ja-firework-display','<span>🎆</span>');g.phase='input';jaArcText('#ja-arc-status','Tik de tekens nu in dezelfde volgorde.')});return;
+ }
+ g.seq.forEach((v,k)=>{
+  jaArcLater(k*800+200,()=>{off();jaArcNode('#ja-lantern-'+v)?.classList.add('lit');jaArcHtml('#ja-firework-display','<span>'+jaLanterns[v].icon+'</span>')});
+  jaArcLater(k*800+720,()=>{off();jaArcHtml('#ja-firework-display','<span>✦</span>')});
+ });
+ jaArcLater(g.seq.length*800+100,()=>{off();jaArcHtml('#ja-firework-display','<span>🎆</span>');g.phase='input';jaArcText('#ja-arc-status','Tik de tekens nu in dezelfde volgorde.')});
+}
+function jaFireworkTap(i){
+ const s=jaFunSession;if(!s||s.ended||s.f.kind!=='firework')return;const g=s.state;if(g.phase!=='input')return;
+ if(g.seq[g.step]!==i){jaArcText('#ja-arc-status','Bijna! Kijk nog een keer naar dezelfde volgorde.');g.phase='show';jaArcLater(850,jaFireworksShow);return}
+ g.step++;jaArcBurst(15,35+(i%2)*30,40);jaArcText('#ja-arc-status',g.step+' / '+g.seq.length+' tekens goed');
+ if(g.step<g.seq.length)return;s.score++;jaArcSetScore();g.phase='show';jaArcBurst(45);
+ if(s.score===4){jaArcFinish('Alle vuurwerkcodes gekraakt!');return}
+ g.seq.push(rnd(0,3));jaArcLater(800,jaFireworksShow);
 }
 
 function jaLoad(){try{const r=JSON.parse(localStorage.getItem(jaDraftKey)||'null');return r?.v===1&&Array.isArray(r.questions)&&Array.isArray(r.answers)&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<=r.questions.length&&jaBooks.some(b=>b.index===r.episode)?r:null}catch{return null}}
@@ -5460,7 +5679,7 @@ function jaChooseBook(){
 }
 function jaNijn(cls=''){return window.jaNijnImage?'<img class="ja-rabbit '+cls+'" src="'+window.jaNijnImage+'" alt="Nijn" draggable="false">':'<span class="ja-rabbit '+cls+'" aria-hidden="true">🐰</span>'}
 function jaHomeButton(){const d=jaLoad();return button('<span class="ja-home-icon">🐰🏰</span><span><strong>Nijns Ardennen-avontuur</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length:'Nieuwe avonturen · megacircus!')+'</small></span><span class="ja-home-arrow">›</span>','jaMenu()','houyet-ja-home')}
-function jaToggleMotion(){jaQuiet=!jaQuiet;try{localStorage.setItem(jaMotionKey,jaQuiet?'1':'0')}catch{};document.querySelector('.ja-celebration')?.classList.toggle('ja-still',jaQuiet);const b=document.querySelector('#ja-quiet');if(b)b.textContent=jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
+function jaToggleMotion(){jaQuiet=!jaQuiet;try{localStorage.setItem(jaMotionKey,jaQuiet?'1':'0')}catch{};document.querySelector('.ja-celebration')?.classList.toggle('ja-still',jaQuiet);document.querySelector('.ja-arcade')?.classList.toggle('ja-arcade-quiet',jaArcQuiet());const b=document.querySelector('#ja-quiet');if(b)b.textContent=jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
 function jaMenu(){jaRound=jaLoad();const resume=jaRound&&!jaRound.finished,b=resume?jaBook():jaChooseBook();
  page('🐰 Op reis met Nijn!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>${b.icon}</span><span>🐹</span></div><h2>${esc(b.title)}</h2><p>Help Nijn en Koekie. Verzamel lichtjes en open het grote circus!</p><div class="ja-chips"><span>🚗 In de auto</span><span>± 15–20 min</span><span>4 vakken</span></div>${button(resume?'▶ Verder spelen':jaRound?.finished?'▶ Nieuw avontuur!':'▶ Start avontuur','jaStart()')}</div><section><h2>🎁 Verzamel zeven circusprijzen</h2>${jaPrizeShelf(resume?jaRound.answers.length:0,resume?jaRound.questions.length:22)}<p>Iedere paar opdrachten win je een digitale circusprijs!</p>${button('🎁 Mijn circusprijzen','jaShowFromMenu()','menu-item')}${jaShopBtn('jaMenu()')}<button class="ja-pause" id="ja-quiet" onclick="jaToggleMotion()">${jaQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')
 }
@@ -5561,7 +5780,7 @@ function jaBuild(book){
  const order=['m','r','m','s','m','r','m','l','m','r','m','s','m','m','r','m','l','m','s','m','r','m'];
  return order.map(k=>groups[k].shift()).filter(Boolean).concat(Object.values(groups).flat());
 }
-function jaStart(){const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
+function jaStart(){jaRackVisibleKey=null;const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
 function jaPending(){if(jaRound.pending?.pos!==jaRound.pos)jaRound.pending={pos:jaRound.pos,tries:0,draft:'',help:false,firstGiven:null};return jaRound.pending}
 function jaClockMarkup(clock){const mins=Number.isInteger(clock.m)?clock.m:(clock.half?30:0),h=(clock.h%12+mins/60)*30,m=mins*6;return '<div class="ja-clock" role="img" aria-label="Analoge klok">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return '<b style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%">'+(i+1)+'</b>'}).join('')+'<i class="ja-hand-hour" style="transform:translateX(-50%) rotate('+h+'deg)"></i><i class="ja-hand-minute" style="transform:translateX(-50%) rotate('+m+'deg)"></i><i class="ja-clock-center"></i></div>'}
 function jaViaModel(q){
@@ -5592,16 +5811,20 @@ function jaHelpMarkup(q,p){
  if(!p.help)return '<button class="ja-help ja-tip-first" onclick="jaHint()">💡 '+(v?'Tip: eerst naar '+v.ten+', dan de rest':'Help mij')+'</button>';
  return '<div class="ja-tip ja-tip-first"><strong>💡 '+(v?'Reken via '+v.ten:'Nijn helpt')+'</strong>'+(v?jaViaSteps(q):'<p>'+esc(q.tip)+'</p>')+'</div>';
 }
-function jaRackPanel(q,p){
- const m=jaRackData(q);if(!m)return '';
- if(p.rackOpen||p.rackUsed)return '<div id="ja-rack-holder">'+jaRackMarkup(q,p)+'</div>';
- if(!p.help&&!p.tries)return '';
- return '<div id="ja-rack-holder"><button class="ja-rack-toggle" data-ja-retry-lock onclick="jaOpenRack()">🧮 Nog moeilijk? Open het rekenrek</button></div>';
+let jaRackVisibleKey=null;
+function jaRackKey(){return jaRound?jaRound.id+':'+jaRound.pos:null}
+function jaRackPanelContent(q,p){
+ if(!jaRackData(q)||(!p.help&&!p.tries))return '';
+ const open=jaRackVisibleKey===jaRackKey();
+ return '<button class="ja-rack-subtle" data-ja-retry-lock onclick="jaOpenRack()" aria-expanded="'+open+'">'+(open?'▴ Verberg rekenrek':'▾ Rekenrek')+'</button>'+(open?jaRackMarkup(q,p):'');
 }
+function jaRackPanel(q,p){return '<div id="ja-rack-holder">'+jaRackPanelContent(q,p)+'</div>'}
 function jaOpenRack(){
  if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;
  const q=jaRound.questions[jaRound.pos],p=jaPending();if(!jaRackData(q))return;
- p.help=true;p.rackOpen=true;jaSave();const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);else jaRender();
+ jaRackVisibleKey=jaRackVisibleKey===jaRackKey()?null:jaRackKey();
+ if(jaRackVisibleKey){p.help=true;jaSave()}
+ const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackPanelContent(q,p);else jaRender();
 }
 function jaRackData(q){
  if(q.subject!=='math'||q.clock)return null;
@@ -5628,13 +5851,13 @@ function jaRackTap(r,i){
  if(!m)return;
  if(!p.rack)p.rack=jaRackStart(m);
  p.rack[r]=i<p.rack[r]?i:i+1;p.rackUsed=true;jaSave();
- const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);
+ const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackPanelContent(q,p);
 }
 function jaRackReset(){
  if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;
  const q=jaRound.questions[jaRound.pos],p=jaPending(),m=jaRackData(q);
  if(!m)return;p.rack=jaRackStart(m);p.rackUsed=true;jaSave();
- const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackMarkup(q,p);
+ const host=document.querySelector('#ja-rack-holder');if(host)host.innerHTML=jaRackPanelContent(q,p);
 }
 let jaRetryTimer=null;
 function jaRetryRemaining(){const p=jaRound?.pending;return p?.tries?Math.max(0,Math.ceil(((p.retryUntil||0)-Date.now())/1000)):0;}
@@ -5675,7 +5898,7 @@ function jaRender(){
 function jaPick(i){const q=jaRound.questions[jaRound.pos],p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=q.options[i];jaSave();document.querySelectorAll('.ja-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function jaDigit(n){const p=jaPending();if(jaRetryRemaining()||jaRound.answers[jaRound.pos])return;p.draft=n===undefined?p.draft.slice(0,-1):(p.draft+n).slice(0,3);jaSave();const f=document.querySelector('#ja-answer');if(f)f.value=p.draft}
 function jaHint(){if(jaRound.answers[jaRound.pos])return;jaPending().help=true;jaSave();jaRender()}
-function jaPause(){clearTimeout(jaRetryTimer);jaSave();home()}
+function jaPause(){jaRackVisibleKey=null;clearTimeout(jaRetryTimer);jaSave();home()}
 function jaMark(q,ok,independent){if(q.subject==='math'||q.subject==='language'){if(q.canonical)recordReview(q.scope,q.canonical,ok,independent)}else practiceMark(q.scope,{item:q.item},practiceReadKey,ok)}
 function jaLog(q,given){parentLog(q.label,q.prompt,given,q.answer,'oefenen','Ardennen-avontuur · eerste poging')}
 function jaCheck(){
