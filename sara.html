@@ -279,8 +279,9 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 #parent-taken input[type=number]{width:5em;margin-left:8px}
 .task-status:empty{display:none}
 .jp{color:#193758;text-align:left}.jp section,.jpBox,.jpGroup{border:1px solid #d5e4ef;border-radius:16px;background:white;padding:13px;margin:10px 0;box-shadow:0 3px 6px #143b6a08}.jpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jpBox{margin:0;padding:11px;display:flex;flex-direction:column;justify-content:space-between}.jp small{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:#415976}.jpLine{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.jp summary{cursor:pointer;font-weight:700;color:#205697;padding:5px 0}.jpGroup{border-left:5px solid var(--ink)}.jpGroup summary{color:var(--ink)}.jpGroup summary span{float:right}.jp progress{display:block;width:100%;height:8px;margin:9px 0 2px;accent-color:var(--ink,#198269)}.jp button{font-size:14px;width:100%;margin:7px 0 0;min-height:44px;padding:8px}.jp article{border-top:1px solid #dce5ef;padding:14px 0}.jp p{font-size:14px;margin:5px 0}.jp .jpTag{padding:3px 8px;border-radius:9px;background:#edf2f7}.jp .s0{background:#d9f6e8;color:#096242}.jp .s1{background:#fff1b6;color:#805400}.jp .s2{background:#ffe5e5;color:#a52a38}.jp .s4{background:#deeafe;color:#205297}
+.sara-math-tile.sara-status-tested,.sara-detail-score.sara-status-tested{background:#e8effb;border-color:#c4d2ec;color:#294a83}
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.24</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.25</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1333,7 +1334,7 @@ function saraMenu(k){if(k==='nature')return naturePause();
  if(k==='math'){
   const blockRows=saraRouteGoalRows(),blockResumes=saraResumeAll(),blockStats=Object.fromEntries(mathRouteIds.map(i=>[i,saraBlockTopicStats(i,blockRows,blockResumes)]));
   page('🔢 Rekenen',`<div class="sara-math-menu">
-   <details><summary>Voortgang controleren</summary><p>Voortgang wordt gelezen uit gespeelde rondes, lopende rondes en antwoordgeschiedenis. Open ook het toestel waarop je eerder geoefend hebt.</p><p id="family-sync-status">${esc(familyMessage|| (familySettings()?'Wachten op synchronisatie…':'Geen gezinskoppeling op dit toestel.'))}</p>${button('Voortgang opnieuw ophalen','saraRefreshMathProgress()','menu-item')}${button('Naar ouderoverzicht / back-up','parentOpen()','menu-item')}</details>
+   <details ${familySettings()?'':'open'}><summary>Voortgang controleren</summary><p>${familySettings()?'De app haalt de resultaten van gekoppelde apparaten op.':'Dit toestel is nog niet gekoppeld. Gebruik bij Voor ouders dezelfde gezinscode als op de iPhone.'} Open ook het toestel waarop Sara eerder geoefend heeft.</p><p id="family-sync-status">${esc(familyMessage|| (familySettings()?'Wachten op synchronisatie…':'Geen gezinskoppeling op dit toestel.'))}</p>${button('Voortgang opnieuw ophalen','saraRefreshMathProgress()','menu-item')}${button('Naar ouderoverzicht / back-up','parentOpen()','menu-item')}</details>
    ${button('🚀 Mijn rekenroute · Verder oefenen','mathRouteHome()','primary')}
    ${button('📌 IEP januari · Voortgang per doel','saraJanuaryHome()','primary')}
    ${button('Breukenkaart · 1/1 tot 1/10','fractionSheet()')}${button('Oefenen met breuken en procenten','saraTopic(27)')}
@@ -1867,7 +1868,8 @@ function saraBlockTopicStats(i,rows=saraRouteGoalRows(),resumes=saraResumeAll(),
  const finished=exercises.filter(r=>!r.partial);
  const latest=finished.at(-1),recent=finished.filter(r=>r.total>=5).at(-1);
  const pending=resumes['math:'+i+':oefenen'];
- const progress=pending&&pending.items?.length?{done:pending.pos+Number(pending.locked),total:pending.items.length,correct:pending.right}:null;
+ const remotePending=rows.filter(r=>r.partial&&r.mode==='oefenen'&&saraStoredMathTopic(r)===i&&r.roundTotal>=r.total&&r.total>0).sort((a,b)=>b.total-a.total)[0];
+ const progress=pending&&pending.items?.length?{done:pending.pos+Number(pending.locked),total:pending.items.length,correct:pending.right}:remotePending?{done:remotePending.total,total:remotePending.roundTotal,correct:remotePending.correct}:null;
  // Do not add distinct-question history to round totals: those answers may already be included.
  const unique=Object.values(hist||{}).filter(x=>typeof x?.wrong==='boolean');
  const remoteEvidence=familyRemotes().map(d=>d.sara?.mathEvidence?.[i]).filter(valid);
@@ -1878,14 +1880,14 @@ function saraBlockTopicStats(i,rows=saraRouteGoalRows(),resumes=saraResumeAll(),
  const basis=recent|| (practice.total?practice:null);
  let status='none',rate=null;
  if(basis){rate=basis.correct/basis.total;status=basis.total<5?'little':rate>=.8?'good':rate>=.7?'more':'weak';}
- else if(test.total||historical||recordedErrors)status='unrated';
+ else if(test.total)status='tested';else if(historical||recordedErrors)status='unrated';
  const g=saraGoalReport(i,rows);
  return {status,rate,practice,test,latest,recent,progress,historical,goal:g,basis,tests,exercises,recordedErrors};
 }
-const saraBlockStatusNames={good:'Goed geoefend',more:'Verder oefenen',weak:'Extra oefenen',little:'Nog weinig geoefend',none:'Nog niet geoefend',unrated:'Wel geoefend · rondescore onbekend'};
+const saraBlockStatusNames={good:'Goed geoefend',more:'Verder oefenen',weak:'Extra oefenen',little:'Nog weinig geoefend',none:'Nog niet geoefend',tested:'Oefentoets gemaakt',unrated:'Wel geoefend · rondescore onbekend'};
 function saraBlockSummary(stats){
  const count=(...keys)=>stats.filter(x=>keys.includes(x.status)).length;
- const buckets=[['good','goed',count('good')],['weak','extra oefenen',count('weak')],['more','verder oefenen',count('more','little')],['none','nog niet',count('none')],['unrated','score onbekend',count('unrated')]];
+ const buckets=[['good','goed',count('good')],['weak','extra oefenen',count('weak')],['more','verder oefenen',count('more','little')],['none','nog niet',count('none')],['unrated','toets gemaakt',count('tested')],['unrated','score onbekend',count('unrated')]];
  return '<div class="sara-block-summary" aria-label="Voortgang van dit blok">'+buckets.filter(x=>x[2]).map(([k,label,n])=>'<span class="sara-summary-'+k+'">'+n+' '+label+'</span>').join('')+'</div>';
 }
 function saraScoreText(r){return r.correct+'/'+r.total+' goed · '+(r.total-r.correct)+' fout';}
@@ -2531,7 +2533,7 @@ function familyPracticeMerged(scope){
 }
 function familyMathProgress(practice){
   const resumes=familyRead('sara-round-resume-v1',{});
-  const partial=Object.values(resumes||{}).filter(r=>r?.ss==='math'&&Number.isInteger(r.si)&&Number.isInteger(r.pos)&&r.pos+Number(!!r.locked)>0&&Number.isInteger(r.right)&&r.right>=0&&r.right<=r.pos+Number(!!r.locked)).map(r=>({goalTopic:r.si,partial:true,mode:r.mode,total:r.pos+Number(!!r.locked),correct:r.right}));
+  const partial=Object.values(resumes||{}).filter(r=>r?.ss==='math'&&Number.isInteger(r.si)&&Number.isInteger(r.pos)&&r.pos+Number(!!r.locked)>0&&Number.isInteger(r.right)&&r.right>=0&&r.right<=r.pos+Number(!!r.locked)).map(r=>({goalTopic:r.si,partial:true,mode:r.mode,total:r.pos+Number(!!r.locked),correct:r.right,roundTotal:r.items?.length||0}));
   for(const [key,mode] of [['sara-plan-school15-0','oefenen'],['sara-plan-school15-1','toets'],['sara-route-mix-oefenen','oefenen'],['sara-route-mix-toets','toets']]){
     const r=familyRead(key,null);
     if(!r?.items?.length||!r.pos||r.pos>=r.items.length)continue;
@@ -2575,8 +2577,12 @@ function familyOwnRows(profile,kind,fallback){
   const rows=profile==='sara'?raw?.[kind]:raw;
   return Array.isArray(rows)?rows:fallback;
 }
+function saraCanonical(v){if(Array.isArray(v))return '['+v.map(saraCanonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+saraCanonical(v[k])).join(',')+'}';return JSON.stringify(v)}
+function saraUniqueRows(rows){const seen=new Set();return rows.filter(r=>{const key=saraCanonical(r);if(seen.has(key))return false;seen.add(key);return true})}
 function familyRows(profile,kind,own){
-  return familyOwnRows(profile,kind,own).concat(familyRemotes().flatMap(device=>Array.isArray(device[profile]?.[kind])?device[profile][kind]:[])).sort((a,b)=>{
+  let combined=familyOwnRows(profile,kind,own).concat(familyRemotes().flatMap(device=>Array.isArray(device[profile]?.[kind])?device[profile][kind]:[]));
+  if(profile==='sara')combined=saraUniqueRows(combined);
+  return combined.sort((a,b)=>{
     const date=row=>kind==='errors'?Number(row.date)||0:portfolioDate(row);
     return date(a)-date(b)||JSON.stringify(a).localeCompare(JSON.stringify(b));
   });
@@ -2614,7 +2620,7 @@ function familyStatus(){
 }
 async function familySync(){
   const settings=familySettings(),endpoint=familyEndpoint();
-  if(!settings||!endpoint||!crypto.subtle)return;
+  if(!settings||!endpoint||!crypto.subtle){familyMessage=!settings?'Geen gezinskoppeling op dit toestel.':!endpoint?'Online opslag is niet bereikbaar geconfigureerd.':'Veilige synchronisatie is hier niet beschikbaar.';familyStatus();return;}
   if(familyInFlight){familyPending=true;return}
   familyInFlight=true;
   try{
@@ -3499,7 +3505,7 @@ function iepExamReview(){if(!iepExamReady())return;const e=iepExam,[lo,hi]=iepBo
 function iepExamReturn(n){iepExam.pos=n;iepExamRender()}
 function iepExamFinishPart(){const e=iepExam;if(e.part===0){e.part=1;e.pos=iepBounds()[0];iepPartPause();return}const norm=x=>String(x??'').trim().toLowerCase().replace(/,/g,'.');let correct=0;const rows=e.questions.map((q,i)=>{const a=e.answers[i]||'',ok=q.choices?a===q.answer:norm(a)===norm(q.answer);if(ok)correct++;if(e.child==='sara'&&e.subject==='spelling'&&q.languageTopic!=null)practiceMark('sara:extra:spelling:'+([1,2].includes(q.languageTopic)?'1-2':q.languageTopic),q,practicePromptKey,ok);if(e.child==='sara'&&e.subject==='spelling'&&!ok)saraData.errors.push({topic:'Taalverzorging – '+(saraSubjects.spelling.topics[q.languageTopic]||'IEP-oefentoets'),question:q.prompt,given:a||'Niet ingevuld',expected:q.answer,kind:'toets',date:Date.now()});if(e.child==='sara'){if(e.subject==='math'&&q.i!=null)practiceMark('sara:math:'+q.i,{q:q.prompt,c:q.answer,visual:q.visual,options:q.options,why:q.explanation},saraPracticeKey,ok);else practiceMark('sara:extra:'+e.subject,q,practicePromptKey,ok);}return {q,a,ok}});iepRetryRows=rows.filter(r=>!r.ok).map(r=>r.q);const label=e.child==='sara'&&e.subject==='spelling'?'Taalverzorging – IEP-oefentoets':'IEP-oefentoets – '+iepSubjects[e.subject],result={label,mode:'toets',correct,total:rows.length,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')};if(e.child==='julia'){historyData.push(result);familyWrite('julia-results',historyData)}else{if(e.subject==='math')result.januaryTask=saraJanuaryTaskStats(e.questions,rows.map(r=>r.a.trim()?r.ok:null),'math');saraData.results.push(result);familyWrite('sara-g7-v1',saraData)}localStorage.removeItem(iepDraftKey(e.subject,e.child));familyQueue();page('Toets afgerond',`<section><h2>${correct} van ${rows.length} goed</h2><p>Goed gewerkt!</p>${iepRetryRows.length?button('Oefen mijn fouten opnieuw','iepRetryStart()','primary'):''}<details><summary>Bekijk de antwoorden</summary>${rows.map(({q,a,ok})=>`<p>${ok?'✓':'✗'} ${esc(q.prompt)}<br>Jouw antwoord: ${esc(a||'Niet ingevuld')}<br>Juiste antwoord: ${esc(q.answer)}</p>`).join('')}</details></section>`,schoolBack(e.subject))}
 
-function backupMarkup(){return `<section><h2>💾 Back-up</h2><p>Bewaar de gegevens van Julia en Sara op dit toestel, inclusief opgeslagen schoolfoto’s en gezinsinstellingen.</p><div class="stack"><button class="primary" onclick="szFullBackup(this)">💾 Volledige app-back-up (ZIP)</button><button onclick="szBackupDownload(this)">Alleen gegevens (JSON)</button><button onclick="document.getElementById('sz-backup-file').click()">📂 Back-up herstellen</button><input id="sz-backup-file" type="file" accept=".json,application/json" hidden onchange="szBackupRestore(this)"><small id="sz-backup-status" role="status">Bewaar dit privé: het bestand bevat persoonlijke gegevens en de gezinscode.</small></div></section>`}
+function backupMarkup(){return `<section><h2>💾 Back-up</h2><p>Bewaar de gegevens van Julia en Sara op dit toestel, inclusief opgeslagen schoolfoto’s en gezinsinstellingen.</p><div class="stack"><button class="primary" onclick="szFullBackup(this)">💾 Volledige app-back-up (ZIP)</button><button onclick="szBackupDownload(this)">Alleen gegevens (JSON)</button><button onclick="document.getElementById('sara-merge-file').click()">📲 Sara’s voortgang samenvoegen vanaf ander toestel</button><input id="sara-merge-file" type="file" accept=".json,application/json" hidden onchange="saraMergeBackup(this)"><small>Voegt resultaten toe uit een gegevensback-up, zonder bestaande voortgang, gezinscode, opnames of foto's te vervangen.</small><button onclick="document.getElementById('sz-backup-file').click()">📂 Back-up herstellen (vervangt gegevens)</button><input id="sz-backup-file" type="file" accept=".json,application/json" hidden onchange="szBackupRestore(this)"><small id="sz-backup-status" role="status">Bewaar dit privé: het bestand bevat persoonlijke gegevens en de gezinscode.</small></div></section>`}
 
 function szZip(files){
  const enc=new TextEncoder(), chunks=[], central=[];let offset=0, size=0;
@@ -3522,6 +3528,52 @@ function szBackupDecode(photos){for(const name of ['drafts','uploads']){if(!Arra
 async function szBackupWritePhotos(photos){const db=await szBackupDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction(['drafts','uploads'],'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Opslag mislukt'));try{for(const name of ['drafts','uploads']){const store=tx.objectStore(name);store.clear();for(const [k,v] of photos[name])name==='drafts'?store.put(v,k):store.put(v)}}catch(e){tx.abort();reject(e)}})}finally{db.close()}}
 function szBackupStatus(s){const n=document.getElementById('sz-backup-status');if(n)n.textContent=s}
 async function szBackupDownload(b){b.disabled=true;try{const photos=await szBackupEncode(await szBackupPhotos());const payload={format:'super-zusjes-backup',schema:1,created:new Date().toISOString(),local:szBackupLocal(),photos};const url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Super-Zusjes-backup-'+payload.created.replace(/[:.]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);szBackupStatus('Back-upbestand aangeboden. Controleer je downloads.')}catch(e){szBackupStatus('Back-up mislukt: '+e.message)}finally{b.disabled=false}}
+function saraMergePlan(local,source){
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+ const get=(o,k)=>JSON.parse(o[k]||'null');
+ const own=obj(get(local,'sara-g7-v1')), incoming=obj(get(source,'sara-g7-v1'));
+ if(!Array.isArray(incoming.results)||!Array.isArray(incoming.errors))throw Error('Geen opgeslagen Sara-resultaten in dit bestand.');
+ const srcSettings=get(source,familySettingsKey),srcCache=get(source,familyCacheKey);
+ const remote=srcSettings&&srcCache?.code===srcSettings.code&&Array.isArray(srcCache.devices)?srcCache.devices:[];
+ const results=[...(own.results||[]),...incoming.results,...remote.flatMap(d=>Array.isArray(d.sara?.results)?d.sara.results:[])];
+ const errors=[...(own.errors||[]),...incoming.errors,...remote.flatMap(d=>Array.isArray(d.sara?.errors)?d.sara.errors:[])];
+ const prior=Array.isArray(own.results)?own.results.length:0;
+ const merged={...own,stars:own.stars??0,rounds:own.rounds??0,results:saraUniqueRows(results),errors:saraUniqueRows(errors)};
+ const hist=obj(get(local,practiceHistoryKey));
+ for(const evidence of [obj(get(source,practiceHistoryKey)),...remote.map(d=>obj(d.practice))]){
+  for(const [scope,bucket] of Object.entries(evidence)){
+   if(!/^sara:[a-z]+:[0-9]+$/.test(scope))continue;
+   const dest=hist[scope]=obj(hist[scope]);
+   for(const [id,row] of Object.entries(obj(bucket))){
+    if(!row||typeof row.wrong!=='boolean'||!Number.isFinite(row.at))continue;
+    if(!Object.hasOwn(dest,id)||Number(dest[id]?.at)<row.at)Object.defineProperty(dest,id,{value:row,writable:true,configurable:true,enumerable:true});
+   }
+  }
+ }
+ const resumes=obj(get(local,saraResumeKey)), other=obj(get(source,saraResumeKey));
+ let conflicts=0;
+ for(const [id,row] of Object.entries(other)){
+  if(!/^[a-z]+:[0-9]+:(?:oefenen|toets)$/.test(id)||!Array.isArray(row?.items)||!Number.isInteger(row.pos)||row.pos<0||row.pos>=row.items.length||row.ss+':'+row.si+':'+row.mode!==id)continue;
+  if(!Object.hasOwn(resumes,id))resumes[id]=row;
+  else if(saraCanonical(resumes[id])!==saraCanonical(row))conflicts++;
+ }
+ return {added:merged.results.length-prior,conflicts,changes:{'sara-g7-v1':JSON.stringify(merged),[practiceHistoryKey]:JSON.stringify(hist),[saraResumeKey]:JSON.stringify(resumes)}};
+}
+async function saraMergeBackup(input){
+ const f=input.files[0];input.value='';if(!f)return;
+ try{
+  const p=JSON.parse(await f.text());
+  if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local))throw Error('Kies een gegevensback-up (JSON) uit de oefenapp.');
+  if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het over enkele seconden opnieuw.');
+  const local=szBackupLocal(),plan=saraMergePlan(local,p.local);
+  if(!confirm('Sara: '+plan.added+' extra opgeslagen rondes gevonden. Bestaande resultaten blijven behouden. '+(plan.conflicts?plan.conflicts+' lopende ronde(s) op dit toestel blijven ongewijzigd. ':'')+'Samenvoegen?'))return;
+  clearTimeout(familyTimer);const written=[];
+  try{for(const [k,v] of Object.entries(plan.changes)){localStorage.setItem(k,v);written.push(k)}}catch(e){for(const k of written){if(Object.hasOwn(local,k))localStorage.setItem(k,local[k]);else localStorage.removeItem(k)}throw e}
+  refreshSaraParentResults();
+  familyLastUpload='';familyQueue();
+  szBackupStatus('Samengevoegd: '+plan.added+' extra rondes. Bestaande scores en instellingen behouden.'+(plan.conflicts?' Conflicterende lopende rondes op dit toestel behouden.':''));
+ }catch(e){szBackupStatus('Samenvoegen mislukt: '+e.message)}
+}
 async function szBackupRestore(input){const f=input.files[0];input.value='';if(!f)return;let old=null;try{const p=JSON.parse(await f.text());if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local)||!p.photos||Object.entries(p.local).some(([k,v])=>!szBackupKey(k)||typeof v!=='string'))throw Error('Geen geldig Super Zusjes-back-upbestand');const photos=szBackupDecode(p.photos);const current=familySettings();const incoming=JSON.parse(p.local[familySettingsKey]||'null');if(current&&incoming&&(current.device!==incoming.device||current.code!==incoming.code))throw Error('Deze back-up hoort bij een ander gekoppeld toestel. Herstel op het oorspronkelijke toestel om dubbele resultaten te voorkomen.');if(!confirm('Back-up van '+p.created+' herstellen? Dit vervangt de lokale gegevens van beide kinderen. Maak eerst een actuele back-up als je die wilt bewaren.'))return;if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het zo opnieuw.');clearTimeout(familyTimer);old=szBackupLocal();for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(p.local))localStorage.setItem(k,v);await szBackupWritePhotos(photos);location.reload()}catch(e){if(old){try{for(const k of Object.keys(szBackupLocal()))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v)}catch{alert('Lokale opslag kon niet volledig worden teruggezet.')}familyQueue()}szBackupStatus('Herstellen mislukt: '+e.message)}}
 
 
@@ -3841,8 +3893,9 @@ function saraReadingProgress(){const stats=saraReadingStats();return `<details c
 
 async function saraRefreshMathProgress(){
  refreshSaraParentResults();
+ const opened=document.querySelector('.sara-math-menu details')?.open;
  await familySync();
- if(document.querySelector('.sara-math-menu'))saraMenu('math');
+ if(document.querySelector('.sara-math-menu')){saraMenu('math');if(opened)document.querySelector('.sara-math-menu details').open=true;}
 }
 window.addEventListener('storage',e=>{if(['sara-g7-v1',saraResumeKey,practiceHistoryKey,familyCacheKey].includes(e.key)&&document.querySelector('.sara-math-menu')){refreshSaraParentResults();saraMenu('math')}});
 function saraVocabulary(){ss='language';si=0;saraTopic(0)}
