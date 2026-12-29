@@ -661,8 +661,11 @@ button.ja-tip-first{width:100%;padding:10px 12px!important;font-weight:800;font-
 @media(max-height:520px) and (orientation:landscape){.ja-arcade-overlay{align-items:flex-start}.ja-arc-panel{max-height:none}.ja-arc-arena{height:270px}}
 @media(prefers-reduced-motion:reduce){.ja-arcade *,.ja-arcade *::before,.ja-arcade-overlay *,.ja-arcade-overlay *::before{animation:none!important;transition:none!important}.ja-arc-burst{display:none!important}}
 
+/* Quiet, compact parent reporting, separate from the child's carnival. */
+.ha-panel{border:1px solid #c5d8ca!important;background:#fff}.ha-panel>summary{color:#215344;font-weight:800}.ha-panel>summary small{font-weight:550;color:#557267}.ha-content{margin-top:12px;color:#21324b}.ha-content h3{margin:18px 0 8px;font-size:1.04rem}.ha-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.ha-kpis>div{background:#edf5ee;border-radius:12px;padding:12px;display:grid;gap:3px;align-content:start}.ha-kpis strong{font-size:1.7rem;color:#1f5a46}.ha-kpis small,.ha-muted,.ha-content small{color:#52665e;font-size:.81rem}.ha-latest{padding:12px;background:#f2f4ff;border:1px solid #dfe4f8;border-radius:12px;display:grid;gap:4px}.ha-latest>strong{font-size:1.08rem}.ha-latest p{margin:4px 0 0}.ha-round{margin:8px 0;background:#f9fbfa;border-radius:12px;border:1px solid #dce8df;overflow:hidden}.ha-round>summary{padding:12px;display:flex;gap:10px;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}.ha-round>summary::-webkit-details-marker{display:none}.ha-round>summary>div{min-width:0;display:grid;gap:4px}.ha-round>summary>div strong{overflow-wrap:anywhere}.ha-round>summary::before{content:'▸';color:#587064}.ha-round[open]>summary::before{content:'▾'}.ha-score{white-space:nowrap;color:#225c46;font-size:1.2rem}.ha-round-body{padding:0 12px 12px}.ha-subject{display:grid;grid-template-columns:1fr auto;gap:4px;margin:9px 0}.ha-meter{grid-column:1/-1;background:#e4e9e9;height:7px;overflow:hidden;border-radius:9px}.ha-meter i{display:block;height:100%;background:#359772;border-radius:9px}.ha-round-body>details{margin-top:10px;padding:9px 0;border-top:1px solid #dbe3dc}.ha-round-body>details>summary{font-size:.92rem;font-weight:750;color:#285d4a;cursor:pointer}.ha-focus{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #e6ece8;font-size:.85rem}.ha-focus b{text-align:right;white-space:nowrap;color:#89452c}.ha-question{padding:12px 0;border-bottom:1px solid #e0e7e2;overflow-wrap:anywhere}.ha-question p{margin:4px 0;font-size:.9rem}.ha-question-top{display:flex;gap:7px;justify-content:space-between;align-items:flex-start;margin-bottom:5px}.ha-tag{border-radius:8px;padding:3px 6px;font-size:.73rem;font-weight:800;white-space:nowrap}.ha-tag.good{background:#dcf4df;color:#1f683d}.ha-tag.improved{background:#fff0c8;color:#84601c}.ha-tag.wrong{background:#fce5de;color:#9a412b}.ha-trend{display:flex;gap:7px;padding:9px 4px;align-items:stretch;overflow-x:auto}.ha-trend>div{display:grid;gap:4px;min-width:37px;flex:1;text-align:center;align-content:end}.ha-trend>div>strong{font-size:.8rem;color:#215b44}.ha-trend>div>div{height:63px;background:#edf2ed;border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}.ha-trend i{width:100%;background:#429b77;border-radius:5px}.ha-trend small{font-size:.68rem}
+
 </style><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.42</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){const subjectMenu={'🔢 Rekenen':'math','Rekenen':'math','Begrijpend lezen 📖':'reading','Staal Taal':'language','Spelling · blok 3':'spelling'}[title];if(subjectMenu&&!(subjectMenu==='math'&&body.includes('compact-math')))body+=subjectRewardTile(subjectMenu);app.innerHTML=`<header><small>SUPER JULIA · GROEP 4 · V3.44</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -1954,23 +1957,17 @@ function practicePlan(scope,pool,count,key,keepMisses=false){
  pending.sort(oldest);
  seen.sort(oldest);
  const target=Math.min(count,choices.size);
- const repeats=pending.splice(0,Math.ceil(target/2));
- const remaining=[...fresh,...seen,...pending].slice(0,target-repeats.length);
- return [...repeats,...remaining].map(({q})=>({...q,practiceAgain:Boolean(history[key(q)]?.wrong)}));
+ const ranked=[...fresh,...[...pending,...seen].sort(oldest)];
+ const lastAll=familyRead('sz-last-practice-set-v2',{})||{},last=new Set(lastAll[scope]||[]);
+ const available=ranked.filter(r=>!last.has(key(r.q)));
+ const selected=(available.length>=target?available:available.length?available:ranked).slice(0,target);
+ try{familyWrite('sz-last-practice-set-v2',{...lastAll,[scope]:selected.map(r=>key(r.q))})}catch{}
+ return selected.map(({q})=>({...q,practiceAgain:Boolean(history[key(q)]?.wrong)}));
 }
 const practicePromptKey=q=>JSON.stringify([q.prompt??q.q,q.answer??q.c,q.passage,q.table]);
 const practiceReadKey=q=>JSON.stringify(q.item.slice(0,2));
 const practiceLabel=q=>q.practiceAgain?'<p class="practice-again">↻ Opnieuw oefenen</p>':'';
-function reviewPlan(scope,pool,count,keepMisses=false){
- const history=practiceHistory(scope);
- const old=Object.values(reviewBucket(scope)).filter(entry=>entry.need>0&&entry.q&&!history[reviewKey(entry.q)]);
- const plan=practicePlan(scope,pool,count,reviewKey,keepMisses);
- if(!old.length)return plan;
- const repeats=old.filter(entry=>keepMisses||pool.some(q=>reviewKey(q)===reviewKey(entry.q)))
-  .slice(0,Math.max(0,Math.ceil(count/2)-plan.filter(q=>q.practiceAgain).length)).map(entry=>({...cleanQuestion(entry.q),practiceAgain:true}));
- const keys=new Set(repeats.map(reviewKey));
- return [...repeats,...plan.filter(q=>!keys.has(reviewKey(q)))].slice(0,count);
-}
+function reviewPlan(scope,pool,count,keepMisses=false){return practicePlan(scope,pool,count,reviewKey,false)}
 function scheduleRepeat(list,index,q){
  if(app.querySelector("[data-task-math]"))return;
  const key=reviewKey(q);
@@ -2114,6 +2111,7 @@ function readingPassage(r){return `<div style="line-height:1.85;font-size:clamp(
 function readingLearn(){page('Lees rustig 📖',`<section>${readingPassage(readingTexts[readText])}${button('Ik ben klaar om te oefenen',"readingStart('oefenen')",'primary')}</section>`,'readingMenu(readText)')}
 let practiceReading=[];
 function readingPracticeScope(){return 'julia:reading:'+readingTexts[readText].title}
+function jaNextRegularStory(){const old=readText;const choices=readingTexts.map((r,i)=>({i,seen:Object.values(practiceHistory('julia:reading:'+r.title)).length,last:Math.max(0,...Object.values(practiceHistory('julia:reading:'+r.title)).map(r=>r.at||0))})).filter(x=>x.i!==old).sort((a,b)=>a.seen-b.seen||a.last-b.last);if(choices.length){readText=choices[0].i;readingLearn()}else readingHome()}
 function readingStart(kind){
  readMode='oefenen';readPos=0;readAnswers=[];
  const pool=readingTexts[readText].qs.map(item=>({item}));
@@ -2123,7 +2121,7 @@ function readingStart(kind){
 function readingQuestion(){let r=readingTexts[readText],q=practiceReading[readPos].item;readChoice=-1;readLocked=false;readingRetried=false;readOptions=shuffle(q.slice(1,4));page(readMode==='toets'?'Leestoets 📖':'Lezen oefenen 📖',`<section><small>Vraag ${readPos+1} van ${practiceReading.length}</small><progress value="${readPos}" max="${practiceReading.length}"></progress><details open><summary>📖 Lees de tekst</summary>${readingPassage(r)}</details></section><section>${practiceLabel(practiceReading[readPos])}<h2>${esc(q[0])}</h2><p>Lees de vraag en zoek het antwoord in de tekst.</p><div id="readopts" class="stack">${readOptions.map((a,i)=>button(esc(a),`readingChoose(${i})`)).join('')}</div><p id="readfeedback" aria-live="polite"></p><button id="readconfirm" disabled class="primary" onclick="readingConfirm()">Bevestig mijn antwoord</button></section>`,'readingMenu(readText)')}
 function readingChoose(i){if(readLocked)return;readChoice=i;document.querySelectorAll('#readopts button').forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',String(i===j))});document.querySelector('#readconfirm').disabled=false}
 let readingRetried=false;function readingConfirm(){if(readLocked||readChoice<0)return;readLocked=true;let r=readingTexts[readText],q=practiceReading[readPos].item,a=readOptions[readChoice],ok=a===q[1];if(!ok&&readMode==='oefenen'&&!readingRetried){readingRetried=true;readLocked=false;parentLog('Begrijpend lezen',r.title+' · '+q[0],a,q[1],readMode);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,false);document.querySelector('#readfeedback').className='feedback-bad';document.querySelector('#readfeedback').textContent='✗ Nog niet goed. Zoek het antwoord nog eens in de tekst.';readChoice=-1;document.querySelectorAll('#readopts button').forEach(b=>b.classList.remove('chosen'));document.querySelector('#readconfirm').disabled=true;return;}readAnswers.push(ok&&!readingRetried);practiceMark(readingPracticeScope(),practiceReading[readPos],practiceReadKey,ok);if(!ok)parentLog('Begrijpend lezen – '+(r.group||readingTheme),r.title+' · '+q[0],a,q[1],readMode);let praise=rewardAnswer(ok,"math");if(ok&&readMode==='oefenen')praiseSoundPlay();document.querySelectorAll('#readopts button').forEach((b,j)=>{b.disabled=true;if(readMode==='oefenen'){if(readOptions[j]===q[1])b.classList.add('good');else if(j===readChoice)b.classList.add('bad')}});let f=document.querySelector('#readfeedback');f.className=readMode==='toets'?'':ok?'feedback-good':'feedback-bad';f.textContent=readMode==='toets'?'Je antwoord is bewaard.':(ok?'✓ ':'✗ ')+praise+' '+q[4];let c=document.querySelector('#readconfirm');c.disabled=false;c.textContent=readPos+1===practiceReading.length?'Rond af':'Volgende vraag';c.onclick=readingNext}
-function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReading.length){readingQuestion();return}let n=readAnswers.filter(Boolean).length,total=readAnswers.length,label='Begrijpend lezen – '+readingTexts[readText].title;historyData.push({label,mode:readMode,correct:n,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed gelezen! 🌟',button('Vandaag oefenen','jToday()')+rewardRound(label,n,total)+`<section><h2>${n} van ${total} goed</h2><p>Elke keer dat je leest, word je een betere lezer.</p>${readAnswers.some(x=>!x)?button('Oefen mijn fouten opnieuw','readingRetryWrong()','primary'):''}${button('Kies een ander verhaal','readingHome()','primary')}${button('Nog eens oefenen',"readingStart('oefenen')")}</section>`,'readingHome()')}
+function readingNext(){if(!readLocked)return;readPos++;if(readPos<practiceReading.length){readingQuestion();return}let n=readAnswers.filter(Boolean).length,total=readAnswers.length,label='Begrijpend lezen – '+readingTexts[readText].title;historyData.push({label,mode:readMode,correct:n,total,timestamp:Date.now(),date:new Date().toLocaleDateString('nl-NL')});try{localStorage.setItem('julia-results',JSON.stringify(historyData))}catch(e){}page('Goed gelezen! 🌟',button('Vandaag oefenen','jToday()')+rewardRound(label,n,total)+`<section><h2>${n} van ${total} goed</h2><p>Elke keer dat je leest, word je een betere lezer.</p>${readAnswers.some(x=>!x)?button('Oefen mijn fouten opnieuw','readingRetryWrong()','primary'):''}${button('Kies een ander verhaal','readingHome()','primary')}${button('Nog eens oefenen','jaNextRegularStory()')}</section>`,'readingHome()')}
 
 // Separate profile: Julia's original storage keys remain unchanged.
 const activeProfile='julia';
@@ -2549,11 +2547,11 @@ function jmMakeQuestion(m){
  }
  const pool=fixed?jmPairPool(limit,op,level,limit===20):jmMixedPool(limit,op,level,cross);
  const seen=m.used||[];
- let options=pool.filter(x=>!seen.includes(op+'|'+x.a+'|'+x.b));
- if(!options.length)options=pool;
+ const prior=familyRead('julia-mission-recent-sums-v1',[])||[];let options=pool.filter(x=>!seen.includes(op+'|'+x.a+'|'+x.b)&&!prior.includes(op+'|'+x.a+'|'+x.b));
+ if(!options.length)options=pool.filter(x=>!seen.includes(op+'|'+x.a+'|'+x.b));if(!options.length)options=pool;
  const pick=options[rnd(0,options.length-1)],{a,b,result}=pick;
  const code=op+'|'+a+'|'+b;
- m.used=[...seen,code].slice(-150);
+ m.used=[...seen,code].slice(-150);try{familyWrite('julia-mission-recent-sums-v1',[...prior.filter(k=>k!==code),code].slice(-65))}catch{}
  const story=fixed||storyMix||m.completed%3===1;
  const game=!story&&m.completed%3===2;
  let prompt=`${a} ${op} ${b} = ?`,icon='🐹';
@@ -2799,8 +2797,9 @@ parentView=function(){
   page('🔒 Ouderoverzicht · '+name,`<div class="parent-dashboard" data-profile="${parentProfile}">
     ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
     ${button('🎯 Leerdoelen · voortgang','jGoals(2)','jgoalBtn')}${!isSara?`<details class="parent-panel" id="parent-progress-extra"><summary>Voortgang en extra oefeningen</summary><div class="stack">${button('📈 Rekenvoortgang','juliaMathProgress()')}${button('📊 Voortgang alle vakken','learningProgress()')}${button('🎮 Meer oefenen','juliaMore()')}</div></details>`:''}${portfolioMarkup()}
+        ${haParentMarkup(parentProfile)}
     ${isSara?saraParentView():juliaParentView()}
-    ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()+adventureParentMarkup()+jmParentMarkup()+jaParentMarkup()}
+    ${isSara?saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()+adventureParentMarkup()+jmParentMarkup()}
     <section class="parent-panel"><details><summary><strong>Wat oefenen we voor januari?</strong></summary><p><b>Basis</b> · Aanvullen, splitsen en optellen en aftrekken tot 20. De missie en mix oefenen de basis. De oefenrondes bevatten ook vragen uit de klas. Korte verhalen en tabellen gebruiken dezelfde sommen.</p><p><b>Leerdoelen</b> · Getallenlijn, splitsen, rekenen tot 20, tientallen, groepjes, wegen en tijd. Elke ronde telt alleen mee bij het gekozen doel. Vrij oefenen bevat ook extra stof.</p><p><b>Uit de weekberichten</b> · Luchtwoord, plankwoord (geen g tussen n en k), aai, ooi en oei (je hoort j en schrijft i), klankgroepenwoord en het thema Klein. De woordenlijst is nog niet meegeleverd.</p><p><b>Lezen</b> · Informatie opzoeken, woorden begrijpen en de hoofdgedachte vinden. Taal en spelling blijven op slot.</p><p>De oefeningen zijn zelfgemaakt. De precieze vragen van de IEP zijn onbekend.</p></details></section>${taskParentMarkup()}
     ${schoolParentMarkup()}
     ${!isSara?button("🎙 Mijn eigen stem","jvOpen()"): ""}
@@ -3362,6 +3361,9 @@ function familyMergeSnapshot(old,now){
   const a=old[name]||{},b=now[name]||{},p=r[name]={...a,...b};
   for(const k of ['results','errors','activity'])if(a[k]||b[k])p[k]=union(a[k],b[k]);
   for(const k of ['stars','rounds'])p[k]=Math.max(a[k]||0,b[k]||0);
+  for(const k of ['circusLightLedger','circusLightPurchases'])p[k]=union(a[k],b[k]);p.adventureReports=haMergeReports(a.adventureReports,b.adventureReports);
+   p.circusArcadeRecords={...a.circusArcadeRecords,...b.circusArcadeRecords};for(const [k,v] of Object.entries(a.circusArcadeRecords||{}))p.circusArcadeRecords[k]=Math.max(v||0,p.circusArcadeRecords[k]||0);
+   if(!Object.hasOwn(b,'circusLightDraft'))p.circusLightDraft=a.circusLightDraft;
   if(name==='julia'){
    p.treasures=familyMergeTreasures(a.treasures,b.treasures);
    p.stickers=(a.stickers||[]).length>(b.stickers||[]).length?a.stickers:b.stickers||[];
@@ -3381,6 +3383,7 @@ function familyMergeTreasures(a,b){const m=new Map();for(const x of [...(a||[]),
 function familyRestoreCore(r){
  const j=r.julia,s=r.sara;
  const write=(k,v)=>{if(v!==undefined&&familyStable(familyRead(k,null))!==familyStable(v))familyWrite(k,v)};
+ for(const [name,p] of [['julia',j],['sara',s]]){write(name+'-circus-light-ledger-v1',p.circusLightLedger);write(name+'-circus-light-purchases-v1',p.circusLightPurchases);write(name+'-circus-arcade-records-v1',p.circusArcadeRecords);write(haReportKey(name),p.adventureReports)}
  write('sara-g7-v1',{...familyRead('sara-g7-v1',{}),results:s.results,errors:s.errors,stars:s.stars,rounds:s.rounds});Object.assign(saraData,familyRead('sara-g7-v1',{}));
  write('julia-results',j.results);historyData=j.results;
  write('julia-parent-errors-v1',j.errors);parentErrors=j.errors;
@@ -3425,8 +3428,8 @@ function familyLocal(){
   return {
     sounds:praiseSoundSnapshot(),settings:familySettingsSnapshot(),
     schoolExercises:familyRead(schoolStorageKey,[]),
-    julia:{circusArcadeRecords:familyRead('julia-circus-arcade-records-v1',{}),circusLightPurchases:familyRead('julia-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('julia-houyet-adventure-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
-    sara:{results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
+    julia:{adventureReports:haOwnReports('julia'),circusLightLedger:familyRead('julia-circus-light-ledger-v1',[]),circusArcadeRecords:familyRead('julia-circus-arcade-records-v1',{}),circusLightPurchases:familyRead('julia-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('julia-houyet-adventure-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),treasures:familyRead('julia-koekie-treasures-v2',[]),missionProgress:familyMissionProgress(),activity:familyRead('julia-activity-v1',[]),schoolResume:familyRead('julia-school-resume-v1',{}),results:familyRead('julia-results',historyData),errors:familyRead('julia-parent-errors-v1',parentErrors),stars:julia.stars,rounds:julia.rounds,subjectRewards:julia.subjectRewards||{},stickers:julia.stickers||[],badges:juliaBadgeData()},
+    sara:{adventureReports:haOwnReports('sara'),circusLightLedger:familyRead('sara-circus-light-ledger-v1',[]),circusArcadeRecords:familyRead('sara-circus-arcade-records-v1',{}),circusLightPurchases:familyRead('sara-circus-light-purchases-v1',[]),circusLightDraft:(()=>{const d=familyRead('sara-houyet-draft-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.length}:null})(),results:sara.results,errors:sara.errors,stars:sara.stars,rounds:sara.rounds,mathPartial:math.partial,mathEvidence:math.evidence},
     practice
   };
 }
@@ -3527,7 +3530,7 @@ function familyRefreshUI(){
   else if(document.querySelector('.jm-entry'))juliaMathEntry();
   else if(document.querySelector('.jm-sticker-shelf'))jmTreasurePage();
   else if(document.querySelector('.learning-progress'))learningProgress();
-  else if(document.querySelector('.portfolio')&&!document.activeElement?.matches('input,select,textarea')&&!document.querySelector('#parent-school[open]'))parentView();
+  else if((document.querySelector('.parent-dashboard')||document.querySelector('.portfolio'))&&!document.activeElement?.matches('input,select,textarea')&&!document.querySelector('#parent-school[open]'))parentView();
   if(Math.abs(window.scrollY-scrollY)>1)window.scrollTo(0,scrollY);
 }
 async function familyRequest(endpoint,headers,body){
@@ -4343,7 +4346,7 @@ function juliaSpellingStart(topic){if(lockedSubjects.has("spelling"))return lock
  const categories=topic<0?juliaSpelling:[juliaSpelling[topic]];
  const pool=shuffle(categories.flatMap(category=>category.items.map(item=>({item,category}))));
  const scope='julia:spelling:'+topic;
- const items=practicePlan(scope,pool,topic<0?categories.length*4:pool.length,practiceReadKey);
+ const items=practicePlan(scope,pool,topic<0?Math.min(categories.length*4,12):Math.min(10,pool.length),practiceReadKey);
  juliaSpellingRound={topic,items,scope,pos:0,correct:0,locked:false};
  juliaSpellingQuestion();
 }
@@ -5408,7 +5411,7 @@ function jaPrizeShelf(n,total=22){return '<div class="ja-prize-shelf">'+jaMilest
 function jaCollection(back='prizes()'){
  const d=jaLoad(),rows=familyRows('julia','results',historyData).filter(r=>r.jaId&&r.subject==='reading'),ids=new Set(rows.map(r=>r.jaId));
  const completed=ids.size,n=d&&!d.finished?d.answers.length:completed?22:0,total=d?.questions?.length||22,earned=jaMilestones(total).filter(p=>p.at<=n).length;
- const count=completed*jaPrizePlan.length+(d&&!d.finished?earned:0);
+ const archived=jaLedgerRows().filter(x=>!ids.has(x.id)&&x.id!==d?.id);const count=completed*jaPrizePlan.length+archived.reduce((n,x)=>n+jaMilestones(x.total||22).filter(p=>p.at<=x.count).length,0)+(d&&!d.finished?earned:0);
  page('🎁 Julia’s circusprijzen','<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">'+jaNijn('ja-bounce')+'🎁</div><h2>'+count+' prijzen gewonnen!</h2><p>'+completed+' '+(completed===1?'circus':'circussen')+' geopend.</p></div><section><h2>'+(d&&!d.finished?'Dit avontuur':'Jouw circusverzameling')+'</h2>'+jaPrizeShelf(n,total)+jaShopBtn('jaCollection()')+'</section>'+button(d&&!d.finished?'▶ Verder spelen':'🚀 Nieuw avontuur','jaStart()','primary')+'</div>',back)
 }
 function jaShowFromMenu(){jaCollection('jaMenu()')}
@@ -5445,7 +5448,7 @@ function jaLightWallet(){
   parts.set(key,{id,n:Math.max(parts.get(key)?.n||0,row.total)});
  }
  for(const r of parts.values())rounds.set(r.id,(rounds.get(r.id)||0)+r.n);
- for(const d of [jaLoad(),...familyRemotes().map(d=>d.julia?.circusLightDraft)]){
+ for(const d of [...jaLedgerRows(),jaLoad(),...familyRemotes().map(d=>d.julia?.circusLightDraft)]){
   if(!d?.id)continue;
   const count=Array.isArray(d.answers)?d.answers.length:Number(d.count)||0;
   if(count>=0&&count<=22){const id=String(d.id);rounds.set(id,Math.max(rounds.get(id)||0,count))}
@@ -5668,11 +5671,187 @@ function jaFireworkTap(i){
  g.seq.push(rnd(0,3));jaArcLater(800,jaFireworksShow);
 }
 
+
+// Compact permanent answer reports. One record per adventure, one row per attempted question.
+const haSubjectNames={math:'Rekenen',reading:'Begrijpend lezen',language:'Taal & woordenschat',spelling:'Spelling / taalverzorging',nature:'Natuur'};
+const haReportKey=profile=>profile+'-adventure-parent-report-v1';
+let haReportSaveFailed=false;
+function haOwnReports(profile){const a=familyRead(haReportKey(profile),[]);return Array.isArray(a)?a:[]}
+function haMergeReports(...lists){
+ const rounds=new Map();
+ for(const list of lists)for(const r of Array.isArray(list)?list:[]){
+  if(!r?.id||!Array.isArray(r.rows))continue;
+  const id=String(r.id),old=rounds.get(id);
+  if(!old){rounds.set(id,r);continue}
+  const latest=(Number(r.updated)||0)>=(Number(old.updated)||0)?r:old;
+  const questions=new Map();
+  for(const a of [...old.rows,...r.rows]){
+   if(!Number.isInteger(a?.i)||a.i<0)continue;
+   const before=questions.get(a.i);
+   if(!before||Number(!!a.done)>Number(!!before.done)||!!a.done===!!before.done&&(Number(a.at)||0)>=(Number(before.at)||0))questions.set(a.i,a);
+  }
+  rounds.set(id,{...latest,id:latest.id,total:Math.max(old.total||0,r.total||0),status:old.status==='finished'||r.status==='finished'?'finished':latest.status,rows:[...questions.values()].sort((a,b)=>a.i-b.i)});
+ }
+ return [...rounds.values()].sort((a,b)=>Number(a.id)-Number(b.id));
+}
+function haCapture(profile,d,archived=false){
+ if(!d?.id||!Array.isArray(d.questions)||!Array.isArray(d.answers))return;
+ try{
+  const own=haOwnReports(profile),old=own.find(r=>String(r.id)===String(d.id));
+  const rows=[];
+  const julia=profile==='julia';
+  d.questions.forEach((q,i)=>{
+   const a=d.answers[i],pending=!a&&julia&&d.pending?.pos===i&&d.pending?.tries?d.pending:null;
+   const reduced=!a&&!julia&&q.fractionFirst?String(q.fractionFirst):null;
+   if(!a&&!pending&&!reduced)return;
+   let label=q.label||'';
+   if(!label&&typeof saraSubjects!=='undefined')label=(saraSubjects[q.subject]?.name||haSubjectNames[q.subject]||q.subject)+' – '+(saraSubjects[q.subject]?.topics?.[q.i]||'');
+   let prompt=String(q.prompt||q.q||'');
+   if(q.hyChart)prompt+=' ('+q.hyChart.map(x=>x.join(': ')).join(', ')+')';
+   if(q.clock)prompt+=' (klokvraag)';
+   const previous=old?.rows?.find(r=>r.i===i);
+   const answer=a?.given??pending?.firstGiven??reduced??'';
+   const firstGiven=a?.firstGiven??pending?.firstGiven??reduced??answer;
+   const first=a?(julia?a.first===true:a.ok===true):false;
+   const solved=a?(julia?a.solved===true:(a.solved??a.ok)===true):false;
+   const independent=julia?(a?a.independent===true:false):null;
+   const help=julia?(a?!!a.help:!!pending?.help):reduced||a?.firstGiven?true:null;
+   rows.push({i,subject:q.subject,topic:label,skill:q.skill??null,q:prompt,expected:String(q.answer??q.c??''),firstGiven:String(firstGiven),given:String(answer),done:!!a,first,solved,independent,help,at:Number(a?.date)||previous?.at||Date.now()});
+  });
+  // An untouched adventure does not create an empty report.
+  if(!rows.length&&!old)return;
+  let title=d.questions.find(q=>q.subject==='reading')?.label?.split(' – ').slice(1).join(' – ')||'Ardennen-avontuur';
+  if(julia&&typeof jaBooks!=='undefined')title=jaBooks.find(b=>b.index===d.episode)?.title||title;
+  if(!julia&&typeof srEpisodeTitle==='function')title=srEpisodeTitle(d)||title;
+  const status=d.finished?'finished':archived?'stopped':'ongoing';
+  const data={id:d.id,title,total:d.questions.length,status,rows};
+  const merged=haMergeReports(old?[old]:[],[{...data,updated:Date.now()}])[0];
+  const comparable=x=>JSON.stringify({...x,updated:0});
+  if(old&&comparable(merged)===comparable(old))return;
+  familyWrite(haReportKey(profile),haMergeReports(own,[merged]));
+  haReportSaveFailed=false;
+  familyQueue();
+ }catch(e){haReportSaveFailed=true}
+}
+function haBootstrap(profile,d,backupKey){
+ const backup=familyRead(backupKey,null);
+ if(backup&&String(backup.id)!==String(d?.id))haCapture(profile,backup,true);
+ if(d)haCapture(profile,d,false);
+}
+function haLegacySubject(label){
+ const t=String(label||'').toLowerCase();
+ if(t.startsWith('rekenen'))return'math';
+ if(t.startsWith('begrijpend lezen')||t.startsWith('lezen'))return'reading';
+ if(t.startsWith('spelling')||t.startsWith('taalverzorging'))return'spelling';
+ if(t.startsWith('taal')||t.startsWith('woordenschat'))return'language';
+ if(t.startsWith('natuur'))return'nature';
+ return'other';
+}
+function haResults(profile){
+ const records=haMergeReports(haOwnReports(profile),...familyRemotes().map(d=>d[profile]?.adventureReports));
+ const summaries=familyRows(profile,'results',profile==='julia'?historyData:saraData.results);
+ const groups=new Map();
+ for(const r of summaries){
+  const id=profile==='julia'?r.jaId:r.houyetId;
+  if(!id||!Number.isFinite(r.total)||r.total<1)continue;
+  const key=String(id);if(!groups.has(key))groups.set(key,new Map());
+  const group=groups.get(key),part=String(r.label||'')+'|'+String(r.variant??'');
+  if(!group.has(part)||group.get(part).total<r.total)group.set(part,r);
+ }
+ const byId=new Map(records.map(r=>[String(r.id),r]));const linkedErrors=profile==='sara'?familyRows('sara','errors',saraData.errors).filter(e=>e.houyetId):[];
+ for(const [id,g] of groups){
+  const parts=[...g.values()],old=byId.get(id),n=parts.reduce((sum,r)=>sum+r.total,0);
+  if(old){
+   byId.set(id,{...old,status:'finished',total:Math.max(old.total,n),...(old.rows.filter(r=>r.done).length<n?{legacy:parts}:{})});
+  }else{
+   const title=parts.find(r=>r.jaEpisode||r.adventureTitle)?.jaEpisode||parts.find(r=>r.adventureTitle)?.adventureTitle||'Ardennen-avontuur';
+   byId.set(id,{id:Number(id)||id,title,total:n,status:'finished',rows:[],legacy:parts});
+  }
+ }
+ return [...byId.values()].map(r=>({...r,legacyErrors:r.legacy?linkedErrors.filter(e=>String(e.houyetId)===String(r.id)&&!r.rows.some(q=>q.q===e.question&&q.firstGiven===String(e.given))):[]})).sort((a,b)=>Number(b.id)-Number(a.id));
+}
+function haStats(r,subject=null){
+ const filtered=r.rows.filter(a=>!subject||a.subject===subject);
+ if(r.legacy){
+  const parts=r.legacy.filter(a=>!subject||(a.subject||haLegacySubject(a.label))===subject);
+  const known=parts.length>0&&parts.every(a=>Number.isFinite(a.independent));
+  return {n:parts.reduce((n,a)=>n+a.total,0),done:parts.reduce((n,a)=>n+a.total,0),first:parts.reduce((n,a)=>n+a.correct,0),improved:parts.reduce((n,a)=>n+(a.improved||0),0),independent:known?parts.reduce((n,a)=>n+a.independent,0):null};
+ }
+ const known=filtered.length>0&&filtered.every(a=>typeof a.independent==='boolean');
+ return {n:filtered.length,done:filtered.filter(a=>a.done).length,first:filtered.filter(a=>a.first).length,improved:filtered.filter(a=>a.done&&a.solved&&!a.first).length,independent:known?filtered.filter(a=>a.independent).length:null};
+}
+function haPct(s){return s.n?Math.round(s.first/s.n*100):0}
+function haDate(id){const d=new Date(Number(id));return Number.isFinite(d.getTime())?d.toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Datum onbekend'}
+function haStatus(r){return r.status==='finished'?'Afgerond':r.status==='stopped'?'Gestopt / opnieuw gestart':'Bezig / gepauzeerd'}
+function haSkill(skill){
+ if(skill==null)return'';
+ if(typeof skill==='number')return ['Informatie vinden','Woordbetekenis','Verbanden leggen','Afleiden','Hoofdgedachte'][skill]||'';
+ return String(skill);
+}
+function haStatsLine(s){return s.first+'/'+s.n+' meteen goed'+(s.independent!=null?' · '+s.independent+' zelfstandig':'')+(s.improved?' · '+s.improved+' verbeterd':'')}
+function haQuestionRow(a){
+ const tag=!a.done?'Nog niet afgerond':a.first?(a.help?'Goed met hulp':'Meteen goed'):a.solved?'Verbeterd na fout':'Nog niet goed';
+ return '<div class="ha-question"><div class="ha-question-top"><small>'+esc(haSubjectNames[a.subject]||a.subject)+(a.skill!=null?' · '+esc(haSkill(a.skill)):'')+'</small><span class="ha-tag '+(a.first?'good':a.solved?'improved':'wrong')+'">'+esc(tag)+'</span></div><b>'+esc(a.q)+'</b><p>Eerste antwoord: <strong>'+esc(a.firstGiven)+'</strong></p>'+(!a.first&&a.done&&a.given!==a.firstGiven?'<p>Volgend antwoord: '+esc(a.given)+'</p>':'')+'<p>Goed antwoord: <strong>'+esc(a.expected)+'</strong></p>'+(a.help===true?'<small>Hulp of herkansing gebruikt.</small>':'')+'</div>';
+}
+function haRoundDetail(r){
+ const s=haStats(r),allSubjects=Object.keys(haSubjectNames);
+ const subjectRows=allSubjects.map(k=>[k,haStats(r,k)]).filter(x=>x[1].n);
+ const misses=r.rows.filter(q=>!q.first);
+ const details=r.rows.length?'<details><summary>Alle '+r.rows.length+' gemaakte vragen en antwoorden</summary>'+r.rows.map(haQuestionRow).join('')+'</details>':'';
+ const legacy=r.legacy?'<p class="ha-muted">Van deze oudere ronde zijn de opgeslagen totaalscores beschikbaar. Niet alle afzonderlijke antwoorden zijn terug te halen.</p>':'';
+ const legacyErr=r.legacyErrors?.length?'<details><summary>'+r.legacyErrors.length+' eerder opgeslagen fouten</summary>'+r.legacyErrors.map(e=>'<div class="ha-question"><small>'+esc(e.topic||'')+'</small><p><b>'+esc(e.question||'')+'</b></p><p>Gegeven antwoord: '+esc(String(e.given??''))+'</p><p>Goed antwoord: '+esc(String(e.expected??''))+'</p></div>').join('')+'</details>':'';
+ return '<details class="ha-round"><summary><div><strong>'+esc(r.title)+'</strong><small>'+esc(haDate(r.id))+' · '+esc(haStatus(r))+' · '+s.done+'/'+r.total+' afgerond</small></div><strong class="ha-score">'+haPct(s)+'%</strong></summary><div class="ha-round-body"><p><b>'+esc(haStatsLine(s))+'</b></p>'+subjectRows.map(([k,a])=>'<div class="ha-subject"><span>'+esc(haSubjectNames[k])+'</span><b>'+a.first+'/'+a.n+'</b><div class="ha-meter"><i style="width:'+haPct(a)+'%"></i></div></div>').join('')+legacy+legacyErr+(misses.length?'<details><summary>'+misses.length+' fout of nog niet afgerond</summary>'+misses.map(haQuestionRow).join('')+'</details>':'')+details+'</div></details>';
+}
+function haParentMarkup(profile){
+ const rounds=haResults(profile),latest=rounds[0],finished=rounds.filter(r=>r.status==='finished'),partial=rounds.length-finished.length;
+ const l=latest?haStats(latest):null;
+ const totals=rounds.map(r=>haStats(r)).reduce((a,r)=>({n:a.n+r.n,first:a.first+r.first,done:a.done+r.done}),{n:0,first:0,done:0});
+ const focus=new Map();
+ for(const r of rounds.slice(0,5))for(const q of r.rows){
+  const k=q.subject==='reading'&&q.skill!=null?'Begrijpend lezen – '+haSkill(q.skill):q.topic||haSubjectNames[q.subject]||q.subject;
+  const a=focus.get(k)||{n:0,wrong:0};a.n++;if(!q.first)a.wrong++;focus.set(k,a);
+ }
+ const weak=[...focus].filter(([k,a])=>a.wrong).sort((a,b)=>b[1].wrong-a[1].wrong||b[1].wrong/b[1].n-a[1].wrong/a[1].n).slice(0,4);
+ const trend=finished.slice(0,8).reverse();
+ return '<details class="parent-panel ha-panel" id="parent-houyet-'+profile+'"><summary>🌲 Ardennen-avonturen <small> · '+finished.length+' afgerond'+(partial?' · '+partial+' niet afgerond':'')+(l?' · laatste '+haPct(l)+'%':'')+'</small></summary><div class="ha-content">'+(haReportSaveFailed?'<p>Let op: de app kon een detailrapport niet opslaan. Probeer opnieuw; de oefenantwoorden blijven in de ronde bewaard.</p>':'')+(rounds.length?'<div class="ha-kpis"><div><small>Opdrachten afgerond</small><strong>'+totals.done+'</strong></div><div><small>Meteen goed</small><strong>'+haPct(totals)+'%</strong><small>'+totals.first+'/'+totals.n+' eerste pogingen</small></div></div><div class="ha-latest"><b>Laatste avontuur</b><strong>'+esc(latest.title)+'</strong><small>'+esc(haDate(latest.id))+' · '+esc(haStatus(latest))+'</small><p>'+esc(haStatsLine(l))+' · '+l.done+'/'+latest.total+' afgerond</p></div>'+(trend.length>1?'<h3>Verloop afgeronde avonturen</h3><div class="ha-trend">'+trend.map(r=>{const a=haStats(r);return '<div><strong>'+haPct(a)+'%</strong><div><i style="height:'+haPct(a)+'%"></i></div><small>'+esc(new Date(Number(r.id)).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}))+'</small></div>'}).join('')+'</div>':'')+(weak.length?'<h3>Extra oefenen</h3><small>Gebaseerd op de laatste vijf rondes.</small>'+weak.map(([k,a])=>'<div class="ha-focus"><span>'+esc(k)+'</span><b>'+a.wrong+'/'+a.n+' niet meteen goed</b></div>').join(''):'')+'<h3>Alle avonturen</h3>'+rounds.map(haRoundDetail).join(''):'<p>Er zijn nog geen antwoorden in het Ardennen-avontuur gemaakt. Zodra de eerste vraag is beantwoord verschijnt de voortgang hier, ook als het avontuur nog niet af is.</p>')+'</div></details>';
+}
+
+const jaLedgerKey='julia-circus-light-ledger-v1',jaLastKey='julia-adventure-last-set-v1',jaResetKey='julia-adventure-reset-342-343';
+function jaQuestionKey(q){return String(q.subject||'')+'|'+String(q.q||q.prompt||'')+'|'+String(q.answer??q.c??'')+'|'+JSON.stringify(q.hyChart||q.clock||[])}
+function jaLastRound(){return familyRead(jaLastKey,null)}
+function jaPreviousSet(){return new Set(jaLastRound()?.keys||[])}
+function jaArchiveRound(d){
+ if(!d?.id||!Array.isArray(d.answers)||!Array.isArray(d.questions))return true;
+ try{
+ const old=familyRead(jaLedgerKey,[]),rows=Array.isArray(old)?old:[],record={id:d.id,count:d.answers.length,episode:d.episode,total:d.questions.length,finished:!!d.finished};
+ const prior=rows.find(x=>x.id===record.id);if(!prior||prior.count<record.count)familyWrite(jaLedgerKey,[...rows.filter(x=>x.id!==record.id),record]);
+ // Preserve the most recent *offered* set, including questions not yet answered.
+ familyWrite(jaLastKey,{id:d.id,episode:d.episode,keys:d.questions.map(jaQuestionKey)});haCapture('julia',d,true);
+ return true;
+ }catch{return false}
+}
+function jaResetAdventureOnce(){
+ try{
+ if(localStorage.getItem(jaResetKey))return;
+ const d=jaLoad();if(d&&!jaArchiveRound(d))return;
+ if(d&&!d.finished)familyWrite('julia-adventure-before-reset-342-343',d);
+ localStorage.removeItem(jaDraftKey);localStorage.setItem(jaResetKey,'1');
+ }catch{}
+}
+function jaLedgerRows(){
+ const map=new Map();
+ for(const x of [ ...(familyRead(jaLedgerKey,[])||[]), ...familyRemotes().flatMap(d=>d.julia?.circusLightLedger||[]) ]){
+ if(!x||!x.id||!Number.isInteger(x.count)||x.count<0||x.count>60)continue;
+ const old=map.get(String(x.id));if(!old||x.count>old.count)map.set(String(x.id),x)
+ }
+ return [...map.values()]
+}
+
 function jaLoad(){try{const r=JSON.parse(localStorage.getItem(jaDraftKey)||'null');return r?.v===1&&Array.isArray(r.questions)&&Array.isArray(r.answers)&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<=r.questions.length&&jaBooks.some(b=>b.index===r.episode)?r:null}catch{return null}}
-function jaSave(){try{localStorage.setItem(jaDraftKey,JSON.stringify(jaRound));return true}catch{return false}}
+function jaSave(){try{localStorage.setItem(jaDraftKey,JSON.stringify(jaRound));haCapture('julia',jaRound);return true}catch{return false}}
 function jaBook(){return jaBooks.find(b=>b.index===jaRound?.episode)||jaBooks[0]}
 function jaChooseBook(){
- const rows=familyRows('julia','results',historyData),last=jaLoad();
+ const rows=familyRows('julia','results',historyData),last=jaLoad()||jaLastRound();
  const books=jaBooks.map((b,i)=>{const a=rows.filter(r=>r.jaId&&r.jaEpisode===b.title&&String(r.label).startsWith('Begrijpend lezen'));return {b,i,n:a.length,at:a.at(-1)?.timestamp||0}});
  const fresh=books.find(x=>x.n===0&&x.b.index!==last?.episode);if(fresh)return fresh.b;
  return books.filter(x=>x.b.index!==last?.episode).sort((a,b)=>a.n-b.n||a.at-b.at||a.i-b.i)[0].b;
@@ -5765,13 +5944,13 @@ const jaSpelling=[
 function jaLanguageQ(r){const [theme,prompt,answer,a,b,help]=r;const canonical={q:prompt,correct:answer,answer,options:[answer,a,b],theme};return {subject:'language',theme,answer,prompt,options:shuffle([answer,a,b]),tip:'Lees de zin nog eens. Welk woord past bij wat er gebeurt?',help,canonical,baseScope:'taal:'+theme,scope:'julia:houyet:taal:'+theme,label:'Taal – '+theme}}
 function jaSpellQ(r){const [category,prompt,answer,a,b,help]=r,cat=juliaSpelling[category];const item=cat.items.find(x=>x[0]===answer)||[answer,prompt,''];return {subject:'spelling',category,answer,prompt,options:shuffle([answer,a,b]),tip:cat.rule,help,item,scope:'julia:spelling:'+category,label:'Spelling – '+cat.name}}
 function jaReadQ(b,r){const [chapter,skill,prompt,answer,a,c,help]=r;return {subject:'reading',chapter,skill,prompt,answer,options:shuffle([answer,a,c]),tip:r[7]||({0:'Zoek in de tekst waar dit wordt verteld.',1:'Lees de zin met dit woord en de zin eromheen. Wat past daar?',2:'Zoek wat er gebeurt en waarom. Welke twee dingen horen bij elkaar?',3:'Welke aanwijzingen krijg je in de tekst? Denk na wat daaruit volgt.',4:'Denk aan het begin, midden en einde. Waar draait het hele verhaal om?'})[skill]||'Lees het stukje rustig nog een keer.',help,item:r.slice(2),scope:'julia:reading:'+b.title,label:'Begrijpend lezen – '+b.title}}
-function jaFresh(list,make){return shuffle(list).map(make).sort((a,b)=>{const row=q=>{const hist=q.baseScope?{...practiceHistory(q.baseScope),...practiceHistory(q.scope)}:practiceHistory(q.scope);return hist[q.subject==='language'?reviewKey(q.canonical):practiceReadKey({item:q.item})]|| (q.subject==='spelling'?practiceHistory('julia:spelling:-1')[practiceReadKey({item:q.item})]:null)};const x=row(a),y=row(b);return Number(!!y?.wrong)-Number(!!x?.wrong)||Number(!!x)-Number(!!y)||(x?.at||0)-(y?.at||0)})[0]}
+function jaFresh(list,make){const prev=jaPreviousSet();return shuffle(list).map(make).sort((a,b)=>{const row=q=>{const hist=q.baseScope?{...practiceHistory(q.baseScope),...practiceHistory(q.scope)}:practiceHistory(q.scope);return hist[q.subject==='language'?reviewKey(q.canonical):practiceReadKey({item:q.item})]|| (q.subject==='spelling'?practiceHistory('julia:spelling:-1')[practiceReadKey({item:q.item})]:null)};const x=row(a),y=row(b);return Number(prev.has(jaQuestionKey(a)))-Number(prev.has(jaQuestionKey(b)))||Number(!!x)-Number(!!y)||(x?.at||0)-(y?.at||0)||Number(!!y?.wrong)-Number(!!x?.wrong)})[0]}
 function jaBuild(book){
  const variants=Array.from({length:10},(_,i)=>({i,v:i===0?(jaMathWeight(0,1)>jaMathWeight(0,0)?1:0):i===5?(jaMathWeight(5,1)>jaMathWeight(5,0)?1:0):0}));
  const scores=variants.map(t=>({...t,w:jaMathWeight(t.i,t.v)}));
  const priority=scores.slice().sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,1);
- const used=new Set();
- const math=[...variants,{i:7,v:1},...priority].map(({i,v})=>{let q=jaMathItem(i,v),stamp=x=>x.q+'|'+x.answer+'|'+(x.clock?x.clock.h:'');for(let j=0;j<90&&(used.has(stamp(q))||practiceHistory(q.scope)[reviewKey(q.canonical)]||practiceHistory('rekenen:'+i+':'+v)[reviewKey(q.canonical)]);j++)q=jaMathItem(i,v);used.add(stamp(q));return q});
+ const used=new Set(),previous=jaPreviousSet();
+ const math=[...variants,{i:7,v:1},...priority].map(({i,v})=>{const stamp=jaQuestionKey,options=Array.from({length:100},()=>jaMathItem(i,v)),valid=options.filter(q=>!used.has(stamp(q))&&!previous.has(stamp(q)));const hist={...practiceHistory('rekenen:'+i+':'+v),...practiceHistory(jaMathScope(i,v))};const fresh=valid.find(q=>!hist[reviewKey(q.canonical)]);const q=fresh||valid[0]||options.find(q=>!used.has(stamp(q)))||options[0];used.add(stamp(q));return q});
  // Start with a confidence question. Gradually mix the more difficult and familiar skills.
  const language=['Klein','Nodig'].map(t=>jaFresh(jaLanguage.filter(r=>r[0]===t),jaLanguageQ));
  const spelling=[0,1,2].map(i=>jaFresh(jaSpelling.filter(r=>r[0]===i),jaSpellQ));
@@ -5780,7 +5959,7 @@ function jaBuild(book){
  const order=['m','r','m','s','m','r','m','l','m','r','m','s','m','m','r','m','l','m','s','m','r','m'];
  return order.map(k=>groups[k].shift()).filter(Boolean).concat(Object.values(groups).flat());
 }
-function jaStart(){jaRackVisibleKey=null;const d=jaLoad();if(d&&!d.finished){jaRound=d}else{const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
+function jaStart(){jaRackVisibleKey=null;const d=jaLoad();if(d&&!d.finished){jaRound=d}else{if(d&&!jaArchiveRound(d))return alert('Opslaan lukt niet.');const b=jaChooseBook();jaRound={v:1,id:Date.now(),episode:b.index,readingEdition:jaReadingEdition,questions:jaBuild(b),answers:[],pos:0,pending:null,finished:false};if(!jaSave())return alert('Opslaan lukt niet. Probeer het nog een keer.')}if(jaRound.pos>=jaRound.questions.length)return jaFinish();jaRender()}
 function jaPending(){if(jaRound.pending?.pos!==jaRound.pos)jaRound.pending={pos:jaRound.pos,tries:0,draft:'',help:false,firstGiven:null};return jaRound.pending}
 function jaClockMarkup(clock){const mins=Number.isInteger(clock.m)?clock.m:(clock.half?30:0),h=(clock.h%12+mins/60)*30,m=mins*6;return '<div class="ja-clock" role="img" aria-label="Analoge klok">'+Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return '<b style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%">'+(i+1)+'</b>'}).join('')+'<i class="ja-hand-hour" style="transform:translateX(-50%) rotate('+h+'deg)"></i><i class="ja-hand-minute" style="transform:translateX(-50%) rotate('+m+'deg)"></i><i class="ja-clock-center"></i></div>'}
 function jaViaModel(q){
@@ -5934,13 +6113,7 @@ function jaFinish(){
 }
 function jaSummary(){page('🏆 Super Julia!',`<div class="ja-shell"><div class="ja-hero"><div class="ja-friends">${jaNijn('ja-bounce')}<span>🏆</span><span>🐹</span></div><h2>Het circus is open!</h2><p>Je hebt ${jaRound.answers.length} uitdagingen gedaan en ${jaRound.answers.length*10} lichtjes verdiend!</p><p>+30 extra sterren ⭐</p>${jaShopBtn('jaSummary()')}<button onclick="jaStart()">🚀 Nieuw avontuur!</button><button onclick="jaShow(true,()=>{})">🎆 Nog eens het megacircus!</button></div><section><h2>🎁 Al jouw prijzen!</h2>${jaPrizeShelf(jaRound.answers.length,jaRound.questions.length)}${button('Bekijk mijn circusverzameling','jaSummaryCollection()','menu-item')}</section><section><h2>Alle vier de vakken gedaan</h2><div class="ja-chips">${Object.values(jaSubjects).map(s=>'<span>'+s+' ✓</span>').join('')}</div><p>Nijn en Koekie zijn trots op jou!</p></section></div>`,'home()')}
 function jaSummaryCollection(){jaCollection('jaSummary()')}
-function jaParentMarkup(){
- const rows=familyRows('julia','results',historyData).filter(r=>r.jaId),rounds=new Map();for(const r of rows){const a=rounds.get(r.jaId)||[];a.push(r);rounds.set(r.jaId,a)}
- const merge=x=>x.reduce((a,r)=>({total:a.total+(r.total||0),correct:a.correct+(r.correct||0),independent:a.independent+(r.independent||0),help:a.help+(r.assisted||0),improved:a.improved+(r.improved||0)}),{total:0,correct:0,independent:0,help:0,improved:0});
- const line=(name,v)=>'<div class="portfolio-row"><div><strong>'+esc(name)+'</strong><small>'+v.correct+'/'+v.total+' meteen goed · '+v.independent+' zelfstandig · '+v.help+' met hulp · '+v.improved+' verbeterd</small></div></div>';
- const last=rows.length?rows.at(-1):null,lr=last?rounds.get(last.jaId):[];
- return '<details class="parent-panel" id="parent-houyet-julia"><summary>🐰 Ardennen-avonturen · '+rounds.size+' afgerond</summary>'+(last?'<p>Laatste: '+esc(last.jaEpisode)+'</p>'+line('Totaal',merge(lr))+Object.entries(jaSubjects).map(([k,name])=>line(name,merge(lr.filter(r=>r.subject===k)))).join('')+'<details><summary>Rekenonderdelen · laatste avontuur</summary>'+lr.filter(r=>r.subject==='math').map(r=>line(r.label,merge([r]))).join('')+'</details><details><summary>Alle avonturen</summary>'+[...rounds.values()].reverse().map(x=>line(x[0].jaEpisode,merge(x))).join('')+'</details>':'<p>Nog geen afgerond Ardennen-avontuur.</p>')+'</details>';
-}
+function jaParentMarkup(){return haParentMarkup('julia')}
 function jaBurst(count){if(jaQuiet||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='ja-mini';box.setAttribute('aria-hidden','true');box.innerHTML=Array.from({length:count},(_,i)=>{const a=i/count*Math.PI*2,r=80+Math.random()*180;return '<span class="ja-spark" style="--x:50%;--y:56%;--size:'+rnd(16,31)+'px;--dx:'+Math.cos(a)*r+'px;--dy:'+Math.sin(a)*r+'px;--rot:'+rnd(-180,180)+'deg">'+['✨','🌟','🎊','💫','⭐'][i%5]+'</span>'}).join('');document.body.append(box);setTimeout(()=>box.remove(),1300)}
 function jaShow(final,done){
  document.querySelector('.ja-celebration')?.remove();const n=jaRound.answers.length,total=jaRound.questions.length,won=jaMilestones(total).filter(p=>p.at<=n),stage=won.length,prize=won.at(-1)||jaPrizePlan[0],next=jaMilestones(total).find(p=>p.at>n);
@@ -5954,7 +6127,7 @@ function jaShow(final,done){
 }
 function jaTicketIcon(stage){return jaTickets[stage-1]||'🎡'}
 
-home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.41',{updateViaCache:'none'}).catch(()=>{});
+jaResetAdventureOnce();haBootstrap('julia',jaLoad(),'julia-adventure-before-reset-342-343');home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.41',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
 new MutationObserver(()=>{szMobilePad();let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer'),pad=document.querySelector('.sz-pad');if(!pad)return;const hide=!el||el.hidden||el.style.display==='none'||!!el.closest('[hidden]')||(el.id==='mathinput'&&typeof locked!=='undefined'&&locked);if(pad.hidden!==hide)pad.hidden=hide;}).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});szMobilePad();
