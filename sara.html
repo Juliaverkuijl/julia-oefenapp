@@ -309,7 +309,9 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 .hy-chart{background:#f2f5fc;border-radius:12px;padding:12px;margin:12px 0}.hy-chart-row{display:grid;grid-template-columns:78px 1fr 30px;align-items:center;gap:7px;margin:9px 0;font-size:14px}.hy-chart-row>div{background:#e2e8f7;height:25px;border-radius:4px;overflow:hidden}.hy-chart-row i{display:block;height:100%;background:#4b6bb7;border-radius:4px}.hy-chart-row b{text-align:right}
 
 
-/* Breuken vrij invullen in de Ardennen-missie. */
+/* Adaptieve foutfeedback en herhaling. */
+.hy-compare{display:grid;gap:6px;margin:9px 0}.hy-compare p{margin:0;padding:9px 12px;border-radius:10px;background:#fff2ee;color:#7d2a24;overflow-wrap:anywhere}.hy-compare p.feedback-good{background:#e8f7ed;color:#165c37}.hy-worked{background:#fff;border:1px solid #d5e5f2;padding:10px;border-radius:10px;overflow-wrap:anywhere}.hy-focus-note{font-size:14px;font-weight:700;color:#315c7c;background:#e8f1fb;padding:8px 10px;border-radius:10px;margin:10px 0}.hy-hero .hy-pause{background:transparent;color:#fff;border:1px solid #ffffff77;font-size:15px;margin-top:8px}
+ /* Breuken vrij invullen in de Ardennen-missie. */
 .hy-fraction-entry{margin:12px auto 4px;display:grid;justify-items:center;gap:8px}.hy-fraction-fields{width:min(185px,100%);display:grid;gap:5px;text-align:center}.hy-fraction-fields label{display:grid;gap:4px;color:#2f5e56;font-size:13px;font-weight:800}.hy-fraction-fields .hy-input{font-size:27px!important;text-align:center;width:100%;padding:8px!important;height:51px;line-height:1}.hy-fraction-line{height:3px;background:#31565a;border-radius:4px;margin:3px 0}.hy-fraction-entry p{margin:0;color:#526174;font-size:14px;text-align:center}
 
 /* A miniature night carnival: real interactive attractions, safe continuous motion. */
@@ -389,7 +391,7 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 .fair-audio-toggle{display:inline-flex!important;align-items:center;justify-content:center;max-width:100%;width:auto!important;min-height:36px;margin:6px 0 0;padding:7px 11px!important;font-size:13px!important;font-weight:800!important;line-height:1.2;border-radius:12px!important;background:#fff2c7!important;color:#493513!important;border:1px solid #eac45a!important;box-shadow:none!important;touch-action:manipulation;white-space:nowrap;vertical-align:middle}.fair-audio-toggle[aria-pressed="false"]{background:#e8eaf1!important;color:#33415a!important;border-color:#cdd3e0!important}.ja-top .fair-audio-toggle,.hy-top .fair-audio-toggle{display:flex!important;margin:7px 0 0 auto}.ja-arcade .fair-audio-toggle,.ja-arcade-overlay .fair-audio-toggle,.ja-celebration .fair-audio-toggle,.hy-celebration .fair-audio-toggle{margin:8px auto 5px!important}.ja-arcade-overlay .fair-audio-toggle{display:flex!important}.fair-audio-toggle:focus-visible{outline:3px solid #70d7ff;outline-offset:3px}
 
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.37</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.38</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -4911,7 +4913,7 @@ function hyStore(){try{localStorage.setItem(hyKey,JSON.stringify(hyRun));haCaptu
 let hyRun=null,hySelected=null,hyLocked=false,hyQuiet=false;try{hyQuiet=localStorage.getItem(hyQuietKey)==='1'}catch{}
 function hyQuietToggle(){hyQuiet=!hyQuiet;try{localStorage.setItem(hyQuietKey,hyQuiet?'1':'0')}catch{};document.querySelector('.hy-celebration')?.classList.toggle('hy-still',hyQuiet);document.querySelector('.ja-arcade')?.classList.toggle('ja-arcade-quiet',jaArcQuiet());const b=document.querySelector('#hy-quiet');if(b)b.textContent=hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
 function hyHomeButton(){const d=hyDraft();return button('<span class="hy-home-icon">🚗🏰</span><span><strong>De Grote Vakantiechaos ✨</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length+' uitdagingen':d?.finished?'Nieuw avontuur beschikbaar · MEGAFEEST!':'Autorit naar Houyet · ± 20 min · MEGAFEEST!')+'</small></span><span class="hy-home-arrow">›</span>','hyMenu()','houyet-home')}
-function hyMenu(){hyRun=hyDraft();const continuing=hyRun&&!hyRun.finished;const title=continuing?srEpisodeTitle(hyRun):srChooseAdventure().title;page('🐾 De Grote Vakantiechaos',`<div class="hy-shell"><div class="hy-hero"><div class="hy-icon">🌲🏰🔎</div><h2>${esc(title)}</h2><p>Beleef de gekste avonturen in de Ardennen met Julia, papa en mama. Los de raadsels op en ontgrendel het grootste lichtjescircus!</p><div class="hy-chips"><span>⏱ ± 20 min</span><span>🔢 Rekenen</span><span>📖 Lezen</span><span>✏️ Spelling</span><span>📚 Taal</span><span>🌿 Natuur</span></div>${button(continuing?'▶ Verder op avontuur':hyRun?.finished?'▶ Nieuw avontuur starten':'▶ Start het avontuur','hyBegin()')}</div><section><h2>🎡 Kermis aan het einde</h2><p>Maak alle vragen af en bekijk je antwoorden. Daarna ontvang je vijf feesttickets en kun je spelletjes spelen. Oefen rustig: geen tijdsdruk.</p>${hyRun?.finished?button('Bekijk mijn laatste antwoorden','arReview()','menu-item'):''}${fairButton()}<button class="hy-pause" id="hy-quiet" onclick="hyQuietToggle()">${hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')}
+function hyMenu(){hyRun=hyDraft();const continuing=hyRun&&!hyRun.finished;const title=continuing?srEpisodeTitle(hyRun):srChooseAdventure().title;page('🐾 De Grote Vakantiechaos',`<div class="hy-shell"><div class="hy-hero"><div class="hy-icon">🌲🏰🔎</div><h2>${esc(title)}</h2><p>Beleef de gekste avonturen in de Ardennen met Julia, papa en mama. Los de raadsels op en ontgrendel het grootste lichtjescircus!</p><div class="hy-chips"><span>⏱ ± 20 min</span><span>🔢 Rekenen</span><span>📖 Lezen</span><span>✏️ Spelling</span><span>📚 Taal</span><span>🌿 Natuur</span></div>${button(continuing?'▶ Verder op avontuur':'▶ Nieuwe vragen starten','hyBegin()')}${continuing?button('🔄 Nieuwe vragen (nieuwe ronde)','hyNewRound()','hy-pause'):''}</div><section><h2>🎡 Kermis aan het einde</h2><p>Je krijgt nieuwe raadsels én extra oefeningen uit eerdere foutjes. Na een fout zie je meteen hoe het wél moet. Daarna probeer je het zelf opnieuw. Maak de ronde af voor het circus!</p>${hyRun?.finished?button('Bekijk mijn laatste antwoorden','arReview()','menu-item'):''}${fairButton()}<button class="hy-pause" id="hy-quiet" onclick="hyQuietToggle()">${hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')}
 function hyPriority(subject,i){
  const hist=Object.values(practiceHistory('sara:'+subject+':'+i)).filter(r=>typeof r.wrong==='boolean');
  const rows=familyRows('sara','results',saraData.results).filter(r=>r.total>0&&(subject==='math'?saraStoredMathTopic(r)===i:r.label===saraSubjects[subject].name+' – '+saraSubjects[subject].topics[i]));
@@ -4925,8 +4927,8 @@ function hyPriority(subject,i){
 }
 function hyQuestionTopic(subject,i){return (saraSubjects[subject]?.name||subject)+' – '+(saraSubjects[subject]?.topics?.[i]||'')}
 function hyFocusHistory(){
- const topic=new Map(),latest=new Map(),rounds=haResults('sara').slice(0,12);
- for(const [age,r] of rounds.entries())for(const row of r.rows){
+ const topic=new Map(),latest=new Map(),rounds=haResults('sara').slice(0,40);
+ for(const [age,r] of rounds.entries())for(const row of [...r.rows].reverse()){
   const k=row.topic||row.subject,weight=1/(1+age*.3),n=topic.get(k)||{bad:0,total:0};
   n.total+=weight;if(!row.first)n.bad+=weight;topic.set(k,n);
   const key=arPromptKey(row.subject,row.q,row.expected);
@@ -4974,11 +4976,19 @@ function hyMake(book=srChooseAdventure()){
  const spelling=spellIds.map(i=>staticQ('spelling',i)).filter(Boolean);
  const nature=[staticQ('nature',0)].filter(Boolean);
  const extra=[];
- const wrong=[...hist.latest.values()].filter(r=>!r.first).sort((a,b)=>(a.age-b.age)||Number(a.solved)-Number(b.solved));
- for(const row of wrong){if(extra.length>=2)break;const q=hyRecoverQuestion(row);if(q&&add(q))extra.push(q)}
+ const wrong=[...hist.latest.values()].filter(r=>!r.first).sort((a,b)=>Number(a.solved)-Number(b.solved)||a.age-b.age);
+ const recovered=new Set();
+ // Review five unresolved errors, sampling different learning goals before adding more of one type.
+ for(const diverse of [true,false])for(const row of wrong){
+  if(extra.length>=5)break;
+  const topic=row.topic||row.subject;
+  if(diverse&&recovered.has(topic))continue;
+  const q=hyRecoverQuestion(row);
+  if(q&&add(q)){extra.push(q);recovered.add(topic)}
+ }
  const focusRanks=[...ranks,...['language','spelling','nature'].flatMap(subject=>saraSubjects[subject].topics.map((_,i)=>({subject,i,score:priority(subject,i)})))].sort((a,b)=>b.score-a.score);
  const taken=new Map();
- while(extra.length<5){
+ while(extra.length<(wrong.length?8:5)){
   const candidates=focusRanks.filter(r=>(taken.get(r.subject+':'+r.i)||0)<2);
   let picked=null;
   for(const r of candidates){
@@ -4989,10 +4999,47 @@ function hyMake(book=srChooseAdventure()){
   if(!picked)break;extra.push(picked);
  }
  const groups={r:reading,m:math,l:lang,s:spelling,n:nature,x:extra};
- const order=['r','m','l','m','s','r','m','x','r','m','l','m','r','x','s','r','m','n','x','r','l','m','s','r','x','m','r','s','x'];
+ const order=['r','m','l','x','m','s','r','m','x','r','m','l','x','m','r','x','s','r','m','n','x','r','l','x','m','s','r','x','m','r','s','x'];
  return order.map(k=>groups[k].shift()).filter(Boolean).concat(Object.values(groups).flat());
 }
-function hyBegin(){const old=hyDraft();if(old&&!old.finished){hyRun=old}else{if(old&&!jaArchiveRound(old))return alert('Opslaan lukt niet.');const book=srChooseAdventure();hyRun={v:1,id:Date.now(),episode:book.index,rewardAtEnd:true,questions:hyMake(book),answers:[],pos:0,finished:false};hyStore()}if(hyRun.pos>=hyRun.questions.length)return hyFinish();hyRender()}
+function hyBegin(force=false){
+ const old=hyDraft();
+ if(old&&!old.finished&&!force){hyRun=old}
+ else{
+  if(old&&!jaArchiveRound(old))return alert('Opslaan lukt niet. Je oude ronde is bewaard.');
+  const book=srChooseAdventure();const questions=hyMake(book);
+  hyRun={v:1,id:Math.max(Date.now(),(old?.id||0)+1),episode:book.index,rewardAtEnd:true,questions,answers:[],pos:0,finished:false};
+  if(!hyStore()){hyRun=old;return alert('Nieuwe ronde opslaan lukt niet. Probeer nog eens.')}
+  familyQueue();
+ }
+ if(hyRun.pos>=hyRun.questions.length)return hyFinish();hyRender()
+}
+function hyNewRound(){
+ const old=hyDraft();
+ if(old&&!old.finished&&!confirm('Nieuwe vragen starten? Je gemaakte antwoorden blijven in het ouderoverzicht. Deze ronde wordt afgesloten.'))return;
+ hyBegin(true)
+}
+// Up to eight spaced practice questions per round. Insert only among unanswered questions.
+function hyFollowUp(q){
+ if(!hyRun||hyRun.questions.filter(x=>x.retrySource!=null).length>=8||q.retrySource!=null)return null;
+ const used=new Set(hyRun.questions.map(jaQuestionKey));
+ let next;
+ if(q.subject==='math'&&hyMathMake[q.i]){
+  const pool=Array.from({length:100},()=>({...hyMathMake[q.i](),subject:'math',i:q.i})).filter(x=>!used.has(jaQuestionKey(x)));
+  next=pool.find(x=>!arSeenCount(x))||pool[0];
+ }else if(q.subject!=='reading'){
+  const rows=q.subject==='language'?hyLanguage:q.subject==='spelling'?hySpell:srNatureQuestions.map(x=>[0,...x]);
+  const pool=shuffle(rows.filter(r=>r[0]===q.i).map(r=>({...sq(...r.slice(1)),subject:q.subject,i:q.i}))).filter(x=>!used.has(jaQuestionKey(x)));
+  next=pool.find(x=>!arSeenCount(x))||pool[0];
+ }
+ // Reading: revisit the evidence in exactly the passage that was misunderstood.
+ if(!next)next={...q};
+ delete next.shown;delete next.fractionFirst;
+ next.reviewFocus=true;next.retrySource=hyRun.pos;
+ const at=Math.min(hyRun.questions.length,hyRun.pos+4);
+ hyRun.questions.splice(at,0,next);
+ return {at,next};
+}
 const hyIcons={math:'🔢 Rekenen',reading:'📖 Begrijpend lezen',language:'📚 Taal & woordenschat',spelling:'✏️ Taalverzorging',nature:'🌿 Natuur'};
 const hyTicket=['🎠','🎡','🎪','🎈','🏆'];
 const hyPrizeNames=['Gouden draaimolenpaard','Reuzenrad-ticket','Circusdirecteur','Regenboogballon','Gouden megacircus-trofee'];
@@ -5012,20 +5059,53 @@ function hyPaceRefresh(){
  clearTimeout(hyPaceTimer);
  const control=document.querySelector('#hy-check'),label=document.querySelector('#hy-pace');if(!control||!label)return;
  const left=hyPaceRemaining();control.disabled=!!left;
- label.textContent=left?'⏳ Lees rustig en denk na · nog '+left+' sec':hyRun.answers[hyRun.pos]?'Lees de uitleg. Ga daarna verder.':hyPending().firstGiven!=null?'Probeer het nu zelf nog eens.':'Neem de tijd en geef je antwoord.';
+ label.textContent=left?'⏳ Lees rustig en denk na · nog '+left+' sec':hyRun.answers[hyRun.pos]?'Lees de uitleg. Ga daarna verder.':hyPending().firstGiven!=null?(hyPending().retryReady?'Probeer het nu zelf, zonder het antwoord te zien.':'Lees de uitleg en tik daarna op opnieuw proberen.'):'Neem de tijd en geef je antwoord.';
  if(left)hyPaceTimer=setTimeout(hyPaceRefresh,200);
+}
+function hyWorkedMath(q){
+ if(q.subject!=='math')return '';
+ const p=q.q, nums=(p.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(',','.')));
+ const [a,b,c,d]=nums;
+ const out=String(q.c);
+ if(q.hyChart){const vals=q.hyChart.map(x=>x[1]);return (p.includes('meer')?vals[1]+' − '+vals[0]:vals.join(' + '))+' = '+out;}
+ if(q.fraction){
+  const pair=[...p.matchAll(/(\d+)\/(\d+)/g)];
+  if(pair.length>=2&&pair[0][2]===pair[1][2]){
+   const n=+pair[0][1]+ +pair[1][1],den=+pair[0][2],g=hyFractionGcd(n,den);
+   return pair[0][1]+' + '+pair[1][1]+' = '+n+'. De noemer blijft '+den+'. '+n+'/'+den+(g>1?' = '+out+' (deel teller en noemer door '+g+').':'.');
+  }
+ }
+ if(/elk van .* dozen/.test(p)&&a*b===+out)return a+' × '+b+' = '+(a*Math.floor(b/10)*10)+' + '+a*(b%10)+' = '+out;
+ if(/slingers met elk/.test(p)&&a*b===+out)return Math.floor(a/10)*10+' × '+b+' = '+Math.floor(a/10)*10*b+'; '+a%10+' × '+b+' = '+a%10*b+'. Samen '+out+'.';
+ if(/25 dozen/.test(p)&&a*b===+out)return b+' × 100 = '+b*100+'; '+b*100+' ÷ 4 = '+out+'.';
+ if(/rechthoekige tuin/.test(p)&&a*b===+out)return a+' × '+b+' = '+out+' m².';
+ if(/vier randen/.test(p)&&2*(a+b)===+out)return a+' + '+b+' + '+a+' + '+b+' = '+out+' m.';
+ if(/bloemperk/.test(p)&&a*b-c*d===+out)return a+' × '+b+' = '+a*b+'; '+c+' × '+d+' = '+c*d+'; '+a*b+' − '+c*d+' = '+out+' m².';
+ if(/20% korting/.test(p)&&a/5===+out)return a+' ÷ 5 = '+out+' euro.';
+ if(/gelijke stukken van/.test(p)&&a*b===+out)return a+' × '+b+' = '+out+' km.';
+ if(/parkeren kost samen/i.test(p)&&a*b+c===+out)return a+' × '+b+' = '+a*b+'; '+a*b+' + '+c+' = '+out+' euro.';
+ if(/schaal is 1/.test(p)&&a*c/100===+out)return a+' × '+c+' = '+a*c+' cm; '+a*c+' ÷ 100 = '+out+' m.';
+ if(/route is voor/.test(p)&&a/100===Number(out.replace(',','.')))return a+' ÷ 100 = '+out+'.';
+ if(/jacuzzi kan/.test(p)&&b*a/c===+out)return a+' ÷ '+c+' = '+a/c+'; '+a/c+' × '+b+' = '+out+' liter.';
+ if(/rond af op tienduizendtallen/i.test(p)){
+  const n=Number(p.match(/([\d.]+) m²/)?.[1]?.replaceAll('.',''));
+  if(Number.isFinite(n)&&Math.round(n/10000)*10000===+out)return 'Het duizendtal is '+Math.floor(n/1000)%10+'. '+n.toLocaleString('nl-NL')+' afgerond op tienduizendtallen = '+Number(out).toLocaleString('nl-NL')+'.';
+ }
+ if(/hoeveel (?:kilometer samen|meter samen)|hoeveel staat er dan|wat betaal je samen/i.test(p)&&Math.abs(a+b-Number(out.replace(',','.')))<1e-8)return fmt(a)+' + '+fmt(b)+' = '+out+'.';
+ if(/hoeveel hele kaarten|hoeveel volledige groepen/i.test(p)&&Math.floor(a/b)===+out)return a+' ÷ '+b+' = '+out+' hele groepen, rest '+a%b+'.';
+ return '';
 }
 function hyTip(q,given){
  let intro='';
- if(q.fraction)intro='Bekijk de teller en noemer. Zijn ze allebei nog door hetzelfde getal te delen?';
+ if(q.fraction)intro='Bij breuken met dezelfde noemer tel je alleen de tellers op. Vereenvoudig daarna door teller en noemer door hetzelfde getal te delen.';
  else if(q.numeric){const x=Number(String(given).replace(',','.')),y=Number(String(q.c).replace(',','.'));if(Number.isFinite(x)&&Number.isFinite(y))intro=x<y?'Je antwoord is te klein. Kijk nog eens naar de bewerking.':x>y?'Je antwoord is te groot. Kijk nog eens naar de bewerking.':'';}
  else if(q.subject==='reading')intro='Lees de relevante zinnen terug en zoek welke aanwijzing het antwoord ondersteunt.';
  else if(q.subject==='spelling')intro='Pas de spelling- of grammaticaregel toe op dit woord of deze zin.';
  else if(q.subject==='language')intro='Lees het woord in de hele zin en controleer de betekenis of woordsoort.';
- return '<div class="hy-tip-card"><strong>💡 Zo pak je het aan</strong>'+(intro?'<p>'+esc(intro)+'</p>':'')+(q.why?'<p>'+esc(q.why)+'</p>':'')+'</div>';
+ return '<div class="hy-tip-card"><strong>💡 Zo pak je het aan</strong>'+(intro?'<p>'+esc(intro)+'</p>':'')+(q.why?'<p>'+esc(q.why)+'</p>':'')+(hyWorkedMath(q)?'<p class="hy-worked"><b>'+esc(hyWorkedMath(q))+'</b></p>':'')+'</div>';
 }
 function hyRetryMarkup(q,p){
- return '<strong class="feedback-bad">Nog niet goed, probeer het opnieuw!</strong><div>Jouw eerste antwoord: <b>'+esc(p.firstGiven)+'</b></div><div class="feedback-good">Goed antwoord: '+esc(q.c)+'</div>'+hyTip(q,p.firstGiven)+'<p>Lees de tip. Daarna mag je nog één keer antwoorden.</p>';
+ return '<strong class="feedback-bad">Nog niet goed, Sara. Kijk hoe het wél moet!</strong><div class="hy-compare"><p>❌ Jouw antwoord: <b>'+esc(p.firstGiven)+'</b></p><p class="feedback-good">✅ Goed antwoord: <b>'+esc(q.c)+'</b></p></div>'+hyTip(q,p.firstGiven)+'<p>Lees de uitleg rustig. Daarna verdwijnt het antwoord en probeer je het zelf opnieuw.</p>';
 }
 function hyRender(){
  if(!hyRun||hyRun.finished)return hyMenu();
@@ -5034,17 +5114,33 @@ function hyRender(){
  const n=hyRun.answers.length,total=hyRun.questions.length;
  const first=q.subject==='reading'&&!hyRun.questions.slice(0,hyRun.pos).some(x=>x.subject==='reading'&&x.i===q.i&&x.chapter===q.chapter);
  if(!q.numeric&&!q.fraction&&!q.shown){q.shown=shuffle([q.c,...new Set(q.options.filter(x=>x!==q.c))]);hyStore()}
- page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>Nog ${total-n} vragen</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><small>Prijzen en spelletjes komen na de laatste vraag.</small></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.reviewFocus?'<p class="ar-pace">🔁 Extra oefenen · even extra aandacht</p>':''}${q.subject==='reading'?'<details class="hy-reading" '+(first?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters())[q.chapter])+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters()).slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.fraction?hyFractionInput(q):q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><p id="hy-pace" class="ar-pace" role="status"></p><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric&&!q.fraction?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
+ page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>Nog ${total-n} vragen</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><small>Prijzen en spelletjes komen na de laatste vraag.</small></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.reviewFocus?'<p class="hy-focus-note">🔁 '+(q.retrySource!=null?'Nog eens oefenen wat net lastig was':'Extra oefenen met iets dat eerder lastig was')+'</p>':''}${q.subject==='reading'?'<details class="hy-reading" '+(first||q.reviewFocus?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters())[q.chapter])+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters()).slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.fraction?hyFractionInput(q):q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><p id="hy-pace" class="ar-pace" role="status"></p><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric&&!q.fraction?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
  document.querySelector('#hy-answer')?.addEventListener('keydown',e=>{if(e.key==='Enter')hyCheck()});
  if(q.fraction){
   document.querySelector('#hy-numerator')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#hy-denominator')?.focus()});
   document.querySelector('#hy-denominator')?.addEventListener('keydown',e=>{if(e.key==='Enter')hyCheck()});
 
  }
- if(hyRun.answers[hyRun.pos])hyFeedback(hyRun.answers[hyRun.pos],false);else if(p.firstGiven!=null)document.querySelector('#hy-feedback').innerHTML=hyRetryMarkup(q,p);
+ if(hyRun.answers[hyRun.pos])hyFeedback(hyRun.answers[hyRun.pos],false);
+ else if(p.firstGiven!=null&&!p.retryReady){
+  hyLocked=true;
+  const f=document.querySelector('#hy-feedback');f.classList.add('wrong');f.innerHTML=hyRetryMarkup(q,p);
+  document.querySelectorAll('#hy-answer,#hy-numerator,#hy-denominator,.hy-options button').forEach(el=>el.disabled=true);
+  if(q.subject==='reading')document.querySelectorAll('.hy-reading').forEach(el=>el.open=true);
+  const c=document.querySelector('#hy-check');c.textContent='Ik heb de uitleg gelezen · opnieuw proberen';c.onclick=hyAcknowledge;
+ }else if(p.firstGiven!=null){
+  document.querySelector('#hy-feedback').innerHTML='<strong>💪 Nu jij! Probeer het zelf opnieuw, zonder het goede antwoord.</strong>';
+  document.querySelectorAll('#hy-answer,#hy-numerator,#hy-denominator').forEach(el=>el.value='');
+ }
  hyPaceRefresh();
 }
 function hyChartMarkup(rows){const max=Math.max(...rows.map(r=>r[1]));return '<div class="hy-chart" role="img" aria-label="Staafdiagram: '+esc(rows.map(r=>r[0]+' '+r[1]).join(', '))+'">'+rows.map(([label,val])=>'<div class="hy-chart-row"><span>'+esc(label)+'</span><div><i style="width:'+100*val/max+'%"></i></div><b>'+val+'</b></div>').join('')+'</div>'}
+function hyAcknowledge(){
+ if(hyPaceRemaining()||!hyRun)return;
+ const p=hyPending();p.retryReady=true;p.readyAt=0;p.retryUntil=0;
+ if(!hyStore()){p.retryReady=false;return alert('Opslaan lukt niet. Probeer opnieuw.')}
+ hyRender();
+}
 function hyChoose(i){if(hyLocked)return;hySelected=i;document.querySelectorAll('.hy-options button').forEach((b,j)=>b.classList.toggle('chosen',i===j))}
 function hyCheck(){
  if(hyLocked||!hyRun||hyPaceRemaining())return;
@@ -5064,15 +5160,17 @@ function hyCheck(){
  }
  const logged=q.hyChart?{...q,q:q.q+' ('+q.hyChart.map(r=>r.join(': ')).join(', ')+')'}:q;
  if(!solved&&p.firstGiven==null){
-  p.firstGiven=given;p.retryUntil=Date.now()+7000;p.simplification=simplify;
+  p.firstGiven=given;p.retryUntil=Date.now()+7000;p.simplification=simplify;p.retryReady=false;
   if(!hyStore()){p.firstGiven=null;p.retryUntil=0;f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
   practiceMark('sara:'+q.subject+':'+q.i,logged,saraPracticeKey,false);
   hyRender();document.querySelector('#hy-feedback')?.scrollIntoView?.({block:'center',behavior:'smooth'});return;
  }
  const firstGiven=p.firstGiven,ok=solved&&firstGiven==null;
  const row={given,ok,solved,improved:solved&&!ok,date:Date.now(),deferredReward:solved?2:1,...(firstGiven!=null?{firstGiven}: {})};
+ const repeat=!ok?hyFollowUp(q):null;
+ if(repeat)row.followUp=true;
  hyRun.answers[hyRun.pos]=row;
- if(!hyStore()){hyRun.answers.pop();f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
+ if(!hyStore()){hyRun.answers.pop();if(repeat)hyRun.questions.splice(repeat.at,1);f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
  practiceMark('sara:'+q.subject+':'+q.i,logged,saraPracticeKey,ok);
  if(!ok)saraData.errors.push({topic:hyQuestionTopic(q.subject,q.i),question:logged.q,given:firstGiven??given,expected:q.c,kind:'oefenen',date:row.date,houyetId:hyRun.id,improved:row.improved,...(p.simplification?{simplification:true}:{})});
  saraSave();hyFeedback(row,true);
@@ -5080,7 +5178,7 @@ function hyCheck(){
 function hyFeedback(row,animate){
  hyLocked=true;const q=hyRun.questions[hyRun.pos];document.querySelector('#hy-answer')?.setAttribute('disabled','');document.querySelector('#hy-numerator')?.setAttribute('disabled','');document.querySelector('#hy-denominator')?.setAttribute('disabled','');
  document.querySelectorAll('.hy-options button').forEach((b,i)=>{b.disabled=true;if(q.shown[i]===q.c)b.classList.add('good');else if(q.shown[i]===row.given)b.classList.add('bad')});
- const f=document.querySelector('#hy-feedback');f.classList.toggle('wrong',!row.ok&&!row.improved);f.innerHTML='<strong class="'+(row.ok||row.improved?'feedback-good':'feedback-bad')+'">'+(row.improved?'✅ Goed verbeterd na de tip!':row.ok?'✅ Goed gedaan!':'❌ Niet goed, goed geprobeerd!')+'</strong><div>Jouw antwoord: <b>'+esc(row.given)+'</b></div><div class="feedback-good">Goed antwoord: '+esc(q.c)+'</div>'+(row.firstGiven?'<div>Jouw eerste antwoord: '+esc(row.firstGiven)+'</div>':'')+(row.ok?(q.why?'<div>💡 '+esc(q.why)+'</div>':''):hyTip(q,row.given));
+ const f=document.querySelector('#hy-feedback');f.classList.toggle('wrong',!row.ok&&!row.improved);f.innerHTML='<strong class="'+(row.ok||row.improved?'feedback-good':'feedback-bad')+'">'+(row.improved?'✅ Goed verbeterd na de tip!':row.ok?'✅ Goed gedaan!':'❌ Niet goed, goed geprobeerd!')+'</strong><div>Jouw antwoord: <b>'+esc(row.given)+'</b></div><div class="feedback-good">Goed antwoord: '+esc(q.c)+'</div>'+(row.firstGiven?'<div>Jouw eerste antwoord: '+esc(row.firstGiven)+'</div>':'')+(row.ok?(q.why?'<div>💡 '+esc(q.why)+'</div>':''):hyTip(q,row.firstGiven??row.given))+(row.followUp?'<p class="hy-focus-note">🔁 Dit komt straks nog eens terug, zodat je kunt laten zien dat je het snapt.</p>':'');
  const c=document.querySelector('#hy-check');c.textContent=hyRun.pos+1===hyRun.questions.length?'Bekijk mijn antwoorden →':'Volgende uitdaging →';c.onclick=hyNext;
  const n=hyRun.answers.length;document.querySelector('.hy-topline strong').textContent='🔍 '+n+'/'+hyRun.questions.length+' uitdagingen';document.querySelector('.hy-topline span').textContent='Nog '+(hyRun.questions.length-n)+' vragen';document.querySelector('.hy-progress i').style.width=100*n/hyRun.questions.length+'%';document.querySelectorAll('.hy-stations span').forEach((b,i)=>b.classList.toggle('earned',n>=Math.ceil((i+1)*hyRun.questions.length/5)));
  const goal=document.querySelector('.hy-next-prize');if(goal)goal.textContent=hyPrizeGoal(n,hyRun.questions.length);const w=document.querySelector('.ja-shop-open strong');if(w)w.textContent='✨ '+jaLightWallet().available;familyQueue();hyPaceRefresh();
@@ -5535,7 +5633,7 @@ for(const [i,j,d,q] of srPolish){const row=srAllBooks[i].qs[j].row;row[2]=d;if(q
 
 
 function arReviewMarkup(d){
- const first=d.answers.filter(a=>a&&a.ok).length,total=d.questions.length;
+ const first=d.answers.filter(a=>a&&a.ok).length,total=d.questions.length;const improvedCount=d.answers.filter(a=>a?.improved).length,repeatCount=d.questions.filter(q=>q.retrySource!=null).length,repeatCorrect=d.questions.filter((q,i)=>q.retrySource!=null&&d.answers[i]?.ok).length;
  const misses=d.questions.map((q,i)=>({q,i,a:d.answers[i]})).filter(x=>x.a&&!x.a.ok);
  const subjectNames=hyIcons;
  const counts=Object.entries(subjectNames).map(([k,label])=>{
@@ -5547,9 +5645,9 @@ function arReviewMarkup(d){
   const improved=a.improved;
   const visual=q.hyChart?hyChartMarkup(q.hyChart):'';
   const title=q.prompt||q.q;
-  return '<article class="ar-item"><small>Vraag '+(i+1)+' · '+esc(subjectNames[q.subject]||q.subject)+(improved?' · Daarna goed!':'')+'</small><h3>'+esc(title)+'</h3>'+(visual?'<div class="ar-visual">'+visual+'</div>':'')+'<p>Jouw eerste antwoord: <b>'+esc(firstAnswer)+'</b></p>'+(improved?'<p>Na hulp: <b>'+esc(a.given)+'</b></p>':'')+'<p class="ar-correct">Goed antwoord: <b>'+esc(correct)+'</b></p>'+((q.help||q.why)?'<p class="ar-explanation">💡 '+esc(q.help||q.why)+'</p>':'')+'</article>';
+  return '<article class="ar-item"><small>Vraag '+(i+1)+' · '+esc(subjectNames[q.subject]||q.subject)+(improved?' · Daarna goed!':'')+'</small><h3>'+esc(title)+'</h3>'+(visual?'<div class="ar-visual">'+visual+'</div>':'')+'<p>Jouw eerste antwoord: <b>'+esc(firstAnswer)+'</b></p>'+(improved?'<p>Na hulp: <b>'+esc(a.given)+'</b></p>':'')+'<p class="ar-correct">Goed antwoord: <b>'+esc(correct)+'</b></p>'+((q.help||q.why)?'<p class="ar-explanation">💡 '+esc(q.help||q.why)+'</p>':'')+(hyWorkedMath(q)?'<p class="ar-explanation">'+esc(hyWorkedMath(q))+'</p>':'')+'</article>';
  }).join('');
- return '<section class="adventure-review"><h2>Dit heb je geleerd</h2><p><strong>'+first+' van '+total+' in één keer goed.</strong></p><div class="ar-subjects">'+counts+'</div><h2 style="margin-top:20px">'+(misses.length?'Deze '+misses.length+' vragen waren nog lastig':'Alles in één keer goed!')+'</h2><p class="ar-intro">'+(misses.length?'Bekijk je eerste antwoord en de uitleg. Foutjes maken hoort bij leren!':'Super gedaan! Je bent klaar voor de kermis.')+'</p>'+rows+'<button class="ar-finish primary" onclick="arRewards()">🎡 Naar mijn prijzen en spelletjes</button></section>';
+ return '<section class="adventure-review"><h2>Dit heb je geleerd</h2><p><strong>'+first+' van '+total+' in één keer goed.</strong></p>'+(improvedCount?'<p>💪 '+improvedCount+' antwoorden zelf verbeterd na uitleg.</p>':'')+(repeatCount?'<p>🔁 '+repeatCorrect+' van '+repeatCount+' extra herhaalvragen in één keer goed.</p>':'')+'<div class="ar-subjects">'+counts+'</div><h2 style="margin-top:20px">'+(misses.length?'Deze '+misses.length+' vragen waren nog lastig':'Alles in één keer goed!')+'</h2><p class="ar-intro">'+(misses.length?'Bekijk je eerste antwoord, de verbetering en de uitleg. Lastige vragen komen in een volgend avontuur weer terug. Foutjes maken hoort bij leren!':'Super gedaan! Je bent klaar voor de kermis.')+'</p>'+rows+'<button class="ar-finish primary" onclick="arRewards()">🎡 Naar mijn prijzen en spelletjes</button><button class="hy-pause" onclick="hyBegin()">🔄 Start direct nieuwe vragen</button></section>';
 }
 function arReview(){
  const draft=hyDraft();if(!draft?.finished)return hyMenu();hyRun=draft;
@@ -5616,6 +5714,27 @@ function srChaosTile(){
  const r=srBookStatus(srChaos);const p=saraPending('reading',srChaos.index);
  return button('<strong>🐱 '+esc(srChaos.title)+'</strong><small style="display:block">'+(p?'Verder lezen':r.completed?r.correct+'/'+srChaos.qs.length+' goed':'Nieuw vakantieverhaal')+'</small>','szReadingPick('+srChaos.index+')','menu-item reading-story sara-reading-tile');
 }
+hyLanguage.push(
+ [0,'Wat betekent “achteraf” in “Achteraf bleek de kaart niet te kloppen”?','Nadat iets gebeurd is.',['Voordat iets begint.','Tijdens de wandeling.','Ver achter het huis.'],'Achteraf betekent dat je iets pas na de gebeurtenis weet.'],
+ [0,'Wat betekent “voorzichtig” in “Sara tilt het poesje voorzichtig op”?','Met aandacht om het dier geen pijn te doen.',['Zo hard mogelijk.','Zonder na te denken.','Met veel lawaai.'],'Voorzichtig handelen betekent dat je probeert schade te voorkomen.'],
+ [1,'Wat is de persoonsvorm in “De meisjes hebben de lekke band opgeruimd”?','hebben',['meisjes','band','opgeruimd'],'Verander de tijd: hebben wordt hadden; opgeruimd blijft gelijk.'],
+ [1,'Wat is het onderwerp in “Op de vloer liggen kleine glitters”?','kleine glitters',['Op de vloer','liggen','de vloer'],'Vraag: wat liggen er op de vloer? Kleine glitters.'],
+ [2,'Welke woordsoort is “nieuwsgierige” in “het nieuwsgierige poesje”?','Bijvoeglijk naamwoord',['Zelfstandig naamwoord','Lidwoord','Werkwoord'],'Nieuwsgierige beschrijft het poesje.'],
+ [2,'Welke woordsoort is “naast” in “De jas ligt naast de tas”?','Voorzetsel',['Zelfstandig naamwoord','Lidwoord','Werkwoord'],'Naast geeft de plaats van de jas ten opzichte van de tas aan.']
+);
+hySpell.push(
+ [0,'Kies het werkwoord: Julia ___ haar glitterkaart. (maken)','maakt',['maak','maaken','gemaakt'],'Julia is zij; in de tegenwoordige tijd krijg je maak + t.'],
+ [0,'Kies de juiste vorm: Gisteren ___ Sara de schatkaart. (zoeken)','zocht',['zoekt','zoekte','gezocht'],'De verleden tijd van zoeken is zocht.'],
+ [1,'Wat is het meervoud van “avontuur”?','avonturen',['avontuuren','avontuurden','avontuurs'],'Bij avonturen schrijf je één u in de open lettergreep.'],
+ [2,'Welk woord is juist gespeld?','nieuwsgierig',['nieuwsgierich','nieuwschierig','nieuwsgierieg'],'Nieuwsgierig bestaat uit nieuws + gierig.'],
+ [3,'Welke zin staat in de verleden tijd?','Papa ruimde de glitters op.',['Papa ruimt de glitters op.','Papa gaat de glitters opruimen.','Papa zal de glitters opruimen.'],'Ruimde is de verleden tijd van ruimen.'],
+ [4,'Welke zin heeft de hoofdletters juist?','Op vrijdag gaan Sara en Julia naar Dinant.',['Op Vrijdag gaan Sara en Julia naar Dinant.','Op vrijdag gaan sara en Julia naar Dinant.','Op vrijdag Gaan Sara en Julia naar Dinant.'],'Vrijdag is geen eigennaam; Sara, Julia en Dinant wel.'],
+ [5,'Welke zin heeft de juiste leestekens?','Julia roept: “Pas op voor de glitters!”',['Julia roept “Pas op voor de glitters”.','Julia roept: “Pas op voor de glitters?”,','Julia roept, “Pas op voor de glitters”!'],'Na roept staat een dubbele punt en de uitroep krijgt een uitroepteken.']
+);
+srNatureQuestions.push(
+ ['Sara ziet haar spiegelbeeld in de jacuzzi. Wat gebeurt er met het licht?','Het wordt teruggekaatst door het water.',['Het verandert in geluid.','Het verdwijnt helemaal.','Het maakt het water dikker.'],'Een glad wateroppervlak weerkaatst licht.'],
+ ['Julia hoort een sissend geluid uit haar zwemband. Wat nemen haar oren waar?','Trillingen in de lucht.',['Lichtstralen.','Geurstoffen.','De kleur van de band.'],'Geluid ontstaat door trillingen die via de lucht je oren bereiken.']
+);
 haBootstrap('sara',hyDraft(),'sara-adventure-before-reset-131-132');home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.40',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
