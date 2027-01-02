@@ -256,7 +256,18 @@ body[data-profile="sara"] .sara-home{display:grid;gap:12px}
 body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;width:100%;min-height:48px;border-radius:14px;padding:12px 14px;font-size:18px}
 .sara-home .sara-today-tile{width:100%;margin:0;text-align:left;border-radius:14px;padding:12px 14px}
 @media(max-width:350px){.sara-home .sara-subject{gap:8px;padding:10px}.sara-home .sara-subject-icon{width:40px;font-size:26px}}
-.sz-new-round{border:2px solid #7cc59c;background:#eafaf1;color:#173c2c;margin:12px 0;padding:14px;border-radius:16px}.sz-new-round h2,.sz-reading-batch h2{margin:0 0 8px}.sz-new-round button{width:100%;margin-top:5px}.sz-reading-batch .reading-story{margin:8px 0;text-align:left;width:100%}.sz-reading-batch small{display:block;margin-top:3px}.sara-reading-text p{white-space:pre-line;line-height:1.75}</style><style>
+.sz-new-round{border:2px solid #7cc59c;background:#eafaf1;color:#173c2c;margin:12px 0;padding:14px;border-radius:16px}.sz-new-round h2,.sz-reading-batch h2{margin:0 0 8px}.sz-new-round button{width:100%;margin-top:5px}.sz-reading-batch .reading-story{margin:8px 0;text-align:left;width:100%}.sz-reading-batch small{display:block;margin-top:3px}.sara-reading-text p{white-space:pre-line;line-height:1.75} 
+.parent-dashboard[data-profile="sara"]{display:grid;gap:7px}
+.parent-dashboard[data-profile="sara"]>.parent-panel{margin:0;padding:10px 12px;border-radius:12px}
+.parent-dashboard[data-profile="sara"]>.parent-panel>summary{font-size:.98rem;line-height:1.35;cursor:pointer}
+.sara-parent-top{margin:0 0 3px;padding:8px 11px;background:#eef3ff;border-radius:12px;font-size:.95rem}
+.sara-parent-top small{display:block;font-size:.75rem;color:#526078}
+.sara-parent-inner{margin-top:8px}.sara-parent-inner>section{margin:5px 0}
+.ha-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.ha-tools button,.ha-tools select{font-size:.84rem;padding:8px;min-width:0;margin:0}
+.ha-day{border-top:1px solid #dce8df;padding:8px 0}.ha-day>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}.ha-day>summary:before{content:'▸';color:#587064}.ha-day[open]>summary:before{content:'▾'}.ha-day>summary b{flex:1}
+.ha-day .ha-round{margin:5px 0}.ha-round>summary{padding:9px}
+</style><style>
 .parent-overview{padding:16px;border:1px solid #d5e0e9;border-radius:20px;background:#fff;color:#213b50;margin:0 0 12px}.parent-overview h2{margin:0 0 10px;font-size:21px;color:#213b50}.po-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.po-card{border:1px solid #d4e4ee;border-radius:13px;padding:12px;background:#f3f8fc;min-width:0}.po-card strong{display:block;font-size:27px;color:#174e72;line-height:1.15}.po-card small{display:block;color:#526b7d;line-height:1.4;margin-top:3px}.po-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;margin:10px 0}.po-meter{grid-column:1/-1;background:#e4edf1;height:7px;border-radius:20px;overflow:hidden}.po-meter i{display:block;background:#408e70;height:100%;border-radius:20px}.po-note{font-size:13px;color:#526b7d;margin-top:12px}.parent-overview select{width:100%;padding:10px;border:1px solid #c9d6df;border-radius:9px;background:#fff;color:#18384b}.po-detail{width:100%;margin:7px 0;white-space:normal}.ar-pace{font-size:14px;line-height:1.35;color:#4a6074;font-weight:650;margin:8px 0;text-align:center;min-height:20px}.hy-tip-card{background:#edf5fc;border-left:4px solid #4680c2;border-radius:10px;padding:10px 12px;margin:9px 0;color:#20476c;text-align:left}.hy-card .hy-main:disabled,.ja-card .ja-main:disabled{opacity:.55;cursor:default}
 </style>
 <style>
@@ -391,7 +402,7 @@ body[data-profile="sara"] .sara-home .home-progress{margin:0;text-align:left;wid
 .fair-audio-toggle{display:inline-flex!important;align-items:center;justify-content:center;max-width:100%;width:auto!important;min-height:36px;margin:6px 0 0;padding:7px 11px!important;font-size:13px!important;font-weight:800!important;line-height:1.2;border-radius:12px!important;background:#fff2c7!important;color:#493513!important;border:1px solid #eac45a!important;box-shadow:none!important;touch-action:manipulation;white-space:nowrap;vertical-align:middle}.fair-audio-toggle[aria-pressed="false"]{background:#e8eaf1!important;color:#33415a!important;border-color:#cdd3e0!important}.ja-top .fair-audio-toggle,.hy-top .fair-audio-toggle{display:flex!important;margin:7px 0 0 auto}.ja-arcade .fair-audio-toggle,.ja-arcade-overlay .fair-audio-toggle,.ja-celebration .fair-audio-toggle,.hy-celebration .fair-audio-toggle{margin:8px auto 5px!important}.ja-arcade-overlay .fair-audio-toggle{display:flex!important}.fair-audio-toggle:focus-visible{outline:3px solid #70d7ff;outline-offset:3px}
 
 </style><main id="app"></main><script src="data.js?v=65"></script><script src="sync-config.js?v=65"></script><script>
-const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.39</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
+const app=document.querySelector('#app');let historyData=[];try{historyData=JSON.parse(localStorage.getItem('julia-results')||'[]')}catch(e){};let t=2,mode='',items=[],pos=0,answers=[],selected=false;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const button=(s,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${s}</button>`;function page(title,body,back='home()'){app.innerHTML=`<header><small>SUPER SARA · GROEP 7 · V1.41</small>${back===null?'':button('⌂ Home','home()')}</header><h1>${title}</h1>${body}${back===null?'':button('← Terug',back)}`;window.scrollTo(0,0)}const themeIcons=["🧩","🚲","🔍","🎒","🍓","🌙","🤪","👕"],themeDesc=["Spelletjes en spelregels","Verkeer en routes","Kleine dingen en verkleinwoorden","Wat heb je nodig?","Eten, smaken en recepten","Dromen en uitdrukkingen","Taalgrapjes en gedichten","Kleren en het alfabet"];
 let rewards={stars:0,rounds:0,tries:0,right:0,help:0,topics:{}};try{Object.assign(rewards,JSON.parse(localStorage.getItem('julia-rewards')||'{}'))}catch(e){};
 function saveRewards(){try{localStorage.setItem('julia-rewards',JSON.stringify(rewards))}catch(e){}familyQueue()}
 let juliaRewardBaseline=null;
@@ -2160,26 +2171,26 @@ parentView=function(){
     ?[...dashboard.querySelectorAll('details.parent-panel[open]')].map(panel=>panel.id):[];
   if(parentProfile==='sara'){refreshSaraParentResults();haBootstrap('sara',hyDraft(),'sara-adventure-before-reset-131-132');}
   const isSara=parentProfile==='sara';
-  const openRounds=dashboard?.dataset.profile===parentProfile?[...dashboard.querySelectorAll('.ha-round[open]')].map(e=>e.id):[];
+  const openRounds=dashboard?.dataset.profile===parentProfile?[...dashboard.querySelectorAll('.ha-round[open],.ha-day[open]')].map(e=>e.id):[];
   const name=isSara?'Sara':'Julia';
   page('🔒 Ouderoverzicht · '+name,`<div class="parent-dashboard" data-profile="${parentProfile}">
-    ${poOverview(parentProfile)}
-    ${isSara?`<p class="portfolio-muted parent-rewards">Groep 7 · ${familyTotal('sara','rounds',saraData.rounds)} afgeronde rondes · ${familyTotal('sara','stars',saraData.stars)} sterren</p>`:''}
-    ${portfolioMarkup()}
-    ${haParentMarkup(parentProfile)}
-    ${isSara?saraParentView():juliaParentView()}
-    ${isSara?'<section class="parent-panel">'+button('📌 Voortgang IEP januari','saraJanuaryHome(true)')+'</section>'+saraSchoolResultsMarkup():juliaSchoolResultsMarkup()+gardenParentMarkup()}
-    ${taskParentMarkup()}
-    ${schoolParentMarkup()}
-    ${praiseSoundSettings()}
-    ${familyMarkup()}
-    ${backupMarkup()}
+    ${isSara?saraCompactParent():poOverview(parentProfile)+portfolioMarkup()+haParentMarkup(parentProfile)+juliaParentView()+juliaSchoolResultsMarkup()+gardenParentMarkup()+taskParentMarkup()+schoolParentMarkup()+praiseSoundSettings()+familyMarkup()+backupMarkup()}
   </div>`,'home()');
   opened.forEach(id=>{const panel=document.getElementById(id);if(panel)panel.open=true});
-  if(isSara){if(!dashboard){const p=document.getElementById('parent-houyet-sara');if(p)p.open=true;p?.querySelector('.ha-round')?.setAttribute('open','')}else openRounds.forEach(id=>{const panel=document.getElementById(id);if(panel)panel.open=true})}
+  if(isSara)openRounds.forEach(id=>{const panel=document.getElementById(id);if(panel)panel.open=true});
 };
 
 
+function saraParentGroup(id,title,html){return '<details class="parent-panel sara-parent-group" id="'+id+'"><summary>'+title+'</summary><div class="sara-parent-inner">'+html+'</div></details>'}
+function saraCompactParent(){
+ return '<p class="sara-parent-top"><b>'+familyTotal('sara','stars',saraData.stars)+' ⭐</b> · '+familyTotal('sara','rounds',saraData.rounds)+' rondes <small data-family-status>'+esc(familyStatusText())+'</small></p>'+
+ haParentMarkup('sara')+
+ saraParentGroup('parent-all-results','📊 Resultaten & portfolio',poOverview('sara')+portfolioMarkup())+
+ saraParentView()+
+ saraParentGroup('parent-iep','📌 IEP januari',button('Bekijk voortgang IEP','saraJanuaryHome(true)'))+
+ saraSchoolResultsMarkup()+taskParentMarkup()+schoolParentMarkup()+praiseSoundSettings()+familyMarkup()+
+ saraParentGroup('parent-backup','💾 Back-up & herstel',backupMarkup());
+}
 const sensesLearn=[
 ['👁️','Zien – ogen','Licht komt door de pupil het oog binnen. De iris regelt hoe groot de pupil is. De lens helpt licht scherp op het netvlies te richten. Zintuigcellen in het netvlies zetten licht om in signalen voor de hersenen.'],
 ['👂','Horen – oren','Geluid bestaat uit trillingen. Het trommelvlies gaat trillen. Via de gehoorbeentjes komen de trillingen bij het slakkenhuis. Daar zetten zintuigcellen de trillingen om in signalen voor de hersenen. In het binnenoor zit ook het evenwichtsorgaan.'],
@@ -2809,9 +2820,10 @@ async function familyReadPackets(settings,key,packets){
     if(r.status!=='fulfilled'){failures++;if(id===settings.device)ownUnreadable=true;continue}
     if(id===settings.device){own=r.value;continue}
     const record={...r.value,_familyDevice:id},previous=known.get(id);
+    record.sara.adventureReports=haMergeReports(record.sara.adventureReports,haMetadataReports(record.sara),haMetadataReports(previous?.sara));
     // Old app releases can omit fields. Preserve their last successfully read value.
     if(previous){
-      for(const profile of ['sara','julia']){const a=previous[profile]||{},b=record[profile]||{};for(const k of ['circusLightLedger','circusLightPurchases'])if(a[k]||b[k])b[k]=familyUniqueRows([...(a[k]||[]),...(b[k]||[])]);if(a.circusArcadeRecords||b.circusArcadeRecords){const r={...a.circusArcadeRecords,...b.circusArcadeRecords};for(const [k,v] of Object.entries(a.circusArcadeRecords||{}))r[k]=Math.max(v||0,r[k]||0);b.circusArcadeRecords=r}b.adventureReports=haMergeReports(a.adventureReports,b.adventureReports);if(profile==='sara')for(const k of ['errors','results'])b[k]=familyUniqueRows([...(a[k]||[]).filter(r=>r.houyetId),...(b[k]||[])]);record[profile]=b}
+      for(const profile of ['sara','julia']){const a=previous[profile]||{},b=record[profile]||{};for(const k of ['circusLightLedger','circusLightPurchases'])if(a[k]||b[k])b[k]=familyUniqueRows([...(a[k]||[]),...(b[k]||[])]);if(a.circusArcadeRecords||b.circusArcadeRecords){const r={...a.circusArcadeRecords,...b.circusArcadeRecords};for(const [k,v] of Object.entries(a.circusArcadeRecords||{}))r[k]=Math.max(v||0,r[k]||0);b.circusArcadeRecords=r}b.adventureReports=haMergeReports(a.adventureReports,b.adventureReports);if(profile==='sara'){for(const k of ['errors','results'])b[k]=familyUniqueRows([...(a[k]||[]),...(b[k]||[])]);for(const k of ['stars','rounds'])b[k]=Math.max(Number(a[k])||0,Number(b[k])||0)}record[profile]=b}
       for(const field of ['sounds','practice','schoolExercises'])if(!Object.hasOwn(record,field)&&Object.hasOwn(previous,field))record[field]=previous[field];
       for(const [profile,fields] of [['sara',['mathPartial','mathEvidence','circusLightLedger','circusArcadeRecords','circusLightPurchases','circusLightDraft']],['julia',['activity','schoolResume','subjectRewards','missionProgress','circusLightLedger','circusArcadeRecords','circusLightPurchases','circusLightDraft']]])
         for(const field of fields)if(!Object.hasOwn(record[profile],field)&&Object.hasOwn(previous[profile],field))record[profile][field]=previous[profile][field];
@@ -2863,12 +2875,19 @@ async function familySyncCycle(settings,endpoint){
     if(received.ownUnreadable)throw Error('Eigen online kopie is niet leesbaar; niets overschreven.');
     if(familyRecoverMissing(received.own))refresh=true;
     if(received.own?.sara){
+      for(const [field,key] of [['circusLightLedger','sara-circus-light-ledger-v1'],['circusLightPurchases','sara-circus-light-purchases-v1']]){
+        const before=familyRead(key,[]),online=received.own.sara[field];
+        if(Array.isArray(online)&&online.length){const merged=familyUniqueRows([...(Array.isArray(before)?before:[]),...online]);if(familyStable(before)!==familyStable(merged)){familyWrite(key,merged);refresh=true}}
+      }
+      const onlineRecords=received.own.sara.circusArcadeRecords;
+      if(onlineRecords&&typeof onlineRecords==='object'&&!Array.isArray(onlineRecords)){const k='sara-circus-arcade-records-v1',before=familyRead(k,{}),merged={...before};for(const [name,n] of Object.entries(onlineRecords))if(Number.isFinite(n))merged[name]=Math.max(Number(merged[name])||0,n);if(familyStable(before)!==familyStable(merged)){familyWrite(k,merged);refresh=true}}
       const saved=familyRead('sara-g7-v1',saraData);
       const merged={...saved};
-      for(const k of ['errors','results'])merged[k]=familyUniqueRows([...(saved[k]||[]),...(received.own.sara[k]||[]).filter(r=>r.houyetId)]);
+      for(const k of ['errors','results'])merged[k]=familyUniqueRows([...(saved[k]||[]),...(received.own.sara[k]||[])]);
+      for(const k of ['stars','rounds'])merged[k]=Math.max(Number(saved[k])||0,Number(received.own.sara[k])||0);
       if(familyStable(saved)!==familyStable(merged)){familyWrite('sara-g7-v1',merged);Object.assign(saraData,merged);refresh=true}
     }
-    for(const profile of ['julia','sara']){const stored=haOwnReports(profile),merged=haMergeReports(stored,received.own?.[profile]?.adventureReports);if(familyStable(stored)!==familyStable(merged)){familyWrite(haReportKey(profile),merged);refresh=true}}
+    for(const profile of ['julia','sara']){const stored=haOwnReports(profile),merged=haMergeReports(stored,received.own?.[profile]?.adventureReports,...(profile==='sara'?[haMetadataReports(received.own?.sara)]:[]));if(familyStable(stored)!==familyStable(merged)){familyWrite(haReportKey(profile),merged);refresh=true}}
     const local=familyLocal();
     // Keep details an older release did not understand, without treating remote device data as local.
     if(received.own){
@@ -3750,11 +3769,11 @@ function saraMergePlan(local,source){
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
  const get=(o,k)=>JSON.parse(o[k]||'null');
  const own=obj(get(local,'sara-g7-v1')), incoming=obj(get(source,'sara-g7-v1'));
- if(!Array.isArray(incoming.results)||!Array.isArray(incoming.errors))throw Error('Geen opgeslagen Sara-resultaten in dit bestand.');
+ if(!Array.isArray(incoming.results)&&!Array.isArray(incoming.errors)&&!source[haReportKey('sara')]&&!source['sara-houyet-draft-v1']&&!source['sara-adventure-before-reset-131-132'])throw Error('Geen opgeslagen Sara-resultaten in dit bestand.');
  const srcSettings=get(source,familySettingsKey),srcCache=get(source,familyCacheKey);
  const remote=srcSettings&&srcCache?.code===srcSettings.code&&Array.isArray(srcCache.devices)?srcCache.devices:[];
- const results=[...(own.results||[]),...incoming.results,...remote.flatMap(d=>Array.isArray(d.sara?.results)?d.sara.results:[])];
- const errors=[...(own.errors||[]),...incoming.errors,...remote.flatMap(d=>Array.isArray(d.sara?.errors)?d.sara.errors:[])];
+ const results=[...(own.results||[]),...(Array.isArray(incoming.results)?incoming.results:[]),...remote.flatMap(d=>Array.isArray(d.sara?.results)?d.sara.results:[])];
+ const errors=[...(own.errors||[]),...(Array.isArray(incoming.errors)?incoming.errors:[]),...remote.flatMap(d=>Array.isArray(d.sara?.errors)?d.sara.errors:[])];
  const prior=Array.isArray(own.results)?own.results.length:0;
  const merged={...own,stars:own.stars??0,rounds:own.rounds??0,results:saraUniqueRows(results),errors:saraUniqueRows(errors)};
  const hist=obj(get(local,practiceHistoryKey));
@@ -3775,7 +3794,11 @@ function saraMergePlan(local,source){
   if(!Object.hasOwn(resumes,id))resumes[id]=row;
   else if(saraCanonical(resumes[id])!==saraCanonical(row))conflicts++;
  }
- return {added:merged.results.length-prior,conflicts,changes:{'sara-g7-v1':JSON.stringify(merged),[practiceHistoryKey]:JSON.stringify(hist),[saraResumeKey]:JSON.stringify(resumes)}};
+ const key=haReportKey('sara'),ownReports=get(local,key),sourceReports=get(source,key);
+ const drafts=['sara-houyet-draft-v1','sara-adventure-before-reset-131-132'].map(k=>haDraftReport('sara',get(source,k),true)).filter(Boolean);
+ const recovered=haMergeReports(ownReports,sourceReports,drafts,...remote.map(d=>d.sara?.adventureReports),haMetadataReports({circusLightLedger:get(source,'sara-circus-light-ledger-v1')}),...remote.map(d=>haMetadataReports(d.sara)));
+ const reportsAdded=recovered.filter(r=>!(Array.isArray(ownReports)?ownReports:[]).some(x=>String(x.id)===String(r.id))).length;
+ return {added:merged.results.length-prior,reportsAdded,conflicts,changes:{'sara-g7-v1':JSON.stringify(merged),[practiceHistoryKey]:JSON.stringify(hist),[saraResumeKey]:JSON.stringify(resumes),[key]:JSON.stringify(recovered)}};
 }
 async function saraMergeBackup(input){
  const f=input.files[0];input.value='';if(!f)return;
@@ -3784,12 +3807,12 @@ async function saraMergeBackup(input){
   if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local))throw Error('Kies een gegevensback-up (JSON) uit de oefenapp.');
   if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het over enkele seconden opnieuw.');
   const local=szBackupLocal(),plan=saraMergePlan(local,p.local);
-  if(!confirm('Sara: '+plan.added+' extra opgeslagen rondes gevonden. Bestaande resultaten blijven behouden. '+(plan.conflicts?plan.conflicts+' lopende ronde(s) op dit toestel blijven ongewijzigd. ':'')+'Samenvoegen?'))return;
+  if(!confirm('Sara: '+plan.added+' extra opgeslagen oefenresultaten, '+plan.reportsAdded+' extra Ardennen-sessies gevonden. Bestaande resultaten blijven behouden. '+(plan.conflicts?plan.conflicts+' lopende ronde(s) op dit toestel blijven ongewijzigd. ':'')+'Samenvoegen?'))return;
   clearTimeout(familyTimer);familyTimer=null;const written=[];
   try{for(const [k,v] of Object.entries(plan.changes)){localStorage.setItem(k,v);written.push(k)}}catch(e){for(const k of written){if(Object.hasOwn(local,k))localStorage.setItem(k,local[k]);else localStorage.removeItem(k)}throw e}
   refreshSaraParentResults();
-  familyLastUpload='';familyQueue();
-  szBackupStatus('Samengevoegd: '+plan.added+' extra rondes. Bestaande scores en instellingen behouden.'+(plan.conflicts?' Conflicterende lopende rondes op dit toestel behouden.':''));
+  familyLastUpload='';familyQueue();parentView();
+  szBackupStatus('Samengevoegd: '+plan.added+' extra oefenresultaten, '+plan.reportsAdded+' Ardennen-sessies. Bestaande scores en instellingen behouden.'+(plan.conflicts?' Conflicterende lopende rondes op dit toestel behouden.':''));
  }catch(e){szBackupStatus('Samenvoegen mislukt: '+e.message)}
 }
 async function szBackupRestore(input){const f=input.files[0];input.value='';if(!f)return;let old=null;try{const p=JSON.parse(await f.text());if(p.format!=='super-zusjes-backup'||p.schema!==1||!p.local||Array.isArray(p.local)||!p.photos||Object.entries(p.local).some(([k,v])=>!szBackupKey(k)||typeof v!=='string'))throw Error('Geen geldig Super Zusjes-back-upbestand');const photos=szBackupDecode(p.photos);const current=familySettings();const incoming=JSON.parse(p.local[familySettingsKey]||'null');if(current&&incoming&&(current.device!==incoming.device||current.code!==incoming.code))throw Error('Deze back-up hoort bij een ander gekoppeld toestel. Herstel op het oorspronkelijke toestel om dubbele resultaten te voorkomen.');if(!confirm('Back-up van '+p.created+' herstellen? Dit vervangt de lokale gegevens van beide kinderen. Maak eerst een actuele back-up als je die wilt bewaren.'))return;if(familyInFlight)throw Error('Synchronisatie bezig. Probeer het zo opnieuw.');clearTimeout(familyTimer);familyTimer=null;old=szBackupLocal();for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(p.local))localStorage.setItem(k,v);await szBackupWritePhotos(photos);location.reload()}catch(e){if(old){try{for(const k of Object.keys(szBackupLocal()))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v)}catch{alert('Lokale opslag kon niet volledig worden teruggezet.')}familyQueue()}szBackupStatus('Herstellen mislukt: '+e.message)}}
@@ -4386,22 +4409,20 @@ function haMergeReports(...lists){
   if(!r?.id||!Array.isArray(r.rows))continue;
   const id=String(r.id),old=rounds.get(id);
   if(!old){rounds.set(id,r);continue}
-  const latest=(Number(r.updated)||0)>=(Number(old.updated)||0)?r:old;
+  const latest=old.metadataOnly&&!r.metadataOnly?r:r.metadataOnly&&!old.metadataOnly?old:(Number(r.updated)||0)>=(Number(old.updated)||0)?r:old;
   const questions=new Map();
   for(const a of [...old.rows,...r.rows]){
    if(!Number.isInteger(a?.i)||a.i<0)continue;
    const before=questions.get(a.i);
    if(!before||Number(!!a.done)>Number(!!before.done)||!!a.done===!!before.done&&(Number(a.at)||0)>=(Number(before.at)||0))questions.set(a.i,a);
   }
-  rounds.set(id,{...latest,id:latest.id,total:Math.max(old.total||0,r.total||0),status:old.status==='finished'||r.status==='finished'?'finished':latest.status,rows:[...questions.values()].sort((a,b)=>a.i-b.i)});
+  rounds.set(id,{...latest,id:latest.id,total:Math.max(old.total||0,r.total||0)||null,status:old.status==='finished'||r.status==='finished'?'finished':latest.status,knownCount:Math.max(old.knownCount||0,r.knownCount||0),rows:[...questions.values()].sort((a,b)=>a.i-b.i)});
  }
  return [...rounds.values()].sort((a,b)=>Number(a.id)-Number(b.id));
 }
-function haCapture(profile,d,archived=false){
- if(!d?.id||!Array.isArray(d.questions)||!Array.isArray(d.answers))return true;
- try{
-  const own=haOwnReports(profile),old=own.find(r=>String(r.id)===String(d.id));
-  const rows=[];
+function haDraftReport(profile,d,archived=false,old=null){
+ if(!d?.id||!Array.isArray(d.questions)||!Array.isArray(d.answers))return null;
+ const rows=[];
   const julia=profile==='julia';
   d.questions.forEach((q,i)=>{
    const a=d.answers[i],pending=!a&&d.pending?.pos===i&&(julia?d.pending.tries:d.pending.firstGiven!=null)?d.pending:null;
@@ -4419,15 +4440,20 @@ function haCapture(profile,d,archived=false){
    const solved=a?(julia?a.solved===true:(a.solved??a.ok)===true):false;
    const independent=julia?(a?a.independent===true:false):null;
    const help=julia?(a?!!a.help:!!pending?.help):reduced||a?.firstGiven!=null||!!pending?true:null;
-   rows.push({i,subject:q.subject,topic:label,skill:q.skill??null,q:prompt,expected:String(q.answer??q.c??''),firstGiven:String(firstGiven),given:String(answer),done:!!a,first,solved,independent,help,at:Number(a?.date)||previous?.at||Date.now(),...(q.q&&julia&&q.subject==='math'?{equation:q.q}:{}),...(q.focus||q.reviewFocus?{focus:true}:{}),...(!julia&&!first&&q.subject!=='reading'?{exercise:{subject:q.subject,i:q.i,q:q.q,c:q.c,options:q.options||[],numeric:!!q.numeric,fraction:!!q.fraction,hyChart:q.hyChart,why:q.why}}:{})});
+   rows.push({i,subject:q.subject,topic:label,skill:q.skill??null,q:prompt,expected:String(q.answer??q.c??''),firstGiven:String(firstGiven),given:String(answer),done:!!a,first,solved,independent,help,at:Number(a?.date)||Number(pending?.firstAt)||previous?.at||Number(d.id),firstAt:Number(a?.firstAt)||Number(pending?.firstAt)||previous?.firstAt||null,...(q.q&&julia&&q.subject==='math'?{equation:q.q}:{}),...(q.focus||q.reviewFocus?{focus:true}:{}),...(!julia&&!first&&q.subject==='reading'&&q.passage?{exercise:{...q,shown:undefined}}:{}),...(!julia&&!first&&q.subject!=='reading'?{exercise:{subject:q.subject,i:q.i,q:q.q,c:q.c,options:q.options||[],numeric:!!q.numeric,fraction:!!q.fraction,hyChart:q.hyChart,why:q.why}}:{})});
   });
   // An untouched adventure does not create an empty report.
-  if(!rows.length&&!old)return true;
+  if(!rows.length&&!old)return null;
   let title=d.questions.find(q=>q.subject==='reading')?.label?.split(' – ').slice(1).join(' – ')||'Ardennen-avontuur';
   if(julia&&typeof jaBooks!=='undefined')title=jaBooks.find(b=>b.index===d.episode)?.title||title;
   if(!julia&&typeof srEpisodeTitle==='function')title=srEpisodeTitle(d)||title;
   const status=d.finished?'finished':archived?'stopped':'ongoing';
-  const data={id:d.id,title,total:d.questions.length,status,rows};
+  return {id:d.id,title,total:d.questions.length,status,rows,updated:Math.max(Number(d.id)||0,...rows.map(r=>Number(r.at)||0))};
+}
+function haCapture(profile,d,archived=false){
+ try{
+  const own=haOwnReports(profile),old=own.find(r=>String(r.id)===String(d?.id));
+  const data=haDraftReport(profile,d,archived,old);if(!data)return true;
   const merged=haMergeReports(old?[old]:[],[{...data,updated:Date.now()}])[0];
   const comparable=x=>JSON.stringify({...x,updated:0});
   if(old&&comparable(merged)===comparable(old)){haReportSaveFailed=false;return true}
@@ -4451,8 +4477,13 @@ function haLegacySubject(label){
  if(t.startsWith('natuur'))return'nature';
  return'other';
 }
+function haMetadataReports(profileData){
+ const items=[...(Array.isArray(profileData?.circusLightLedger)?profileData.circusLightLedger:[]),profileData?.circusLightDraft];
+ return items.filter(x=>x&&Number.isFinite(Number(x.id))&&Number(x.id)>0&&Number.isInteger(x.count)&&x.count>0&&x.count<=100).map(x=>({id:Number(x.id),title:'Ardennen-avontuur',total:Number.isInteger(x.total)&&x.total>=x.count?x.total:null,knownCount:x.count,status:x.finished?'finished':'unknown',metadataOnly:true,rows:[],updated:0}));
+}
+function haLocalMetadata(){return haMetadataReports({circusLightLedger:familyRead('sara-circus-light-ledger-v1',[]),circusLightDraft:(()=>{const d=familyRead('sara-houyet-draft-v1',null);return d?.id&&Array.isArray(d.answers)?{id:d.id,count:d.answers.filter(Boolean).length,total:d.questions?.length,finished:d.finished}:null})()})}
 function haResults(profile){
- const records=haMergeReports(haOwnReports(profile),...familyRemotes().map(d=>d[profile]?.adventureReports));
+ const records=haMergeReports(haOwnReports(profile),...familyRemotes().map(d=>d[profile]?.adventureReports),...(profile==='sara'?[haLocalMetadata(),...familyRemotes().map(d=>haMetadataReports(d.sara))]:[]));
  const summaries=familyRows(profile,'results',profile==='julia'?historyData:saraData.results);
  const groups=new Map();
  for(const r of summaries){
@@ -4466,7 +4497,7 @@ function haResults(profile){
  for(const [id,g] of groups){
   const parts=[...g.values()],old=byId.get(id),n=parts.reduce((sum,r)=>sum+r.total,0);
   if(old){
-   byId.set(id,{...old,status:'finished',total:Math.max(old.total,n),...(old.rows.filter(r=>r.done).length<n?{legacy:parts}:{})});
+   byId.set(id,{...old,metadataOnly:false,status:'finished',total:Math.max(old.total||0,n),...(old.rows.filter(r=>r.done).length<n?{legacy:parts}:{})});
   }else{
    const title=parts.find(r=>r.jaEpisode||r.adventureTitle)?.jaEpisode||parts.find(r=>r.adventureTitle)?.adventureTitle||'Ardennen-avontuur';
    byId.set(id,{id:Number(id)||id,title,total:n,status:'finished',rows:[],legacy:parts});
@@ -4499,7 +4530,7 @@ function haStats(r,subject=null){
  return {n:filtered.length,done:filtered.filter(a=>a.done).length,first:filtered.filter(a=>a.first).length,improved:filtered.filter(a=>a.done&&a.solved&&!a.first).length,independent:known?filtered.filter(a=>a.independent).length:null};
 }
 function haPct(s){return s.n?Math.round(s.first/s.n*100):0}
-function haDate(id){const d=new Date(Number(id));return Number.isFinite(d.getTime())?d.toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Datum onbekend'}
+function haDate(id){const d=new Date(Number(id));return Number.isFinite(d.getTime())?d.toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}):'Datum onbekend'}
 function haStatus(r){return r.status==='finished'?'Afgerond':r.status==='stopped'?'Gestopt / opnieuw gestart':r.status==='unknown'?'Onvolledig historisch overzicht':'Bezig / gepauzeerd'}
 function haSkill(skill){
  if(skill==null)return'';
@@ -4511,17 +4542,39 @@ function haQuestionRow(a){
  const tag=!a.done?'Nog niet afgerond':a.first?(a.help?'Goed met hulp':'Meteen goed'):a.solved?'Verbeterd na fout':'Nog niet goed';
  return '<div class="ha-question"><div class="ha-question-top"><small>'+esc(haSubjectNames[a.subject]||a.subject)+(a.skill!=null?' · '+esc(haSkill(a.skill)):'')+'</small><span class="ha-tag '+(a.first?'good':a.solved?'improved':'wrong')+'">'+esc(tag)+'</span></div><b>'+esc(a.q)+'</b>'+(a.equation&&a.equation!==a.q?'<p>'+esc(a.equation)+'</p>':'')+(a.focus?'<small>Extra herhaling</small>':'')+'<p>Eerste antwoord: <strong>'+esc(a.firstGiven)+'</strong></p>'+(!a.first&&a.done&&a.given!==a.firstGiven?'<p>Volgend antwoord: '+esc(a.given)+'</p>':'')+'<p>Goed antwoord: <strong>'+esc(a.expected)+'</strong></p>'+(a.help===true?'<small>Hulp of herkansing gebruikt.</small>':'')+'</div>';
 }
+const haTargetDay='2027-01-01';
+let haDayFilter='all',haAfternoon=false,haRecoveryNote='';
+function haDayStamp(t){
+ const d=new Date(Number(t));if(!Number.isFinite(d.getTime()))return '';
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+function haHour(t){return Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hour:'2-digit',hourCycle:'h23'}).format(new Date(Number(t))))}
+function haMatchesDate(r,date,afternoon=false){
+ const times=[Number(r.id),...r.rows.flatMap(q=>[Number(q.at),Number(q.firstAt)]),...(r.legacyErrors||[]).map(haErrorDate)].filter(n=>Number.isFinite(n)&&n>0);
+ return times.some(t=>haDayStamp(t)===date&&(!afternoon||(haHour(t)>=12&&haHour(t)<18)));
+}
+function haSearchOnDate(day,afternoon=false){haDayFilter=day||'all';haAfternoon=afternoon;parentView();poOpenArdennen('sara')}
+async function haRecoverJanuary(){
+ haRecoveryNote='Lokale gegevens en gezinsportfolio controleren…';haDayFilter=haTargetDay;haAfternoon=true;
+ haBootstrap('sara',hyDraft(),'sara-adventure-before-reset-131-132');
+ parentView();poOpenArdennen('sara');
+ if(familySettings()&&familyEndpoint())await familySync();
+ const found=haResults('sara').filter(r=>haMatchesDate(r,haTargetDay,true));
+ const detailed=found.reduce((n,r)=>n+r.rows.length+(r.legacyErrors||[]).length,0);
+ haRecoveryNote=found.length?found.length+' sessie(s) gevonden · '+detailed+' afzonderlijke opgeslagen antwoorden/fouten.': 'Geen sessie gevonden in de beschikbare gegevens. Controleer het toestel waarop Sara oefende; gebruik daar synchroniseren of voeg een gegevensback-up samen.';
+ if(document.querySelector('.parent-dashboard[data-profile="sara"]')){parentView();poOpenArdennen('sara')}
+}
 function haRoundDetail(r){
  const s=haStats(r),allSubjects=Object.keys(haSubjectNames);
  const subjectRows=allSubjects.map(k=>[k,haStats(r,k)]).filter(x=>x[1].n);
- const misses=r.rows.filter(q=>!q.first);
+ const misses=r.rows.filter(q=>!q.first),faultCount=misses.length+(r.legacyErrors?.length||0), count=Math.max(r.knownCount||0,s.done);
  const details=r.rows.length?'<details><summary>Alle '+r.rows.length+' gemaakte vragen en antwoorden</summary>'+r.rows.map(haQuestionRow).join('')+'</details>':'';
- const legacy=r.legacy?'<p class="ha-muted">Van deze oudere ronde zijn de opgeslagen totaalscores beschikbaar. Niet alle afzonderlijke antwoorden zijn terug te halen.</p>':'';
- const legacyErr=r.legacyErrors?.length?'<details open><summary>'+r.legacyErrors.length+' eerder opgeslagen fouten</summary>'+r.legacyErrors.map(e=>'<div class="ha-question"><small>'+esc(e.topic||'')+'</small><p><b>'+esc(e.question||'')+'</b></p><p>Gegeven antwoord: '+esc(String(e.given??''))+'</p><p>Goed antwoord: '+esc(String(e.expected??''))+'</p></div>').join('')+'</details>':'';
- return '<details class="ha-round" id="ha-round-'+esc(String(r.id))+'"><summary><div><strong>'+esc(r.title)+'</strong><small>'+esc(haDate(r.id))+' · '+esc(haStatus(r))+' · '+(r.total==null?'Totaalscore onbekend':s.done+'/'+r.total+' afgerond')+'</small></div><strong class="ha-score">'+(s.n?haPct(s)+'%':'—')+'</strong></summary><div class="ha-round-body"><p><b>'+esc(s.n?haStatsLine(s):'Alleen losse opgeslagen fouten beschikbaar; aantal gemaakte vragen onbekend.')+'</b></p>'+subjectRows.map(([k,a])=>'<div class="ha-subject"><span>'+esc(haSubjectNames[k])+'</span><b>'+a.first+'/'+a.n+'</b><div class="ha-meter"><i style="width:'+haPct(a)+'%"></i></div></div>').join('')+legacy+legacyErr+(misses.length?'<details open><summary>'+misses.length+' fout of nog niet afgerond</summary>'+misses.map(haQuestionRow).join('')+'</details>':'')+details+'</div></details>';
+ const legacy=r.legacy||r.knownCount>r.rows.filter(q=>q.done).length?'<p class="ha-muted">Niet alle afzonderlijke antwoorden zijn beschikbaar. Alleen werkelijk opgeslagen gegevens worden getoond.</p>':'';
+ const legacyErr=r.legacyErrors?.length?'<details><summary>'+r.legacyErrors.length+' eerder opgeslagen fouten</summary>'+r.legacyErrors.map(e=>'<div class="ha-question"><small>'+esc(e.topic||'')+'</small><p><b>'+esc(e.question||'')+'</b></p><p>Gegeven antwoord: '+esc(String(e.given??''))+'</p><p>Goed antwoord: '+esc(String(e.expected??''))+'</p></div>').join('')+'</details>':'';
+ return '<details class="ha-round" id="ha-round-'+esc(String(r.id))+'"><summary><div><strong>'+esc(r.title)+'</strong><small>'+esc(haDate(r.id))+' · '+esc(haStatus(r))+' · '+(count?count+' gemaakt'+(r.total?'/'+r.total:''):'Aantal onbekend')+' · '+(s.n?Math.max(s.n-s.first,faultCount)+' fout':faultCount?faultCount+' bekende fout(en)':'Fouten onbekend')+'</small></div><strong class="ha-score">'+(s.n?haPct(s)+'%':'—')+'</strong></summary><div class="ha-round-body"><p><b>'+esc(s.n?haStatsLine(s):'Alleen historische sporen'+(count?' van '+count+' gemaakte vragen':'')+' beschikbaar; totaalscore onbekend.')+'</b></p>'+subjectRows.map(([k,a])=>'<div class="ha-subject"><span>'+esc(haSubjectNames[k])+'</span><b>'+a.first+'/'+a.n+'</b><div class="ha-meter"><i style="width:'+haPct(a)+'%"></i></div></div>').join('')+legacy+legacyErr+(misses.length?'<details><summary>'+misses.length+' fout of nog niet afgerond</summary>'+misses.map(haQuestionRow).join('')+'</details>':'')+details+'</div></details>';
 }
 function poOpenArdennen(profile){const p=document.getElementById('parent-houyet-'+profile);if(p){p.open=true;p.scrollIntoView?.({behavior:'smooth',block:'start'})}}
-function poOpenPortfolio(){document.querySelector('.portfolio')?.scrollIntoView?.({behavior:'smooth',block:'start'})}
+function poOpenPortfolio(){const p=document.getElementById('parent-all-results');if(p)p.open=true;document.querySelector('.portfolio')?.scrollIntoView?.({behavior:'smooth',block:'start'})}
 function poOverview(profile){
  const days=portfolioFilters[profile]?.days||'all',cutoff=days==='all'?0:Date.now()-Number(days)*86400000;
  const ordinary=familyRows(profile,'results',profile==='julia'?historyData:saraData.results).filter(r=>validRound(r)&&!r.jaId&&!r.houyetId&&(days==='all'||portfolioDate(r)>=cutoff));
@@ -4539,22 +4592,30 @@ function poOverview(profile){
  const card=(title,o,sub)=>'<div class="po-card"><small>'+title+'</small><strong>'+pct(o)+'</strong><small>'+o.first+'/'+o.n+' goed</small><small>'+sub+'</small></div>';
  const opts=[['all','Alle resultaten'],['7','Laatste 7 dagen'],['30','Laatste 30 dagen'],['90','Laatste 90 dagen']].map(([v,n])=>'<option value="'+v+'" '+(days===v?'selected':'')+'>'+n+'</option>').join('');
  const latest=rounds[0],last=latest?haStats(latest):null;
+ const totals=rounds.map(r=>haStats(r)).reduce((a,r)=>({n:a.n+r.n,first:a.first+r.first,done:a.done+r.done}),{n:0,first:0,done:0});
+ const trend=rounds.filter(r=>r.status==='finished'&&haStats(r).n).slice(0,8).reverse();
+ const trendMarkup=rounds.length?'<details><summary>Verloop en totaalscores</summary><p>'+esc(totals.n?haStatsLine(totals):'Geen betrouwbare scores beschikbaar')+'</p><p>'+totals.done+' opdrachten met bekende score afgerond.</p>'+(trend.length>1?'<div class="ha-trend">'+trend.map(r=>{const a=haStats(r);return '<div><strong>'+haPct(a)+'%</strong><div><i style="height:'+haPct(a)+'%"></i></div><small>'+esc(new Date(Number(r.id)).toLocaleDateString('nl-NL',{day:'numeric',month:'short',timeZone:'Europe/Amsterdam'}))+'</small></div>'}).join('')+'</div>':'')+'</details>':'';
  const rows=[...topics].sort((a,b)=>['Rekenen','Begrijpend lezen','Taal','Spelling','Taalverzorging','Natuur'].indexOf(a[0])-['Rekenen','Begrijpend lezen','Taal','Spelling','Taalverzorging','Natuur'].indexOf(b[0])).map(([k,a])=>'<div class="po-row"><b>'+esc(k)+'</b><span>'+a.first+'/'+a.n+' · '+pct(a)+'</span><div class="po-meter"><i style="width:'+Math.round(a.first/a.n*100)+'%"></i></div></div>').join('');
  return '<section class="parent-overview"><h2>📊 Resultaten in één oogopslag</h2><label>Periode<select onchange="portfolioSet(\'days\',this.value)">'+opts+'</select></label><div class="po-grid">'+card('Alle oefeningen samen',all,all.done+' afgerond')+card('Gewone oefeningen',plain,ordinary.length+' opgeslagen resultaten')+card('🌲 Ardennen',ar,rounds.filter(r=>r.status==='finished').length+' rondes afgerond')+card('Laatste Ardennen-ronde',last||zero(),latest?esc(haStatus(latest))+' · '+(latest.total==null?'Totaal onbekend':last.done+'/'+latest.total+' vragen'):'Nog geen avontuur')+'</div><h3>Resultaten per vak</h3>'+(rows||'<p>Nog geen opgeslagen scores.</p>')+'<button class="po-detail" onclick="poOpenArdennen(\''+profile+'\')">🌲 Ardennen: alle rondes en antwoorden</button><button class="po-detail" onclick="poOpenPortfolio()">📈 Alle oefenresultaten per onderwerp</button><p class="po-note">Ardennen telt één keer mee in het totaal. Een eerste fout blijft fout in de score, ook als hulp daarna lukt. Oudere resultaten tonen de opgeslagen score.</p></section>';
 }
 function haParentMarkup(profile){
- const rounds=haResults(profile),latest=rounds[0],finished=rounds.filter(r=>r.status==='finished'),partial=rounds.filter(r=>r.status==='ongoing'||r.status==='stopped').length;
- const l=latest?haStats(latest):null;
+ const rounds=haResults(profile), selected=profile==='sara'&&haDayFilter!=='all'?rounds.filter(r=>haMatchesDate(r,haDayFilter,haAfternoon)):rounds;
+ const groups=new Map();
+ for(const r of selected){const k=haDayStamp(r.id)||'onbekend';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ const dayList=[...groups].map(([day,rs])=>{const stat=rs.map(r=>haStats(r)).reduce((a,b)=>({n:a.n+b.n,first:a.first+b.first}),{n:0,first:0});const faults=rs.reduce((n,r)=>n+Math.max(haStats(r).n-haStats(r).first,r.rows.filter(q=>!q.first).length+(r.legacyErrors?.length||0)),0);return '<details class="ha-day" id="ha-day-'+esc(day)+'"'+(haDayFilter!=='all'?' open':'')+'><summary><b>'+esc(day==='onbekend'?'Datum onbekend':new Date(day+'T12:00:00Z').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Amsterdam'}))+'</b><small>'+rs.length+' sessie(s)'+(stat.n?' · '+haPct(stat)+'%':'')+(faults?' · ≥'+faults+' fout':'')+'</small></summary>'+rs.map(haRoundDetail).join('')+'</details>'}).join('');
+ const latest=rounds[0],last=latest?haStats(latest):null;
  const totals=rounds.map(r=>haStats(r)).reduce((a,r)=>({n:a.n+r.n,first:a.first+r.first,done:a.done+r.done}),{n:0,first:0,done:0});
- const focus=new Map();
- for(const r of rounds.slice(0,5))for(const q of r.rows){
-  const k=q.subject==='reading'&&q.skill!=null?'Begrijpend lezen – '+haSkill(q.skill):q.topic||haSubjectNames[q.subject]||q.subject;
-  const a=focus.get(k)||{n:0,wrong:0};a.n++;if(!q.first)a.wrong++;focus.set(k,a);
- }
- for(const r of rounds.slice(0,5))for(const e of r.legacyErrors||[]){const k=e.topic||'Overig';const a=focus.get(k)||{n:0,wrong:0};a.n++;a.wrong++;focus.set(k,a)}
- const weak=[...focus].filter(([k,a])=>a.wrong).sort((a,b)=>b[1].wrong-a[1].wrong||b[1].wrong/b[1].n-a[1].wrong/a[1].n).slice(0,4);
- const trend=finished.slice(0,8).reverse();
- return '<details class="parent-panel ha-panel" id="parent-houyet-'+profile+'"><summary>✨ De Grote Vakantiechaos (Ardennen) <small> · '+finished.length+' afgerond'+(partial?' · '+partial+' niet afgerond':'')+(l?.n?' · laatste '+haPct(l)+'%':'')+'</small></summary><div class="ha-content">'+(haReportSaveFailed?'<p>Let op: de app kon een detailrapport niet opslaan. Probeer opnieuw; de oefenantwoorden blijven in de ronde bewaard.</p>':'')+(rounds.length?'<div class="ha-kpis"><div><small>Opdrachten afgerond</small><strong>'+totals.done+'</strong></div><div><small>Meteen goed</small><strong>'+(totals.n?haPct(totals)+'%':'—')+'</strong><small>'+totals.first+'/'+totals.n+' bekende eerste pogingen</small></div></div><div class="ha-latest"><b>Laatste avontuur</b><strong>'+esc(latest.title)+'</strong><small>'+esc(haDate(latest.id))+' · '+esc(haStatus(latest))+'</small><p>'+esc(l.n?haStatsLine(l):'Losse fouten beschikbaar — totaalscore onbekend')+(latest.total==null?'':' · '+l.done+'/'+latest.total+' afgerond')+'</p></div>'+(trend.length>1?'<h3>Verloop afgeronde avonturen</h3><div class="ha-trend">'+trend.map(r=>{const a=haStats(r);return '<div><strong>'+haPct(a)+'%</strong><div><i style="height:'+haPct(a)+'%"></i></div><small>'+esc(new Date(Number(r.id)).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}))+'</small></div>'}).join('')+'</div>':'')+(weak.length?'<h3>Extra oefenen</h3><small>Gebaseerd op de laatste vijf rondes.</small>'+weak.map(([k,a])=>'<div class="ha-focus"><span>'+esc(k)+'</span><b>'+a.wrong+'/'+a.n+' niet meteen goed</b></div>').join(''):'')+'<h3>Alle avonturen</h3>'+rounds.map(haRoundDetail).join(''):'<p>Er zijn nog geen antwoorden in het Ardennen-avontuur gemaakt. Zodra de eerste vraag is beantwoord verschijnt de voortgang hier, ook als het avontuur nog niet af is.</p>')+'</div></details>';
+ const trend=rounds.filter(r=>r.status==='finished'&&haStats(r).n).slice(0,8).reverse();
+ const trendMarkup=rounds.length?'<details><summary>Verloop en totaalscores</summary><p>'+esc(totals.n?haStatsLine(totals):'Geen betrouwbare scores beschikbaar')+'</p><p>'+totals.done+' opdrachten met bekende score afgerond.</p>'+(trend.length>1?'<div class="ha-trend">'+trend.map(r=>{const a=haStats(r);return '<div><strong>'+haPct(a)+'%</strong><div><i style="height:'+haPct(a)+'%"></i></div><small>'+esc(new Date(Number(r.id)).toLocaleDateString('nl-NL',{day:'numeric',month:'short',timeZone:'Europe/Amsterdam'}))+'</small></div>'}).join('')+'</div>':'')+'</details>':'';
+ const focus=new Map();for(const r of rounds.slice(0,5)){for(const q of r.rows){const k=q.topic||haSubjectNames[q.subject]||q.subject,a=focus.get(k)||{n:0,wrong:0};a.n++;if(!q.first)a.wrong++;focus.set(k,a)}for(const e of r.legacyErrors||[]){const k=e.topic||'Overig',a=focus.get(k)||{n:0,wrong:0};a.n++;a.wrong++;focus.set(k,a)}}
+ const weak=[...focus].filter(([k,a])=>a.wrong).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,8);
+ const opts=[...new Set(rounds.map(r=>haDayStamp(r.id)).filter(Boolean))].sort().reverse();
+ const dates=['all',...new Set([haTargetDay,...opts])].map(d=>'<option value="'+d+'"'+(haDayFilter===d?' selected':'')+'>'+(d==='all'?'Alle datums':new Date(d+'T12:00:00Z').toLocaleDateString('nl-NL',{timeZone:'Europe/Amsterdam'}))+'</option>').join('');
+ return '<details class="parent-panel ha-panel" id="parent-houyet-'+profile+'"><summary>🚀 Dagmissies & Ardennen <small> · '+rounds.length+' sessies'+(last?.n?' · laatste '+haPct(last)+'%':'')+'</small></summary><div class="ha-content">'+(haReportSaveFailed?'<p>Detailopslag mislukt. De huidige ronde blijft bewaard.</p>':'')+
+ (profile==='sara'?'<div class="ha-tools"><select aria-label="Datum Ardennen-sessies" onchange="haSearchOnDate(this.value)">'+dates+'</select><button onclick="haRecoverJanuary()">Herstel 1 jan · middag</button></div>'+(haAfternoon?'<p class="ha-muted">Selectie: 1 januari 2027, 12.00–18.00 uur</p>':'')+(haRecoveryNote?'<p role="status" class="ha-muted">'+esc(haRecoveryNote)+'</p>':''):'')+
+ (dayList||'<p>Geen sessies gevonden voor deze selectie.</p>')+trendMarkup+
+ (weak.length?'<details><summary>Extra oefenen</summary>'+weak.map(([k,a])=>'<div class="ha-focus"><span>'+esc(k)+'</span><b>'+a.wrong+'/'+a.n+' niet meteen goed</b></div>').join('')+'</details>':'')+
+ '</div></details>';
 }
 
 const jaLedgerKey='sara-circus-light-ledger-v1',jaLastKey='sara-adventure-last-set-v1',jaResetKey='sara-adventure-reset-131-132';
@@ -4936,8 +4997,8 @@ function hyDraft(){try{const d=JSON.parse(localStorage.getItem(hyKey)||'null');r
 function hyStore(){try{localStorage.setItem(hyKey,JSON.stringify(hyRun));haCapture('sara',hyRun);return true}catch{return false}}
 let hyRun=null,hySelected=null,hyLocked=false,hyQuiet=false;try{hyQuiet=localStorage.getItem(hyQuietKey)==='1'}catch{}
 function hyQuietToggle(){hyQuiet=!hyQuiet;try{localStorage.setItem(hyQuietKey,hyQuiet?'1':'0')}catch{};document.querySelector('.hy-celebration')?.classList.toggle('hy-still',hyQuiet);document.querySelector('.ja-arcade')?.classList.toggle('ja-arcade-quiet',jaArcQuiet());const b=document.querySelector('#hy-quiet');if(b)b.textContent=hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}
-function hyHomeButton(){const d=hyDraft();return button('<span class="hy-home-icon">🚗🏰</span><span><strong>De Grote Vakantiechaos ✨</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length+' uitdagingen':d?.finished?'Nieuw avontuur beschikbaar · MEGAFEEST!':'Autorit naar Houyet · ± 20 min · MEGAFEEST!')+'</small></span><span class="hy-home-arrow">›</span>','hyMenu()','houyet-home')}
-function hyMenu(){hyRun=hyDraft();const continuing=hyRun&&!hyRun.finished;const title=continuing?srEpisodeTitle(hyRun):srChooseAdventure().title;page('🐾 De Grote Vakantiechaos',`<div class="hy-shell"><div class="hy-hero"><div class="hy-icon">🌲🏰🔎</div><h2>${esc(title)}</h2><p>Beleef de gekste avonturen in de Ardennen met Julia, papa en mama. Los de raadsels op en ontgrendel het grootste lichtjescircus!</p><div class="hy-chips"><span>⏱ ± 20 min</span><span>🔢 Rekenen</span><span>📖 Lezen</span><span>✏️ Spelling</span><span>📚 Taal</span><span>🌿 Natuur</span></div>${button(continuing?'▶ Verder op avontuur':'▶ Nieuwe vragen starten','hyBegin()')}${continuing?button('🔄 Nieuwe vragen (nieuwe ronde)','hyNewRound()','hy-pause'):''}</div><section><h2>🎡 Kermis aan het einde</h2><p>Je krijgt nieuwe raadsels én extra oefeningen uit eerdere foutjes. Na een fout zie je meteen hoe het wél moet. Daarna probeer je het zelf opnieuw. Maak de ronde af voor het circus!</p>${hyRun?.finished?button('Bekijk mijn laatste antwoorden','arReview()','menu-item'):''}${fairButton()}<button class="hy-pause" id="hy-quiet" onclick="hyQuietToggle()">${hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')}
+function hyHomeButton(){const d=hyDraft();return button('<span class="hy-home-icon">🚀⭐</span><span><strong>Dagmissie – Superchallenge 🚀</strong><small>'+(d&&!d.finished?'Verder spelen · '+d.answers.length+'/'+d.questions.length+' uitdagingen':d?.finished?'Nieuw avontuur beschikbaar · MEGAFEEST!':'Nieuwe vragen · ± 20 min · prijzen!')+'</small></span><span class="hy-home-arrow">›</span>','hyMenu()','houyet-home')}
+function hyMenu(){hyRun=hyDraft();const continuing=hyRun&&!hyRun.finished;const title=continuing?srEpisodeTitle(hyRun):'Elke dag een nieuwe missie!';page('🚀 Dagmissie – Superchallenge',`<div class="hy-shell"><div class="hy-hero"><div class="hy-icon">🚀⭐🔎</div><h2>${esc(title)}</h2><p>Elke dag een nieuwe mix van vragen, verhalen en uitdagingen. Oefen wat lastig was en verdien lichtjes voor het circus!</p><div class="hy-chips"><span>⏱ ± 20 min</span><span>🔢 Rekenen</span><span>📖 Lezen</span><span>✏️ Spelling</span><span>📚 Taal</span><span>🌿 Natuur</span></div>${button(continuing?'▶ Verder op avontuur':'▶ Nieuwe vragen starten','hyBegin()')}${continuing?button('🔄 Nieuwe vragen (nieuwe ronde)','hyNewRound()','hy-pause'):''}</div><section><h2>🎡 Kermis aan het einde</h2><p>Je krijgt nieuwe raadsels én extra oefeningen uit eerdere foutjes. Na een fout zie je meteen hoe het wél moet. Daarna probeer je het zelf opnieuw. Maak de ronde af voor het circus!</p>${hyRun?.finished?button('Bekijk mijn laatste antwoorden','arReview()','menu-item'):''}${fairButton()}<button class="hy-pause" id="hy-quiet" onclick="hyQuietToggle()">${hyQuiet?'🎆 Beweging aan':'🌙 Minder beweging'}</button></section></div>`,'home()')}
 function hyPriority(subject,i){
  const hist=Object.values(practiceHistory('sara:'+subject+':'+i)).filter(r=>typeof r.wrong==='boolean');
  const rows=familyRows('sara','results',saraData.results).filter(r=>r.total>0&&(subject==='math'?saraStoredMathTopic(r)===i:r.label===saraSubjects[subject].name+' – '+saraSubjects[subject].topics[i]));
@@ -4962,6 +5023,7 @@ function hyFocusHistory(){
 }
 function hyRecoverQuestion(row){
  if(row.subject==='reading'){
+  if(row.exercise?.passage)return {...row.exercise,reviewFocus:true};
   const b=srAllBooks.find(b=>b.qs.some(q=>q.row[0]===row.q&&String(q.row[1])===row.expected));
   const r=b?.qs.find(q=>q.row[0]===row.q&&String(q.row[1])===row.expected);
   if(r)return {...sq(...r.row),subject:'reading',i:b.index,chapter:r.chapter,skill:r.skill,hardReading:true,reviewFocus:true};
@@ -4984,17 +5046,17 @@ function hyMake(book=srChooseAdventure()){
   if(q){add(q);return {...q,...(focus?{reviewFocus:true}: {})}}return null;
  };
  const mathQ=(i,focus=false)=>{
-  let candidates=Array.from({length:140},()=>({...hyMathMake[i](),subject:'math',i}));
+  let candidates=Array.from({length:140},()=>dailySaraMath({...hyMathMake[i](),subject:'math',i}));
   if(!candidates.some(q=>!used.has(key(q))&&!previous.has(key(q))))candidates.push(...saraVariantPool(i).filter(q=>q.q&&q.c).map(q=>({...q,subject:'math',i})));
   let q=select(candidates,focus);
   if(q?.options?.length){q=saraAuditMath(q);if(q.options.length<2)q={...q,numeric:true,options:[]}}
   return q;
  };
- const staticQ=(subject,i,focus=false)=>{const rows=subject==='language'?hyLanguage:subject==='spelling'?hySpell:srNatureQuestions.map(x=>[0,...x]);return select(rows.filter(r=>r[0]===i).map(r=>({...sq(...r.slice(1)),subject,i})),focus)};
+ const staticQ=(subject,i,focus=false)=>{const rows=subject==='language'?hyLanguage:subject==='spelling'?hySpell:srNatureQuestions.map(x=>[0,...x]);return select([...dailySaraStatic(subject,i),...rows.filter(r=>r[0]===i).map(r=>({...sq(...r.slice(1)),subject,i}))],focus)};
  const pick=ids=>shuffle(ids.map(i=>ranks[i])).sort((a,b)=>b.score-a.score)[0].i;
  const base=[[0,10,13],[18,21,22],[2,11,15,26],[3,14],[4,16,19,27],[5,9,23],[6,7,8,17,24,25],[12,20]].map(pick);
- const reading=srAdventureQuestions(book);reading.forEach(add);
- const math=base.map(i=>mathQ(i)).filter(Boolean);
+ const reading=book.daily?book.questions:srAdventureQuestions(book);reading.forEach(add);
+ const math=[...base,...shuffle(ranks.map(r=>r.i)).slice(0,3)].map(i=>mathQ(i)).filter(Boolean);
  const lang=[0,1,2].map(i=>staticQ('language',i)).filter(Boolean);
  const spellIds=[0,...[1,2,3,4,5].sort((a,b)=>priority('spelling',b)-priority('spelling',a)).slice(0,3)];
  const spelling=spellIds.map(i=>staticQ('spelling',i)).filter(Boolean);
@@ -5031,8 +5093,8 @@ function hyBegin(force=false){
  if(old&&!old.finished&&!force){hyRun=old}
  else{
   if(old&&!jaArchiveRound(old))return alert('Opslaan lukt niet. Je oude ronde is bewaard.');
-  const book=srChooseAdventure();const questions=hyMake(book);
-  hyRun={v:1,id:Math.max(Date.now(),(old?.id||0)+1),episode:book.index,rewardAtEnd:true,questions,answers:[],pos:0,finished:false};
+  const book=dailySaraBook();const questions=hyMake(book);
+  hyRun={v:1,id:Math.max(Date.now(),(old?.id||0)+1),episode:book.index,dailyTitle:book.title,dailyScene:book.scene,rewardAtEnd:true,questions,answers:[],pos:0,finished:false};
   if(!hyStore()){hyRun=old;return alert('Nieuwe ronde opslaan lukt niet. Probeer nog eens.')}
   familyQueue();
  }
@@ -5136,9 +5198,9 @@ function hyRender(){
  if(hyRun.pos>=hyRun.questions.length)return hyFinish();
  let q=hyRun.questions[hyRun.pos];const p=hyPending();if(!hyRun.answers[hyRun.pos]){const changed=hyPrepareFraction(q);if(changed!==q){q=hyRun.questions[hyRun.pos]=changed;hyStore()}}hySelected=null;hyLocked=false;
  const n=hyRun.answers.length,total=hyRun.questions.length;
- const first=q.subject==='reading'&&!hyRun.questions.slice(0,hyRun.pos).some(x=>x.subject==='reading'&&x.i===q.i&&x.chapter===q.chapter);
+ const first=q.subject==='reading'&&!hyRun.questions.slice(0,hyRun.pos).some(x=>x.subject==='reading'&&x.i===q.i&&x.chapter===q.chapter&&x.passage===q.passage);
  if(!q.numeric&&!q.fraction&&!q.shown){q.shown=shuffle([q.c,...new Set(q.options.filter(x=>x!==q.c))]);hyStore()}
- page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>Nog ${total-n} vragen</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><small>Prijzen en spelletjes komen na de laatste vraag.</small></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.reviewFocus?'<p class="hy-focus-note">🔁 '+(q.retrySource!=null?'Nog eens oefenen wat net lastig was':'Extra oefenen met iets dat eerder lastig was')+'</p>':''}${q.subject==='reading'?'<details class="hy-reading" '+(first||q.reviewFocus?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters())[q.chapter])+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters()).slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.fraction?hyFractionInput(q):q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><p id="hy-pace" class="ar-pace" role="status"></p><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric&&!q.fraction?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
+ page('🌲 Op avontuur!',`<div class="hy-shell"><div class="hy-top"><div class="hy-topline"><strong>🔍 ${n}/${total} uitdagingen</strong><span>Nog ${total-n} vragen</span></div><div class="hy-progress"><i style="width:${100*n/total}%"></i></div><small>Prijzen en spelletjes komen na de laatste vraag.</small></div><section class="hy-card"><span class="hy-kind">${hyIcons[q.subject]}</span>${q.reviewFocus?'<p class="hy-focus-note">🔁 '+(q.retrySource!=null?'Nog eens oefenen wat net lastig was':'Extra oefenen met iets dat eerder lastig was')+'</p>':''}${q.subject==='reading'?'<details class="hy-reading" '+(first||q.reviewFocus?'open':'')+'><summary>📖 Hoofdstuk '+(q.chapter+1)+' · Lees het verhaal</summary><p>'+esc((q.passage||(srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters())[q.chapter]))+'</p>'+(first&&q.chapter===0?'<small>Lees als je wilt de eerste zinnen hardop.</small>':'')+'</details>'+(q.chapter>0&&!q.passage?'<details class="hy-reading"><summary>Eerdere hoofdstukken teruglezen</summary><p>'+esc((srBooksByIndex.get(q.i)?.chapters||srEpisodeChapters()).slice(0,q.chapter).join('\n\n'))+'</p></details>':''):''}<h2>${esc(q.q)}</h2>${q.hyChart?hyChartMarkup(q.hyChart):''}${q.fraction?hyFractionInput(q):q.numeric?'<input id="hy-answer" class="hy-input" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord">':'<div class="hy-options">'+q.shown.map((o,i)=>'<button onclick="hyChoose('+i+')">'+esc(o)+'</button>').join('')+'</div>'}<div id="hy-feedback" class="hy-feedback" role="status"></div><div class="hy-actions"><p id="hy-pace" class="ar-pace" role="status"></p><button class="hy-main" id="hy-check" onclick="hyCheck()">Bevestig</button>${q.numeric&&!q.fraction?'<small class="hy-light">Gebruik een komma bij kommagetallen.</small>':''}</div></section><button class="hy-pause" onclick="hyPause()">⏸ Pauze · later verder</button></div>`,null);
  document.querySelector('#hy-answer')?.addEventListener('keydown',e=>{if(e.key==='Enter')hyCheck()});
  if(q.fraction){
   document.querySelector('#hy-numerator')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#hy-denominator')?.focus()});
@@ -5184,13 +5246,13 @@ function hyCheck(){
  }
  const logged=q.hyChart?{...q,q:q.q+' ('+q.hyChart.map(r=>r.join(': ')).join(', ')+')'}:q;
  if(!solved&&p.firstGiven==null){
-  p.firstGiven=given;p.retryUntil=Date.now()+7000;p.simplification=simplify;p.retryReady=false;
+  p.firstGiven=given;p.firstAt=Date.now();p.retryUntil=p.firstAt+7000;p.simplification=simplify;p.retryReady=false;
   if(!hyStore()){p.firstGiven=null;p.retryUntil=0;f.textContent='Opslaan lukt niet. Probeer opnieuw.';return}
   practiceMark('sara:'+q.subject+':'+q.i,logged,saraPracticeKey,false);
   hyRender();document.querySelector('#hy-feedback')?.scrollIntoView?.({block:'center',behavior:'smooth'});return;
  }
  const firstGiven=p.firstGiven,ok=solved&&firstGiven==null;
- const row={given,ok,solved,improved:solved&&!ok,date:Date.now(),deferredReward:solved?2:1,...(firstGiven!=null?{firstGiven}: {})};
+ const row={given,ok,solved,improved:solved&&!ok,date:Date.now(),deferredReward:solved?2:1,...(firstGiven!=null?{firstGiven,firstAt:p.firstAt}: {})};
  const repeat=!ok?hyFollowUp(q):null;
  if(repeat)row.followUp=true;
  hyRun.answers[hyRun.pos]=row;
@@ -5497,7 +5559,7 @@ function srAdventureQuestions(book){
  return book.qs.map(q=>({...sq(...q.row),subject:'reading',i:book.index,chapter:q.chapter,skill:q.skill,hardReading:true})).sort((a,b)=>a.chapter-b.chapter);
 }
 function srEpisodeChapters(){return srBooksByIndex.get(hyRun?.episode)?.chapters||hyStory}
-function srEpisodeTitle(run){return srBooksByIndex.get(run?.episode)?.title||hyTitle}
+function srEpisodeTitle(run){return run?.dailyTitle||srBooksByIndex.get(run?.episode)?.title||hyTitle}
 const srRoundScope='sara:reading-eind7-batches-v1';
 const srBatches=Array.from({length:Math.ceil(srRegular.length/5)},(_,i)=>srRegular.slice(i*5,i*5+5).map(b=>b.index));
 let srReviewMode=false;
@@ -5759,6 +5821,40 @@ srNatureQuestions.push(
  ['Sara ziet haar spiegelbeeld in de jacuzzi. Wat gebeurt er met het licht?','Het wordt teruggekaatst door het water.',['Het verandert in geluid.','Het verdwijnt helemaal.','Het maakt het water dikker.'],'Een glad wateroppervlak weerkaatst licht.'],
  ['Julia hoort een sissend geluid uit haar zwemband. Wat nemen haar oren waar?','Trillingen in de lucht.',['Lichtstralen.','Geurstoffen.','De kleur van de band.'],'Geluid ontstaat door trillingen die via de lucht je oren bereiken.']
 );
+
+const dailyPlaces=[['de bibliotheek','boeken','boekenleggers'],['de sportclub','ballen','hesjes'],['de schooltuin','plantjes','potjes'],['de buurtmarkt','kaartjes','mandjes'],['het buurthuis','puzzels','kleurkaarten'],['de kinderboerderij','voerbakjes','bordjes'],['de tekenclub','tekeningen','potloden'],['het museum','stickers','folders'],['de uitvindersclub','blokjes','lampjes'],['de speeltuin','spelkaartjes','krijtjes']];
+function dailyScene(last){const history=haResults('sara').slice(0,12),available=dailyPlaces.filter(x=>x[0]!==last),rank=x=>{const i=history.findIndex(r=>String(r.title).endsWith(x[0]));return i<0?100:i};const best=Math.max(...available.map(rank)),choices=available.filter(x=>rank(x)===best),[place,item,extra]=choices[rnd(0,choices.length-1)];return {place,item,extra,n:rnd(5,14),m:rnd(2,5),color:['rood','blauw','groen','geel','paars'][rnd(0,4)]}}
+
+function dailySaraBook(){
+ const x=dailyScene(hyDraft()?.dailyScene),{place,item,extra,n,m,color}=x,title='Het raadsel bij '+place;
+ const p1='Sara en Julia helpen vandaag bij '+place+'. Er liggen '+n+' '+item+' klaar. Op de tafel staat ook een '+color+' doos met '+m+' '+extra+'. Sara denkt dat de doos bedoeld is voor de deelnemers, maar er staat geen naam op. Julia stelt voor eerst te overleggen. De begeleider legt uit dat de spullen op tafel voor twee verschillende groepen bestemd zijn. De kinderen besluiten daarom de spullen te sorteren voordat de activiteit begint.';
+ const p2='Even later komen er meer kinderen binnen dan ze hadden verwacht. De begeleider stelt voor een extra spelhoek te maken. Sara merkt op dat er genoeg '+extra+' zijn als iedereen er om de beurt één gebruikt. Julia maakt een bordje met de regels. Eerst lijkt de voorbereiding langer te duren. Toch ontstaat er daarna minder verwarring, omdat iedereen weet wat de bedoeling is. Aan het einde bedanken de kinderen de helpers. Ze hebben ontdekt dat duidelijk overleggen vaak meer oplevert dan meteen aan de slag gaan.';
+ const make=(chapter,skill,q,c,w,why)=>({...sq(q,c,w,why),subject:'reading',i:dailySaraIndex,chapter,skill,hardReading:true,daily:true,passage:chapter?p2:p1,storyTitle:title});
+ return {index:dailySaraIndex,title,scene:place,daily:true,questions:[
+ make(0,0,'Hoeveel '+item+' lagen klaar bij '+place+'?',String(n),[String(n+1),String(n-1),String(n+2)],'In de eerste alinea staat het aantal: '+n+'.'),
+ make(0,0,'Wat zat in de '+color+' doos bij '+place+'?',extra,[item,'snoepjes','sleutels'],'Lees de zin over de doos.'),
+ make(0,3,'Waarom wil Julia eerst overleggen bij '+place+'?','Omdat niet duidelijk is voor wie de doos bedoeld is.',['Omdat de activiteit voorbij is.','Omdat de doos kapot is.','Omdat er niemand anders is.'],'Er staat geen naam op de doos.'),
+ make(0,4,'Waarom sorteren de kinderen de spullen bij '+place+'?','Om te voorkomen dat groepen verkeerde spullen krijgen.',['Om alles zelf te houden.','Om de activiteit af te zeggen.','Om de spullen te verkopen.'],'De spullen zijn voor verschillende groepen.'),
+ make(1,1,'Wat betekent verwarring in het verhaal bij '+place+'?','Dat mensen niet goed weten wat ze moeten doen.',['Dat mensen lachen.','Dat iedereen precies weet wat er moet gebeuren.','Dat iemand moe is.'],'De regels zorgen voor duidelijkheid.'),
+ make(1,2,'Waarvoor dienen de regels op het bordje bij '+place+'?','Om duidelijk te maken hoe kinderen de spullen gebruiken.',['Om een prijs te winnen.','Om iedereen naar huis te sturen.','Om meer spullen te kopen.'],'De regels verminderen de verwarring.'),
+ make(1,5,'Wat is de belangrijkste boodschap bij '+place+'?','Goed overleggen helpt een activiteit soepel te laten verlopen.',['Je moet altijd zo snel mogelijk beginnen.','Iedereen moet dezelfde spullen krijgen.','Een activiteit kan alleen buiten.'],'De voorbereiding vermindert de verwarring.'),
+ make(1,7,'Welke samenvatting past bij de missie bij '+place+'?','De kinderen verdelen spullen, bedenken regels en lossen onverwachte drukte samen op.',['De kinderen verliezen een doos.','De kinderen maken alleen een bordje.','De kinderen zeggen de activiteit af.'],'De samenvatting noemt het probleem, de aanpak en de uitkomst.')
+ ]};
+}
+function dailySaraMath(q){
+ return {...q,q:String(q.q).replaceAll('in het vakantiehuis','thuis').replaceAll('In het vakantiehuis','Thuis').replaceAll('bij Houyet','in de buurt').replaceAll('aan de Ardennen','aan een tentoonstelling').replaceAll('kasteeldag','schoolfeest').replaceAll('bij het huisje','bij school').replaceAll('souvenirswinkel','boekenwinkel').replaceAll('souvenirs','schoolspullen').replaceAll('jacuzzi','watertank').replaceAll('van de ruïne','van het schoolplein')};
+}
+function dailySaraStatic(subject,i){
+ const pool=[],names=['Sara','Julia','Lynn','Fé','Papa','Mama'],things=['het boek','de bal','de doos','de kaart','het spel','de tas'];
+ if(subject==='language'&&i===1)for(const name of names)for(const thing of things)pool.push({...sq('Wat is de persoonsvorm in “'+name+' zoekt '+thing+'”?','zoekt',[name,thing,'in'],'Zet de zin in het verleden: zoekt wordt zocht.'),subject,i});
+ if(subject==='language'&&i===2)for(const thing of things)for(const adj of ['nieuwe','kleine','mooie','grote','oude'])pool.push({...sq('Welke woordsoort is “'+adj+'” in “'+thing.split(' ')[0]+' '+adj+' '+thing.split(' ')[1]+'”?','Bijvoeglijk naamwoord',['Werkwoord','Lidwoord','Voorzetsel'],'Het woord beschrijft het zelfstandig naamwoord.'),subject,i});
+ if(subject==='spelling'&&i===0)for(const name of names)for(const [v,c,a,b] of [['maken','maakt','maak','maaken'],['zoeken','zoekt','zoek','zoekd'],['spelen','speelt','speel','speeld'],['lezen','leest','lees','leezd'],['vinden','vindt','vind','vint']])pool.push({...sq('Vul in: '+name+' ___ vandaag. ('+v+')',c,[a,b,v],'Bij hij/zij in de tegenwoordige tijd: stam + t.'),subject,i});
+ return pool;
+}
+
+const dailySaraIndex=saraPassages.length;
+saraSubjects.reading.topics.push('Dagmissie – verhalen');
+const dailySample=dailySaraBook();saraPassages.push({title:'Dagmissie – verhalen',icon:'🚀',text:dailySample.questions[0].passage,qs:dailySample.questions.filter(q=>q.chapter===0).map(q=>[q.q,q.c,q.options,q.why]),level:'eind7',kind:'Dagmissie'});saraReadingTags.push(dailySample.questions.filter(q=>q.chapter===0).map(q=>q.skill));
 haBootstrap('sara',hyDraft(),'sara-adventure-before-reset-131-132');home();familyQueue();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?v=83.40',{updateViaCache:'none'}).catch(()=>{});
 
 function szMobilePad(){if(!matchMedia('(max-width:600px) and (pointer:coarse)').matches)return;let el=document.querySelector('#mathinput,#tempo-answer,#tempo-retry,#iep-exam-answer');if(!el||el.id==='iep-exam-answer'&&(typeof iepExam==='undefined'||iepExam?.subject!=='math'||!/^[-+]?\d+$/.test(String(iepExam.questions[iepExam.pos].answer))))return;el.inputMode='none';el.readOnly=true;let old=document.querySelector('.sz-pad');if(old&&old.previousElementSibling===el)return;if(old)old.remove();let pad=document.createElement('div');pad.className='sz-pad';pad.setAttribute('aria-label','Cijfertoetsenbord');const mathPad=el.id==='mathinput';if(mathPad)pad.classList.add('sz-math-pad');const keys=['1','2','3','4','5','6','7','8','9',...(mathPad?['0','⌫']:['⌫','0','✓'])];for(let k of keys){let b=document.createElement('button');b.type='button';b.textContent=mathPad&&k==='⌫'?'Wis':k;if(mathPad&&k==='0')b.classList.add('sz-key-zero');if(mathPad&&k==='⌫')b.classList.add('sz-key-delete');b.setAttribute('aria-label',k==='⌫'?'Wis laatste cijfer':k==='✓'?'Bevestig':k);b.onclick=()=>{if(k==='✓'){if(el.id==='tempo-answer')tempoSubmit();else if(el.id==='tempo-retry')tempoRetryCheck();else{iepExamSave();let buttons=[...document.querySelectorAll('button')];buttons.find(x=>['Volgende','Controleer deel'].includes(x.textContent.trim()))?.click()}return}el.value=k==='⌫'?el.value.slice(0,-1):(el.value+k).slice(0,8);el.dispatchEvent(new Event('input',{bubbles:true}));};pad.appendChild(b)}el.after(pad);pad.hidden=el.hidden||el.style.display==='none'||!!el.closest('[hidden]');}
